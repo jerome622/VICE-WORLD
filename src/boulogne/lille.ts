@@ -1,5 +1,6 @@
 // Pilote rue de Lille : sol plat de la partie piétonne et matières de façade d'après photos (docs/pilote-lille).
 // &lille=non : revoir la version d'avant. Positions des bandes estimées d'après la photo 10 (à environ 0,5 m).
+import { inRemparts, rempartsOff, REMPARTS_SECTORS } from './remparts.ts'
 const off = () => typeof location !== 'undefined' && location.search.includes('lille=non')
 const SECTORS = ['1203_14141', '1204_14141']
 const AXIS = [[691.4, 99.6], [701.8, 92.3], [709.5, 84.5], [730.9, 56.7], [752.6, 28], [765.2, 11.2]]
@@ -20,7 +21,10 @@ export function streetDistance(x: number, z: number) {
     return Math.hypot(x - ax! - dx * t, z - az! - dz * t)
   }))
 }
-export const drapeAt = (sector: string, x: number, z: number) => SECTORS.includes(sector) && !(typeof location !== 'undefined' && location.search.includes('drape=non')) && streetDistance(x, z) < 9
+export const pilotAt = (sector: string, x: number, z: number) => SECTORS.includes(sector) && !(typeof location !== 'undefined' && location.search.includes('drape=non')) && streetDistance(x, z) < 9
+// chantier remparts : la même méthode dans tout le périmètre (&remparts=non : seule la rue de Lille reste)
+export const wallsAt = (sector: string, x: number, z: number) => !rempartsOff() && REMPARTS_SECTORS.includes(sector) && inRemparts(x, z)
+export const drapeAt = (sector: string, x: number, z: number) => pilotAt(sector, x, z) || wallsAt(sector, x, z)
 
 // deuxième étape du pilote (pieds sur le dessin, bordure basse en haut de rue) ; &sol2=non : revoir avant
 export const step2 = (sector: string, x: number, z: number) => drapeAt(sector, x, z) && !(typeof location !== 'undefined' && location.search.includes('sol2=non'))

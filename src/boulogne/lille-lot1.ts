@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { heightAt, surfaceAt } from './data.ts'
 import { emptyMesh, surfaceOf, type Box, type Context, type Mesh } from './batiments.ts'
 import { drape } from './sol.ts'
+import { parvis196 } from './facades-rendu.ts'
 
 const SECTOR = '1204_14141'
 // Lumière d'ombre de la rue : le ciel du jeu teinte tout en bleu. Pour ces matières seulement, la lumière
@@ -43,16 +44,16 @@ function face(mesh: Mesh, name: string, corners: Array<[P, number, number]>, tin
 }
 
 // repère d'une arête : u depuis son début, `out` vers l'extérieur
-function edge(from: P, to: P) {
+export function edge(from: P, to: P) {
   const length = Math.hypot(to.x - from.x, to.y - from.y), dx = (to.x - from.x) / length, dz = (to.y - from.y) / length
   return { from, to, length, angle: Math.atan2(-dz, dx), at: (u: number, out: number) => ({ x: from.x + dx * u + dz * out, y: from.y + dz * u - dx * out }) }
 }
 type Edge = ReturnType<typeof edge>
-const putter = (e: Edge) => (list: Box[], u: number, y: number, out: number, w: number, h: number, d: number, tone: string) => { const q = e.at(u, out); list.push([q.x, y, q.y, w, h, d, e.angle, tone]) }
+export const putter = (e: Edge) => (list: Box[], u: number, y: number, out: number, w: number, h: number, d: number, tone: string) => { const q = e.at(u, out); list.push([q.x, y, q.y, w, h, d, e.angle, tone]) }
 
 type Win = { w: number; low: number; high: number; arch?: boolean; surround?: string; panes?: number }
 // fenêtre blanche à petits carreaux, rideaux, encadrement de pierre et appui
-function window_(mesh: Mesh, e: Edge, u: number, ground: number, o: Win) {
+export function window_(mesh: Mesh, e: Edge, u: number, ground: number, o: Win) {
   const add = putter(e), h = o.high - o.low, y = ground + o.low + h / 2, stone = o.surround ?? '#c2b394'
   add(mesh.glass, u, y, 0.02, o.w, h, 0.02, '#ffffff')
   for (const s of [-1, 1]) add(mesh.boxes, u + s * o.w * 0.34, y, 0.035, o.w * 0.2, h * 0.94, 0.01, '#bdb9ad') // rideaux
@@ -71,7 +72,7 @@ function window_(mesh: Mesh, e: Edge, u: number, ground: number, o: Win) {
 }
 
 // quadrilatère (u, altitude) posé devant une façade ; `outs` permet de l'incliner
-function panel(mesh: Mesh, e: Edge, name: string, pts: Array<[number, number]>, out: number | number[], tint: string, light = 1) {
+export function panel(mesh: Mesh, e: Edge, name: string, pts: Array<[number, number]>, out: number | number[], tint: string, light = 1) {
   const s = surfaceOf(mesh, name)
   colour.set(tint).multiplyScalar(light)
   for (const i of [0, 1, 2, 0, 2, 3]) {
@@ -111,7 +112,7 @@ function roof(mesh: Mesh, ring: P[], low: number, high: number, run: number, tin
   top.forEach((a, i) => face(mesh, 'ardoise', [[a, high, 0], [top[(i + 1) % top.length]!, high, 3], [c, high + 0.8, 3], [c, high + 0.8, 0]], tint))
 }
 
-function dormer(mesh: Mesh, e: Edge, u: number, y: number, stone: string) {
+export function dormer(mesh: Mesh, e: Edge, u: number, y: number, stone: string) {
   const add = putter(e)
   add(mesh.boxes, u, y + 1.15, -0.55, 1.45, 2.3, 0.9, '#8f877a')
   add(mesh.boxes, u, y + 2.4, -0.5, 1.7, 0.2, 1.1, '#3f454e')
@@ -121,7 +122,7 @@ function dormer(mesh: Mesh, e: Edge, u: number, y: number, stone: string) {
   for (const s of [-0.6, 0.6]) add(mesh.boxes, u + s, y + 1.15, -0.07, 0.2, 2.15, 0.08, stone)
 }
 
-function chimney(mesh: Mesh, x: number, y: number, z: number, angle: number) {
+export function chimney(mesh: Mesh, x: number, y: number, z: number, angle: number) {
   mesh.boxes.push([x, y + 0.9, z, 1.3, 1.8, 0.6, angle, '#8d7a5e'], [x, y + 1.85, z, 1.45, 0.14, 0.75, angle, '#6f675a'])
   for (const s of [-0.4, 0, 0.4]) mesh.boxes.push([x + Math.cos(angle) * s, y + 2.15, z - Math.sin(angle) * s, 0.22, 0.45, 0.22, angle, '#a05c40'])
 }
@@ -230,6 +231,7 @@ function white(mesh: Mesh, context: Context, ring: P[], near: boolean) {
   const e = front(196), g = groundAt(context, e), add = putter(e), eave = g + 11, stone = '#d3cab2'
   walls(mesh, ring, g - 1.2, eave, g, 'enduit_vieux', '#f4f1e8', 1.3, near ? { e, top: 3.5 } : undefined)
   roof(mesh, ring, eave, eave + 2.4, 2.4, '#b4b8c2')
+  parvis196(mesh, ring, g, eave, near)
   if (!near) return
   add(mesh.boxes, e.length / 2, eave - 0.1, 0.14, e.length, 0.22, 0.28, '#e7e2d4')
   add(mesh.boxes, e.length / 2, eave + 0.08, 0.31, e.length, 0.1, 0.1, '#3f464d')

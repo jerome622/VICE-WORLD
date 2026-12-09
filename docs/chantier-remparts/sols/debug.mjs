@@ -1,0 +1,11 @@
+import { openBrowser, sleep } from '../../../../VICE-WORLD-tests/nav-sols.mjs'
+const [x, z, h, q = ''] = process.argv.slice(2)
+const b = await openBrowser('F:/VICE-WORLD-tests/profil-sols', 800, 500)
+await b.open(`http://localhost:5173/boulogne.html?boulogne=1&q=bas&jeu=1&heure=14&x=${x}&z=${z}${q}`)
+for (let i = 0; i < 120 && !(await b.run('window.__jeu?.().visible')); i++) await sleep(500)
+await sleep(6000)
+await b.run(`window.__auto(${x}, ${z}, ${h})`)
+await b.run(`window.__tp(${+x + Math.cos(h) * 2}, ${z - Math.sin(h) * 2}, ${h})`)
+await sleep(1000)
+console.log(JSON.stringify(await b.run(`({ jeu: window.__jeu(), car: window.__voitures()[0], blocked: window.__monde.blocked(${x}, ${z}, 1), near: window.__monde.near(${x}, ${z}, 4).map(([a, c, r]) => [+a.toFixed(1), +c.toFixed(1), r]) })`)))
+b.close()

@@ -1,0 +1,62 @@
+[
+ {
+  "nom": "Parvis-Notre-Dame",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Place-Godefroy-de-Bouillon",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Place-de-la-R-sistance",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-Henry",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-Saint-Jean",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-d-Aumont",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-de-Bernet",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-de-Lille",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-de-la-Balance",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-de-l-Oratoire",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-du-Chateau",
+  "etat": "apres",
+  "erreurs": []
+ },
+ {
+  "nom": "Rue-du-Puits-d-Amour",
+  "etat": "apres",
+  "erreurs": []
+ }
+]

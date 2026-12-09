@@ -1,0 +1,72 @@
+[
+ {
+  "nom": "stjean460-c",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy878-d18",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy878-d9",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy79-d18",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy79-d9",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy286-d18",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy286-d9",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-c",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy878-d18",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy878-d9",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy79-d18",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy79-d9",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy286-d18",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "godefroy286-d9",
+  "label": "nuit",
+  "erreurs": []
+ }
+]

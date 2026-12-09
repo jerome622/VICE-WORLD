@@ -1,0 +1,22 @@
+[
+ {
+  "nom": "aumont-haut",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "aumont-haut2",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "aumont-haut",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "aumont-haut2",
+  "label": "nuit",
+  "erreurs": []
+ }
+]

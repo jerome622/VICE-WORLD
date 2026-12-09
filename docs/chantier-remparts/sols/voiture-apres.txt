@@ -1,0 +1,50 @@
+voies 48
+0 Promenade des Remparts départ 739,280 11/15 arrêt en 754.1,247.9 sol -0.06 0.02
+1 Place de la Résistance départ 584,59 11/11 passe sol -0.04 0.04
+2 Rue de Pressy départ 731,-56 2/11 arrêt en 730.9,-57.4 sol 0.00 0.02
+3 Place de la Résistance départ 584,59 PAS MONTÉ sol 0.00 0.00
+4 Rue de la Providence départ 663,-19 8/8 passe sol -0.07 0.03
+5 Rue Saint-Jean départ 647,-41 20/20 passe sol -0.02 0.01
+6 Rue du Cloître départ 663,-19 18/18 passe sol -0.03 0.03
+7 Rue Saint-Jean départ 697,-101 18/18 passe sol -0.02 0.02
+8 Porte des Dunes départ 550,34 7/7 passe sol -0.02 0.04
+9 Enclos Évéché départ 753,-125 11/11 passe sol -0.02 0.02
+10 Parvis Notre-Dame départ 771,2 17/17 passe sol -0.12 0.10
+11 Place de la Résistance départ 603,30 9/9 passe sol -0.01 0.02
+12 Enclos Évéché départ 717,-97 PAS MONTÉ sol 0.00 0.00
+13 Place Godefroy de Bouillon départ 646,100 5/11 arrêt en 657.2,91.8 sol -0.02 0.02
+14 Place Godefroy de Bouillon départ 681,78 7/7 passe sol -0.02 0.01
+15 Place Godefroy de Bouillon départ 689,101 7/7 passe sol -0.01 0.01
+16 Rue Henry départ 689,101 11/11 passe sol -0.03 0.04
+17 Rue de la Providence départ 681,78 7/26 arrêt en 690.9,55.7 sol -0.03 0.02
+18 Rue de Lille départ 765,10 2/26 arrêt en 763.8,10.9 sol -0.00 0.01
+19 Rue d'Aumont départ 755,225 7/7 passe sol -0.02 0.01
+20 Rue d'Aumont départ 740,209 15/15 passe sol -0.04 0.07
+21 Rue des Ursulines départ 658,202 7/11 arrêt en 637.8,183.2 sol -0.03 0.04
+22 Rue des Ursulines départ 703,240 15/15 passe sol -0.07 0.06
+23 Rue de Campaigno départ 658,202 15/15 passe sol -0.04 0.02
+24 Rue du Puits d'Amour départ 661,133 14/14 passe sol -0.03 0.04
+25 Rue du Puits d'Amour départ 623,169 8/8 passe sol -0.01 0.02
+26 Rue des Echevins départ 740,209 13/13 passe sol -0.02 0.02
+27 Rue Guyale départ 623,169 25/32 arrêt en 631.4,122.1 sol -0.05 0.05
+28 Rue d'Aumont départ 694,150 9/9 passe sol -0.02 0.02
+29 Place Godefroy de Bouillon départ 646,100 8/8 passe sol -0.03 0.02
+30 Impasse de la Rue de Lille départ 832,-52 8/8 passe sol -0.02 0.02
+31 Rue de la Balance départ 765,10 PAS MONTÉ sol 0.00 0.00
+32 Rue du Château départ 805,-30 19/19 passe sol -0.04 0.03
+33 Rue de Bernet départ 877,20 8/8 passe sol -0.04 0.02
+34 Rue du Château départ 863,36 9/9 passe sol -0.27 0.23
+35 Rue de Bernet départ 857,29 8/8 passe sol -0.01 0.02
+36 Rue de Lille départ 805,-30 9/9 passe sol -0.01 0.01
+37 Rue de Lille départ 832,-52 11/11 passe sol -0.01 0.01
+38 Rue de Lille départ 805,-30 11/11 passe sol -0.02 0.01
+39 Rue de l'Oratoire départ 816,74 14/14 passe sol -0.02 0.01
+40 Rue Auguste d'Hautefeuille départ 825,129 11/11 passe sol -0.04 0.04
+41 Rue Saint-Martin départ 888,61 3/23 arrêt en 886.8,63.6 sol -0.05 0.00
+42 Rue de l'Oratoire départ 796,90 PAS MONTÉ sol 0.00 0.00
+43 Rue de l'Oratoire départ 816,74 8/8 passe sol -0.02 0.02
+44 Rue Saint-Martin départ 825,129 PAS MONTÉ sol 0.00 0.00
+45 Rue d'Aumont départ 766,232 7/7 passe sol -0.04 0.05
+46 Promenade des Remparts départ 918,56 12/12 passe sol -0.70 0.86
+47 Promenade des Remparts départ 889,19 PAS MONTÉ sol 0.00 0.00
+erreurs []

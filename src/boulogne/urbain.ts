@@ -3,6 +3,7 @@
 import { surfaceAt, type Sector } from './data.ts'
 import { frame, type Network, type Road } from './rues.ts'
 import type { Footprint, Mesh } from './batiments.ts'
+import { inRemparts, rempartsOff } from './remparts.ts'
 
 export type Osm = {
   points: Array<{ x: number; z: number; highway?: string; amenity?: string; shop?: string; barrier?: string; natural?: string; historic?: string; man_made?: string; tourism?: string; name?: string; building?: string }>
@@ -120,7 +121,8 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
         const t = (i + 0.5) / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t, w = length / n, a = Math.atan2(-(bz - az), bx - ax)
         if (!inside(x, z) || net.onRoad(x, z, -1, 0.1) || net.inBuilding(x, z)) continue // un portail ou un passage reste ouvert
         const base = y(x, z)
-        if (kind === 'wall' || kind === 'retaining_wall') { box(x, base, z, 0.55, w, 1.5, 0.28, a, '#9a6b55'); box(x, base, z, 1.35, w, 0.1, 0.36, a, '#c9c2b2') }
+        if (kind === 'wall' || kind === 'retaining_wall') { box(x, base, z, 0.55, w, 1.5, 0.28, a, !rempartsOff() && inRemparts(x, z) ? '#a59b86' : '#9a6b55'); // Haute-Ville : pierre, pas brique
+          box(x, base, z, 1.35, w, 0.1, 0.36, a, '#c9c2b2') }
         else if (kind === 'hedge') box(x, base, z, 0.6, w, 1.2, 0.7, a, i % 3 ? '#3f5a32' : '#47663a')
         else { box(x, base, z, 0.95, w, 0.07, 0.05, a, '#4a5055'); box(x, base, z, 0.55, w, 0.05, 0.04, a, '#4a5055'); box(ax + (bx - ax) * i / n, y(ax + (bx - ax) * i / n, az + (bz - az) * i / n), az + (bz - az) * i / n, 0.5, 0.08, 1.05, 0.08, a, '#3b4045') }
         for (let u = -w / 2 + 0.25; u < w / 2; u += 0.5) obstacles.push([x + Math.cos(a) * u, z - Math.sin(a) * u, 0.18])

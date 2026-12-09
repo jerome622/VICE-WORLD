@@ -8,6 +8,8 @@ import { dayGlow, glow, litWindows, night, weather } from './graphismes.ts'
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
+import { commerceObstacles, commerceSigns } from './commerces.ts'
+import { espaces, espacesObstacles } from './espaces.ts'
 import { ROAD, frame, street, streetNetwork, type Obstacle, type Road } from './rues.ts'
 
 const CHUNK = 80 // m : taille d'un îlot de chargement
@@ -256,6 +258,13 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   glass.envMap = null // les vitres reflètent le vrai ciel avec ses nuages
   glass.envMapIntensity = 1.6
   for (const set of [near, far]) (set.get('asphalte') as THREE.MeshStandardMaterial).color.multiply(new THREE.Color('#ffefdc')) // compense le bleu du ciel reflété
+  // verre de devanture : transparent, reflet discret (le verre opaque des fenêtres cacherait l'intérieur des commerces)
+  const vitrage = new THREE.MeshStandardMaterial({ color: '#b4c6d0', roughness: 0.04, metalness: 0, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide })
+  near.set('vitrage', vitrage); far.set('vitrage', vitrage)
+  // fond des devantures : s'allume la nuit comme les enseignes (intérieur de commerce éclairé, lisible derrière le verre)
+  const interieur = new THREE.MeshStandardMaterial({ roughness: 0.9, vertexColors: true, side: THREE.DoubleSide })
+  glow(interieur, 'vice-interieur', 'diffuseColor.rgb * 2.2')
+  near.set('interieur', interieur); far.set('interieur', interieur)
   litWindows(glass)
   const paint = near.get('peinture') as THREE.MeshStandardMaterial
   paint.polygonOffset = true
@@ -361,7 +370,7 @@ function signBoards(signs: Sign[]) {
 
 const unit = new THREE.BoxGeometry(1, 1, 1)
 const disc = new THREE.CylinderGeometry(0.5, 0.5, 1, 16)
-const STREET = ['asphalte', 'trottoir', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'bande_brique', 'dalle_sombre', 'pave_lille']
+const STREET = ['asphalte', 'trottoir', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
 function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
   const group = new THREE.Group()
   for (const [name, s] of mesh.surfaces) {
@@ -401,11 +410,12 @@ function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
 }
 
 const release = (group: THREE.Group) => {
-  for (const child of group.children as THREE.Mesh[]) {
-    if (child.userData.shared && !(child instanceof THREE.InstancedMesh)) continue
+  group.traverse((child) => { // aussi les sous-groupes (enseignes, espaces des remparts)
+    if (child === group || !(child as THREE.Mesh).geometry) return
+    if (child.userData.shared && !(child instanceof THREE.InstancedMesh)) return
     if (child instanceof THREE.InstancedMesh) child.dispose() // la géométrie « boîte » est partagée
-    else child.geometry.dispose()
-  }
+    else (child as THREE.Mesh).geometry.dispose()
+  })
   group.removeFromParent()
 }
 
@@ -456,7 +466,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   items.cars = items.cars.filter((car) => reserved.every((other) => Math.hypot(other.x - car.x, other.z - car.z) > 7.5))
   // contours d'eau IGN : les anneaux intérieurs sont des îles
   const lakes = ground.water.map((rings) => rings.map((r) => footprint(r).points))
-  const ground3 = world(sector, context, net, [...solids(items), ...city.obstacles, ...site.obstacles, ...lot1Obstacles(sector.id)], (x, z) => lakes.some((rings) => rings.reduce((wet, ring) => inside(ring, x, z) ? !wet : wet, false)))
+  const ground3 = world(sector, context, net, [...solids(items), ...city.obstacles, ...site.obstacles, ...lot1Obstacles(sector.id), ...commerceObstacles(sector.id), ...espacesObstacles(sector.id)], (x, z) => lakes.some((rings) => rings.reduce((wet, ring) => inside(ring, x, z) ? !wet : wet, false)))
   const chunks = new Map<string, Chunk>()
   const chunkAt = (x: number, z: number) => {
     const i = Math.floor(x / CHUNK), j = Math.floor(z / CHUNK)
@@ -478,6 +488,10 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   const rebuilt = LOT1.filter((i) => lot1On(sector.id, i)).map((i) => footprint(sector.buildings[i]!.ring).points)
   const boards = signBoards(city.signs.filter((s) => s.kind === 'rue' || !rebuilt.some((r) => r.some((q, i) => { const n = r[(i + 1) % r.length]!, dx = n.x - q.x, dz = n.y - q.y, t = Math.max(0, Math.min(1, ((s.x - q.x) * dx + (s.z - q.y) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(s.x - q.x - dx * t, s.z - q.y - dz * t) < 0.6 }))))
   if (boards) root.add(boards)
+  const public_ = emptyMesh()
+  espaces(public_, sector)
+  if (public_.boxes.length || public_.surfaces.size) root.add(toGroup(public_, materials, 'near'))
+  for (const sign of commerceSigns(sector, materials.glass.envMap)) root.add(sign)
   const shopSigns = lot1Signs({ sector }, materials.glass.envMap)
   if (shopSigns) root.add(shopSigns)
   type Job = { chunk: Chunk; level: 'near' | 'far'; mesh: Mesh; obstacles: Obstacle[]; next: number }

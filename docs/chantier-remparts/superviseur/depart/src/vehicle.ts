@@ -1,0 +1,263 @@
+import * as THREE from 'three'
+import type { OsmRoadNetwork } from './osm-network'
+import { CAR_SPECS, carBody, carModelWheels, carPaint, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
+import type { CarBox, CollisionWorld } from './collision'
+import { spring, type Drive } from './physique'
+
+export type DriveInput = { throttle: number; steer: number; handbrake?: boolean }
+
+export class Vehicle {
+  readonly root = new THREE.Group()
+  private readonly body = new THREE.Group()
+  private readonly world: Pick<CollisionWorld, 'carBlocked' | 'circleBlocked'>
+  readonly style: CarStyle
+  // limites et sol du monde où l'on roule ; par défaut, ceux du quartier d'origine (plat)
+  bounds: [minX: number, maxX: number, minZ: number, maxZ: number] = [-206, 206, -168, 186]
+  ground: (x: number, z: number) => number = () => 0
+  slide = false // longer l'obstacle au lieu de s'arrêter net (bordures)
+  agile = false // braquage d'une vraie voiture à basse vitesse (Boulogne) ; Palm Bay garde le sien
+  sim: Drive | null = null // prototype physique (une voiture de Boulogne) ; sinon conduite d'origine
+  surface: (x: number, z: number) => number = () => 1 // adhérence du sol
+  private readonly roll = spring(90, 11)
+  private readonly pitch = spring(90, 11)
+  private readonly heave = spring(160, 14)
+  private roadNetwork: OsmRoadNetwork | null = null
+  private readonly frontWheels: THREE.Group[] = []
+  private readonly spinningWheels: THREE.Group[] = []
+  private readonly paint: THREE.MeshPhysicalMaterial
+  private speed = 0
+  private steering = 0
+  private slip = 0 // écart entre la direction suivie et le nez de la voiture (dérapage)
+  private distance = 0
+  private readonly halfWidth: number // rétroviseurs compris
+  private readonly halfLength: number
+
+  constructor(scene: THREE.Scene, world: Pick<CollisionWorld, 'carBlocked' | 'circleBlocked'>, style: CarStyle = 'sport', color = '#0d8f96') {
+    this.world = world
+    this.style = style
+    this.paint = carPaint(color)
+    this.halfWidth = CAR_SPECS[style].width / 2 + 0.04
+    this.halfLength = CAR_SPECS[style].length / 2
+    this.root.rotation.order = 'YXZ'
+    this.root.position.set(3.2, 0, 17)
+    this.root.add(this.body)
+    this.buildCar()
+    scene.add(this.root)
+  }
+
+  setRoadNetwork(network: OsmRoadNetwork | null) {
+    this.roadNetwork = network
+  }
+
+  private buildCar() {
+    const spec = CAR_SPECS[this.style]
+    this.body.add(...partMeshes(carBody(this.style, true), this.paint))
+    const seat = new THREE.MeshStandardMaterial({ color: '#6e4a34', roughness: 0.7 })
+    if (this.style === 'sport') for (const side of [-1, 1]) {
+      const back = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.5, 0.16), seat)
+      back.position.set(side * 0.38, 1.06, 0.45)
+      back.rotation.x = -0.18
+      this.body.add(back)
+    }
+
+    // roues détachées du modèle : même chaîne direction → axe → rotation que les roues générées
+    for (const w of carModelWheels(this.style)) {
+      const mount = new THREE.Group()
+      mount.position.set(w.x, w.y, w.z)
+      this.root.add(mount)
+      const steeringPivot = new THREE.Group()
+      mount.add(steeringPivot)
+      if (w.z < 0) this.frontWheels.push(steeringPivot)
+      const axle = new THREE.Group()
+      axle.rotation.z = Math.PI / 2
+      steeringPivot.add(axle)
+      const spin = new THREE.Group()
+      axle.add(spin)
+      this.spinningWheels.push(spin)
+      const mesh = partMeshes([[`model:${this.style}`, w.geometry]], this.paint)[0]!
+      mesh.rotation.z = -Math.PI / 2 // remet le maillage (défini dans le repère de la voiture) dans le repère de l'axe
+      spin.add(mesh)
+    }
+    if (!hasCarModel(this.style)) for (const z of [-spec.axle, spec.axle]) for (const side of [-1, 1]) { // un vrai modèle a ses roues
+      const mount = new THREE.Group()
+      mount.position.set(side * (spec.width / 2 - 0.15), spec.wheel, z)
+      this.root.add(mount)
+      const steeringPivot = new THREE.Group()
+      mount.add(steeringPivot)
+      if (z < 0) this.frontWheels.push(steeringPivot)
+      const axle = new THREE.Group()
+      axle.rotation.z = Math.PI / 2
+      steeringPivot.add(axle)
+      const spin = new THREE.Group()
+      axle.add(spin)
+      this.spinningWheels.push(spin)
+      const wheel = new THREE.Group()
+      if (side > 0) wheel.rotation.x = Math.PI
+      wheel.add(...partMeshes(carWheel(spec.wheel, 0.32), this.paint))
+      spin.add(wheel)
+    }
+  }
+
+  // conduite physique : la voiture a une vitesse propre, qui n'est pas forcément dans l'axe du nez
+  private simulate(input: DriveInput, dt: number) {
+    const sim = this.sim!, s = sim.s, n = Math.max(1, Math.ceil(dt * 120)), step = dt / n
+    const before = this.root.position.y
+    for (let i = 0; i < n; i++) {
+      const h = this.root.rotation.y, fx = -Math.sin(h), fz = -Math.cos(h), rx = Math.cos(h), rz = -Math.sin(h)
+      const { x, z } = this.root.position
+      const slope = (this.ground(x + fx * 1.4, z + fz * 1.4) - this.ground(x - fx * 1.4, z - fz * 1.4)) / 2.8
+      sim.step(input, step, this.surface(x, z), THREE.MathUtils.clamp(slope, -0.3, 0.3))
+      let vx = fx * s.u + rx * s.w, vz = fz * s.u + rz * s.w, heading = h - s.r * step
+      const next = this.root.position.clone().set(x + vx * step, 0, z + vz * step)
+      if (this.blocked(next, heading)) {
+        heading = h
+        s.r *= 0.3
+        if (this.blocked(next, heading)) {
+          // longer l'obstacle sur l'axe libre, sinon petit rebond
+          if (!this.blocked(next.set(x + vx * step, 0, z), h)) { vz = 0; vx *= 0.98 }
+          else if (!this.blocked(next.set(x, 0, z + vz * step), h)) { vx = 0; vz *= 0.98 }
+          else { next.set(x, 0, z); vx *= -0.2; vz *= -0.2 }
+          s.u = vx * fx + vz * fz
+          s.w = vx * rx + vz * rz
+        }
+      }
+      this.root.position.set(next.x, this.root.position.y, next.z)
+      this.root.rotation.y = heading
+    }
+    this.speed = s.u
+    this.distance += (s.locked ? 0 : s.u * (s.spin ? 2.5 : 1)) * dt
+    this.frontWheels.forEach((wheel) => { wheel.rotation.y = -s.steer })
+    this.spinningWheels.forEach((wheel) => { wheel.rotation.y = this.distance / CAR_SPECS[this.style].wheel })
+    this.settle()
+    // suspension : roulis, tangage, et la caisse qui suit les bosses avec retard
+    const k = Math.min(dt, 1 / 30)
+    this.heave.x = THREE.MathUtils.clamp(this.heave.x - (this.root.position.y - before), -0.12, 0.12)
+    this.body.position.y = this.heave.step(0, k)
+    this.body.rotation.z = this.roll.step(THREE.MathUtils.clamp(s.ay * 0.0065 * sim.cg / 0.46, -0.08, 0.08), k)
+    this.body.rotation.x = this.pitch.step(THREE.MathUtils.clamp(s.ax * 0.0045, -0.05, 0.05), k)
+  }
+
+  update(input: DriveInput, dt: number) {
+    if (this.sim) return this.simulate(input, dt)
+    const throttle = THREE.MathUtils.clamp(input.throttle, -1, 1)
+    if (throttle > 0) {
+      if (this.speed < 0) this.speed = Math.min(0, this.speed + 24 * dt)
+      else this.speed = Math.min(23, this.speed + 10.5 * dt)
+    } else if (throttle < 0) {
+      if (this.speed > 0) this.speed = Math.max(0, this.speed - 27 * dt)
+      else this.speed = Math.max(-9, this.speed - 7 * dt)
+    } else {
+      this.speed *= Math.exp(-0.28 * dt)
+      if (Math.abs(this.speed) < 0.035) this.speed = 0
+    }
+
+    const hand = this.agile && input.handbrake === true
+    // Boulogne : le volant répond plus vite ; au frein à main, réglages d'origine (dérapage inchangé)
+    const quick = this.agile && !hand
+    this.steering += (THREE.MathUtils.clamp(input.steer, -1, 1) * 0.56 - this.steering) * (1 - Math.exp(-(quick ? 10 : 6) * dt))
+    const speedRatio = Math.min(Math.abs(this.speed) / 23, 1)
+    // Bicycle-model yaw: forward is -Z; signed speed gives natural reverse steering.
+    if (hand) this.speed *= Math.exp(-1.1 * dt)
+    const turned = (hand ? 1.7 : 1) * (this.speed * Math.tan(this.steering * (!this.agile ? 0.4 : 1 - 0.6 * (quick ? THREE.MathUtils.clamp((Math.abs(this.speed) - 3) / 13, 0, 1) : Math.min(Math.abs(this.speed) / 12, 1)))) / 2.95) * dt
+    const yaw = this.root.rotation.y - turned
+    // au frein à main l'arrière décroche : la voiture continue sur sa lancée puis reprend son cap
+    this.slip = this.agile ? THREE.MathUtils.clamp((this.slip + turned) * Math.exp(-(hand ? 1.8 : 14) * dt), -1, 1) : 0
+    // petits pas de 25 cm : on s'arrête au contact, sans traverser ni rebondir
+    const travel = this.speed * dt
+    const steps = Math.max(1, Math.ceil(Math.abs(travel) / 0.25))
+    let heading = yaw
+    for (let i = 0; i < steps; i++) {
+      const next = this.root.position.clone()
+      next.x -= Math.sin(heading + this.slip) * travel / steps
+      next.z -= Math.cos(heading + this.slip) * travel / steps
+      if (this.roadNetwork && !this.roadNetwork.canMove(this.root.position, next, this.halfWidth)) { this.speed = 0; break }
+      if (this.blocked(next, heading)) {
+        // seul le braquage touche : on avance sans tourner
+        heading = this.root.rotation.y
+        this.slip = 0
+        next.set(this.root.position.x - Math.sin(heading) * travel / steps, 0, this.root.position.z - Math.cos(heading) * travel / steps)
+        if (this.blocked(next, heading)) {
+          const turn = this.slide ? [0.04, -0.04, 0.09, -0.09, 0.15, -0.15].find((a) => {
+            next.set(this.root.position.x - Math.sin(heading + a) * travel / steps, 0, this.root.position.z - Math.cos(heading + a) * travel / steps)
+            return !this.blocked(next, heading + a)
+          }) : undefined
+          if (turn === undefined) { this.speed = 0; break }
+          heading += turn
+          this.speed *= 0.97
+        }
+      }
+      this.root.position.copy(next)
+      this.root.rotation.y = heading
+    }
+
+    this.distance += this.speed * dt
+    this.frontWheels.forEach((wheel) => { wheel.rotation.y = -this.steering })
+    this.spinningWheels.forEach((wheel) => { wheel.rotation.y = this.distance / CAR_SPECS[this.style].wheel })
+    this.settle()
+    this.body.position.y = Math.min(speedRatio, 0.6) * 0.015
+    this.body.rotation.z = -this.steering * speedRatio * 0.025
+  }
+
+  // pose la voiture sur le sol et l'incline avec la pente et les bordures
+  private settle() {
+    const { x, z } = this.root.position, h = this.root.rotation.y, fx = -Math.sin(h), fz = -Math.cos(h)
+    const a = CAR_SPECS[this.style].axle, w = this.halfWidth - 0.15
+    const front = this.ground(x + fx * a, z + fz * a), rear = this.ground(x - fx * a, z - fz * a)
+    const right = this.ground(x - fz * w, z + fx * w), left = this.ground(x + fz * w, z - fx * w)
+    this.root.position.y = (front + rear) / 2
+    this.root.rotation.x = Math.atan2(front - rear, 2 * a)
+    this.root.rotation.z = Math.atan2(right - left, 2 * w)
+  }
+
+  place(x: number, z: number, heading: number) {
+    this.root.position.set(x, 0, z)
+    this.root.rotation.y = heading
+    this.speed = 0
+    this.slip = 0
+    this.sim?.reset()
+    this.settle()
+  }
+
+  private blocked(position: THREE.Vector3, heading: number) {
+    const [minX, maxX, minZ, maxZ] = this.bounds
+    if (position.x < minX || position.x > maxX || position.z < minZ || position.z > maxZ) return true
+    return this.world.carBlocked({ ...this.box(), x: position.x, z: position.z, heading }, this.box())
+  }
+
+  box(): CarBox {
+    return { x: this.root.position.x, z: this.root.position.z, heading: this.root.rotation.y, hw: this.halfWidth, hl: this.halfLength }
+  }
+
+  canEnter(position: THREE.Vector3) {
+    return Math.abs(this.speed) < 0.6 && position.distanceTo(this.root.position) < 4.3
+  }
+
+  getExitPosition() {
+    if (Math.abs(this.speed) > 1.5) return null
+    const yaw = this.root.rotation.y
+    const rightX = Math.cos(yaw)
+    const rightZ = -Math.sin(yaw)
+    for (const side of [-1, 1]) {
+      const x = this.root.position.x + rightX * side * (this.halfWidth + 0.9)
+      const z = this.root.position.z + rightZ * side * (this.halfWidth + 0.9)
+      if (x < this.bounds[0] - 4 || x > this.bounds[1] + 4 || z < this.bounds[2] - 4 || z > this.bounds[3] + 4) continue
+      const blocked = this.world.circleBlocked(x, z, 0.5)
+      if (!blocked) return new THREE.Vector3(x, 0, z)
+    }
+    return null
+  }
+
+  get position() {
+    return this.root.position
+  }
+
+  get heading() {
+    return this.root.rotation.y
+  }
+
+  get speedKmh() {
+    return this.speed * 3.6
+  }
+}
+
+

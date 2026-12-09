@@ -1,0 +1,92 @@
+[
+ {
+  "conf": "normale",
+  "lieu": "place Godefroy",
+  "fps": [
+   226.6,
+   236.7,
+   231.9
+  ],
+  "erreurs": 0
+ },
+ {
+  "conf": "normale",
+  "lieu": "rue d'Aumont",
+  "fps": [
+   148,
+   161.4,
+   148.8
+  ],
+  "erreurs": 0
+ },
+ {
+  "conf": "normale",
+  "lieu": "rue Saint-Jean",
+  "fps": [
+   239.5,
+   239.8,
+   238.9
+  ],
+  "erreurs": 0
+ },
+ {
+  "conf": "sans remparts",
+  "lieu": "place Godefroy",
+  "fps": [
+   232.4,
+   239.6,
+   237.4
+  ],
+  "erreurs": 0
+ },
+ {
+  "conf": "sans remparts",
+  "lieu": "rue d'Aumont",
+  "fps": [
+   159,
+   162.4,
+   162.6
+  ],
+  "erreurs": 0
+ },
+ {
+  "conf": "sans remparts",
+  "lieu": "rue Saint-Jean",
+  "fps": [
+   239.3,
+   239.2,
+   240
+  ],
+  "erreurs": 0
+ },
+ {
+  "conf": "sans vitrage",
+  "lieu": "place Godefroy",
+  "fps": [
+   233,
+   232.2,
+   237.3
+  ],
+  "erreurs": 0
+ },
+ {
+  "conf": "sans vitrage",
+  "lieu": "rue d'Aumont",
+  "fps": [
+   161.5,
+   162.9,
+   166
+  ],
+  "erreurs": 0
+ },
+ {
+  "conf": "sans vitrage",
+  "lieu": "rue Saint-Jean",
+  "fps": [
+   238.2,
+   239.6,
+   237.6
+  ],
+  "erreurs": 0
+ }
+]

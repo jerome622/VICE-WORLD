@@ -1,0 +1,147 @@
+// Dessin des fiches de facades-donnees.ts. &remparts=non : bâtiments d'avant le chantier.
+import * as THREE from 'three'
+import { emptyMesh, plan, roof, surfaceOf, walls, type Context, type Mesh } from './batiments.ts'
+import { heightAt } from './data.ts'
+import { FICHES, type Fiche } from './facades-donnees.ts'
+import { chimney, dormer, edge, putter, window_ } from './lille-lot1.ts'
+import { rempartsOff } from './remparts.ts'
+
+export const fiche = (sector: string, index: number): Fiche | undefined => rempartsOff() ? undefined : FICHES[sector]?.[index]
+
+type P = { x: number; y: number }
+type Edge = ReturnType<typeof edge>
+
+// côtés de l'emprise ; les segments presque alignés forment une seule façade
+export function sides(ring: P[]): Edge[] {
+  const dir = (a: P, b: P) => Math.atan2(b.y - a.y, b.x - a.x)
+  const turn = (i: number) => { const n = ring.length, a = ring[(i + n - 1) % n]!, b = ring[i]!, c = ring[(i + 1) % n]!; return Math.abs(Math.atan2(Math.sin(dir(b, c) - dir(a, b)), Math.cos(dir(b, c) - dir(a, b)))) }
+  const kept = ring.map((_, i) => i).filter((i) => turn(i) > 0.2)
+  return kept.map((i, k) => {
+    // façade légèrement brisée : la corde est avancée jusqu'au point le plus en saillie, sinon les baies s'enfoncent dans le mur
+    const to = kept[(k + 1) % kept.length]!, e = edge(ring[i]!, ring[to]!), o = e.at(0, 1)
+    let out = 0
+    for (let j = (i + 1) % ring.length; j !== to; j = (j + 1) % ring.length) out = Math.max(out, (ring[j]!.x - e.from.x) * (o.x - e.from.x) + (ring[j]!.y - e.from.y) * (o.y - e.from.y))
+    return out ? edge(e.at(0, out), e.at(e.length, out)) : e
+  }).filter((e) => e.length > 0.4)
+}
+
+// la façade tournée vers un point de la rue : bien en face, longue et proche
+export function frontOf(list: Edge[], vue: [number, number]) {
+  const score = (e: Edge) => {
+    const m = e.at(e.length / 2, 0), o = e.at(e.length / 2, 1), dx = vue[0] - m.x, dz = vue[1] - m.y, d = Math.hypot(dx, dz) || 1
+    const face = ((o.x - m.x) * dx + (o.y - m.y) * dz) / d
+    return face < 0.5 || e.length < 2 ? -1 : face ** 3 * e.length / (d + 10)
+  }
+  const best = list.reduce((a, b) => score(b) > score(a) ? b : a)
+  return score(best) > 0 ? best : undefined
+}
+
+export function facade(target: Mesh, context: Context, index: number, near: boolean) {
+  const mesh = target.own ??= emptyMesh() // même lumière que la rue de Lille : pas de teinte bleue
+  const { sector } = context, f = fiche(sector.id, index)!, ring = context.prints[index]!.points
+  const list = sides(ring), fronts = f.vues.map((v) => frontOf(list, v)).filter((e): e is Edge => Boolean(e)), main = fronts[0] ?? list[0]!
+
+  // volume et toit : ceux du générateur, faîtage parallèle à la façade sur rue
+  const base = plan(context, index)
+  const ux = (main.to.x - main.from.x) / main.length, uy = (main.to.y - main.from.y) / main.length
+  const across = ring.map((q) => -uy * q.x + ux * q.y), middle = (Math.min(...across) + Math.max(...across)) / 2, half = Math.max(0.5, (Math.max(...across) - Math.min(...across)) / 2)
+  const rise = Math.min(4, Math.max(2, base.a?.faitage ?? 2.4)), side = (q: P) => -uy * q.x + ux * q.y - middle
+  const p = { ...base, wall: f.mur[0] as typeof base.wall, roof: f.toit[0], tint: f.mur[1], rise, ux, uy, middle, half, side, top: (q: P) => base.eave + rise * Math.max(0, 1 - Math.abs(side(q)) / half) }
+  // volume et toit dans la couche commune (dans l'emprise, contrôlés par test-hd) ; détails dans la couche locale
+  const paint = (name: string, draw: () => void, k: number[]) => {
+    const before = target.surfaces.get(name)?.colors.length ?? 0
+    draw()
+    const s = target.surfaces.get(name)!
+    for (let i = before; i < s.colors.length; i++) s.colors[i]! *= k[i % 3]!
+  }
+  const tint = [1, 3, 5].map((i) => (parseInt(f.toit[1].slice(i, i + 2), 16) / 255) ** 2.2)
+  const light = f.mur[0] === 'moellon' ? 1.45 : 1.25 // clarté voisine de la rue de Lille
+  walls(target, p, sector)
+  paint(f.toit[0], () => roof(target, { ...p, random: () => 0 }), tint) // random 0 : teinte blanche de la matière
+  const wallTint = new THREE.Color(f.mur[1])
+  const eave = base.eave, spacing = f.travees ? main.length / f.travees : 2
+  for (const e of list) {
+    const seen = fronts.includes(e), add = putter(e)
+    const free = (u: number, y: number) => {
+      const q = e.at(u, 0.5)
+      return !context.neighbours(q.x, q.y, index).some((id) => (sector.buildings[id]!.base ?? base.ground) + (sector.buildings[id]!.h ?? 6) > y)
+    }
+    if (!free(e.length / 2, eave - 0.5)) continue
+    const mid = e.at(e.length / 2, 0.4), g = heightAt(sector, mid.x, mid.y)
+    const high = eave - g, ground = Math.min(3.6, high / (f.niveaux + 1) * 1.15), storey = (high - ground - 0.35) / f.niveaux
+    // parement 1 cm devant le volume, dans la lumière neutre de la rue de Lille
+    const skin = surfaceOf(mesh, f.mur[0]), bottom = Math.min(g, base.ground) - 1
+    const quad = [[0, bottom], [e.length, bottom], [e.length, eave], [0, eave]].map(([u, y]) => [e.at(u!, 0.012), y!, u!] as const)
+    for (const i of [0, 1, 2, 0, 2, 3]) { const [q, y, u] = quad[i]!; skin.positions.push(q.x, y, q.y); skin.uvs.push(u, y - base.ground); skin.colors.push(wallTint.r * light, wallTint.g * light, wallTint.b * light) }
+    if (e.length < 1.6) continue
+    const n = e === main && f.travees ? f.travees : Math.max(1, Math.round(e.length / spacing)), step = e.length / n
+    const w = Math.min(1.15, step * 0.55), wh = Math.min(2.4, storey * 0.68)
+    // corniche et gouttière
+    add(mesh.boxes, e.length / 2, eave - 0.14, 0.12, e.length, 0.28, 0.24, f.cadre)
+    add(mesh.boxes, e.length / 2, eave + 0.05, 0.27, e.length, 0.1, 0.1, '#555c63')
+    for (let floor = 0; floor < f.niveaux; floor++) for (let bay = 0; bay < n; bay++) {
+      const u = step * (bay + 0.5), low = ground + floor * storey + (storey - wh) * 0.55
+      if (wh < 0.6 || !free(u, g + low + wh)) continue
+      if (!near) { add(mesh.glass, u, g + low + wh / 2, 0.03, w, wh, 0.03, '#ffffff'); continue }
+      window_(mesh, e, u, g, { w, low, high: low + wh, arch: f.arc, surround: f.cadre, panes: 3 })
+      if (f.volets && seen) for (const s of [-1, 1]) add(mesh.boxes, u + s * (w * 0.75 + 0.12), g + low + wh / 2, 0.09, w / 2, wh, 0.05, f.volets)
+      if (f.gardeCorps && seen) {
+        add(mesh.boxes, u, g + low + 0.55, 0.15, w + 0.1, 0.035, 0.03, '#202326')
+        for (let k = -w / 2; k <= w / 2 + 0.01; k += w / 6) add(mesh.boxes, u + k, g + low + 0.28, 0.15, 0.02, 0.55, 0.02, '#202326')
+      }
+    }
+    if (!near) continue
+    if (f.socle && seen) { // assises de pierre de taille autour des ouvertures du rez-de-chaussée
+      for (let bay = 0; bay <= n; bay++) add(mesh.boxes, Math.min(e.length - 0.2, Math.max(0.2, step * bay)), g + ground / 2 - 0.1, 0.04, Math.max(0.25, step - w - 0.15), ground, 0.08, f.socle)
+      add(mesh.boxes, e.length / 2, g + ground - 0.25, 0.05, e.length, 0.4, 0.1, f.socle)
+    }
+    for (let bay = 0; bay < n; bay++) {
+      const u = step * (bay + 0.5), h = Math.min(2.5, ground - 0.5)
+      if (!free(u, g + 1.5)) continue
+      if (seen && bay === f.porche) { // porte cochère cintrée
+        const width = Math.min(2.4, step * 0.85)
+        add(mesh.boxes, u, g + h / 2, 0.05, width, h, 0.08, f.bois ?? '#3a332c')
+        for (const s of [-1, 1]) add(mesh.boxes, u + s * (width / 2 + 0.14), g + h / 2, 0.1, 0.28, h, 0.2, f.cadre)
+        add(mesh.boxes, u, g + h + 0.16, 0.1, width + 0.56, 0.32, 0.2, f.cadre)
+      } else if (seen && bay === f.porte) {
+        add(mesh.boxes, u, g + h / 2, 0.04, 1.05, h, 0.07, f.bois ?? '#4a2f22')
+        for (const s of [-0.65, 0.65]) add(mesh.boxes, u + s, g + h / 2, 0.08, 0.2, h, 0.16, f.cadre)
+        add(mesh.boxes, u, g + h + 0.12, 0.1, 1.6, 0.24, 0.2, f.cadre)
+        add(mesh.boxes, u, g + 0.06, 0.22, 1.3, 0.16, 0.4, '#8d8678')
+      } else if (seen && f.vitrine) {
+        const width = step - 0.3
+        add(mesh.glass, u, g + 0.5 + (h - 0.5) / 2, 0.03, width, h - 0.5, 0.03, '#ffffff')
+        add(mesh.boxes, u, g + 0.25, 0.05, width, 0.5, 0.1, f.vitrine)
+        for (const s of [-width / 2, width / 2]) add(mesh.boxes, u + s, g + h / 2, 0.06, 0.16, h, 0.12, f.vitrine)
+        add(mesh.boxes, u, g + h + 0.25, 0.07, step, 0.5, 0.12, f.vitrine)
+      } else {
+        window_(mesh, e, u, g, { w, low: 0.9, high: h, arch: f.arc, surround: f.cadre, panes: 3 })
+        if (f.voletsBas && seen) for (const s of [-1, 1]) add(mesh.boxes, u + s * w / 4, g + (0.9 + h) / 2, 0.11, w / 2 - 0.02, h - 0.9, 0.04, f.voletsBas)
+      }
+    }
+    add(mesh.boxes, e.length / 2, g + 0.2, 0.05, e.length, 0.7, 0.1, '#98917f') // soubassement
+    if (f.bandeaux) for (let floor = 0; floor < f.niveaux; floor++) add(mesh.boxes, e.length / 2, g + ground + floor * storey, 0.07, e.length, 0.18, 0.14, f.bandeaux)
+    if (f.rayures && seen) for (let y = ground + 0.35; y < high - 0.5; y += 0.62) add(mesh.boxes, e.length / 2, g + y, 0.025, e.length, 0.13, 0.015, f.rayures)
+    if (f.chaines && seen) for (const end of [0, 1]) for (let y = 0.8, k = 0; y < high - 0.5; y += 0.44, k++) {
+      const width = k % 2 ? 0.4 : 0.62
+      add(mesh.boxes, end ? e.length - width / 2 : width / 2, g + y, 0.05, width, 0.4, 0.1, f.chaines)
+    }
+    if (e !== main) continue
+    if (f.fronton) { // pilastres entre les travées centrales et fronton triangulaire
+      for (let k = 1; k < n; k++) add(mesh.boxes, step * k, g + (ground + high - 0.7) / 2, 0.14, 0.55, high - ground - 0.7, 0.2, f.cadre)
+      add(mesh.boxes, e.length / 2, eave - 0.6, 0.12, e.length, 0.5, 0.22, f.cadre)
+      const width = step * 3
+      for (let k = 0; k < 8; k++) add(mesh.boxes, e.length / 2, eave + 0.2 + k * 0.22, 0.1, width * (1 - k / 8), 0.22, 0.24, f.cadre)
+    }
+    if (f.lucarnes) { // brisis raide devant le toit : les lucarnes ne flottent pas
+      const slope = surfaceOf(mesh, f.toit[0]), tone = tint.map((c) => c * 0.9)
+      const q = [[0, 0, 0.1], [e.length, 0, 0.1], [e.length, 2.3, -1], [0, 2.3, -1]].map(([u, y, out]) => [e.at(u!, out!), eave + y!, u!] as const)
+      for (const i of [0, 1, 2, 0, 2, 3]) { const [v, y, u] = q[i]!; slope.positions.push(v.x, y, v.y); slope.uvs.push(u, y * 1.2); slope.colors.push(tone[0]!, tone[1]!, tone[2]!) }
+    }
+    for (let k = 0; k < (f.lucarnes ?? 0); k++) dormer(mesh, e, e.length * (k + 0.5) / f.lucarnes!, eave + 0.05, f.cadre)
+  }
+  if (f.cheminees) for (const t of [0.04, 0.96]) {
+    const q = main.at(main.length * t, -Math.min(3, half))
+    chimney(mesh, q.x, p.top(q) - 0.4, q.y, main.angle)
+  }
+}

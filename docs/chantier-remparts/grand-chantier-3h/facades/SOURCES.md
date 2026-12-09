@@ -1,0 +1,46 @@
+# Nouvelles photos libres (Wikimedia Commons, recherche par coordonnees du 09/12/2026, API publique, seules des coordonnees de Boulogne envoyees)
+Les photos 01 a 34 sont dans docs/chantier-remparts/facades/SOURCES.md. Ici : numeros 35 et plus, dossier facades/photos/ de ce dossier.
+Recherche par texte pour Saint-Martin, Providence, Cloitre, Guyale, Campaigno, Ursulines, Hautefeuille, Echevins, Pressy, Enclos de l Eveche : aucune photo de rue trouvee (resultats hors sujet : livres numerises). Recherche par position (rayon 400 m autour de 5 points de la Haute-Ville) : aucune photo nouvelle dans ces rues, hormis les vues citees ci-dessous.
+
+| Fichier | Source | Auteur | Licence | Date |
+|---|---|---|---|---|
+| 43-Boulogne_panoramio_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne_-_panoramio.jpg) | PJMarriott | CC BY 3.0 | Taken on 1 |
+| 45-Boulogne_sur_Mer_a_wing_of_the_town_hall_JPG.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer,_a_wing_of_the_town_hall.JPG) | Dguendel | CC BY 4.0 | 2017-09-03 |
+| 46-Boulogne_sur_Mer_the_High_Court_JPG.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer,_the_High_Court.JPG) | Dguendel | CC BY 4.0 | 2017-09-03 |
+| 47-Boulogne_sur_Mer_the_library_JPG.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer,_the_library.JPG) | Dguendel | CC BY 4.0 | 2017-09-03 |
+| 48-Boulogne_sur_Mer_the_pub_La_Table_du_Beffroi_JPG.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer,_the_pub_%22La_Table_du_Beffroi%22.JPG) | Dguendel | CC BY 4.0 | 2017-09-03 |
+| 51-Boulogne_Old_Town_panoramio_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne_-_Old_Town_-_panoramio.jpg) | PJMarriott | CC BY 3.0 | Taken on 1 |
+| 52-Flickr_Laenulfean_film_place_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Flickr_-_Laenulfean_-_film_place.jpg) | Carsten Tolkmit from Kiel, Germany | CC BY-SA 2.0 | 2009-08-14 |
+| 55-Boulogne_sur_Mer_Rue_de_Lille_and_the_cathedral_No.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer,_Rue_de_Lille_and_the_cathedral_Notre-Dame.JPG) | Dguendel | CC BY 4.0 | 2017-09-03 |
+| 56-Boulogne_sur_Mer_Rue_de_Lille_und_die_Kathedrale_N.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer,_Rue_de_Lille_und_die_Kathedrale_Notre-Dame.JPG) | Dguendel | CC BY 4.0 | 2017-09-03 |
+| 57-Boulogne_sur_Mer_the_restaurant_La_Place_JPG.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer,_the_restaurant_%22La_Place%22.JPG) | Dguendel | CC BY 4.0 | 2017-09-03 |
+| 58-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_ICE_Phot.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_ICE_Photocompilation_Viewing_from_NNW_to_NNE_on_Basilica_of_Notre-Dame_de_Boulogne.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 59-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_NE_.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_NE_towards_Basilica_of_Notre-Dame_de_Boulogne_I.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 60-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_NNE.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_NNE_on_Basilica_of_Notre-Dame_de_Boulogne_II.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 61-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_Nor.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_North_on_Basilica_of_Notre-Dame_de_Boulogne_II.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 62-Vieux_centre_de_Boulogne_panoramio_2_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(2).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 63-Vieux_centre_de_Boulogne_panoramio_3_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(3).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 64-Vieux_centre_de_Boulogne_panoramio_4_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(4).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 65-Boulogne_sur_Mer_Ville_Haute_Rampart_of_Fortificat.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rampart_of_Fortifications_-_View_NW_towards_le_Beffroi_-_Belfry_de_Boulogne.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 66-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_ICE_Phot.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_ICE_Photocompilation_Viewing_form_SW_to_NNE_on_Basilica_of_Notre-Dame_de_Boulogne.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 67-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_NE_.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_NE_towards_Basilica_of_Notre-Dame_de_Boulogne_II.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 68-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_NNE.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_NNE_on_Basilica_of_Notre-Dame_de_Boulogne_I.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 69-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_NW_.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_NW_on_Basilica_of_Notre-Dame_de_Boulogne.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 70-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_Nor.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_North_on_Basilica_of_Notre-Dame_de_Boulogne_I.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 71-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_SW_.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_SW_towards_%27un_Palais_Imp%C3%A9rial%27_where_Napol%C3%A9on_stayed_in_1803-05.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 72-Boulogne_sur_Mer_panoramio_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_panoramio.jpg) | Gilles Guillamot | CC BY-SA 3.0 | 24 Novembe |
+| 73-Vieux_centre_de_Boulogne_panoramio_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio.jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 74-Vieux_centre_de_Boulogne_panoramio_5_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(5).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 75-Boulogne_sur_Mer_the_jail_JPG.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer,_the_jail.JPG) | Dguendel | CC BY 4.0 | Taken on 3 |
+| 78-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_NW_.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_NW_on_101_m_high_Dome_of_the_Basilica_of_Notre-Dame.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2018-01-19 |
+| 79-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_NW_.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_NW_on_101_m_high_Dome_of_the_Basilica_of_Notre-Dame_de_Boulogne.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 80-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_SW_.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_SW.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 81-Boulogne_sur_Mer_Ville_Haute_Rue_de_Lille_View_Wes.jpg | [page](https://commons.wikimedia.org/wiki/File:Boulogne-sur-Mer_-_Ville_Haute_-_Rue_de_Lille_-_View_West.jpg) | Txllxt TxllxT | CC BY-SA 4.0 | 2010-06-05 |
+| 82-Streets_of_Boulogne_sur_Mer_8441527387_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Streets_of_Boulogne-sur-Mer_(8441527387).jpg) | Michal Osmenda from Brussels, Belgium | CC BY 2.0 | 2013-02-02 |
+| 83-Vieux_centre_de_Boulogne_panoramio_6_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(6).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 89-Porte_des_Degr_s_panoramio_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Porte_des_Degr%C3%A8s_-_panoramio.jpg) | Jan Hazevoet | CC BY 3.0 | Taken on 2 |
+| 90-Vieux_centre_de_Boulogne_panoramio_10_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(10).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 91-Vieux_centre_de_Boulogne_panoramio_11_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(11).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 92-Vieux_centre_de_Boulogne_panoramio_7_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(7).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 93-Vieux_centre_de_Boulogne_panoramio_8_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(8).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |
+| 94-Vieux_centre_de_Boulogne_panoramio_9_jpg.jpg | [page](https://commons.wikimedia.org/wiki/File:Vieux_centre_de_Boulogne_-_panoramio_(9).jpg) | ekstijn | CC BY-SA 3.0 | Taken on 2 |

@@ -1,0 +1,66 @@
+// Façades relevées sur photos libres (docs/chantier-remparts/facades/SOURCES.md), une fiche par bâtiment.
+// C = CONFIRMÉ (bâtiment identifié sans doute), P = PROBABLE (identification par l'ordre des maisons sur la photo).
+// Teintes et dimensions des détails : estimées d'après photo. Emprise et hauteur IGN inchangées.
+export type Fiche = {
+  photo: string; fiabilite: 'C' | 'P'
+  vues: Array<[number, number]> // un point de la rue devant chaque façade photographiée
+  mur: ['moellon' | 'enduit_vieux' | 'brique', string]
+  toit: ['ardoise' | 'tuile', string]
+  niveaux: number // étages au-dessus du rez-de-chaussée
+  travees?: number // sur la première façade photographiée
+  cadre: string // encadrements
+  bois?: string // portes
+  arc?: boolean
+  volets?: string // volets ouverts à l'étage
+  voletsBas?: string // volets au rez-de-chaussée
+  porte?: number // travée de la porte (rez-de-chaussée)
+  porche?: number // travée d'une porte cochère
+  vitrine?: string // devanture (sans lettres : les enseignes sont à l'agent « commerces »)
+  socle?: string // rez-de-chaussée en pierre de taille d'une autre teinte
+  bandeaux?: string
+  chaines?: string // chaînages d'angle
+  rayures?: string // assises claires dans la brique
+  gardeCorps?: boolean
+  lucarnes?: number
+  cheminees?: boolean
+  fronton?: boolean // pilastres et fronton
+}
+
+const RESISTANCE: [number, number] = [596, 62], GODEFROY: [number, number] = [678, 100], PARVIS: [number, number] = [762, -12]
+
+export const FICHES: Record<string, Record<number, Fiche>> = {
+  '1203_14141': {
+    // place de la Résistance, du coin de la rue Saint-Jean vers le palais de justice voisin de la mairie (photos 16, 19, 22)
+    460: { photo: '16, 22', fiabilite: 'C', vues: [RESISTANCE, [600, 5]], mur: ['enduit_vieux', '#a29d90'], toit: ['ardoise', '#9aa0ac'], niveaux: 2, cadre: '#e4dcc6', bois: '#4e342a', arc: true, vitrine: '#ded9d0', bandeaux: '#d6ceb8', lucarnes: 2, cheminees: true },
+    461: { photo: '19, 22', fiabilite: 'C', vues: [RESISTANCE], mur: ['enduit_vieux', '#aaa391'], toit: ['tuile', '#d8b4a4'], niveaux: 3, travees: 3, cadre: '#ddd5bd', bois: '#24483a', porte: 1, porche: 2, bandeaux: '#cfc7b0', gardeCorps: true, lucarnes: 1, cheminees: true },
+    449: { photo: '19 (Résidences Lafayette, n° 11)', fiabilite: 'C', vues: [RESISTANCE], mur: ['moellon', '#bebbb1'], toit: ['ardoise', '#8f8c9a'], niveaux: 2, travees: 2, cadre: '#d8d1bc', bois: '#5a3322', socle: '#e2dcc8', bandeaux: '#cfc8b2', lucarnes: 1, cheminees: true },
+    446: { photo: '19, 22', fiabilite: 'C', vues: [RESISTANCE], mur: ['enduit_vieux', '#a39f92'], toit: ['ardoise', '#8f95a0'], niveaux: 3, travees: 3, cadre: '#b9cbda', bois: '#54382a', porte: 0, gardeCorps: true, cheminees: true },
+    430: { photo: '22', fiabilite: 'C', vues: [RESISTANCE], mur: ['enduit_vieux', '#c2ccb6'], toit: ['ardoise', '#8f95a0'], niveaux: 3, travees: 2, cadre: '#dfe2d6', bois: '#3f7078', porte: 0, gardeCorps: true, lucarnes: 1 },
+    426: { photo: '22 (Les Annonciades)', fiabilite: 'P', vues: [RESISTANCE], mur: ['enduit_vieux', '#eae4d2'], toit: ['tuile', '#ffffff'], niveaux: 2, travees: 4, cadre: '#d9d3c0', arc: true, vitrine: '#6c6c6a', lucarnes: 2, cheminees: true },
+    431: { photo: '22, SOURCES 16', fiabilite: 'P', vues: [RESISTANCE], mur: ['brique', '#ffd9c4'], toit: ['ardoise', '#9097a4'], niveaux: 2, travees: 1, cadre: '#bdbab0', arc: true, chaines: '#bdbab0', bandeaux: '#bdbab0', gardeCorps: true, lucarnes: 1, cheminees: true },
+    432: { photo: '22', fiabilite: 'P', vues: [[640, 70]], mur: ['brique', '#ffd9c4'], toit: ['ardoise', '#9097a4'], niveaux: 1, travees: 5, cadre: '#bdbab0', arc: true, porte: 2, chaines: '#bdbab0', bandeaux: '#bdbab0', gardeCorps: true, lucarnes: 5 },
+    // place Godefroy-de-Bouillon (photos 07, 09, 21)
+    878: { photo: '21 (pharmacie, n° 13)', fiabilite: 'C', vues: [GODEFROY, [710, 85]], mur: ['enduit_vieux', '#a09b8d'], toit: ['ardoise', '#9a9aa4'], niveaux: 3, travees: 4, cadre: '#ebe4cd', bois: '#6a3a2c', porte: 3, vitrine: '#2f4c39', bandeaux: '#e6dfc9', chaines: '#e6dfc9', gardeCorps: true, lucarnes: 2, cheminees: true },
+    873: { photo: '07, 21', fiabilite: 'C', vues: [GODEFROY], mur: ['moellon', '#b2a796'], toit: ['tuile', '#ffffff'], niveaux: 2, travees: 2, cadre: '#d9d0b8', bois: '#4e342a', arc: true, porte: 0, cheminees: true },
+    905: { photo: '07', fiabilite: 'P', vues: [GODEFROY], mur: ['moellon', '#a59b8b'], toit: ['ardoise', '#868a98'], niveaux: 2, travees: 2, cadre: '#d9d0b8', bois: '#4e342a', arc: true, porte: 1, lucarnes: 1, cheminees: true },
+    79: { photo: '09 (Les Remparts)', fiabilite: 'C', vues: [GODEFROY], mur: ['brique', '#e8b4a0'], toit: ['ardoise', '#80848e'], niveaux: 3, travees: 3, cadre: '#ded6c2', arc: true, vitrine: '#7a4326', rayures: '#d8cfb8', gardeCorps: true, lucarnes: 1, cheminees: true },
+    77: { photo: '09', fiabilite: 'C', vues: [GODEFROY, [672, 140]], mur: ['enduit_vieux', '#ded8c6'], toit: ['ardoise', '#7d818c'], niveaux: 2, travees: 4, cadre: '#cfc8b4', bois: '#4e342a', arc: true, porte: 1, bandeaux: '#cfc8b4', lucarnes: 1, cheminees: true },
+    286: { photo: '09', fiabilite: 'P', vues: [GODEFROY], mur: ['moellon', '#8e8a84'], toit: ['ardoise', '#868a96'], niveaux: 2, cadre: '#d3ccb8', vitrine: '#3a3f33', lucarnes: 1, cheminees: true },
+    276: { photo: '09', fiabilite: 'P', vues: [GODEFROY], mur: ['enduit_vieux', '#9b978a'], toit: ['ardoise', '#868a96'], niveaux: 2, cadre: '#ddd8c8', arc: true, vitrine: '#2b4a7a' },
+    28: { photo: '03, 10 (hôtel Desandrouin)', fiabilite: 'P', vues: [GODEFROY], mur: ['enduit_vieux', '#cfc6ae'], toit: ['ardoise', '#7a7e88'], niveaux: 2, travees: 5, cadre: '#bfb7a0', bois: '#55605a', voletsBas: '#5c6660', socle: '#a59e8b', bandeaux: '#c9c1aa', fronton: true, cheminees: true },
+    // rue de l'Oratoire (photos 17, 33)
+    37: { photo: '17', fiabilite: 'P', vues: [[722, 128]], mur: ['moellon', '#a9a7a1'], toit: ['tuile', '#c9a290'], niveaux: 2, travees: 3, cadre: '#d6cfba', gardeCorps: true, voletsBas: '#d9d9d6' },
+    35: { photo: '17, 33 (hôtel de Rosny, n° 4)', fiabilite: 'P', vues: [[716, 136]], mur: ['moellon', '#a7a6a2'], toit: ['tuile', '#b8a096'], niveaux: 1, travees: 7, cadre: '#c9c5b6', bois: '#8b9096', arc: true, porte: 3, porche: 0, cheminees: true },
+    // parvis Notre-Dame (photo 15)
+    881: { photo: '15', fiabilite: 'P', vues: [PARVIS], mur: ['brique', '#e8a89a'], toit: ['ardoise', '#8a93a8'], niveaux: 3, cadre: '#e6dfce', bois: '#33343a', porche: 4, chaines: '#e6dfce', rayures: '#e0d8c4', bandeaux: '#e6dfce', lucarnes: 3 },
+  },
+  '1204_14141': {
+    29: { photo: '15', fiabilite: 'P', vues: [PARVIS], mur: ['moellon', '#a19e99'], toit: ['tuile', '#d9b0a0'], niveaux: 1, travees: 5, cadre: '#d9d2bd', bois: '#4a3a34', arc: true, porte: 0, voletsBas: '#6f84a0', lucarnes: 2, cheminees: true },
+    // rue de Bernet (photo 20)
+    562: { photo: '20 (n° 3)', fiabilite: 'C', vues: [[884, 22]], mur: ['moellon', '#a59d8f'], toit: ['ardoise', '#8c93a2'], niveaux: 1, travees: 5, cadre: '#d3c9ae', bois: '#1f332a', arc: true, volets: '#eceae3', voletsBas: '#eceae3', porche: 2, lucarnes: 2, cheminees: true },
+    565: { photo: '20', fiabilite: 'P', vues: [[868, 30]], mur: ['moellon', '#a69d8d'], toit: ['ardoise', '#8c93a2'], niveaux: 1, travees: 3, cadre: '#d3c9ae', bois: '#1f2624', arc: true, porte: 0, cheminees: true },
+    561: { photo: '20', fiabilite: 'P', vues: [[895, 12]], mur: ['enduit_vieux', '#989080'], toit: ['tuile', '#a8887c'], niveaux: 1, cadre: '#c8c0aa', cheminees: true },
+    // angle rue de l'Oratoire / rue du Château (photo 32)
+    553: { photo: '32 (hôtel Eugène de Rosny)', fiabilite: 'C', vues: [[864, 18], [860, 52]], mur: ['enduit_vieux', '#969082'], toit: ['ardoise', '#70747c'], niveaux: 1, travees: 7, cadre: '#aca38c', bois: '#4a4a48', voletsBas: '#e3e1da', bandeaux: '#b4aa90', chaines: '#c0ab82', gardeCorps: true, cheminees: true },
+  },
+}

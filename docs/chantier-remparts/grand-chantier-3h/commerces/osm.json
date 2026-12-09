@@ -1,0 +1,755 @@
+[
+ {
+  "id": "n800228438",
+  "x": 729.6,
+  "z": 49.2,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "21 bis",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "pub",
+   "check_date": "2025-07-22",
+   "music": "yes",
+   "name": "Froggy Blues",
+   "ref:FR:NAF": "5630Z",
+   "ref:FR:SIREN": "800 999 773",
+   "source": "survey;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+ },
+ {
+  "id": "n800228468",
+  "x": 732.4,
+  "z": 44.2,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "27",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "artwork_type": "rock",
+   "check_date": "2025-07-22",
+   "description": "ventes fossiles minéraux coquillages",
+   "name": "Minéraux Fossile Coquillage",
+   "ref:FR:NAF": "4777Z",
+   "ref:FR:SIREN": "814 209 417",
+   "shop": "art",
+   "source": "survey;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+ },
+ {
+  "id": "n800228633",
+  "x": 719.5,
+  "z": 62.4,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "15",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "check_date": "2025-07-22",
+   "name": "La Poivrière",
+   "ref:FR:NAF": "553A",
+   "ref:FR:SIREN": "422 956 870",
+   "source": "survey;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+ },
+ {
+  "id": "n800228727",
+  "x": 761,
+  "z": 27.6,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "44",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "check_date": "2025-07-22",
+   "name": "La Ferme Gourmande",
+   "source": "survey;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+ },
+ {
+  "id": "n800228766",
+  "x": 729.3,
+  "z": 67.6,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "18",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "check_date": "2025-07-22",
+   "name": "Le Swan",
+   "source": "survey;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+ },
+ {
+  "id": "n800229398",
+  "x": 705.1,
+  "z": 80,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "5",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "name": "La belle époque",
+   "source": "survey;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+ },
+ {
+  "id": "n800229528",
+  "x": 754.5,
+  "z": 35.6,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "40",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "name": "L'Ilot Vert",
+   "phone": "+33321920162",
+   "source": "survey;cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+ },
+ {
+  "id": "n800229580",
+  "x": 701.9,
+  "z": 109.3,
+  "in": true,
+  "t": {
+   "amenity": "restaurant",
+   "cuisine": "italian",
+   "diet:vegetarian": "yes",
+   "indoor_seating": "yes",
+   "name": "Ô à la bouche",
+   "outdoor_seating": "yes",
+   "source": "survey; cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010"
+  }
+ },
+ {
+  "id": "n800885762",
+  "x": 696.2,
+  "z": 89.2,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "13",
+   "addr:postcode": "62200",
+   "addr:street": "Place Godefroy de Bouillon",
+   "alt_name": "Pharmacie Condette",
+   "amenity": "pharmacy",
+   "check_date": "2025-10-11",
+   "dispensing": "yes",
+   "healthcare": "pharmacy",
+   "name": "Pharmacie de l'Hôtel de Ville",
+   "opening_hours": "Mo-Fr 09:00-13:00,14:00-19:00; Sa,Su off",
+   "phone": "+33 3 21 91 50 19",
+   "ref:FR:FINESS": "620008193",
+   "ref:FR:NAF": "47.73Z",
+   "ref:FR:SIREN": "330420530",
+   "ref:FR:SIRET": "33042053000017",
+   "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010;Celtipharm - 10/2014",
+   "website": "https://www.doctolib.fr/pharmacie/boulogne-sur-mer/pharmacie-condette"
+  }
+ },
+ {
+  "id": "n2964768971",
+  "x": 751.3,
+  "z": 20.1,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "43",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "cuisine": "lebanese",
+   "name": "Tazka",
+   "opening_hours": "Su,Mo off"
+  }
+ },
+ {
+  "id": "n4269811492",
+  "x": 671.4,
+  "z": 80.4,
+  "in": true,
+  "t": {
+   "board_type": "history",
+   "information": "board",
+   "name": "Place Godefroy de bouillon",
+   "tourism": "information"
+  }
+ },
+ {
+  "id": "n4269867353",
+  "x": 703.9,
+  "z": 99.5,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "2",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "check_date": "2025-07-22",
+   "name": "Minireves",
+   "shop": "gift"
+  }
+ },
+ {
+  "id": "n4269867354",
+  "x": 709.7,
+  "z": 94.7,
+  "in": true,
+  "t": {
+   "amenity": "restaurant",
+   "check_date": "2025-07-22",
+   "name": "La Cave de Monsieur Guy"
+  }
+ },
+ {
+  "id": "n4269867357",
+  "x": 737.8,
+  "z": 58.6,
+  "in": true,
+  "t": {
+   "amenity": "bar",
+   "name": "La belle barbue"
+  }
+ },
+ {
+  "id": "n4269867358",
+  "x": 739.7,
+  "z": 54.4,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "30",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "cuisine": "regional",
+   "facebook": "C%C3%A9V%C3%A9-100067594181447/",
+   "instagram": "324741",
+   "name": "Cévé",
+   "outdoor_seating": "yes",
+   "phone": "+33 3 21803445"
+  }
+ },
+ {
+  "id": "n4269867359",
+  "x": 724.2,
+  "z": 55.9,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "19",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "check_date": "2025-07-22",
+   "name": "La Pierre chaude",
+   "ref:FR:NAF": "5610A",
+   "ref:FR:SIREN": "499 050 516"
+  }
+ },
+ {
+  "id": "n4269867362",
+  "x": 734.6,
+  "z": 39.7,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "27-29",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "name": "La petite boutique de Paris",
+   "shop": "vacant"
+  }
+ },
+ {
+  "id": "n4269867366",
+  "x": 765.4,
+  "z": 22.7,
+  "in": true,
+  "t": {
+   "amenity": "cafe",
+   "check_date": "2026-08-19",
+   "drive_through": "no",
+   "name": "Le délice du palais",
+   "outdoor_seating": "yes",
+   "payment:cash": "yes",
+   "payment:credit_cards": "yes",
+   "shop": "bakery",
+   "takeaway": "yes",
+   "toilets": "yes"
+  }
+ },
+ {
+  "id": "n4269867367",
+  "x": 748.6,
+  "z": 23.3,
+  "in": true,
+  "t": {
+   "check_date": "2026-09-06",
+   "shop": "vacant"
+  }
+ },
+ {
+  "id": "n4269867368",
+  "x": 761.7,
+  "z": 6.9,
+  "in": true,
+  "t": {
+   "amenity": "restaurant",
+   "name": "Bazilic",
+   "ref:FR:NAF": "5610A"
+  }
+ },
+ {
+  "id": "n4269867369",
+  "x": 775.5,
+  "z": 13.8,
+  "in": true,
+  "t": {
+   "check_date": "2025-07-22",
+   "name": "La Gourmandise",
+   "shop": "confectionery"
+  }
+ },
+ {
+  "id": "n4269867370",
+  "x": 775.7,
+  "z": 5.5,
+  "in": true,
+  "t": {
+   "amenity": "pub",
+   "check_date": "2025-07-22",
+   "drink:wine": "served",
+   "name": "The Vole Hole"
+  }
+ },
+ {
+  "id": "n4269867371",
+  "x": 783,
+  "z": -1.4,
+  "in": true,
+  "t": {
+   "amenity": "restaurant",
+   "name": "Haute-Ville",
+   "phone": "+33321805410"
+  }
+ },
+ {
+  "id": "n4269867372",
+  "x": 792.9,
+  "z": -8.8,
+  "in": true,
+  "t": {
+   "laundry_service": "no",
+   "name": "laverie au centre",
+   "self_service": "yes",
+   "shop": "laundry"
+  }
+ },
+ {
+  "id": "n4269934341",
+  "x": 726.5,
+  "z": -83,
+  "in": true,
+  "t": {
+   "amenity": "restaurant",
+   "name": "Les Terrasses de l'Enclos"
+  }
+ },
+ {
+  "id": "n4271194343",
+  "x": 902.6,
+  "z": -20.5,
+  "in": true,
+  "t": {
+   "information": "terminal",
+   "name": "Promenade des remparts",
+   "tourism": "information"
+  }
+ },
+ {
+  "id": "n4909653621",
+  "x": 692.9,
+  "z": 118,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "14",
+   "addr:postcode": "62200",
+   "addr:street": "Place Godefroy de Bouillon",
+   "amenity": "restaurant",
+   "cuisine": "regional",
+   "name": "La Place",
+   "name:fr": "La Place",
+   "ref:FR:NAF": "56.10A",
+   "ref:FR:SIREN": "749894325"
+  }
+ },
+ {
+  "id": "n4936553929",
+  "x": 709.7,
+  "z": 183.2,
+  "in": true,
+  "t": {
+   "tourism": "guest_house"
+  }
+ },
+ {
+  "id": "n5611490985",
+  "x": 642.9,
+  "z": 117.7,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "3",
+   "addr:postcode": "62200",
+   "addr:street": "Place Godefroy de Bouillon",
+   "amenity": "restaurant",
+   "name": "Le Bouillon",
+   "ref:FR:SIREN": "834613275"
+  }
+ },
+ {
+  "id": "n6149369542",
+  "x": 712.1,
+  "z": 89.7,
+  "in": true,
+  "t": {
+   "addr:housenumber": "6",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "name": "La grange de Monsieur Guy",
+   "opening_hours": "We-Sa 12:00-13:30, 19:00-21:15; Su 12:00-13:30"
+  }
+ },
+ {
+  "id": "n6149407055",
+  "x": 717.7,
+  "z": 83.2,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "10",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "check_date": "2025-07-22",
+   "name": "L'étoile des mers",
+   "shop": "vacant"
+  }
+ },
+ {
+  "id": "n6149407056",
+  "x": 748.5,
+  "z": 43.6,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "36",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "amenity": "restaurant",
+   "cuisine": "barbecue",
+   "name": "La grillardine"
+  }
+ },
+ {
+  "id": "n6149466879",
+  "x": 805.6,
+  "z": -22.4,
+  "in": true,
+  "t": {
+   "addr:housenumber": "2",
+   "addr:street": "Rue du Château",
+   "amenity": "restaurant",
+   "name": "Le Comptoir des Remparts",
+   "opening_hours": "Tu-Su 12:00-15:00,18:30-23:30; Mo off"
+  }
+ },
+ {
+  "id": "n6149466880",
+  "x": 895.1,
+  "z": 69.7,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "48",
+   "addr:postcode": "62200",
+   "addr:street": "Rue Saint-Martin",
+   "name": "a l'intrigue",
+   "rental": "costumes",
+   "shop": "clothes"
+  }
+ },
+ {
+  "id": "n6149487585",
+  "x": 755.1,
+  "z": 16.6,
+  "in": true,
+  "t": {
+   "amenity": "fast_food",
+   "cuisine": "ice_cream;waffle;pancake;sandwich",
+   "name": "La petite Fringale",
+   "takeaway": "yes"
+  }
+ },
+ {
+  "id": "n6149487586",
+  "x": 746.3,
+  "z": 26.2,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "39",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "name": "Casanova",
+   "ref:FR:SIREN": "822065645",
+   "shop": "deli"
+  }
+ },
+ {
+  "id": "n6149540269",
+  "x": 742.3,
+  "z": 34.6,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "35",
+   "addr:postcode": "62200",
+   "addr:street": "Rue de Lille",
+   "food": "regional",
+   "name": "Au Panier gourmand",
+   "ref:FR:NAF": "4711B",
+   "ref:FR:SIREN": "828 788 869",
+   "shop": "convenience"
+  }
+ },
+ {
+  "id": "n6149935570",
+  "x": 624,
+  "z": 50,
+  "in": true,
+  "t": {
+   "amenity": "restaurant",
+   "cuisine": "pizza",
+   "name": "Les Annonciades",
+   "ref:FR:NAF": "5610A",
+   "ref:FR:SIREN": "507547362"
+  }
+ },
+ {
+  "id": "n6149935571",
+  "x": 611.9,
+  "z": 83.4,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "26",
+   "addr:postcode": "62200",
+   "addr:street": "Place de la Résistance",
+   "shop": "vacant"
+  }
+ },
+ {
+  "id": "n6149935574",
+  "x": 643.8,
+  "z": 107.5,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "46",
+   "addr:postcode": "62200",
+   "addr:street": "Place de la Résistance",
+   "amenity": "cafe",
+   "name": "Café de la Mairie"
+  }
+ },
+ {
+  "id": "n12178082490",
+  "x": 702,
+  "z": 282.4,
+  "in": true,
+  "t": {
+   "amenity": "public_bookcase",
+   "check_date": "2024-10-08",
+   "wikimedia_commons": "File:Boulogne-sur-Mer_-_Promenade_des_remparts_-_boîte_à_livres.jpg"
+  }
+ },
+ {
+  "id": "n12866899033",
+  "x": 636.4,
+  "z": 104.7,
+  "in": true,
+  "t": {
+   "addr:full": "42 Place de la Résistance, 62200 Boulogne-sur-Mer",
+   "amenity": "restaurant",
+   "capacity": "16",
+   "cuisine": "regional",
+   "delivery": "no",
+   "name": "La Table du Beffroi",
+   "outdoor_seating": "yes",
+   "smoking": "outside",
+   "takeaway": "no"
+  }
+ },
+ {
+  "id": "w66126496",
+  "x": 553.7,
+  "z": 3.7,
+  "in": true,
+  "t": {
+   "information": "office",
+   "source": "survey; cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2010",
+   "tourism": "information"
+  }
+ },
+ {
+  "id": "w96085083",
+  "x": 900.3,
+  "z": 60.2,
+  "in": true,
+  "t": {
+   "building": "yes",
+   "craft": "taylor",
+   "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011",
+   "wall": "no"
+  }
+ },
+ {
+  "id": "w96085382",
+  "x": 618.3,
+  "z": 93.1,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "30",
+   "addr:postcode": "62200",
+   "addr:street": "Place de la Résistance",
+   "building": "yes",
+   "email": "contact@petit-cargo.fr",
+   "fax": "+33 3 21 92 75 63",
+   "name": "Le Petit Cargo",
+   "opening_hours": "Mo 14:00-19:00; Tu-Sa 09:30-19:00; Su off",
+   "phone": "+33 3 21 92 75 63",
+   "shop": "paint",
+   "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011",
+   "website": "https://www.petit-cargo.fr"
+  }
+ },
+ {
+  "id": "w96086948",
+  "x": 699.3,
+  "z": 176.7,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:housenumber": "18",
+   "addr:postcode": "62200",
+   "addr:street": "Rue d'Aumont",
+   "building": "yes",
+   "name": "La Boulonnaise",
+   "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011",
+   "tourism": "guest_house"
+  }
+ },
+ {
+  "id": "w96089456",
+  "x": 709.7,
+  "z": 151.2,
+  "in": true,
+  "t": {
+   "building": "yes",
+   "check_date": "2025-07-22",
+   "shop": "vacant",
+   "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+ },
+ {
+  "id": "w96090518",
+  "x": 608.9,
+  "z": 86.3,
+  "in": true,
+  "t": {
+   "building": "yes",
+   "name": "Cocktail Cadeaux",
+   "shop": "gift",
+   "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+ },
+ {
+  "id": "w96092957",
+  "x": 686.5,
+  "z": 124.5,
+  "in": true,
+  "t": {
+   "building": "yes",
+   "name": "Le Forban",
+   "shop": "antiques",
+   "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+ },
+ {
+  "id": "w96179843",
+  "x": 732.1,
+  "z": -85.2,
+  "in": true,
+  "t": {
+   "building": "yes",
+   "name": "Bed and Breakfast",
+   "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011",
+   "tourism": "guest_house"
+  }
+ },
+ {
+  "id": "w427816436",
+  "x": 551.2,
+  "z": 57.9,
+  "in": true,
+  "t": {
+   "addr:full": "6 Place de la Résistance, 62200 Boulogne-sur-Mer",
+   "name": "Le Petit",
+   "shop": "frame"
+  }
+ },
+ {
+  "id": "w427816443",
+  "x": 613.9,
+  "z": 26.2,
+  "in": true,
+  "t": {
+   "addr:city": "Boulogne-sur-Mer",
+   "addr:postcode": "62200",
+   "addr:street": "Place de la Résistance",
+   "building": "yes",
+   "name": "Le Courant d'Hair",
+   "ref:FR:NAF": "9602A",
+   "ref:FR:SIREN": "522 386 150",
+   "shop": "hairdresser"
+  }
+ },
+ {
+  "id": "w427816448",
+  "x": 732.1,
+  "z": -85.2,
+  "in": true,
+  "t": {
+   "area": "yes",
+   "name": "Chambres d'hôtes Les terrasses de L'Enclos",
+   "tourism": "guest_house"
+  }
+ }
+]

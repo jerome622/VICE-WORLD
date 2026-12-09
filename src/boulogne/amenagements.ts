@@ -2,6 +2,8 @@
 // Les bois, haies et parkings viennent de l'IGN ; le détail de leur contenu est composé.
 import { surfaceAt, type Sector } from './data.ts'
 import { step2 } from './lille.ts'
+import { arbresMesures } from './espaces-arbres.ts'
+import { inRemparts, rempartsOff } from './remparts.ts'
 import { drawnAt } from './sol.ts'
 import { footprint, inside, seeded, type Context } from './batiments.ts'
 import { frame, ROAD, type Network } from './rues.ts'
@@ -48,11 +50,18 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
     }
   }
 
+  // remparts : ni arbre mesuré ni haie au milieu d'un sentier (promenade) : ils bloquaient la marche
+  const onPath = (x: number, z: number, margin = 0.2) => net.roads.some((r) => r.kind === 'Sentier' && (r.level <= 0 || r.ronde) && r.pts.some((a, i) => {
+    const b = r.pts[i + 1]
+    if (!b) return false
+    const dx = b[0] - a[0], dz = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1)))
+    return Math.hypot(x - a[0] - dx * t, z - a[2] - dz * t) < r.w / 2 + margin + (r.ronde ? 1.5 : 0) // chemin de ronde : le feuillage déborde du tronc
+  }))
   decor.vegetation.forEach((zone, n) => {
     const hedge = zone.nature === 'Haie'
     scatter(zone.ring, hedge ? 1.1 : 5.5, n, (x, z, random) => {
       if (hedge) {
-        if (clear(x, z, 0.6, 0.6) && free(x, z, 0.4)) { props.push({ x, y: surfaceAt(sector, x, z), z, angle: random() * 6.28, kind: 'haie' }); take(x, z, 0.4) }
+        if (clear(x, z, 0.6, 0.6) && free(x, z, 0.4) && !(!rempartsOff() && inRemparts(x, z) && onPath(x, z, 0.9))) { props.push({ x, y: surfaceAt(sector, x, z), z, angle: random() * 6.28, kind: 'haie' }); take(x, z, 0.4) }
       } else if (clear(x, z, 3, 1.5) && free(x, z, 2)) plant(x, z, 0.8 + random() * 0.7, Math.floor(random() * 3), random)
     })
   })
@@ -101,6 +110,11 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
     if (![0, 1, 2, 3, 4, 5].some((k) => [9, 17, 25].some((d) => net.inBuilding(px + d * Math.cos(k), pz + d * Math.sin(k))))) continue
     if (draw < 0.28) plant(px, pz, 0.6 + random() * 0.45, Math.floor(random() * 3), random)
     else if (draw < 0.4) { const kind = (['jardiniere', 'banc', 'poubelle'] as const)[Math.floor(random() * 3)]!; props.push({ x: px, y: surfaceAt(sector, px, pz), z: pz, angle: random() * 6.28, kind }); take(px, pz, 1) }
+  }
+  // remparts : les arbres composés cèdent la place aux arbres mesurés au laser IGN
+  if (!rempartsOff()) {
+    const kept = trees.filter((t) => !inRemparts(t.x, t.z))
+    trees.splice(0, trees.length, ...kept, ...arbresMesures(sector, (x, z) => inRemparts(x, z) && !net.inBuilding(x, z) && !net.onRoad(x, z, -1, 0.3) && !onPath(x, z, 1)))
   }
   return { trees, cars, props }
 }
@@ -156,7 +170,7 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
     // la mer et les bassins, sauf sur une chaussée qui les franchit
     if (around(radius).some(([dx, dz]) => wet(x + dx!, z + dz!)) && !net.onRoad(x, z) && net.deck(x, z, 0.3) === null) return 'eau'
     for (let i = Math.floor((x - 2) / 8); i <= Math.floor((x + 2) / 8); i++) for (let j = Math.floor((z - 2) / 8); j <= Math.floor((z + 2) / 8); j++)
-      for (const [a, b, r] of cells.get(`${i},${j}`) ?? []) if ((a - x) ** 2 + (b - z) ** 2 < (r + radius) ** 2) return 'obstacle'
+      for (const [a, b, r] of cells.get(`${i},${j}`) ?? []) if ((a - x) ** 2 + (b - z) ** 2 < (r + radius) ** 2 && !(r === 0.9 && net.onRonde(x, z))) return 'obstacle' // shortcut: r = 0,9 identifie les hautes courtines ; sur leur chemin de ronde elles ne bloquent pas
     return null
   }
   // hauteur du sol sous les pieds : relief, chaussée ou trottoir
@@ -167,7 +181,7 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
     if (net.onRoad(x, z)) return low + ROAD
     // sur un pont : le tablier. shortcut: à moins de 8 m sous un pont (hors chaussée et hors eau) on monte dessus ; étages à gérer si ça gêne
     const top = net.deck(x, z, 0.3)
-    if (top !== null && top > low && (top - low < 8 || wet(x, z))) return top + ROAD
+    if (top !== null && top > low && (top - low < 8 || wet(x, z) || net.onRonde(x, z))) return top + ROAD
     return low + net.onWalk(x, z)
   }
   const move = slide(blocked)

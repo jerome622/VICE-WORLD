@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "F:\VICE-WORLD\docs\chantier-remparts\sols\commons.py", line 8, in <module>
+    for f in get({'action': 'query', 'list': 'geosearch', 'gscoord': f'{lat}|{lon}', 'gsradius': 60, 'gsnamespace': 6, 'gslimit': 60})['query']['geosearch']:
+             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+KeyError: 'query'

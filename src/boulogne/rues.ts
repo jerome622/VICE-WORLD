@@ -2,21 +2,22 @@
 // L'IGN ne décrit ni trottoirs ni marquages : ils sont déduits de la largeur de chaussée, des bâtiments et des carrefours.
 import { surfaceAt, type Sector } from './data.ts'
 import { inZone, raisedAt } from './gambetta.ts'
-import { drapeAt, lilleAt, lilleBands, pave22, step2, streetDistance } from './lille.ts'
+import { drapeAt, lilleAt, lilleBands, pave22, pilotAt, step2, streetDistance, wallsAt } from './lille.ts'
 import { drape, soilAt, terrainOf } from './sol.ts'
 import { seeded, surfaceOf, type Context, type Mesh } from './batiments.ts'
+import { rondeRoads } from './ronde.ts'
 
 export const ROAD = 0.05, KERB = 0.12 // hauteur de la chaussée au-dessus du relief, hauteur de bordure
 const STEP = 1.25, WALK = 2.2, FILL = 4 // pas d'échantillon, trottoir courant, largeur maximale jusqu'à la façade
-export type Road = { id: number; pts: Array<[number, number, number]>; w: number; kind: string; oneway: number; level: number; sol?: string; index: number; lengths: number[]; length: number }
+export type Road = { ronde?: boolean; id: number; pts: Array<[number, number, number]>; w: number; kind: string; oneway: number; level: number; sol?: string; index: number; lengths: number[]; length: number }
 export type Obstacle = [x: number, z: number, radius: number]
 
 export function streetNetwork(sector: Sector, context: Context) {
-  const roads: Road[] = sector.roads.map((r, index) => ({ ...r, index })).filter((r) => r.level >= 0 && r.kind !== 'Escalier').map((r, id) => {
+  const roads: Road[] = [...sector.roads, ...rondeRoads(sector)].map((r, index) => ({ ...r, index })).filter((r) => r.level >= 0 && r.kind !== 'Escalier').map((r, id) => {
     const pts = Array.from({ length: r.pts.length / 3 }, (_, i) => [r.pts[i * 3]! / 10, r.pts[i * 3 + 1]! / 10, r.pts[i * 3 + 2]! / 10] as [number, number, number])
     const lengths = [0]
     for (let i = 1; i < pts.length; i++) lengths.push(lengths[i - 1]! + Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![2] - pts[i - 1]![2]))
-    return { id, pts, w: Math.max(r.kind === 'Sentier' ? 1.8 : 3, r.w), kind: r.kind, oneway: r.oneway, level: r.level, sol: r.sol, index: r.index, lengths, length: lengths.at(-1)! }
+    return { ronde: (r as { ronde?: boolean }).ronde, id, pts, w: Math.max(r.kind === 'Sentier' ? 1.8 : 3, r.w), kind: r.kind, oneway: r.oneway, level: r.level, sol: r.sol, index: r.index, lengths, length: lengths.at(-1)! }
   })
   const cells = new Map<string, Array<[Road, number]>>()
   for (const road of roads) for (let i = 1; i < road.pts.length; i++) {
@@ -42,10 +43,12 @@ export function streetNetwork(sector: Sector, context: Context) {
       if (r.level <= 0) continue
       const a = r.pts[i - 1]!, b = r.pts[i]!, dx = b[0] - a[0], dz = b[2] - a[2]
       const t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1)))
-      if (Math.hypot(x - a[0] - dx * t, z - a[2] - dz * t) < r.w / 2 + margin) return a[1] + (b[1] - a[1]) * t
+      if (Math.hypot(x - a[0] - dx * t, z - a[2] - dz * t) < r.w / 2 + (r.ronde ? Math.min(margin, -0.2) : margin)) return a[1] + (b[1] - a[1]) * t // chemin de ronde : on n'y monte pas depuis le sol à côté du mur
     }
     return null
   }
+  // cœur d'un chemin de ronde (là où le mur dessous ne bloque plus)
+  const onRonde = (x: number, z: number) => roads.some((r) => r.ronde && deck(x, z, -0.2) !== null && r.pts.some((a, i) => { if (!i) return false; const b = r.pts[i - 1]!, dx = a[0] - b[0], dz = a[2] - b[2], t = Math.max(0, Math.min(1, ((x - b[0]) * dx + (z - b[2]) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(x - b[0] - dx * t, z - b[2] - dz * t) < r.w / 2 - 0.2 }))
   // carrefours : points partagés par au moins trois branches
   const nodes = new Map<string, Array<{ road: Road; at: number }>>()
   for (const road of roads) {
@@ -107,7 +110,7 @@ export function streetNetwork(sector: Sector, context: Context) {
     const n = nearest(ring[0]!, ring[1]!)
     if (n) spaces.set(n.road.id, [...(spaces.get(n.road.id) ?? []), { at: n.at, ring }])
   }
-  const net = { roads, sector, onRoad, deck, inBuilding, junctions, crossings, onWalk, spaces }
+  const net = { roads, sector, onRoad, deck, onRonde, inBuilding, junctions, crossings, onWalk, spaces }
   // hauteur du trottoir sous un point (0 hors trottoir)
   function onWalk(x: number, z: number): number {
     if (lilleAt(sector.id, x, z) || pave22(sector.id, x, z)) return 0 // sol plat
@@ -181,9 +184,10 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
   lay(raw, obstacles, net, road, from, to, near)
   // pilote : une voie qui croise la rue de Lille passe 6 mm dessous, pour ne pas se superposer à elle
   const here = frame(road, (from + to) / 2), middle = frame(road, road.length / 2)
-  const crossing = drapeAt(net.sector.id, here.x, here.z) && streetDistance(middle.x, middle.z) > 2
+  // remparts : trois niveaux à 3 mm d'écart (test-rues : jamais plus de 2 cm sous la chaussée), pour que deux voies qui se croisent ne scintillent pas
+  const drop = pilotAt(net.sector.id, here.x, here.z) ? (streetDistance(middle.x, middle.z) > 2 ? 0.006 : 0) : wallsAt(net.sector.id, here.x, here.z) ? road.id % 3 * 0.003 : 0
   if (road.level > 0) for (const [name, s] of raw.surfaces) { const t = surfaceOf(mesh, name); t.positions.push(...s.positions); t.uvs.push(...s.uvs); t.colors.push(...s.colors) }
-  else drape(mesh, raw.surfaces, net.sector, crossing ? 0.006 : 0)
+  else drape(mesh, raw.surfaces, net.sector, drop)
 }
 
 function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: number, to: number, near: boolean) {
@@ -208,8 +212,8 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const widths = [-1, 1].map((side) => Array.from({ length: steps + 1 }, (_, i) => walkWidth(net, road, from + (to - from) * i / steps, side)))
   // pilote, haut de la rue de Lille (photo 20 : trottoir bas) : bordure de 3 cm (hauteur estimée) pour ne plus monter dans les portes
   const middle = frame(road, road.length / 2), lille = streetDistance(middle.x, middle.z) <= 2
-  const kerb = (v: number) => { const f = frame(road, v); return lille && step2(sector.id, f.x, f.z) ? Math.min(0.03, kerbAt(net, road, v)) : kerbAt(net, road, v) }
-  const top = ROAD + (lille && step2(sector.id, middle.x, middle.z) ? 0.03 : KERB)
+  const kerb = (v: number) => { const f = frame(road, v); return lille && pilotAt(sector.id, f.x, f.z) && step2(sector.id, f.x, f.z) ? Math.min(0.03, kerbAt(net, road, v)) : kerbAt(net, road, v) }
+  const top = ROAD + (lille && pilotAt(sector.id, middle.x, middle.z) && step2(sector.id, middle.x, middle.z) ? 0.03 : KERB)
   const lifted = (v: number) => ROAD + kerb(v)
   for (let i = 0; i < steps; i++) {
     const a = from + (to - from) * i / steps, b = from + (to - from) * (i + 1) / steps
@@ -290,6 +294,8 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       quad(mesh, 'peinture', at(x1 + nx, z1 + nz), at(x2 + nx, z2 + nz), at(x2 - nx, z2 - nz), at(x1 - nx, z1 - nz))
     }
   }
+  // remparts, voie étroite : le mobilier posé automatiquement (sans aucune référence) arrêtait les voitures
+  const tight = (s: number) => { const f = frame(road, s); return road.w <= 4.5 && wallsAt(sector.id, f.x, f.z) }
   const box = (s: number, offset: number, up: number, w: number, h: number, d: number, tone: string) => { if (manual(s, offset)) return; const f = frame(road, s); const p = point(s, offset, lilleAt(sector.id, f.x, f.z) && up > 0.2 ? up - KERB : up); mesh.boxes.push([p[0], p[1], p[2], w, h, d, frame(road, s).angle, tone]) }
   const obstacle = (s: number, offset: number, radius: number) => { if (manual(s, offset)) return; const p = point(s, offset, 0); obstacles.push([p[0], p[2], radius]) }
   const mark = (a: number, b: number, o1: number, o2: number) => strip('peinture', a, b, o1, o2, ROAD + 0.012)
@@ -318,6 +324,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     if (c.zebra === false) continue
     // potelets de part et d'autre du passage, et panneau bleu
     for (const side of [-1, 1]) for (const d of [-3.4, -2.4, 2.4, 3.4]) {
+      if (tight(c.at + d)) continue
       if (walkWidth(net, road, c.at + d, side) < 1.3) continue
       box(c.at + d, side * (half + 0.3), top + 0.45, 0.09, 0.9, 0.09, '#2b2f33')
       box(c.at + d, side * (half + 0.3), top + 0.93, 0.13, 0.08, 0.13, '#2b2f33')
@@ -365,7 +372,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   // mobilier tous les 14 m, un côté puis l'autre ; il reste toujours au moins 0,9 m de passage
   for (let s = Math.ceil(from / 14) * 14; s < to; s += 14) {
     const index = Math.round(s / 14), side = index % 2 ? 1 : -1, width = walkWidth(net, road, s, side)
-    if (width < 1.4 || !clearOf(s, 4)) continue
+    if (width < 1.4 || !clearOf(s, 4) || tight(s)) continue
     if (index % 4 < 2) { // lampadaire
       box(s, side * (half + 0.35), top + 2.6, 0.13, 5.2, 0.13, '#33383d')
       box(s, side * (half + 0.35), top + 0.25, 0.24, 0.5, 0.24, '#2b2f33')

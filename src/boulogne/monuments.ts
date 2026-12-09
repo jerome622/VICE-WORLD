@@ -3,6 +3,8 @@
 import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { litWindows, night } from './graphismes'
+import { rempartsOff } from './remparts.ts'
+import { escalierBoites, escalierCercles, escalierOuvertures, rondeCoudes, rondeDist, rondeDuSegment, rondeRaccord } from './ronde.ts'
 
 type V3 = [number, number, number]
 type Shape = { ring: number[]; base: number; h: number }
@@ -21,7 +23,7 @@ export type Monuments = {
 export type Obstacle = [x: number, z: number, radius: number]
 
 // textures dessinées une fois, partagées par tous les modèles
-function texture(base: string, kind: 'moellon' | 'taille' | 'brique' | 'ardoise' | 'uni') {
+function texture(base: string, kind: 'moellon' | 'rempart' | 'taille' | 'brique' | 'ardoise' | 'uni') {
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = 256
   const c = canvas.getContext('2d')!
@@ -29,10 +31,28 @@ function texture(base: string, kind: 'moellon' | 'taille' | 'brique' | 'ardoise'
   c.fillRect(0, 0, 256, 256)
   let seed = 11
   const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
-  const [w, h] = kind === 'moellon' ? [34, 22] : kind === 'taille' ? [64, 32] : kind === 'brique' ? [24, 10] : [20, 16]
-  if (kind !== 'uni') for (let row = 0; row * h < 256; row++) for (let x = -(row % 2) * w / 2; x < 256; x += w) {
-    c.fillStyle = `rgba(${random() < 0.5 ? '0,0,0' : '255,250,235'},${random() * (kind === 'moellon' ? 0.26 : 0.13)})`
-    const wobble = kind === 'moellon' ? random() * 6 : 0
+  const [w, h] = kind === 'rempart' ? [18, 11] : kind === 'moellon' ? [34, 22] : kind === 'taille' ? [64, 32] : kind === 'brique' ? [24, 10] : [20, 16]
+  if (kind === 'rempart' && !rempartsOff()) {
+    // moellons irréguliers : assises de hauteur variable, pierres de largeurs différentes, teintes ocre, grise ou claire, joints sombres
+    c.fillStyle = 'rgba(55,48,38,0.85)'
+    c.fillRect(0, 0, 256, 256)
+    const teintes = ['#b8a37a', '#a8956f', '#c6b085', '#9a8c72', '#b09a74', '#bba98a', '#8e8573', '#cdbd97', '#a39070']
+    for (let y = 0; y < 256;) {
+      const hauteur = 20 + Math.floor(random() * 18), yy = Math.min(hauteur, 256 - y)
+      for (let x = -Math.floor(random() * 20); x < 256;) {
+        const largeur = 32 + Math.floor(random() * 50)
+        c.fillStyle = teintes[Math.floor(random() * teintes.length)]!
+        c.fillRect(x + 1, y + 1, largeur - 2, yy - 2)
+        c.fillStyle = `rgba(${random() < 0.5 ? '0,0,0' : '255,250,235'},${random() * 0.18})`
+        c.fillRect(x + 1, y + 1 + random() * 3, largeur - 2, yy - 3)
+        x += largeur
+      }
+      y += hauteur
+    }
+    for (let i = 0; i < 90; i++) { c.fillStyle = `rgba(40,48,30,${0.05 + random() * 0.12})`; c.fillRect(random() * 256, random() * 256, 6 + random() * 18, 3 + random() * 10) } // salissures et mousses
+  } else if (kind !== 'uni') for (let row = 0; row * h < 256; row++) for (let x = -(row % 2) * w / 2; x < 256; x += w) {
+    c.fillStyle = `rgba(${random() < 0.5 ? '0,0,0' : '255,250,235'},${random() * (kind === 'moellon' || kind === 'rempart' ? 0.26 : 0.13)})`
+    const wobble = kind === 'moellon' ? random() * 6 : kind === 'rempart' ? random() * 4 : 0
     c.fillRect(x + 1, row * h + 1 + wobble / 2, w - 2, h - 2 - wobble / 2)
   }
   for (let i = 0; i < 2500; i++) { c.fillStyle = `rgba(30,25,20,${random() * 0.12})`; c.fillRect(random() * 256, random() * 256, 2, 2) }
@@ -58,6 +78,8 @@ function materials() {
   const glass = new THREE.MeshStandardMaterial({ color: '#7a8f9d', roughness: 0.15, metalness: 0.2 })
   litWindows(glass)
   return {
+    // moellons beiges des courtines et des portes (photos P. Poschadel, Commons)
+    rempart: m('#c2b18c', 'rempart'),
     moellon: m('#b4ab96', 'moellon'), beffroi: lit(m('#aaa18c', 'moellon')), taille: m('#e0d2ae', 'taille'), basilique: lit(m('#c9b894', 'taille')),
     brique: m('#a8563b', 'brique'), ardoise: m('#4b525c', 'ardoise', { roughness: 0.6 }), plomb: lit(m('#9aa0a4', 'ardoise', { roughness: 0.45, metalness: 0.35 })),
     coupole: lit(m('#c8d2dc', 'uni', { roughness: 0.55, metalness: 0.15 })), // zinc bleu-gris lisse d'après la photo 4
@@ -334,24 +356,106 @@ function basilique(l: Lot, [x, y, z]: V3) {
   l.box('or', c, 99.4, 0, 0.14, 0.14, 1.4)
 }
 
+// Porte Neuve : deux bastions à pans, arc central, arc piéton à gauche, arc muré à droite, niche à statue au-dessus
+// (photos Dguendel CC BY 4.0 et P. Poschadel CC BY-SA 4.0). Contour : photo aérienne IGN (PROBABLE) ; hauteur : laser IGN ;
+// place des détails ESTIMÉE. s = le long de la muraille, d = vers l'extérieur, en mètres depuis la porte.
+function porteNeuve(l: Lot, g: Monuments['gates'][number], obstacles: Obstacle[]) {
+  const nx = -g.uz, nz = g.ux, along = Math.atan2(-g.uz, g.ux), front = Math.atan2(nx, nz), H = 10.3
+  const at = (s: number, d: number) => [g.x + g.ux * s + nx * d, g.z + g.uz * s + nz * d] as const
+  const PLAN = [[2.2, -0.4], [4.5, 2.4], [8, -0.6], [7.7, -6], [2.2, -6]] as const
+  for (const side of [-1, 1]) {
+    const ring = PLAN.map(([s, d]) => [...at(s * side, d)])
+    l.prism('rempart', ring, g.y - 1.5, g.y + H)
+    // parapet et bourrelet de pierre au niveau des arcs
+    for (let i = 0; i < 3; i++) {
+      const [a, b] = [ring[i]!, ring[i + 1]!], [c, d] = [ring[4]!, ring[0]!], dx = b[0]! - a[0]!, dz = b[1]! - a[1]!, length = Math.hypot(dx, dz)
+      const mx = (a[0]! + b[0]!) / 2, mz = (a[1]! + b[1]!) / 2, cx = (c[0]! + d[0]!) / 2, cz = (c[1]! + d[1]!) / 2
+      const k = (dz * (mx - cx) - dx * (mz - cz)) > 0 ? 1 : -1, ox = k * dz / length, oz = -k * dx / length, turn = Math.atan2(ox, oz)
+      l.box('taille', mx, g.y + H, mz, length, 0.25, 0.4, Math.atan2(-dz, dx), true)
+      l.box('rempart', mx + ox * 0.15, g.y - 0.5, mz + oz * 0.15, length, 4.9, 0.3, Math.atan2(-dz, dx))
+      // arc piéton (à gauche, vu de dehors) et arc muré (à droite)
+      if (i === 0) {
+        l.arch('taille', mx + ox * 0.34, g.y, mz + oz * 0.34, 2.8, 3.9, turn, 0.15, false)
+        l.arch(side < 0 ? 'metal' : 'rempart', mx + ox * 0.4, g.y, mz + oz * 0.4, 2.1, 3.5, turn, 0.15, false)
+      }
+      if (i === 1) l.box('metal', mx + ox * 0.03, g.y + 5.6, mz + oz * 0.03, 0.18, 1.1, 0.08, turn, true) // meurtrière
+    }
+    for (const [s, d, r] of [[3.7, -4.6, 1.4], [3.7, -2, 1.4], [6.3, -4.6, 1.4], [6.3, -2, 1.4], [4.5, 0.7, 1.2]] as const) obstacles.push([...at(s * side, d), r])
+  }
+  // courtine au-dessus du passage, arc encadré de pierre sur les deux faces
+  const [mx, mz] = at(0, -3.2)
+  l.box('rempart', mx, g.y + 5, mz, 4.5, H - 5, 5.6, along)
+  l.box('taille', mx, g.y + H, mz, 4.5, 0.25, 5.8, along, true)
+  for (const [d, turn] of [[-0.4, front], [-6, front + Math.PI]] as const) {
+    const [x, z] = at(0, d)
+    for (let k = 0; k < 7; k++) {
+      const a = Math.PI * (k + 0.5) / 7, [px, pz] = at(Math.cos(a) * 2.1, d)
+      l.add('taille', new THREE.BoxGeometry(1.05, 0.4, 0.2).rotateZ(a + Math.PI / 2).rotateY(along).translate(px, g.y + 3 + Math.sin(a) * 2.05, pz))
+    }
+    l.box('taille', x, g.y + 5.3, z, 2.2, 0.8, 0.2, turn, true) // armoiries
+  }
+  const [x, z] = at(0, -0.32)
+  l.arch('taille', x, g.y + 6.4, z, 1.9, 3.2, front, 0.2, false)
+  l.arch('beton', x + nx * 0.08, g.y + 6.6, z + nz * 0.08, 1.35, 2.7, front, 0.15, false)
+  const [sx, sz] = at(0, -0.05)
+  l.box('taille', sx, g.y + 6.5, sz, 0.9, 0.3, 0.5, along)
+  l.cyl('metal', sx, g.y + 6.8, sz, 0.3, 0.14, 1.2, 8)
+  l.add('metal', new THREE.SphereGeometry(0.17, 8, 6).translate(sx, g.y + 8.15, sz))
+}
+
 function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
   l.place(0, 0, 0)
-  for (const [x0, z0, x1, z1, ground, top] of data.walls as Array<[number, number, number, number, number, number]>) {
+  const old = rempartsOff(), stone: Name = old ? 'moellon' : 'rempart'
+  // porte des Degrés : des murs OSM posés dans le passage (photo : passage ouvert) sont retirés. shortcut: relevé OSM imprécis, à reprendre avec un relevé du tracé réel
+  const degres = old ? undefined : data.gates.find((g) => g.name === 'Porte des Degrés')
+  const dansPassage = (x: number, z: number) => {
+    if (!degres) return false
+    const dx = x - degres.x, dz = z - degres.z
+    return Math.abs(dx * degres.ux + dz * degres.uz) < degres.half + 0.6 && Math.abs(-dx * degres.uz + dz * degres.ux) < 10
+  }
+  const ouvertures = old ? [] : escalierOuvertures()
+  const coudes = old ? undefined : rondeCoudes(data.walls as number[][])
+  for (const [index, [x0, z0, x1, z1, ground, top0]] of (data.walls as Array<[number, number, number, number, number, number]>).entries()) {
+    if (dansPassage((x0 + x1) / 2, (z0 + z1) / 2)) continue
+    const ronde = old ? undefined : rondeDuSegment(index), top = ronde?.sommet ?? top0
     const length = Math.hypot(x1 - x0, z1 - z0), angle = Math.atan2(-(z1 - z0), x1 - x0), x = (x0 + x1) / 2, z = (z0 + z1) / 2
     const high = top - ground > 2, thick = high ? 1.8 : 0.6
-    l.box('moellon', x, ground - 1.5, z, length + 0.2, top - ground + 1.5, thick, angle)
-    l.box('taille', x, top, z, length + 0.25, 0.22, thick + 0.25, angle, true)
+    l.box(stone, x, ground - 1.5, z, length + 0.2, top - ground + 1.5, thick, angle)
+    if (ronde) {
+      // RECONSTITUÉ : chemin de ronde de 3 m sur encorbellement, parapets de 0,95 m de chaque côté (profil réel non relevé)
+      const nx = -(z1 - z0) / length, nz = (x1 - x0) / length
+      l.box('taille', x, top - 0.42, z, length + 0.25, 0.5, 3, angle, true)
+      for (const side of [-1, 1]) {
+        const ox = x + nx * side * 1.3, oz = z + nz * side * 1.3
+        if (ouvertures.some(([qx, qz]) => Math.hypot(qx - ox, qz - oz) < 2)) continue // accès par escalier : pas de parapet ici
+        l.box(stone, ox, top + 0.08, oz, length + 0.1, 0.95, 0.45, angle)
+        l.box('taille', ox, top + 1.03, oz, length + 0.1, 0.12, 0.6, angle, true)
+      }
+        // garde-fou : une rangée de petits cercles sur chaque parapet, les coudes sont fermés par rondeArcs()
+      for (const side of [-1, 1]) for (let t = coudes?.trims.get(index)?.a[side === 1 ? 1 : 0] ?? 0; t <= length - (coudes?.trims.get(index)?.b[side === 1 ? 1 : 0] ?? 0); t += 0.35) { const gx = x0 + (x1 - x0) * t / length + nx * side * 1.3, gz = z0 + (z1 - z0) * t / length + nz * side * 1.3; if (rondeDist(gx, gz) > 0.6 && !ouvertures.some(([qx, qz]) => Math.hypot(qx - gx, qz - gz) < 1.7)) obstacles.push([gx, gz, 0.2]) }
+    } else l.box('taille', x, top, z, length + 0.25, 0.22, thick + 0.25, angle, true)
+    if (high && !old) {
+      // RECONSTITUÉ : talus de pied (formes courantes des courtines ; non relevés sur place)
+      l.box(stone, x, ground - 1.5, z, length + 0.3, 2.4, thick + 0.5, angle)
+    }
     for (let t = 0; t <= 1; t += 1 / Math.ceil(length / 0.8)) obstacles.push([x0 + (x1 - x0) * t, z0 + (z1 - z0) * t, thick / 2])
   }
+  if (!old) {
+    for (const [x, y, z, w, h, d, angle, mat] of escalierBoites().map(([m, ...r]) => [...(r as number[]), m] as [number, number, number, number, number, number, number, string])) l.box(mat as Name, x, y, z, w, h, d, angle)
+    for (const [x, z] of escalierCercles()) obstacles.push([x, z, 0.2])
+  }
+  if (!old) for (const [x, z] of rondeRaccord()) obstacles.push([x, z, 0.2])
+  if (coudes) for (const [x, z] of coudes.arcs) if (rondeDist(x, z) > 0.6) obstacles.push([x, z, 0.2])
   // portes : deux tours rondes et un passage voûté
   for (const g of data.gates) {
     const small = g.half < 3, r = small ? 2 : 3.6, h = small ? 8 : 12, angle = Math.atan2(-g.uz, g.ux)
     const nx = -g.uz, nz = g.ux
+    if (!old && g.name === 'Porte Neuve') { porteNeuve(l, g, obstacles); continue }
     for (const side of [-1, 1]) {
       const x = g.x + g.ux * side * (g.half + r - 0.6), z = g.z + g.uz * side * (g.half + r - 0.6)
-      l.cyl('moellon', x, g.y - 1.5, z, r * 1.08, r, h + 1.5, 20)
+      l.cyl(stone, x, g.y - 1.5, z, r * 1.08, r, h + 1.5, 20)
       l.cyl('taille', x, g.y + h, z, r + 0.3, r + 0.3, 0.5, 20)
-      l.cyl('moellon', x, g.y + h + 0.5, z, r, r, 0.9, 20)
+      l.cyl(stone, x, g.y + h + 0.5, z, r, r, 0.9, 20)
       for (const face of [-1, 1]) l.box('metal', x + nx * face * r, g.y + h * 0.55, z + nz * face * r, 0.35, 1.3, 0.25, angle, true)
       obstacles.push([x, z, r])
       // porte des Dunes (photos) : une petite porte en arc dans chaque tour, deux baies au-dessus
@@ -364,14 +468,20 @@ function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
       }
     }
     const spring = small ? 2.8 : 4
-    l.box('moellon', g.x, g.y + spring + g.half * 0.5, g.z, g.half * 2, h - spring - g.half * 0.5 - 0.8, 3.4, angle)
+    l.box(stone, g.x, g.y + spring + g.half * 0.5, g.z, g.half * 2, h - spring - g.half * 0.5 - 0.8, 3.4, angle)
     // arc brisé : écoinçons de part et d'autre
     for (let k = 0; k < 4; k++) for (const side of [-1, 1]) {
       const w = g.half * (k + 1) / 8
-      l.box('moellon', g.x + g.ux * side * (g.half - w / 2), g.y + spring + k * g.half * 0.125, g.z + g.uz * side * (g.half - w / 2), w, g.half * 0.125, 3.4, angle)
+      l.box(stone, g.x + g.ux * side * (g.half - w / 2), g.y + spring + k * g.half * 0.125, g.z + g.uz * side * (g.half - w / 2), w, g.half * 0.125, 3.4, angle)
     }
     l.box('taille', g.x, g.y + spring + g.half * 0.5, g.z, g.half * 1.2, 0.3, 3.7, angle, true)
     if (!small) l.box('taille', g.x, g.y + spring + g.half * 0.5 + 1.2, g.z, 1.6, 1.4, 3.6, angle, true)
+    // porte Gayole : petite fenêtre à encadrement au-dessus de l'arc (photo)
+    if (!old && g.name === 'Porte Gayole') for (const face of [-1, 1]) {
+      const wx = g.x + nx * face * 1.72, wz = g.z + nz * face * 1.72
+      l.box('taille', wx, g.y + 8.5, wz, 1.2, 1.5, 0.12, angle, true)
+      l.box('metal', wx + nx * face * 0.06, g.y + 8.7, wz + nz * face * 0.06, 0.7, 1.05, 0.08, angle, true)
+    }
   }
 }
 
@@ -393,6 +503,24 @@ function chateau(l: Lot, data: Monuments['chateau']) {
     const out = Math.atan2(x - 953, z - 10)
     for (const h of [5, 10]) for (const turn of [-0.5, 0.5]) l.box('verre', x + Math.sin(out + turn) * 6.25, y + h, z + Math.cos(out + turn) * 6.25, 0.9, 1.5, 0.3, out + turn, true)
   }
+}
+
+// Fontaine Louis XVI : pavillon de pierre à pilastres, relief et fronton (photo Leroypy, Commons CC BY-SA 4.0).
+// Emprise et hauteur IGN (bâtiment 145 de 1204_14141, remplacé ; ses collisions restent) ; décor ESTIMÉ.
+function louis16(l: Lot) {
+  const y = 52.9 // +x : de la façade vers le fond
+  l.place((764.3 + 766.6) / 2, y, (238.2 + 235) / 2, Math.atan2(-6.3, 6.9))
+  l.box('taille', 4.65, -1.5, 0, 9.3, 6.6, 3.9)
+  l.box('beton', 4.65, 5.1, 0, 9.7, 0.35, 4.3)
+  l.box('taille', 0.1, 5.45, 0, 0.5, 0.45, 2.4)
+  l.box('taille', 0.1, 5.9, 0, 0.5, 0.35, 1.1)
+  for (const v of [-1.6, -1.05, 1.05, 1.6]) l.box('taille', -0.12, 0.35, v, 0.24, 4.5, 0.36, 0, true)
+  l.box('beton', -0.25, -0.2, 0, 0.8, 0.55, 4.3)
+  l.box('blanc', -0.08, 3.9, 0, 0.1, 0.6, 1.5, 0, true) // table d'inscription
+  l.box('beton', -0.06, 0.35, 0, 0.1, 3.2, 1.4) // niche
+  // relief sculpté : petites masses groupées
+  for (const [v, h, r] of [[0, 2.75, 0.3], [-0.3, 2.45, 0.22], [0.3, 2.45, 0.22], [0, 3.15, 0.16], [-0.14, 2.15, 0.17], [0.18, 2.1, 0.15]] as const) l.add('beton', new THREE.IcosahedronGeometry(r * 0.8, 1).scale(0.35, 1.25, 1).translate(-0.13, h - 0.1, v), true)
+  l.box('metal', -0.25, 1.05, 0, 0.3, 0.07, 0.07, 0, true) // bec
 }
 
 // façades d'apparat : brique et pierre (hôtel de ville) ou pierre de taille à fronton (palais de justice)
@@ -540,6 +668,7 @@ export function createMonuments(data: Monuments) {
   site('basilique', (l) => basilique(l, data.basilique))
   site('remparts', (l) => ramparts(l, data, obstacles))
   site('château', (l) => chateau(l, data.chateau))
+  if (!rempartsOff()) site('fontaine Louis XVI', louis16)
   site('hôtel de ville', (l) => { for (const s of data.hotel) townHouse(l, s, 'brique', [0, 4.4, 8.8, 12], true) })
   site('palais de justice', (l) => townHouse(l, data.palais, 'taille', [0, 5.5, 11, 15], true))
   site('colonne', (l) => colonne(l, data.colonne))
@@ -650,7 +779,7 @@ export function createMonuments(data: Monuments) {
   const flat = new THREE.Vector3()
   return {
     root, obstacles,
-    hidden: (tile: string) => new Set(data.masks[tile] ?? []),
+    hidden: (tile: string) => new Set([...data.masks[tile] ?? [], ...tile === '1204_14141' && !rempartsOff() ? [145] : []]),
     names: () => root.children.map((c) => c.name).filter(Boolean),
     // de loin : volumes seuls ; au-delà de la portée d'affichage : rien (le sol n'y est pas)
     update(camera: THREE.Vector3, far: number, detail: number) {

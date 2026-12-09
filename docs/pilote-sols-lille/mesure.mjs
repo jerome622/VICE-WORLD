@@ -19,7 +19,7 @@ for (const version of ['?sol2=non', '']) {
   const T = (x, z) => surfaceAt(own(x), x, z)
   for (const id of ['1203_14141', '1204_14141']) {
     const sector = S[id], r = sols[id]
-    if (id === '1203_14141') sector.beside = S['1204_14141']
+    if (id === '1203_14141') sector.beside = [S['1204_14141']]
     if (r) { sector.sol = true; sector.releves = r; for (const i of r.paves) sector.roads[i].sol = 'paves' }
     const prints = sector.buildings.map((b) => footprint(b.ring))
     const context = { sector, prints, neighbours: occupancy(prints), attributes: [], streets: [], nearWater: () => false }

@@ -1,0 +1,14 @@
+0 Promenade des Remparts départ 739,280 11/15 arrêt en 754.1,247.8 sol -0.05 0.02
+2 Rue de Pressy départ 731,-56 2/11 arrêt en 730.9,-57.4 sol 0.00 0.02
+3 Place de la Résistance départ 584,59 17/17 passe sol -0.03 0.02
+12 Enclos Évéché départ 717,-97 26/54 arrêt en 757.0,-142.2 sol -0.03 0.04
+13 Place Godefroy de Bouillon départ 646,100 5/11 arrêt en 657.2,91.8 sol -0.02 0.02
+17 Rue de la Providence départ 681,78 5/26 arrêt en 688.0,61.8 sol -0.01 0.02
+18 Rue de Lille départ 765,10 PAS MONTÉ sol 0.00 0.00
+21 Rue des Ursulines départ 658,202 4/11 arrêt en 649.4,194.2 sol -0.02 0.02
+27 Rue Guyale départ 623,169 25/32 arrêt en 631.3,122.2 sol -0.04 0.04
+31 Rue de la Balance départ 765,10 PAS MONTÉ sol 0.00 0.00
+41 Rue Saint-Martin départ 888,61 3/23 arrêt en 886.8,63.5 sol -0.05 0.00
+42 Rue de l'Oratoire départ 796,90 23/23 passe sol -0.04 0.02
+44 Rue Saint-Martin départ 825,129 27/27 passe sol -0.03 0.04
+47 Promenade des Remparts départ 889,19 PAS MONTÉ sol 0.00 0.00

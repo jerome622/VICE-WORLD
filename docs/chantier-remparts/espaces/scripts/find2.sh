@@ -1,0 +1,1 @@
+for q in "Boulogne-sur-Mer fontaine place Notre-Dame" "Boulogne-sur-Mer Angellier monument" "Boulogne-sur-Mer Rosny" "Boulogne-sur-Mer barque égyptienne Mariette" "Boulogne-sur-Mer monument aux morts hôtel de ville" "Boulogne-sur-Mer place Godefroy de Bouillon parterre"; do python scripts/commons.py find "$q"; sleep 25; done

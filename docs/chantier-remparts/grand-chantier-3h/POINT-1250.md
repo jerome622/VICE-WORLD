@@ -1,0 +1,5 @@
+# Point d'étape 12 h 50 (agent unique, plus aucun sous-agent depuis 12 h 40)
+Conservé des agents : mobilier patrimonial (espaces.ts, espaces-mobilier.ts : 4 mâts de drapeau, 2 stèles, buste de Rosny, boîtes à livres) ; sentiers des remparts sans haies ni arbres au milieu (amenagements.ts, blocages 100 → 31 sur l'axe mesuré) ; fichiers de travail : 40 photos libres + licences, liste SANS-PHOTO.md (462 bâtiments), inventaire OSM des commerces, inventaire des espaces.
+Vérifié : TypeScript 0 erreur, 11 tests sur 11, bâtiments corrigés intacts. Sauvegarde : F:\VICE-WORLD-sauvegarde-chantier3h-20261209-1240-arret-agents.
+Constat : autour de la porte Neuve (4 vues, jour, `sols/portes/planche-neuve.jpg`) aucune « dalle noire » visible ; le défaut signalé par l'agent espaces n'est pas confirmé. Les 40 photos de la rue de Lille ne peuvent pas être rattachées à un bâtiment précis sans risque d'erreur (GPS faux de 20 à 30 m).
+Blocage : sans photos rattachées (numéro visible) ou fournies par l'utilisateur, aucune façade supplémentaire ne peut être corrigée sans inventer.

@@ -1,0 +1,22 @@
+[
+ {
+  "nom": "stjean460-c",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-proche",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-c",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-proche",
+  "label": "nuit",
+  "erreurs": []
+ }
+]

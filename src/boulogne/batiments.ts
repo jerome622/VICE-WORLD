@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { heightAt, type Sector } from './data.ts'
 import { lilleFacade } from './lille.ts'
 import { lot1, lot1On, pignon518 } from './lille-lot1.ts'
+import { facade, fiche } from './facades-rendu.ts'
 
 export type Attributes = { usage: string; nature: string; murs: string | null; toit: string | null; etages: number | null; logements: number | null; annee: number | null; leger: boolean; faitage: number | null } | null
 export type Family = 'boulonnaise' | 'brique' | 'ancien' | 'contemporain' | 'commerce' | 'industriel' | 'portuaire' | 'public' | 'annexe'
@@ -146,7 +147,7 @@ export function plan(context: Context, index: number) {
 }
 type Plan = ReturnType<typeof plan>
 
-function walls(mesh: Mesh, p: Plan, sector: Sector) {
+export function walls(mesh: Mesh, p: Plan, sector: Sector) {
   const s = surfaceOf(mesh, p.wall)
   const bottom = Math.min(p.ground, ...p.points.map((q) => heightAt(sector, q.x, q.y))) - 1 // jamais flottant sur une pente
   let travelled = 0
@@ -167,7 +168,7 @@ function walls(mesh: Mesh, p: Plan, sector: Sector) {
   })
 }
 
-function roof(mesh: Mesh, p: Plan) {
+export function roof(mesh: Mesh, p: Plan) {
   const s = surfaceOf(mesh, p.roof)
   const tint = pick(p.random, p.roof === 'tuile' ? ['#ffffff', '#c9a290', '#e0b9a0', '#a8887c'] : ['#ffffff', '#d8dbe0', '#c4c0bb'])
   const halves = p.rise ? [1, -1] : [0]
@@ -195,6 +196,7 @@ function roof(mesh: Mesh, p: Plan) {
 // Bâtiment à moyenne distance : volume, vrai toit, matériaux (les fenêtres viennent de la texture de façade).
 export function simple(mesh: Mesh, context: Context, index: number) {
   if (lot1On(context.sector.id, index)) return lot1(mesh, context, index, false)
+  if (fiche(context.sector.id, index)) return facade(mesh, context, index, false)
   pignon518(mesh, context, index, false)
   const p = plan(context, index)
   walls(mesh, p, context.sector)
@@ -203,6 +205,7 @@ export function simple(mesh: Mesh, context: Context, index: number) {
 
 export function detailed(mesh: Mesh, context: Context, index: number) {
   if (lot1On(context.sector.id, index)) return lot1(mesh, context, index, true)
+  if (fiche(context.sector.id, index)) return facade(mesh, context, index, true)
   pignon518(mesh, context, index, true)
   const p = plan(context, index), { sector } = context, { random } = p
   walls(mesh, p, sector)

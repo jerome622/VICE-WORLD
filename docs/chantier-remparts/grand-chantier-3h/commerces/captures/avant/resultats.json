@@ -1,0 +1,42 @@
+[
+ {
+  "nom": "stjean460-g",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-c",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-d",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-proche",
+  "label": "jour",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-g",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-c",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-d",
+  "label": "nuit",
+  "erreurs": []
+ },
+ {
+  "nom": "stjean460-proche",
+  "label": "nuit",
+  "erreurs": []
+ }
+]

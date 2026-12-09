@@ -1,0 +1,49 @@
+TOTAL {
+  points: 89864,
+  max: 9.003,
+  flottant: 8097,
+  marches: 13158,
+  piedsMax: 49.34,
+  pieds: 28282,
+  traverse: 5218,
+  superposes: 361
+}
+Promenade des Remparts             {"points":21801,"max":9.003,"flottant":3676,"marches":4450,"piedsMax":10.54,"pieds":16895,"traverse":3569,"superposes":76}
+sans nom                           {"points":7811,"max":0.815,"traverse":1293,"pieds":5760,"piedsMax":49.34,"marches":658,"flottant":1765}
+Rue de Lille                       {"points":6380,"max":0.57,"marches":157,"pieds":421,"piedsMax":0.57,"flottant":407,"superposes":1}
+Rue d'Aumont                       {"points":5164,"max":0.98,"flottant":201,"pieds":476,"piedsMax":31.67,"marches":633,"superposes":34,"traverse":6}
+Rue Saint-Jean                     {"points":4595,"max":0.247,"marches":814,"piedsMax":0.207,"pieds":165,"superposes":14,"flottant":136}
+Rue de l'Oratoire                  {"points":4341,"max":2.056,"piedsMax":2.006,"marches":730,"superposes":27,"flottant":635,"pieds":695}
+Rue Saint-Martin                   {"points":4226,"max":0.252,"flottant":74,"marches":678,"pieds":132,"piedsMax":0.228,"superposes":7,"traverse":1}
+Place de la Résistance             {"points":3828,"max":0.214,"piedsMax":0.17,"marches":457,"pieds":56,"flottant":9}
+Place Godefroy de Bouillon         {"points":2982,"max":0.22,"piedsMax":0.179,"superposes":18,"pieds":97,"marches":143,"flottant":25}
+Rue de la Providence               {"points":2648,"max":0.196,"superposes":35,"piedsMax":0.189,"marches":475,"pieds":44}
+Rue du Château                     {"points":2623,"max":0.318,"piedsMax":0.18,"superposes":9,"marches":480,"flottant":23,"pieds":90,"traverse":13}
+Rue du Puits d'Amour               {"points":2357,"max":0.239,"marches":327,"pieds":65,"piedsMax":4.051,"flottant":33}
+Parvis Notre-Dame                  {"points":2026,"max":0.639,"marches":292,"piedsMax":0.639,"pieds":973,"flottant":608}
+Rue Guyale                         {"points":1977,"max":0.262,"piedsMax":0.181,"marches":277,"pieds":97,"flottant":47}
+Promenade des Douves               {"points":1977,"max":0.797,"pieds":1675,"piedsMax":4.357,"traverse":315,"marches":726,"flottant":184,"superposes":1}
+Rue du Cloître                     {"points":1909,"max":0.209,"piedsMax":0.18,"superposes":18,"marches":388,"pieds":28,"flottant":3}
+Rue des Ursulines                  {"points":1889,"max":0.204,"piedsMax":0.125,"pieds":73,"marches":160,"flottant":2}
+Rue de la Balance                  {"points":1523,"max":0.465,"flottant":5,"pieds":50,"piedsMax":0.415,"marches":301,"superposes":7}
+Rue de Bernet                      {"points":1449,"max":0.237,"piedsMax":0.193,"superposes":8,"pieds":101,"flottant":19,"marches":170,"traverse":5}
+Rue de Campaigno                   {"points":1245,"max":0.19,"piedsMax":0.19,"pieds":22,"marches":174}
+Enclos Évéché                      {"points":1202,"max":0.923,"piedsMax":0.923,"marches":133,"pieds":254,"superposes":68,"flottant":212,"traverse":9}
+Rue de Pressy                      {"points":1151,"max":0.205,"piedsMax":0.192,"marches":123,"pieds":32,"traverse":4,"superposes":1,"flottant":3}
+Rue Henry                          {"points":1078,"max":2.026,"piedsMax":1.976,"marches":112,"flottant":1,"pieds":5}
+Rue des Echevins                   {"points":1058,"max":0.185,"piedsMax":0.029,"superposes":22,"marches":95}
+Impasse de la Rue de Lille         {"points":792,"max":0.277,"marches":86,"piedsMax":0.222,"flottant":29,"pieds":35}
+Rue Auguste d'Hautefeuille         {"points":781,"max":0.19,"superposes":15,"piedsMax":0.12,"pieds":12,"marches":111}
+Porte Neuve                        {"points":415,"max":0.091,"piedsMax":0.041,"pieds":9}
+Placette                           {"points":289,"max":0.194,"piedsMax":0.175,"marches":8,"pieds":17}
+Porte des Dunes                    {"points":218,"max":0.068,"piedsMax":0.019}
+Rue des Pipots                     {"points":129,"max":0.066,"piedsMax":0.041,"traverse":3,"pieds":3}
+Arrêts voiture sur l'axe : 8
+  Rue de Pressy | bâtiment | 730.1 | -59.7 | 3
+  Rue de Pressy | bâtiment | 729.9 | -60.4 | 3
+  Place Godefroy de Bouillon | bâtiment | 661.2 | 89.2 | 4
+  Rue des Ursulines | bâtiment | 636.5 | 182.1 | 4
+  Rue Guyale | bâtiment | 640.4 | 124 | 3
+  Rue de Lille | arbre, voiture ou objet | 764.9 | 9.6 | 3
+  Rue de Lille | arbre, voiture ou objet | 766.8 | 7.4 | 4
+  Rue de Lille | arbre, voiture ou objet | 777.4 | -4.2 | 3

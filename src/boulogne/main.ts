@@ -13,6 +13,7 @@ import { createWorld } from './monde'
 import { createMonuments, type Monuments } from './monuments'
 import { createHorizon, quayEdges, type Horizon } from './bords'
 import type { Osm } from './urbain'
+import { rempartsOff, REMPARTS_SECTORS } from './remparts'
 import { createGraphics, night, water, ground, soilDetail, QUALITIES, type QualityName } from './graphismes'
 
 const PILOT = ['1203_14141'] // secteur pilote du centre-ville ; les autres gardent le rendu simple
@@ -322,7 +323,9 @@ async function start() {
       renderer.initTexture(paved.map!)
       await pause()
       if (!ready) step(`quartier détaillé ${tile.id}`)
-      if (tile.id === '1203_14141') data.beside ??= await (await fetch('/data/boulogne/1204_14141.json')).json() as Sector // pilote des sols : la rue de Lille dépasse sur 1204
+      // les rues des remparts dépassent sur les secteurs voisins ; &remparts=non : seul le prêt du pilote (rue de Lille) reste
+      const lent = !REMPARTS_SECTORS.includes(tile.id) ? [] : rempartsOff() ? (tile.id === '1203_14141' ? ['1204_14141'] : []) : REMPARTS_SECTORS.filter((id) => id !== tile.id)
+      data.beside ??= await Promise.all(lent.map(async (id) => await (await fetch(`/data/boulogne/${id}.json`)).json() as Sector))
         district = await createDistrict(data, shapes, attributes, materials, decor, playing && tile.id === PILOT[0] ? { ...SPAWN, count: 7 } : undefined, osm, pause, { hidden: monuments.hidden(tile.id), obstacles: monuments.obstacles.filter(([x, z]) => x * 10 >= data.x && x * 10 < data.x + data.size && z * 10 >= data.z && z * 10 < data.z + data.size) })
     }
     kept.delete(tile.id)

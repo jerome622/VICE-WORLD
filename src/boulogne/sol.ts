@@ -1,14 +1,14 @@
 // Pilote rue de Lille : les bandes du sol sont recoupées selon les triangles du terrain (grille de 5 m et sa diagonale),
 // puis chaque sommet est reposé sur le relief avec la même surélévation qu'avant. Les textures ne changent pas.
 import { surfaceAt, type Sector } from './data.ts'
-import { drapeAt, step2 } from './lille.ts'
+import { drapeAt, step2, wallsAt } from './lille.ts'
 import type { Mesh } from './batiments.ts'
 
-// Un secteur ne connaît que son propre relief ; le pilote lui prête celui du voisin (`beside`) pour le bout de rue qui dépasse.
+// Un secteur ne connaît que son propre relief ; on lui prête celui des voisins (`beside`) pour les bouts de rue qui dépassent.
 const within = (s: Sector, x: number, z: number) => x * 10 >= s.x && x * 10 <= s.x + s.size && z * 10 >= s.z && z * 10 <= s.z + s.size
 export function terrainOf(sector: Sector, x: number, z: number): Sector | null {
   if (within(sector, x, z)) return sector
-  return sector.beside && drapeAt(sector.id, x, z) && within(sector.beside, x, z) ? sector.beside : null
+  return drapeAt(sector.id, x, z) ? sector.beside?.find((s) => within(s, x, z)) ?? null : null
 }
 export const soilAt = (sector: Sector, x: number, z: number) => surfaceAt(terrainOf(sector, x, z) ?? sector, x, z)
 
@@ -37,6 +37,9 @@ export function drawnAt(x: number, z: number) {
   return best
 }
 
+// Ces deux matières n'existent pas dans le jeu : leurs pavés sortaient en blanc, éclairés même la nuit.
+const MISSING: Record<string, string> = { pave_gres: 'pave_lille', paves: 'trottoir' }
+
 type V = number[] // x, z, surélévation, uv (2), couleur (3)
 const LINES = [(p: V) => p[0]!, (p: V) => p[1]!, (p: V) => p[0]! + p[1]!]
 
@@ -55,9 +58,12 @@ function split(poly: V[], f: (p: V) => number, at: number): V[][] {
 export function drape(out: Mesh, raw: Mesh['surfaces'], sector: Sector, drop = 0) {
   const step = sector.step / 10
   for (const [name, s] of raw) {
-    let to = out.surfaces.get(name)
-    if (!to) out.surfaces.set(name, to = { positions: [], uvs: [], colors: [] })
+    const into = (key: string) => out.surfaces.get(key) ?? out.surfaces.set(key, { positions: [], uvs: [], colors: [] }).get(key)!
     for (let k = 0; k < s.positions.length / 3; k += 3) {
+      const swap = Boolean(MISSING[name]) && wallsAt(sector.id, s.positions[k * 3]!, s.positions[k * 3 + 2]!)
+      const to = into(swap ? MISSING[name]! : name)
+      // gris froid des photos Commons (rues Saint-Jean et du Puits d'Amour) ; teinte estimée
+      if (swap && name === 'pave_gres') for (let i = k; i < k + 3; i++) { s.colors[i * 3] = 1.05; s.colors[i * 3 + 1] = 1.18; s.colors[i * 3 + 2] = 1.38 }
       const tri: V[] = [0, 1, 2].map((n) => {
         const i = k + n, x = s.positions[i * 3]!, z = s.positions[i * 3 + 2]!
         return [x, z, s.positions[i * 3 + 1]! - soilAt(sector, x, z), s.uvs[i * 2]!, s.uvs[i * 2 + 1]!, s.colors[i * 3]!, s.colors[i * 3 + 1]!, s.colors[i * 3 + 2]!]
