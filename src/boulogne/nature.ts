@@ -80,7 +80,7 @@ export function createNature() {
   const cabin = profile([[-1.55, 0.94], [1.05, 0.92], [0.35, 1.45], [-1.0, 1.47]], CAR.width - 0.12)
 
   const distant = [crown(5, 2, 1.8, 4.2, 24, 2.2), crown(23, 1.5, 2.5, 4.6, 22, 2.2), crown(57, 2.4, 1.5, 3.9, 26, 2.2), crown(91, 1.7, 2.1, 4.4, 20, 2.2), crown(137, 2.2, 1.9, 4.1, 24, 2.2), crown(211, 1.2, 2.8, 4.8, 20, 2.2)]
-  const styles: CarStyle[] = ['sedan', 'compact', 'wagon', 'suv', 'van']
+  const styles: CarStyle[] = ['sedan', 'compact', 'wagon', 'suv', 'van', 'sedan2', 'sedan3', 'compact2', 'compact3', 'suv2', 'suv3', 'suv4']
   const body2 = carPaint('#ffffff')
   function build(trees: Tree[], props: Prop[], cars: Car[], fine = true) {
     const group = new THREE.Group()

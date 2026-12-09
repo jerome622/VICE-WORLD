@@ -11,5 +11,14 @@ Mint indique avoir généré lui-même chaque maillage et lui avoir appliqué la
 | gray-crossover-suv.glb | gray-crossover-suv | suv |
 | white-delivery-van.glb | white-delivery-van | van |
 | white-compact-coupe.glb | white-compact-coupe | sport |
+| red-sedan-car.glb | red-sedan-car | sedan2 |
+| navy-blue-sedan-car.glb | navy-blue-sedan-car | sedan3 |
+| burgundy-hatchback-car.glb | burgundy-hatchback-car | compact2 |
+| beige-hatchback-car.glb | beige-hatchback-car | compact3 |
+| red-crossover-suv.glb | red-crossover-suv | suv2 |
+| blue-crossover-suv.glb | blue-crossover-suv | suv3 |
+| silver-crossover-suv.glb | silver-crossover-suv | suv4 |
 
-Limites : maillage unique, donc roues fixes (elles ne tournent ni ne braquent) ; peinture d'origine conservée, seule la voiture du joueur est repeinte en noir mat.
+Les 7 derniers modèles ont aussi été vérifiés « CC0 » page par page le 09/12/2026. Les variantes ont les cotes, la physique et le son de leur carrosserie de base.
+
+Limites : maillage unique, roues détachées au chargement (elles tournent et braquent sur la voiture du joueur seulement) ; peinture d'origine conservée, seule la voiture du joueur est repeinte en noir mat.

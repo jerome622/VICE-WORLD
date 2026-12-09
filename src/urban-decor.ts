@@ -191,7 +191,7 @@ export function decorate(scene: THREE.Scene, colliders: THREE.Box3[], veg: Veget
     // voitures garées
     for (let x = parking.x0 + 2.5, n = 0; x <= parking.x1 - 1.4; x += 3, n++) for (const row of [-1, 1]) {
       if (random() < 0.45) continue
-      carSpots.push({ x, z: cz + row * 4.1, yaw: row > 0 ? 0 : Math.PI, style: pick<CarStyle>(['sedan', 'compact', 'wagon', 'suv', 'van', 'sport']), color: pick(['#b8bcc0', '#17191c', '#e9e9e4', '#7d1f1c', '#1d3d6b', '#c6a24a']) })
+      carSpots.push({ x, z: cz + row * 4.1, yaw: row > 0 ? 0 : Math.PI, style: pick<CarStyle>(['sedan', 'compact', 'wagon', 'suv', 'van', 'sport', 'sedan2', 'sedan3', 'compact2', 'compact3', 'suv2', 'suv3', 'suv4']), color: pick(['#b8bcc0', '#17191c', '#e9e9e4', '#7d1f1c', '#1d3d6b', '#c6a24a']) })
     }
 
     // terrasse de café du côté opposé au parking

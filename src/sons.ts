@@ -1,10 +1,10 @@
 // Sons de la voiture conduite, entièrement synthétisés (Web Audio) : aucun fichier, aucune licence.
 // Les nœuds sont créés une seule fois puis seulement réglés. Ces moteurs n'imitent aucun modèle réel.
-import type { CarStyle } from './car-model'
+import { baseStyle, type BaseStyle, type CarStyle } from './car-model'
 import { createSportSamples } from './sons-sport'
 
 // order : explosions par tour ; waves : harmoniques ; cut : brillance ; knock : claquement ; hiss : souffle
-const PROFILES: Record<CarStyle, { order: number; waves: number[]; cut: number; gain: number; knock: number; hiss: number }> = {
+const PROFILES: Record<BaseStyle, { order: number; waves: number[]; cut: number; gain: number; knock: number; hiss: number }> = {
   sport: { order: 4, waves: [1, 0.8, 0.55, 0.5, 0.35, 0.3, 0.2, 0.15], cut: 3200, gain: 1, knock: 0.1, hiss: 0.25 },
   sedan: { order: 2, waves: [1, 0.55, 0.3, 0.18, 0.1, 0.06], cut: 1500, gain: 0.7, knock: 0.05, hiss: 0.1 },
   compact: { order: 1.5, waves: [1, 0.3, 0.7, 0.2, 0.4, 0.1, 0.2], cut: 2300, gain: 0.65, knock: 0.2, hiss: 0.15 },
@@ -101,7 +101,7 @@ export function createSounds() {
       if (style) { style = null; for (const g of [n.engine, n.squeal, n.road]) set(g.gain, 0, 0.18); set(n.main.frequency, 12, 0.25); set(n.sub.frequency, 6, 0.25) }
       return
     }
-    const p = PROFILES[car.style]
+    const p = PROFILES[baseStyle(car.style)]
     if (style !== car.style) {
       style = car.style; started = 0; rpm = 200; gear = car.gear
       const real = new Float32Array(p.waves.length + 1), imag = new Float32Array([0, ...p.waves])

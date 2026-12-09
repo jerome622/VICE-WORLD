@@ -4,7 +4,11 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 // Voiture procédurale partagée : l'avant regarde -Z, le sol est à y = 0.
-export type CarStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van'
+export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van'
+// variantes : autres modèles (autre couleur d'origine) de la même carrosserie ; mêmes cotes, même physique, même son
+export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv' } as const satisfies Record<string, BaseStyle>
+export type CarStyle = BaseStyle | keyof typeof VARIANTS
+export const baseStyle = (style: CarStyle): BaseStyle => (VARIANTS as Record<string, BaseStyle>)[style] ?? (style as BaseStyle)
 export type Part = 'paint' | 'glass' | 'dark' | 'chrome' | 'tire' | 'head' | 'tail' | `model:${CarStyle}`
 
 type Spec = {
@@ -16,7 +20,7 @@ type Spec = {
 
 // Cotes de véhicules courants d'aujourd'hui (longueur, largeur sans rétros, empattement = 2 × axle), carrosseries génériques sans marque :
 // citadine 4,05 m · berline 4,70 m · break 4,65 m · SUV compact 4,50 m · coupé 4,50 m · fourgon 5,40 m
-export const CAR_SPECS: Record<CarStyle, Spec> = {
+const BASE_SPECS: Record<BaseStyle, Spec> = {
   sport: { width: 1.88, length: 4.5, wheel: 0.35, axle: 1.35, nose: 0.66, hood: 0.88, belt: 0.98, roof: 1.28, deck: 0.98, cabin: [-0.7, 0.1, 0.7, 1.6] },
   sedan: { width: 1.84, length: 4.7, wheel: 0.35, axle: 1.4, nose: 0.74, hood: 0.92, belt: 1.02, roof: 1.46, deck: 1.0, cabin: [-0.95, -0.3, 0.9, 1.6] },
   compact: { width: 1.76, length: 4.05, wheel: 0.32, axle: 1.28, nose: 0.72, hood: 0.88, belt: 0.98, roof: 1.46, deck: 1.0, cabin: [-0.85, -0.1, 0.95, 1.7] },
@@ -24,6 +28,7 @@ export const CAR_SPECS: Record<CarStyle, Spec> = {
   suv: { width: 1.86, length: 4.5, wheel: 0.37, axle: 1.35, nose: 0.9, hood: 1.08, belt: 1.12, roof: 1.65, deck: 1.15, cabin: [-0.9, -0.35, 1.4, 2.1] },
   van: { width: 2.05, length: 5.4, wheel: 0.36, axle: 1.7, nose: 0.9, hood: 1.05, belt: 1.3, roof: 2.3, deck: 2.25, cabin: [-1.6, -1.1, -0.2, 0.0] },
 }
+export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])) } as Record<CarStyle, Spec>
 
 export const carMaterials = {
   glass: new THREE.MeshPhysicalMaterial({ color: '#0b151b', roughness: 0.03, metalness: 0.55, clearcoat: 1, transparent: true, opacity: 0.9, envMapIntensity: 1.6, side: THREE.DoubleSide }),
@@ -256,7 +261,7 @@ tameSpecular(carMaterials.chrome, 0.3)
 
 // Vrais modèles de véhicules (CC0, voir public/models/cars/LICENCES.md) : carrosserie et roues dans un seul maillage.
 // Les styles sans modèle gardent la carrosserie générée plus haut. yaw : le modèle regarde +Z, la voiture du jeu -Z.
-const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', sport: 'white-compact-coupe' }
+const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', sport: 'white-compact-coupe', sedan2: 'red-sedan-car', sedan3: 'navy-blue-sedan-car', compact2: 'burgundy-hatchback-car', compact3: 'beige-hatchback-car', suv2: 'red-crossover-suv', suv3: 'blue-crossover-suv', suv4: 'silver-crossover-suv' }
 type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number }
 const models = new Map<CarStyle, { geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; material: THREE.MeshStandardMaterial }>()
 export const carModelWheels = (style: CarStyle) => models.get(style)?.wheels ?? []
