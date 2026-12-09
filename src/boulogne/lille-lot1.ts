@@ -174,7 +174,7 @@ function corner(mesh: Mesh, ring: P[], base: number, ground: number, near: boole
 
 // façade sur rue : début et fin vus de la rue (emprise IGN), calés sur la photo 22
 const FRONT: Record<number, [number, number, number, number]> = {
-  196: [765.5, 6.1, 761.4, 11.4], 194: [761.4, 11.4, 758.5, 15.2], 161: [760.6, 22.9, 766.1, 15.4], 521: [769.7, 13.1, 769.9, 11.0],
+  196: [765.5, 6.1, 761.4, 11.4], 194: [761.4, 11.4, 758.5, 15.2], 161: [760.6, 22.9, 766.1, 15.4],
 }
 const front = (index: number) => { const [ax, ay, bx, by] = FRONT[index]!; return edge({ x: ax, y: ay }, { x: bx, y: by }) }
 const groundAt = (context: Context, e: Edge) => { const q = e.at(e.length / 2, 0.5); return heightAt(context.sector, q.x, q.y) }
@@ -263,35 +263,21 @@ function stoneHouse(mesh: Mesh, context: Context, ring: P[], near: boolean) {
   shopfront(mesh, e, g, '#a4503a', 3.55, 1.1)
 }
 
-// partie de l'emprise située avant (keep = -1) ou après (keep = 1) l'abscisse u de la façade
-function slice(ring: P[], e: Edge, u: number, keep: 1 | -1): P[] {
-  const dx = (e.to.x - e.from.x) / e.length, dz = (e.to.y - e.from.y) / e.length
-  const side = (q: P) => ((q.x - e.from.x) * dx + (q.y - e.from.y) * dz - u) * keep
-  return ring.flatMap((a, i) => {
-    const b = ring[(i + 1) % ring.length]!, s = side(a), t = side(b), out = s >= 0 ? [a] : []
-    if (s * t < 0) out.push({ x: a.x + (b.x - a.x) * s / (s - t), y: a.y + (b.y - a.y) * s / (s - t) })
-    return out
-  })
-}
-const SPLIT = 3.35 // limite pierre / maison jaune, mesurée sur la photo 22
 // baies du rez-de-chaussée : [de, à, bas, haut]
 const BAYS: Array<[number, number, number, number]> = [[1.6, 3.0, 0.7, 2.5], [4, 4.95, 0, 2.4], [5.4, 7.2, 0.7, 2.5], [7.7, 8.9, 0.7, 2.5]]
 
-// 161 : Le Délice du Palais, sous un immeuble de pierre (près) et une maison jaune à bow-window (au fond)
+// 161 : immeuble de pierre de la boulangerie (Le Délice du Palais)
 function bakery(mesh: Mesh, context: Context, ring: P[], height: number, near: boolean) {
-  const e = front(161), g = groundAt(context, e), add = putter(e), eave = g + height, low = g + 5.9, stone = '#a9a08a'
-  // la façade de chaque partie est posée à la main (percée au rez-de-chaussée)
-  const sides = (part: P[], top: number, name: string, tint: string) => part.forEach((from, i) => {
-    const to = part[(i + 1) % part.length]!, f = edge(from, to), mid = f.at(f.length / 2, 0)
+  const e = front(161), g = groundAt(context, e), add = putter(e), eave = g + height, stone = '#a9a08a'
+  // la façade est posée à la main (percée au rez-de-chaussée)
+  ring.forEach((from, i) => {
+    const f = edge(from, ring[(i + 1) % ring.length]!), mid = f.at(f.length / 2, 0)
     const onFront = Math.abs((mid.x - e.from.x) * (e.to.y - e.from.y) - (mid.y - e.from.y) * (e.to.x - e.from.x)) / e.length < 0.7
-    panel(mesh, f, name, [[0, near && onFront ? g + 3 : g - 1.4], [f.length, near && onFront ? g + 3 : g - 1.4], [f.length, top], [0, top]], 0, tint, 1.3)
+    const foot = near && onFront ? g + 3 : g - 1.4
+    panel(mesh, f, 'moellon', [[0, foot], [f.length, foot], [f.length, eave], [0, eave]], 0, '#a49d8a', 1.3)
   })
-  const tall = slice(ring, e, SPLIT, -1), house = slice(ring, e, SPLIT, 1)
-  sides(tall, eave, 'moellon', '#a49d8a')
-  sides(house, low, 'enduit', '#e6d9a4')
-  roof(mesh, tall, eave, eave + 2.6, 2.4, '#8d929c')
-  roof(mesh, house, low, low + 1.2, 1.4, '#7f848c')
-  // mur en ruine derrière la maison jaune : plan et crête relevés sur la photo, sans ouverture ni enduit neuf
+  roof(mesh, ring, eave, eave + 2.6, 2.4, '#8d929c')
+  // mur en ruine (emplacement non confirmé) derrière la maison jaune : plan et crête relevés sur la photo, sans ouverture ni enduit neuf
   const ruin = edge({ x: 769.7, y: 13.1 }, { x: 775.7, y: 21 })
   const crest: Array<[number, number]> = [[-0.25, 7], [0.05, 7.6], [0.38, 7.9], [0.65, 8.35], [0.95, 8.4], [1.4, 9.1], [1.9, 9.4], [2.6, 8.6], [3.2, 7]]
   for (let k = 0; k + 1 < crest.length; k++) {
@@ -315,24 +301,12 @@ function bakery(mesh: Mesh, context: Context, ring: P[], height: number, near: b
   }
   wall(at, e.length, -0.3, 3)
   add(mesh.boxes, 3.45, g + 1.5, 0.12, 0.34, 3, 0.24, '#bdb8aa') // pilier clair
-  // pierre : deux hautes fenêtres près du point de vue
-  add(mesh.boxes, SPLIT / 2, eave - 0.1, 0.14, SPLIT, 0.24, 0.28, stone)
-  for (const u of [0.9, 2.45]) {
+  // pierre : hautes fenêtres ; seules les deux premières travées se voient sur la photo 22, le reste est répété
+  add(mesh.boxes, e.length / 2, eave - 0.1, 0.14, e.length, 0.24, 0.28, stone)
+  for (const u of [0.9, 2.45, 4, 5.55, 7.1, 8.55]) {
     window_(mesh, e, u, g, { w: 0.85, low: 4.2, high: 6.5, surround: stone, panes: 3 })
     window_(mesh, e, u, g, { w: 0.85, low: 7.4, high: 9.4, surround: stone, panes: 3 })
   }
-  // maison jaune : rangée de fenêtres en saillie légère, corniche, gouttière
-  const mid = (SPLIT + e.length) / 2, span = e.length - SPLIT
-  add(mesh.boxes, mid, g + 4.45, 0.09, span - 0.9, 1.75, 0.18, '#d9d3bd')
-  for (let u = SPLIT + 0.8; u < e.length - 0.7; u += 0.62) {
-    add(mesh.boxes, u, g + 4.45, 0.19, 0.5, 1.5, 0.02, '#46525c')
-    for (const k of [-0.27, 0, 0.27]) add(mesh.boxes, u + k, g + 4.45, 0.21, k ? 0.07 : 0.035, 1.55, 0.03, '#e4e6e6')
-    for (const y of [3.7, 4.75, 5.2]) add(mesh.boxes, u, g + y, 0.21, 0.55, 0.05, 0.03, '#e4e6e6')
-  }
-  add(mesh.boxes, mid, g + 3.45, 0.14, span - 0.7, 0.16, 0.28, '#e3d9b4')
-  add(mesh.boxes, mid, low - 0.2, 0.14, span, 0.3, 0.28, '#d8cc98')
-  add(mesh.boxes, mid, low + 0.02, 0.33, span, 0.12, 0.12, '#6c747a')
-  add(mesh.boxes, e.length - 0.08, g + 3, 0.12, 0.1, 6, 0.1, '#5c656b')
   // baguette sur potence
   add(mesh.boxes, 4.3, g + 3.75, 0.5, 0.04, 0.04, 1, '#1d2022')
   add(mesh.boxes, 4.3, g + 3.18, 0.92, 0.07, 1, 0.22, '#c4823a')
@@ -340,18 +314,53 @@ function bakery(mesh: Mesh, context: Context, ring: P[], height: number, near: b
   add(mesh.boxes, 4.3, g + 3.18, 0.92, 0.09, 0.24, 0.26, '#8c2f25')
 }
 
-// 521 : étroit pignon gris pointu et son horloge (le reste du bâtiment garde ses murs)
-function gable(mesh: Mesh, context: Context, ring: P[], height: number, near: boolean) {
-  const e = front(521), g = groundAt(context, e), eave = g + height
-  walls(mesh, ring, g - 1.2, eave, g, 'enduit', '#9c9a92', 1.15)
-  roof(mesh, ring, eave, eave + 1.2, 2, '#9ea3ad')
-  panel(mesh, e, 'enduit', [[0, eave], [e.length, eave], [e.length / 2, eave + 1.7], [e.length / 2, eave + 1.7]], 0.01, '#9c9a92', 1.15)
+// 521 : maison jaune à bow-window, sur ses deux faces sur rue (relevé photo 22 : docs/rue-photo22/geometrie)
+function yellowHouse(mesh: Mesh, context: Context, ring: P[], height: number, near: boolean) {
+  const faces = [edge({ x: 769.7, y: 13.1 }, { x: 769.9, y: 11 }), edge({ x: 769.9, y: 11 }, { x: 773.4, y: 6.3 })]
+  const g = groundAt(context, faces[0]!), eave = g + height
+  walls(mesh, ring, g - 1.2, eave, g, 'enduit', '#e6d9a4', 1.2) // murs à la hauteur IGN : la ruine reste posée dessus
+  roof(mesh, ring, eave, eave + 1.2, 2, '#7f848c')
+  for (const [i, e] of faces.entries()) {
+    const add = putter(e), mid = e.length / 2
+    panel(mesh, e, 'ardoise', [[0, g + 6.35], [e.length, g + 6.35], [e.length, eave], [0, eave]], 0.012, '#7f848c')
+    add(mesh.boxes, mid, g + 6.15, 0.14, e.length, 0.3, 0.28, '#d8cc98')
+    add(mesh.boxes, mid, g + 6.37, 0.3, e.length, 0.12, 0.12, '#6c747a')
+    if (!near) continue
+    add(mesh.boxes, mid, g + 4.6, 0.09, e.length - 0.1, 1.95, 0.18, '#d9d3bd')
+    const n = Math.floor((e.length - 0.2) / 0.62), step = (e.length - 0.2) / n
+    for (let k = 0; k < n; k++) {
+      const u = 0.1 + step * (k + 0.5)
+      add(mesh.boxes, u, g + 4.6, 0.19, step - 0.12, 1.7, 0.02, '#46525c')
+      for (const s of [-0.5, 0, 0.5]) add(mesh.boxes, u + s * (step - 0.08), g + 4.6, 0.21, s ? 0.07 : 0.035, 1.75, 0.03, '#e4e6e6')
+      for (const y of [3.75, 4.9, 5.45]) add(mesh.boxes, u, g + y, 0.21, step - 0.07, 0.05, 0.03, '#e4e6e6')
+    }
+    add(mesh.boxes, mid, g + 3.5, 0.14, e.length, 0.16, 0.28, '#e3d9b4')
+    if (i) continue
+    // rez-de-chaussée : baie à cadre rouge, gouttière
+    add(mesh.boxes, 1.05, g + 1.5, 0.03, 1.15, 1.6, 0.04, '#2b2622')
+    for (const u of [0.48, 1.62]) add(mesh.boxes, u, g + 1.5, 0.06, 0.09, 1.7, 0.1, '#8a2f26')
+    for (const y of [0.7, 2.3]) add(mesh.boxes, 1.05, g + y, 0.06, 1.23, 0.09, 0.1, '#8a2f26')
+    add(mesh.boxes, e.length - 0.05, g + 3.1, 0.2, 0.1, 6.2, 0.1, '#5c656b')
+  }
+}
+
+// 518 : pignon gris à horloge, sur la seule face de 1,3 m tournée vers la photo. Le reste du 518 garde ses murs.
+export function pignon518(mesh: Mesh, context: Context, index: number, near: boolean) {
+  if (index !== 518 || !lot1On(context.sector.id, 521)) return
+  const own = mesh.own ??= emptyMesh()
+  const e = edge({ x: 773.4, y: 6.3 }, { x: 772.4, y: 5.5 }), g = groundAt(context, e), L = e.length, grey = '#9c9a92'
+  panel(own, e, 'enduit', [[0, g - 1.2], [L, g - 1.2], [L, g + 6.2], [0, g + 6.2]], 0.04, grey, 1.15)
+  // le haut avance devant le débord du toit automatique du 518
+  panel(own, e, 'enduit', [[0, g + 6.2], [L, g + 6.2], [L, g + 6.6], [0, g + 8.1]], 0.45, grey, 1.15)
+  panel(own, e, 'enduit', [[0, g + 8.1], [0.2, g + 8.5], [0.35, g + 8.1], [0.35, g + 8.1]], 0.45, grey, 1.15)
   if (!near) return
   const add = putter(e)
-  add(mesh.boxes, e.length * 0.5, g + 2.75, 0.07, 0.5, 0.5, 0.08, '#3a342c')
-  add(mesh.boxes, e.length * 0.5, g + 2.75, 0.12, 0.4, 0.4, 0.02, '#e8e0c8')
-  add(mesh.boxes, e.length * 0.5, g + 2.82, 0.135, 0.025, 0.15, 0.01, '#222222')
-  add(mesh.boxes, e.length * 0.5 + 0.06, g + 2.75, 0.135, 0.13, 0.025, 0.01, '#222222')
+  add(own.boxes, 0.62, g + 2.4, 0.09, 0.5, 0.5, 0.08, '#3a342c')
+  add(own.boxes, 0.62, g + 2.4, 0.14, 0.4, 0.4, 0.02, '#e8e0c8')
+  add(own.boxes, 0.62, g + 2.47, 0.155, 0.025, 0.15, 0.01, '#222222')
+  add(own.boxes, 0.68, g + 2.4, 0.155, 0.13, 0.025, 0.01, '#222222')
+  add(own.boxes, 0.62, g + 1.3, 0.06, 0.42, 0.28, 0.03, '#cfccc2') // plaque
+  add(own.boxes, L - 0.08, g + 6.4, 0.12, 0.14, 0.14, 0.2, '#6c747a') // naissance de la gouttière
 }
 
 // fanions bleus et jaunes tendus en biais, caniveau-grille au milieu de la rue (photo 22)
@@ -378,7 +387,7 @@ export function lot1(target: Mesh, context: Context, index: number, near: boolea
   } else if (index === 196) { white(mesh, context, ring, near); if (near) street22(mesh, context) }
   else if (index === 194) stoneHouse(mesh, context, ring, near)
   else if (index === 161) bakery(mesh, context, ring, b.h ?? 11, near)
-  else gable(mesh, context, ring, b.h ?? 7, near)
+  else yellowHouse(mesh, context, ring, b.h ?? 7, near)
 }
 
 export const lot1Obstacles = (sector: string): Array<[number, number, number]> => !lot1On(sector, 196) ? [] : [

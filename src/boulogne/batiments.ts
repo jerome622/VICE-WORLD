@@ -3,7 +3,7 @@
 import * as THREE from 'three'
 import { heightAt, type Sector } from './data.ts'
 import { lilleFacade } from './lille.ts'
-import { lot1, lot1On } from './lille-lot1.ts'
+import { lot1, lot1On, pignon518 } from './lille-lot1.ts'
 
 export type Attributes = { usage: string; nature: string; murs: string | null; toit: string | null; etages: number | null; logements: number | null; annee: number | null; leger: boolean; faitage: number | null } | null
 export type Family = 'boulonnaise' | 'brique' | 'ancien' | 'contemporain' | 'commerce' | 'industriel' | 'portuaire' | 'public' | 'annexe'
@@ -192,6 +192,7 @@ function roof(mesh: Mesh, p: Plan) {
 // Bâtiment à moyenne distance : volume, vrai toit, matériaux (les fenêtres viennent de la texture de façade).
 export function simple(mesh: Mesh, context: Context, index: number) {
   if (lot1On(context.sector.id, index)) return lot1(mesh, context, index, false)
+  pignon518(mesh, context, index, false)
   const p = plan(context, index)
   walls(mesh, p, context.sector)
   roof(mesh, p)
@@ -199,6 +200,7 @@ export function simple(mesh: Mesh, context: Context, index: number) {
 
 export function detailed(mesh: Mesh, context: Context, index: number) {
   if (lot1On(context.sector.id, index)) return lot1(mesh, context, index, true)
+  pignon518(mesh, context, index, true)
   const p = plan(context, index), { sector } = context, { random } = p
   walls(mesh, p, sector)
   roof(mesh, p)
