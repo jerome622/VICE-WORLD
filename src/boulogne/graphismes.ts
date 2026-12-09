@@ -36,6 +36,7 @@ const GRADE = {
 }
 
 export const dayGlow: Array<{ emissiveIntensity: number }> = [] // matériaux éclaircis le jour seulement (pierre crème) : ils ne doivent pas luire la nuit
+export const wet = { value: 0 } // 0 sec, 1 grosse pluie : flaques sur les surfaces horizontales
 export const night = { value: 0 } // 0 le jour, 1 la nuit : fenêtres, lampadaires, enseignes
 const NOISE = `
   float viceHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } // sans sin() : reste net aux grandes coordonnées du monde
@@ -47,8 +48,9 @@ function patch(material: THREE.Material, key: string, fragment: Array<[string, s
     Object.assign(shader.uniforms, uniforms)
     shader.uniforms.viceTime = clock
     shader.uniforms.viceNight = night
+    shader.uniforms.viceWet = wet
     shader.vertexShader = 'varying vec3 viceWorld;\n' + shader.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n viceWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;')
-    let code = 'varying vec3 viceWorld;\nuniform float viceTime;\nuniform float viceNight;\n' + NOISE + '\n' + shader.fragmentShader
+    let code = 'varying vec3 viceWorld;\nuniform float viceTime;\nuniform float viceNight;\nuniform float viceWet;\n' + NOISE + '\n' + shader.fragmentShader
     for (const [chunk, added] of fragment) code = code.replace(chunk, `${chunk}\n${added}`)
     shader.fragmentShader = code
   }
@@ -61,10 +63,13 @@ export function weather(material: THREE.Material) {
     float viceStain = viceNoise(viceWorld.xz * 0.23 + viceWorld.y * 0.31) * 0.6 + viceNoise(viceWorld.xz * 1.7 + viceWorld.y * 2.3) * 0.4;
     float viceAlong = viceWorld.x + viceWorld.z;
     float viceRain = viceNoise(vec2(viceAlong * 2.3, viceWorld.y * 0.12)) * viceNoise(vec2(viceAlong * 0.7 + 9.0, viceWorld.y * 0.05)); // traînées de ruissellement verticales
+    // flaques : seulement sur le plat, plus nombreuses quand la pluie forcit ; sombres et lisses comme un miroir
+    float vicePuddle = viceWet * step(0.9, abs(normalize(cross(dFdx(viceWorld), dFdy(viceWorld))).y)) * smoothstep(0.62 - 0.2 * viceWet, 0.7 - 0.2 * viceWet, viceNoise(viceWorld.xz * 0.45) * 0.7 + viceNoise(viceWorld.xz * 1.9) * 0.3);
+    diffuseColor.rgb *= 1.0 - 0.45 * vicePuddle;
     float viceLow = 0.0; // shortcut: l'altitude du pied de mur n'est pas connue du shader (relief variable) ; éclaboussures/mousse à faire avec un attribut par sommet
     diffuseColor.rgb *= 0.8 + 0.4 * viceStain;
     diffuseColor.rgb *= 1.0 - 0.38 * smoothstep(0.12, 0.4, viceRain);
-    float viceWear = viceStain;`], ['#include <roughnessmap_fragment>', 'roughnessFactor = clamp(roughnessFactor * (0.85 + 0.3 * viceWear) + 0.18 * viceLow, 0.05, 1.0);']])
+    float viceWear = viceStain;`], ['#include <roughnessmap_fragment>', 'roughnessFactor = mix(clamp(roughnessFactor * (0.85 + 0.3 * viceWear) + 0.18 * viceLow, 0.05, 1.0), 0.03, vicePuddle);']])
 }
 
 // sol des secteurs pilotes : joints, grain, réparations et fissures calculés à l'écran selon la matière (nets de près).
@@ -218,6 +223,7 @@ export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   // temps de pluie (0 à 1) : ciel couvert et gris, soleil voilé
   let sunBase = 4.2, rainy = 0
   function setRain(level: number) {
+    wet.value = level
     rainy = level
     u.cloudCoverage!.value = 0.45 + 0.5 * level
     u.cloudDensity!.value = 0.55 + 0.4 * level
