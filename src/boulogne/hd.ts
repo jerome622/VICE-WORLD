@@ -233,7 +233,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   const pmrem = new THREE.PMREMGenerator(renderer)
   const environment = pmrem.fromScene(sky).texture
   pmrem.dispose()
-  const glass = new THREE.MeshStandardMaterial({ color: '#1d2a33', roughness: 0.08, metalness: 0.75, envMap: environment, envMapIntensity: 1.1 })
+  const glass = new THREE.MeshStandardMaterial({ color: '#7f98a8', roughness: 0.1, metalness: 0.2, envMap: environment, envMapIntensity: 1.1 })
   const trim = new THREE.MeshStandardMaterial({ roughness: 0.75 })
   // plaque d'égout
   const e = document.createElement('canvas')

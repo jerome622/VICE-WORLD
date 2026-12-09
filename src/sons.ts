@@ -8,6 +8,8 @@ const PROFILES: Record<CarStyle, { order: number; waves: number[]; cut: number; 
   sport: { order: 4, waves: [1, 0.8, 0.55, 0.5, 0.35, 0.3, 0.2, 0.15], cut: 3200, gain: 1, knock: 0.1, hiss: 0.25 },
   sedan: { order: 2, waves: [1, 0.55, 0.3, 0.18, 0.1, 0.06], cut: 1500, gain: 0.7, knock: 0.05, hiss: 0.1 },
   compact: { order: 1.5, waves: [1, 0.3, 0.7, 0.2, 0.4, 0.1, 0.2], cut: 2300, gain: 0.65, knock: 0.2, hiss: 0.15 },
+  wagon: { order: 2, waves: [1, 0.55, 0.3, 0.18, 0.1, 0.06], cut: 1500, gain: 0.7, knock: 0.05, hiss: 0.1 },
+  van: { order: 2.5, waves: [1, 0.8, 0.45, 0.25, 0.12], cut: 1000, gain: 0.85, knock: 0.5, hiss: 0.2 },
   suv: { order: 3, waves: [1, 0.9, 0.4, 0.2, 0.1], cut: 900, gain: 0.9, knock: 0.6, hiss: 0.3 },
 }
 

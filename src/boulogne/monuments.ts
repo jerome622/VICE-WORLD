@@ -55,7 +55,7 @@ function materials() {
     material.customProgramCacheKey = () => 'vice-flood'
     return material
   }
-  const glass = new THREE.MeshStandardMaterial({ color: '#26313c', roughness: 0.15, metalness: 0.5 })
+  const glass = new THREE.MeshStandardMaterial({ color: '#7a8f9d', roughness: 0.15, metalness: 0.2 })
   litWindows(glass)
   return {
     moellon: m('#b4ab96', 'moellon'), beffroi: lit(m('#aaa18c', 'moellon')), taille: m('#e0d2ae', 'taille'), basilique: lit(m('#c9b894', 'taille')),

@@ -9,8 +9,8 @@ import type { World } from './monde'
 import { frame } from './rues'
 
 type District = Awaited<ReturnType<typeof createDistrict>>
-const STYLES: CarStyle[] = ['sport', 'sedan', 'compact', 'suv']
-const PAINTS = ['#0d8f96', '#8f1d22', '#1f4f8f', '#d9dcde', '#25282c', '#c8a13a', '#3f5a45', '#7a7f86']
+const STYLES: CarStyle[] = ['sport', 'sedan', 'compact', 'suv', 'wagon', 'van']
+const PAINTS = ['#0a0a0a', '#8f1d22', '#1f4f8f', '#d9dcde', '#25282c', '#c8a13a', '#3f5a45', '#7a7f86']
 
 export function createCars(scene: THREE.Scene, district: District, ground: World, spawn: { x: number; z: number; heading: number }, bounds: [number, number, number, number]) {
   const cars: Vehicle[] = []

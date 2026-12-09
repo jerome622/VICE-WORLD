@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import { CAR_SPECS, carMaterials, carPaint, staticCar, type CarStyle } from './car-model'
+import { CAR_SPECS, carMaterials, carModelMaterial, carPaint, isCarModelPart, softTint, staticCar, type CarStyle } from './car-model'
 import { ROAD_X, ROAD_Z } from './road-network'
 import type { Vegetation } from './vegetation'
 import type { SolidGrid } from './collision'
@@ -191,7 +191,7 @@ export function decorate(scene: THREE.Scene, colliders: THREE.Box3[], veg: Veget
     // voitures garées
     for (let x = parking.x0 + 2.5, n = 0; x <= parking.x1 - 1.4; x += 3, n++) for (const row of [-1, 1]) {
       if (random() < 0.45) continue
-      carSpots.push({ x, z: cz + row * 4.1, yaw: row > 0 ? 0 : Math.PI, style: pick<CarStyle>(['sedan', 'compact', 'suv', 'sport']), color: pick(['#b8bcc0', '#17191c', '#e9e9e4', '#7d1f1c', '#1d3d6b', '#c6a24a']) })
+      carSpots.push({ x, z: cz + row * 4.1, yaw: row > 0 ? 0 : Math.PI, style: pick<CarStyle>(['sedan', 'compact', 'wagon', 'suv', 'van', 'sport']), color: pick(['#b8bcc0', '#17191c', '#e9e9e4', '#7d1f1c', '#1d3d6b', '#c6a24a']) })
     }
 
     // terrasse de café du côté opposé au parking
@@ -230,13 +230,14 @@ export function decorate(scene: THREE.Scene, colliders: THREE.Box3[], veg: Veget
   const furniture = furnitureMaterial()
   for (const [geometry, list] of [[chair(), chairs], [table(), tables], [umbrella(), umbrellas], [bench(), benches], [bin(), bins], [mailbox(), mailboxes], [bollardLight(), pathLights]] as const) instances(scene, geometry, furniture, list)
 
-  for (const style of ['sedan', 'compact', 'suv', 'sport'] as const) {
+  for (const style of ['sedan', 'compact', 'wagon', 'suv', 'van', 'sport'] as const) {
     const spots = carSpots.filter((spot) => spot.style === style)
     for (const [part, geometry] of staticCar(style)) {
       const paint = part === 'paint' ? carPaint('#ffffff') : null
       // voitures à l'arrêt : feux éteints
-      const material = paint ?? (part === 'tail' ? matte : part === 'head' || part === 'paint' ? carMaterials.chrome : carMaterials[part])
-      instances(scene, geometry, material, spots.map((s) => item(s.x, 0, s.z, 1, 1, 1, paint ? s.color : part === 'tail' ? '#6a1210' : '#ffffff', s.yaw)), part !== 'glass')
+      const real = isCarModelPart(part)
+      const material = real ? carModelMaterial(style) : paint ?? (part === 'tail' ? matte : part === 'head' || part === 'paint' ? carMaterials.chrome : carMaterials[part as keyof typeof carMaterials])
+      instances(scene, geometry, material, spots.map((s) => item(s.x, 0, s.z, 1, 1, 1, real ? softTint(s.color) : paint ? s.color : part === 'tail' ? '#6a1210' : '#ffffff', s.yaw)), part !== 'glass')
     }
   }
   for (const s of carSpots) colliders.push(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(s.x, 0.8, s.z), new THREE.Vector3(CAR_SPECS[s.style].width, 1.6, CAR_SPECS[s.style].length)))

@@ -1,7 +1,7 @@
 // Rendu des arbres, haies, mobilier de place et voitures garées : tout est instancié.
 import * as THREE from 'three'
 import { CAR, type Car, type Prop, type Tree } from './amenagements.ts'
-import { carPaint, staticCar, carMaterials, type CarStyle } from '../car-model.ts'
+import { carPaint, staticCar, carMaterials, isCarModelPart, carModelMaterial, softTint, type CarStyle } from '../car-model.ts'
 
 function leaves(color: string) {
   const e = document.createElement('canvas')
@@ -80,7 +80,7 @@ export function createNature() {
   const cabin = profile([[-1.55, 0.94], [1.05, 0.92], [0.35, 1.45], [-1.0, 1.47]], CAR.width - 0.12)
 
   const distant = [crown(5, 2, 1.8, 4.2, 24, 2.2), crown(23, 1.5, 2.5, 4.6, 22, 2.2), crown(57, 2.4, 1.5, 3.9, 26, 2.2), crown(91, 1.7, 2.1, 4.4, 20, 2.2), crown(137, 2.2, 1.9, 4.1, 24, 2.2), crown(211, 1.2, 2.8, 4.8, 20, 2.2)]
-  const styles: CarStyle[] = ['sedan', 'compact', 'suv']
+  const styles: CarStyle[] = ['sedan', 'compact', 'wagon', 'suv', 'van']
   const body2 = carPaint('#ffffff')
   function build(trees: Tree[], props: Prop[], cars: Car[], fine = true) {
     const group = new THREE.Group()
@@ -124,7 +124,7 @@ export function createNature() {
       // de près : les mêmes carrosseries que les voitures de Palm Bay, une géométrie instanciée par matériau
       styles.forEach((style, k) => {
         const mine = cars.filter((c) => Math.abs(Math.round(c.x * 7 + c.z * 3)) % styles.length === k)
-        for (const [part, geometry] of staticCar(style)) instances(geometry, part === 'paint' ? body2 : carMaterials[part], mine.map((c) => [c.x, c.y, c.z, c.angle - Math.PI / 2, 1, 1, 1, part === 'paint' ? c.color : undefined]), part === 'paint' || part === 'tire')
+        for (const [part, geometry] of staticCar(style)) instances(geometry, part === 'paint' ? body2 : isCarModelPart(part) ? carModelMaterial(style) : carMaterials[part as keyof typeof carMaterials], mine.map((c) => [c.x, c.y, c.z, c.angle - Math.PI / 2, 1, 1, 1, part === 'paint' ? c.color : isCarModelPart(part) ? softTint(c.color) : undefined]), part === 'paint' || part === 'tire' || isCarModelPart(part))
       })
     } else {
       instances(body, paint, cars.map((c) => [...at(c), c.color]), false)

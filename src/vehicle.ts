@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { OsmRoadNetwork } from './osm-network'
-import { CAR_SPECS, carBody, carPaint, carWheel, partMeshes, type CarStyle } from './car-model'
+import { CAR_SPECS, carBody, carPaint, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
 import type { CarBox, CollisionWorld } from './collision'
 import { spring, type Drive } from './physique'
 
@@ -60,7 +60,7 @@ export class Vehicle {
       this.body.add(back)
     }
 
-    for (const z of [-spec.axle, spec.axle]) for (const side of [-1, 1]) {
+    if (!hasCarModel(this.style)) for (const z of [-spec.axle, spec.axle]) for (const side of [-1, 1]) { // un vrai modèle a ses roues
       const mount = new THREE.Group()
       mount.position.set(side * (spec.width / 2 - 0.15), spec.wheel, z)
       this.root.add(mount)

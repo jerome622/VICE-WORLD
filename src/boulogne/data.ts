@@ -37,11 +37,19 @@ export type Node = { x: number; y: number; z: number; out: Array<{ to: number; l
 // Les tronçons BD TOPO se raccordent à leurs extrémités ; l'altitude distingue ponts et tunnels.
 export function buildGraph(sectors: Sector[]) {
   const nodes: Node[] = []
-  const index = new Map<string, number>()
+  // grille de 1,5 m : un point se raccorde au nœud voisin (≤ 1,5 m, ≤ 2,5 m de hauteur) même de l'autre côté d'une frontière d'arrondi
+  const grid = new Map<string, number[]>()
   const node = (x: number, y: number, z: number) => {
-    const key = `${Math.round(x / 10)},${Math.round(y / 20)},${Math.round(z / 10)}`
-    let id = index.get(key)
-    if (id === undefined) { id = nodes.push({ x: x / 10, y: y / 10, z: z / 10, out: [], links: [] }) - 1; index.set(key, id) }
+    const cx = Math.floor(x / 15), cz = Math.floor(z / 15)
+    for (let i = cx - 1; i <= cx + 1; i++) for (let j = cz - 1; j <= cz + 1; j++) for (const id of grid.get(`${i},${j}`) ?? []) {
+      const n = nodes[id]!
+      if (Math.abs(n.x * 10 - x) > 15 || Math.abs(n.z * 10 - z) > 15) continue
+      // altitude 0,0 = donnée absente à l'extrémité du tronçon : elle se raccorde à n'importe quel niveau et prend celui du voisin
+      if (y === 0 || n.y === 0 || Math.abs(n.y * 10 - y) <= 25) { if (n.y === 0) n.y = y / 10; return id }
+    }
+    const id = nodes.push({ x: x / 10, y: y / 10, z: z / 10, out: [], links: [] }) - 1
+    const key = `${cx},${cz}`
+    grid.set(key, [...(grid.get(key) ?? []), id])
     return id
   }
   for (const sector of sectors) for (const road of sector.roads) {

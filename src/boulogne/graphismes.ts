@@ -17,7 +17,7 @@ export type QualityName = keyof typeof QUALITIES
 const clock = { value: 0 }
 export const night = { value: 0 } // 0 le jour, 1 la nuit : fenêtres, lampadaires, enseignes
 const NOISE = `
-  float viceHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float viceHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } // sans sin() : reste net aux grandes coordonnées du monde
   float viceNoise(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
     return mix(mix(viceHash(i), viceHash(i + vec2(1, 0)), f.x), mix(viceHash(i + vec2(0, 1)), viceHash(i + vec2(1, 1)), f.x), f.y); }`
 
@@ -74,6 +74,37 @@ export function soilDetail(material: THREE.Material, mat: THREE.Texture, x: numb
   })(material.onBeforeCompile)
 }
 
+// vrai sol des secteurs sans relevé : brins d'herbe, touffes, zones sèches et terre à l'échelle du mètre, fondus avec la distance (pas de scintillement) ; l'eau garde ses vaguelettes
+export function ground(material: THREE.Material) {
+  patch(material, 'vice-ground', [['#include <map_fragment>', `
+    vec2 gp = viceWorld.xz;
+    float gpx = max(fwidth(gp.x), fwidth(gp.y));
+    float gFine = 1.0 - smoothstep(0.03, 0.2, gpx), gMid = 1.0 - smoothstep(0.3, 1.5, gpx);
+    float gWater = step(diffuseColor.r + 0.02, diffuseColor.b);
+    float gGrass = smoothstep(0.0, 0.06, diffuseColor.g - max(diffuseColor.r, diffuseColor.b) * 0.97);
+    float blade = viceNoise(gp * 55.0) * 0.6 + viceNoise(gp * 23.0 + 7.0) * 0.4;
+    float tuft = viceNoise(gp * 5.5), patchy = viceNoise(gp * 0.7), dry = smoothstep(0.55, 0.78, viceNoise(gp * 0.11 + 3.0));
+    vec3 gc = diffuseColor.rgb;
+    gc *= 1.0 + (blade - 0.5) * 0.55 * gFine + (tuft - 0.5) * 0.4 * gMid + (patchy - 0.5) * 0.3;
+    gc = mix(gc, vec3(dot(gc, vec3(0.33)) * 1.25, dot(gc, vec3(0.33)) * 1.05, dot(gc, vec3(0.33)) * 0.62), dry * 0.2 * gGrass);
+    float lawn = gGrass * (1.0 - gWater);
+    gc = mix(gc, vec3(0.2, 0.38, 0.045) * (0.8 + blade * 0.35 + tuft * 0.25), lawn * 0.7); // pelouse d'un vert vif (couleur en espace linéaire)
+    gc *= vec3(1.08, 1.0, 0.9); // la lumière du jeu est bleutée : la photo aérienne retrouve ses gris chauds d'enrobé et de gravier
+    diffuseColor.rgb = mix(gc, diffuseColor.rgb, gWater);`], ['#include <normal_fragment_maps>', WAVES + `
+    // relief : micro-bosses de l'herbe et grain de l'enrobé, lus par la lumière (s'estompent avec la distance)
+    if (gWater < 0.5) {
+      vec2 bp = viceWorld.xz;
+      float bf = 1.0 - smoothstep(0.04, 0.25, max(fwidth(bp.x), fwidth(bp.y))), bm = 1.0 - smoothstep(0.4, 2.5, max(fwidth(bp.x), fwidth(bp.y)));
+      float e = 0.03;
+      float h0 = viceNoise(bp * 38.0) * 0.5 + viceNoise(bp * 11.0) * 0.8;
+      float hx = viceNoise((bp + vec2(e, 0.0)) * 38.0) * 0.5 + viceNoise((bp + vec2(e, 0.0)) * 11.0) * 0.8;
+      float hz = viceNoise((bp + vec2(0.0, e)) * 38.0) * 0.5 + viceNoise((bp + vec2(0.0, e)) * 11.0) * 0.8;
+      float m0 = viceNoise(bp * 2.1), mx = viceNoise((bp + vec2(0.3, 0.0)) * 2.1), mz = viceNoise((bp + vec2(0.0, 0.3)) * 2.1);
+      vec2 grad = vec2(hx - h0, hz - h0) / e * 0.035 * bf + vec2(mx - m0, mz - m0) / 0.3 * 0.16 * bm;
+      normal = normalize(normal + (viewMatrix * vec4(-grad.x, 0.0, -grad.y, 0.0)).xyz);
+    }`]])
+}
+
 // eau : là où la rugosité est très faible, des vaguelettes animées renvoient le ciel
 export function water(material: THREE.Material) {
   patch(material, 'vice-water', [['#include <normal_fragment_maps>', WAVES]])
@@ -99,7 +130,7 @@ export function glow(material: THREE.Material, key: string, light: string) {
 export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, name: QualityName) {
   let q: typeof QUALITIES[QualityName] = QUALITIES[name]
   renderer.toneMapping = THREE.ACESFilmicToneMapping
-  renderer.toneMappingExposure = 0.55
+  renderer.toneMappingExposure = 0.72 // plein jour comme sur les photos : l'ancien 0,55 donnait un monde sombre
   renderer.shadowMap.type = THREE.PCFShadowMap
   renderer.shadowMap.autoUpdate = false
 

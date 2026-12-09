@@ -170,7 +170,7 @@ export class TrafficSimulation {
     }
   }  private buildCars() {
     const colors = ['#b3121b', '#14468c', '#e2a212', '#e9e9e6', '#17191d', '#8c9399', '#c2521f', '#1f6b4a']
-    const styles: CarStyle[] = ['compact', 'sedan', 'suv', 'sport']
+    const styles: CarStyle[] = ['compact', 'sedan', 'wagon', 'suv', 'van', 'sport']
     for (let i = 0; i < TRAFFIC.cars; i++) {
       const style = styles[i % styles.length]!
       const root = new THREE.Group()

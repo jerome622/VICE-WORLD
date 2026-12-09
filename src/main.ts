@@ -9,6 +9,7 @@ import { MovementInput } from './controls'
 import { Player } from './player'
 import { CollisionWorld, SolidGrid } from './collision'
 import { Vehicle } from './vehicle'
+import { loadCarModels } from './car-model'
 import { TrafficSimulation } from './traffic'
 import { PedestrianSimulation } from './pedestrians'
 import { Minimap } from './minimap'
@@ -65,6 +66,7 @@ composer.setPixelRatio(renderer.getPixelRatio())
 composer.setSize(window.innerWidth, window.innerHeight)
 const player = new Player(scene)
 const world = new CollisionWorld(district.solids, () => traffic.boxes())
+await loadCarModels(renderer) // vrais modèles de véhicules avant de poser la première voiture
 const vehicle = new Vehicle(scene, world)
 const input = new MovementInput(canvas)
 const traffic = new TrafficSimulation(scene)

@@ -2,10 +2,12 @@
 // Sans affichage ni Three.js. Repère voiture : u vers l'avant, w vers la droite, r > 0 = tourne à droite.
 export type Spec = { mass: number; a: number; b: number; cg: number; grip: number; torque: number; drive: 'arriere' | 'avant' | '4x4'; wheel: number; rear?: number }
 export const SPORT: Spec = { mass: 1450, a: 1.35, b: 1.45, cg: 0.46, grip: 1.15, torque: 390, drive: 'arriere', wheel: 0.43 }
-export const SPECS: Record<'sport' | 'sedan' | 'compact' | 'suv', Spec> = {
+export const SPECS: Record<'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van', Spec> = {
   sport: SPORT,
   sedan: { mass: 1500, a: 1.3, b: 1.42, cg: 0.54, grip: 1.05, torque: 280, drive: 'avant', wheel: 0.38, rear: 1.18 },
-  compact: { mass: 1100, a: 1.0, b: 1.24, cg: 0.54, grip: 1.03, torque: 175, drive: 'avant', wheel: 0.35, rear: 1.18 },
+  compact: { mass: 1100, a: 1.1, b: 1.45, cg: 0.54, grip: 1.03, torque: 175, drive: 'avant', wheel: 0.35, rear: 1.18 },
+  wagon: { mass: 1600, a: 1.3, b: 1.5, cg: 0.56, grip: 1.04, torque: 300, drive: 'avant', wheel: 0.37, rear: 1.18 },
+  van: { mass: 2100, a: 1.55, b: 1.85, cg: 0.82, grip: 0.95, torque: 330, drive: 'avant', wheel: 0.37, rear: 1.2 },
   suv: { mass: 2150, a: 1.42, b: 1.48, cg: 0.72, grip: 0.98, torque: 400, drive: '4x4', wheel: 0.43, rear: 1.18 },
 }
 export type Input = { throttle: number; steer: number; handbrake?: boolean }
