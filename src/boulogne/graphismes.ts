@@ -175,7 +175,7 @@ export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   u.cloudDensity!.value = 0.55
   u.cloudElevation!.value = 0.55
   scene.add(sky)
-  const fog = new THREE.Fog('#cdd0d2', 220, 1400)
+  const fog = new THREE.Fog('#cdd0d2', 70, 1400) // brume dès 70 m : perspective atmosphérique
   scene.fog = fog
   const sun = new THREE.DirectionalLight('#ffe9c9', 4.2)
   const fill = new THREE.HemisphereLight('#eeece8', '#7a6a55', 0.9)
