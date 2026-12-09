@@ -180,7 +180,7 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
     // parement 1 cm devant le volume, dans la lumière neutre de la rue de Lille
     const skin = surfaceOf(mesh, f.mur[0]), bottom = Math.min(g, base.ground) - 1
     const quad = [[0, bottom], [e.length, bottom], [e.length, eave], [0, eave]].map(([u, y]) => [e.at(u!, 0.012), y!, u!] as const)
-    for (const i of [0, 1, 2, 0, 2, 3]) { const [q, y, u] = quad[i]!; skin.positions.push(q.x, y, q.y); skin.uvs.push(u, y - base.ground); skin.colors.push(wallTint.r * light, wallTint.g * light, wallTint.b * light) }
+    for (const i of [0, 1, 2, 0, 2, 3]) { const [q, y, u] = quad[i]!; skin.positions.push(q.x, y, q.y); skin.uvs.push(u, y - base.ground); skin.colors.push(wallTint.r * light * (f.gris ? 0.8 : 1), wallTint.g * light * (f.gris ? 0.92 : 1), wallTint.b * light * (f.gris ? 1.12 : 1)) }
     if (e.length < 1.6) continue
     const n = e === main && f.travees ? f.travees : Math.max(1, Math.round(e.length / spacing)), step = e.length / n
     const w = Math.min(1.15, step * 0.55), wh = Math.min(2.4, storey * 0.68)
@@ -233,6 +233,13 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
           add(mesh.boxes, u, g + h + 0.7, 0.98, 2.1, 0.14, 0.04, '#3b4146')
           add(mesh.glass, u, g + h + 0.6, 0.5, 1.9, 0.02, 0.9, '#ffffff')
         }
+      } else if (seen && f.rideau) { // rideau métallique baissé : lames horizontales dans un encadrement de pierre
+        const width = Math.min(step - 0.5, 3.4)
+        add(mesh.boxes, u, g + h / 2, 0.05, width, h, 0.06, f.rideau)
+        for (let y = 0.1; y < h; y += 0.12) add(mesh.boxes, u, g + y, 0.085, width, 0.025, 0.03, '#3a3d40')
+        for (const s of [-1, 1]) add(mesh.boxes, u + s * (width / 2 + 0.12), g + h / 2, 0.08, 0.24, h, 0.14, f.cadre)
+        add(mesh.boxes, u, g + h + 0.15, 0.1, width + 0.5, 0.3, 0.16, f.cadre)
+        add(mesh.boxes, u, g + h + 0.4, 0.12, width, 0.4, 0.1, '#1d1f21') // caisson du rideau
       } else if (seen && f.devanture) devanture(mesh, e, u, g, step, h, f.devanture, bay === f.devanture.porte)
       else if (seen && f.vitrine) {
         const width = step - 0.3

@@ -10,7 +10,7 @@ type Front = [number, number, number, number]
 const MAIRIE: Front = [650, 109.3, 645.1, 116.5], TABAC: Front = [646.3, 106.6, 650, 109.3], BEFFROI: Front = [635.5, 99.2, 640, 102.3]
 const PLACE: Front = [685.6, 118.6, 691.6, 113.5], PHARMACIE: Front = [695.7, 92.4, 689.5, 84.8], MINIREVES: Front = [701.2, 99.4, 704.4, 96.7]
 const ANNONCIADES: Front = [625.2, 55.7, 620.7, 49.2], HAIR: Front = [612.8, 37.6, 606.4, 28.2], SWAN: Front = [727.5, 68.2, 729.1, 66.2]
-const GALERIE: Front = [736.9, 55.4, 739.2, 52.3], HAUTE_VILLE: Front = [778, 0.1, 788.2, -8.7], PIETON: Front = [709.2, 79.6, 704.5, 84]
+const GALERIE: Front = [736.9, 55.4, 739.2, 52.3], HAUTE_VILLE: Front = [778, 0.1, 788.2, -8.7], PIETON: Front = [709.2, 79.6, 704.5, 84], FONTAINE: Front = [799.1, -30.5, 796.9, -28.5]
 
 // enseignes automatiques (urbain.ts) remplacées par les vraies : position de leur centre [x, z]
 const REPLACED: Record<string, Array<[number, number]>> = {
@@ -216,6 +216,18 @@ export function commerceSigns(sector: Sector, envMap: THREE.Texture | null): THR
       c.fillStyle = '#5a1f22'; c.font = `bold ${H * 0.072}px Georgia`
       Array.from('RESTAURANT').forEach((letter, i) => c.fillText(letter, W / 2, H * (0.09 + i * 0.091)))
     }, Math.PI / 2)
+    // fontaine adossée au mur du jardin de la basilique — aspect CONFIRMÉ (Street View juin 2025 : niche à coquille, mascaron, vasque ronde), position ESTIMÉE sur le point OSM
+    const stone = '#c9c3b0', dark = '#b4ad99', F = 3
+    box(FONTAINE, F / 2, 1.75, 0.3, 2.3, 3.5, 0.6, stone)
+    for (let y = 0.3; y < 3.4; y += 0.38) box(FONTAINE, F / 2, y, 0.62, 2.34, 0.05, 0.06, dark) // assises
+    box(FONTAINE, F / 2, 3.58, 0.34, 2.6, 0.16, 0.74, stone) // corniche
+    box(FONTAINE, F / 2, 1.2, 0.62, 0.95, 1.7, 0.08, '#8f8977') // fond de niche
+    for (const [w, y] of [[1.0, 2.15], [0.78, 2.28], [0.52, 2.4]] as const) box(FONTAINE, F / 2, y, 0.64, w, 0.13, 0.1, '#d4cebb') // coquille
+    box(FONTAINE, F / 2, 1.0, 0.68, 0.24, 0.5, 0.14, '#b9b2a0') // mascaron et jet
+    box(FONTAINE, F / 2, 0.38, 0.74, 0.14, 0.16, 0.3, '#a9a291') // bec
+    const q = edge(FONTAINE).at(F / 2, 1.15), gy = here(FONTAINE, F / 2, 1.15)
+    const basin = (r: number, h: number, y: number, c: string) => rods.push({ m: new THREE.Matrix4().compose(new THREE.Vector3(q.x, gy + y, q.z), new THREE.Quaternion(), new THREE.Vector3(r, h, r)), c })
+    basin(0.78, 0.56, 0.28, '#cbc5b4'); basin(0.66, 0.04, 0.55, '#61808a'); basin(0.82, 0.08, 0.04, '#bdb7a5')
   }
 
   // terrasses : table carrée et deux chaises ; pots verts à palmes
