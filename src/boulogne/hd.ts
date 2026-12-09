@@ -7,7 +7,7 @@ import { createNature } from './nature.ts'
 import { dayGlow, glow, litWindows, night, weather } from './graphismes.ts'
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
-import { inPlace, placeDetails, placeMesh, placeOn } from './place.ts'
+import { inPlace, placeDetails, placeMesh, placeNear, placeOn } from './place.ts'
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
 import { commerceObstacles, commerceSigns } from './commerces.ts'
 import { espaces, espacesObstacles } from './espaces.ts'
@@ -373,6 +373,7 @@ function signBoards(signs: Sign[]) {
 
 const unit = new THREE.BoxGeometry(1, 1, 1)
 const disc = new THREE.CylinderGeometry(0.5, 0.5, 1, 16)
+const ball = new THREE.SphereGeometry(0.5, 10, 7)
 const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
 function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
   const group = new THREE.Group()
@@ -392,7 +393,7 @@ function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
   // fenêtres, cadres, volets, cheminées… : une seule boîte instanciée par îlot
   const matrix = new THREE.Matrix4(), turn = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), color = new THREE.Color()
   const big = (b: Mesh['boxes'][number]) => Math.max(b[3], b[4]) > 0.8 && b[5] > 0.1 || b[4] > 2
-  for (const [list, material, shape, shadow] of [[mesh.boxes.filter(big), materials.trim, unit, true], [mesh.boxes.filter((b) => !big(b)), materials.trim, unit, false], [mesh.glass, materials.glass, unit, false], [mesh.discs, materials.manhole, disc, false]] as const) {
+  for (const [list, material, shape, shadow] of [[mesh.boxes.filter(big), materials.trim, unit, true], [mesh.boxes.filter((b) => !big(b)), materials.trim, unit, false], [mesh.glass, materials.glass, unit, false], [mesh.discs, materials.manhole, disc, false], [mesh.rounds ?? [], materials.trim, disc, false], [mesh.blobs ?? [], materials.trim, ball, false]] as const) {
     if (!list.length) continue
     const instances = new THREE.InstancedMesh(shape, material, list.length)
     list.forEach(([x, y, z, w, h, d, angle, tone], i) => {
@@ -460,6 +461,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     gambetta(shape, sector, ROAD)
     root.add(toGroup(shape, materials, 'near'))
   }
+  const placeCars = new Set<unknown>()
   if (placeOn(sector.id)) {
     // place de la Résistance tracée à la main : plus rien d'automatique à l'intérieur (voitures, arbres, mobilier, passants)
     const free = (x: number, z: number) => !inPlace(sector.id, x, z)
@@ -472,6 +474,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     city.obstacles.splice(0, city.obstacles.length, ...city.obstacles.filter((o) => keep(o[0], o[1])))
     city.lamps.splice(0, city.lamps.length, ...city.lamps.filter((l) => keep(l.x, l.z)))
     items.cars.push(...added.cars)
+    added.cars.forEach((c) => placeCars.add(c))
     city.obstacles.push(...added.obstacles)
     const shape = emptyMesh()
     placeMesh(shape, sector, ROAD)
@@ -479,7 +482,8 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   }
   // places laissées aux voitures conduisibles : retirées du décor fixe
   const reserved: typeof items.cars = []
-  if (reserve) for (const car of [...items.cars].sort((a, b) => Math.hypot(a.x - reserve.x, a.z - reserve.z) - Math.hypot(b.x - reserve.x, b.z - reserve.z))) {
+  // près de la place seules les voitures rangées dans une place tracée sont retenues (pas de voiture de rue posée au milieu des pavés)
+  if (reserve) for (const car of [...items.cars].filter((c) => placeCars.has(c) || !placeNear(sector.id, c.x, c.z)).sort((a, b) => Math.hypot(a.x - reserve.x, a.z - reserve.z) - Math.hypot(b.x - reserve.x, b.z - reserve.z))) {
     if (reserved.length < reserve.count && reserved.every((other) => Math.hypot(other.x - car.x, other.z - car.z) > 11)) reserved.push(car)
   }
   // et de la place pour sortir : pas de voiture fixe devant, derrière ni à côté

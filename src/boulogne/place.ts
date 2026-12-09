@@ -10,7 +10,7 @@ type P = [number, number]
 export const placeOn = (id: string) => id === SECTOR && !(typeof location !== 'undefined' && location.search.includes('place=non'))
 
 // contour de la place : bord du palais (façade + 4,6 m), bâtiments de l'est, bord nord-est de la rue du sud (axe OSM + 2 m)
-export const PLACE: P[] = [[604.2, 10.1], [614.6, 13.9], [606, 28.2], [614, 41], [624, 54], [630, 64], [637, 78], [641.5, 88], [633, 89], [622.3, 81.6], [614, 76.1], [585.4, 57.7], [579.8, 54], [580.6, 51.6], [598.3, 31.5], [597.6, 25.2]]
+export const PLACE: P[] = [[602.7, 9.6], [614.6, 13.9], [606, 28.2], [614, 41], [624, 54], [630, 64], [637, 78], [641.5, 88], [633, 89], [622.3, 81.6], [614, 76.1], [585.4, 57.7], [579.8, 54], [581.5, 51.5], [598.3, 31.5], [596.1, 24.8]]
 // jardin du beffroi (Street View 2020 et 2025, satellite Google) : massif fleuri derrière une grille de fer noir, entre la place et la tour ; limites ESTIMÉES à environ 1 m
 const RAIL_A: P = [634.2, 68.6], RAIL_B: P = [642, 80.6]
 export const GARDEN: P[] = [RAIL_A, RAIL_B, [644.3, 78.4], [641.9, 73.5], [639.6, 67.2], [636.8, 64.6]]
@@ -53,12 +53,13 @@ export function placeDetails(sector: Sector) {
     const l = layout(b)
     for (let i = 0; i < l.n; i++) for (const side of [-1, 1]) {
       if (hash(i + k * 40, side) < 0.16 || (side === 1 && i < (b.skip ?? 0))) continue // places libres : la présence des voitures varie
-      const [x, z] = l.at(i, side * (b.depth / 2 + 0.1))
-      cars.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.atan2(-l.az * side, l.ax * side), color: COLORS[Math.floor(hash(i, side + k * 7) * COLORS.length)]! })
+      let [x, z] = l.at(i, side * (b.depth / 2 + 0.1))
+      // le jeu choisit le modèle d'après la position (indice 4 = utilitaire, trop large pour une place) : léger décalage pour en prendre un autre
+      for (let t = 0; t < 4 && Math.abs(Math.round(x * 7 + z * 3)) % 12 === 4; t++) x += 0.15
+      // voitures garées en avant : le nez vers la ligne médiane, les feux arrière côté allée (Street View)
+      cars.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.atan2(l.az * side, -l.ax * side), color: COLORS[Math.floor(hash(i, side + k * 7) * COLORS.length)]! })
     }
   })
-  // deux voitures isolées de la rue sud (photo aérienne)
-  for (const [x, z, a] of [[619, 70.2, 0.9], [617.8, 72.4, 0.9], [616.4, 74.6, 0.9], [636, 80.5, 1.0]] as const) cars.push({ x, y: surfaceAt(sector, x, z), z, angle: a, color: COLORS[(x | 0) % COLORS.length]! })
   const obstacles: Array<[number, number, number]> = []
   for (const [x, z] of POTS) obstacles.push([x, z, 0.45])
   for (const [x, z] of FENCE_POSTS) obstacles.push([x, z, 0.08])
@@ -82,6 +83,17 @@ const FENCE_POSTS: P[] = (() => {
   for (const [u, v] of [[-w / 2, -d / 2], [w / 2, -d / 2], [w / 2, d / 2], [-w / 2, d / 2]] as const) out.push([c[0] + Math.cos(turn) * u - Math.sin(turn) * v, c[1] + Math.sin(turn) * u + Math.cos(turn) * v])
   return out
 })()
+
+// contour élargi de d mètres (pointes limitées) : les trottoirs automatiques s'arrêtent par tranches de 1,25 m, il reste des triangles de terrain nu entre eux et le contour droit
+function grow(ring: P[], d: number): P[] {
+  const area = ring.reduce((a, p, i) => { const q = ring[(i + 1) % ring.length]!; return a + p[0] * q[1] - q[0] * p[1] }, 0), sgn = area > 0 ? 1 : -1
+  return ring.map((v, i) => {
+    const a = ring[(i + ring.length - 1) % ring.length]!, b = ring[(i + 1) % ring.length]!
+    const n = (p: P, q: P): P => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [sgn * (q[1] - p[1]) / l, -sgn * (q[0] - p[0]) / l] }
+    const n1 = n(a, v), n2 = n(v, b), mx = n1[0] + n2[0], mz = n1[1] + n2[1], ml = Math.hypot(mx, mz) || 1, cos = Math.max(0.5, (n1[0] * mx + n1[1] * mz) / ml)
+    return [v[0] + mx / ml * d / cos, v[1] + mz / ml * d / cos]
+  })
+}
 
 export function placeMesh(mesh: Mesh, sector: Sector, road: number) {
   const y = (x: number, z: number, lift: number) => surfaceAt(sector, x, z) + road + lift
@@ -113,6 +125,7 @@ export function placeMesh(mesh: Mesh, sector: Sector, road: number) {
   const box = (x: number, z: number, up: number, w: number, h: number, d: number, tone: string, turn = 0) => mesh.boxes.push([x, y(x, z, up), z, w, h, d, turn, tone])
 
   fill('pave_lille', PLACE, 0)
+  fill('pave_lille', grow(PLACE, 1.4), -0.012) // comble les triangles nus aux bouts des trottoirs automatiques ; reste sous les tronçons de rue existants
   // trottoir de l'est : dalles surélevées, bordure en pierre sur le côté chaussée
   fill('trottoir_chaud', WALK, WALK_H)
   fill('trottoir_chaud', SIDE, WALK_H)
@@ -139,8 +152,8 @@ export function placeMesh(mesh: Mesh, sector: Sector, road: number) {
   // couronne de pots (photo aérienne) autour d'un petit massif rond
   fill('herbe', Array.from({ length: 16 }, (_, i): P => [RING_C[0] + Math.cos(i * Math.PI / 8) * 1.1, RING_C[1] + Math.sin(i * Math.PI / 8) * 1.1]), 0.05)
   for (const [x, z] of POTS) {
-    mesh.discs.push([x, y(x, z, 0.12), z, 0.36, 0.22, 0.36, 0, '#8d8f8b'])
-    mesh.discs.push([x, y(x, z, 0.27), z, 0.3, 0.04, 0.3, 0, '#3a6a30'])
+    ;(mesh.rounds ??= []).push([x, y(x, z, 0.28), z, 0.7, 0.55, 0.7, 0, '#8d8f8b']) // pot de pierre
+    ;(mesh.blobs ??= []).push([x, y(x, z, 0.78), z, 0.75, 0.55, 0.75, 0, '#3a6a30']) // arbuste dedans
   }
   // jardin du beffroi : pelouse et massifs de plantes mêlées (vert, rose, orange, jaune, violet, blanc), bordure basse, grille de fer noir
   {
@@ -154,20 +167,28 @@ export function placeMesh(mesh: Mesh, sector: Sector, road: number) {
         push('bordure', [v[0]!, v[1]!, v[2]!, v[0]!, v[2]!, v[3]!, v[0]!, v[2]!, v[1]!, v[0]!, v[3]!, v[2]!])
       }
     })
+    // volumes végétaux : touffes de feuillage (ellipsoïdes verts) surmontées de têtes de fleurs groupées par plages de couleur, comme les massifs de Street View
+    const blob = (x: number, z: number, up: number, w: number, h: number, d: number, tone: string) => (mesh.blobs ??= []).push([x, y(x, z, up), z, w, h, d, 0, tone])
     const GREEN = ['#4a7436', '#3d6a2f', '#5f8a40', '#34602c', '#6f9448', '#56803a'], BLOOM = ['#b8607e', '#cf8a4a', '#d9bf5a', '#7e5a8a', '#dcd8cf', '#a8454f']
     const minx = Math.min(...GARDEN.map((q) => q[0])), maxx = Math.max(...GARDEN.map((q) => q[0])), minz = Math.min(...GARDEN.map((q) => q[1])), maxz = Math.max(...GARDEN.map((q) => q[1]))
     const railDist = (x: number, z: number) => Math.min(...RAILS.map(([a, b]) => { const dx = b[0] - a[0], dz = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (dx * dx + dz * dz))); return Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t) }))
     let n = 0
-    for (let gx = minx; gx < maxx; gx += 0.38) for (let gz = minz; gz < maxz; gz += 0.38) {
-      const x = gx + (hash(gx, gz) - 0.5) * 0.35, z = gz + (hash(gz, gx + 3) - 0.5) * 0.35
-      if (!inRing(GARDEN, x, z) || railDist(x, z) < 0.55 || Math.hypot(x - 645.3, z - 72) < 3.7) continue
+    for (let gx = minx; gx < maxx; gx += 0.42) for (let gz = minz; gz < maxz; gz += 0.42) {
+      const x = gx + (hash(gx, gz) - 0.5) * 0.3, z = gz + (hash(gz, gx + 3) - 0.5) * 0.3
+      if (!inRing(GARDEN, x, z) || railDist(x, z) < 0.5 || Math.hypot(x - 645.3, z - 72) < 3.7) continue
       const d = railDist(x, z), r = hash(x * 3, z * 5)
-      if (d < 1.4 && r < 0.45) continue // bande de pelouse le long de la grille
-      const bloom = r > 0.62, h = bloom ? 0.25 + hash(z, x) * 0.4 : 0.25 + hash(x, z * 2) * 0.55 + (d > 3 ? 0.25 : 0), w = 0.25 + hash(x + 1, z) * 0.35
-      box(x, z, lift + h / 2 - 0.03, w, h, w, bloom ? BLOOM[Math.floor(hash(x, z + 9) * BLOOM.length)]! : GREEN[n++ % GREEN.length]!, hash(x, z) * 3)
+      if (d < 1.3 && r < 0.55) continue // bande de pelouse le long de la grille
+      const mound = 0.5 + 0.5 * Math.sin(x * 0.9) * Math.cos(z * 0.8) // buttes lentes : le massif n'est pas plat
+      const h = 0.28 + mound * 0.4 + hash(x, z * 2) * 0.2 + (d > 3 ? 0.25 : 0), w = 0.5 + hash(x + 1, z) * 0.45
+      blob(x, z, lift + h * 0.4, w, h, w, GREEN[n++ % GREEN.length]!)
+      if (r > 0.45) { // têtes de fleurs : plages de couleur
+        const zone = Math.floor(((Math.sin(x * 0.55 + 1) + Math.cos(z * 0.5)) * 0.25 + 0.5 + hash(x, z + 5) * 0.2) * BLOOM.length) % BLOOM.length
+        const heads = 1 + Math.floor(hash(z, x) * 3)
+        for (let k = 0; k < heads; k++) { const s2 = 0.2 + hash(x + k, z) * 0.16; blob(x + (hash(x, z + k) - 0.5) * w * 0.7, z + (hash(z, x + k) - 0.5) * w * 0.7, lift + h * 0.85 + hash(k, x) * 0.12, s2, s2 * 0.8, s2, BLOOM[zone]!) }
+      }
     }
-    // arbustes plus hauts contre la tour
-    for (const [x, z, h] of [[641.2, 70.2, 1.5], [640.4, 74.8, 1.3], [642.6, 77.2, 1.2], [639.2, 68.4, 1.1]] as const) box(x, z, lift + h / 2, 1.0, h, 1.0, '#2f5a2a', x)
+    // arbustes plus hauts contre la tour (feuillage dense, deux tons)
+    for (const [x, z, h] of [[641.2, 70.2, 1.5], [640.4, 74.8, 1.3], [642.6, 77.2, 1.2], [639.2, 68.4, 1.1]] as const) { blob(x, z, lift + h * 0.45, 1.2, h, 1.2, '#2f5a2a'); blob(x + 0.3, z - 0.2, lift + h * 0.6, 0.8, h * 0.8, 0.8, '#3d6a2f') }
     // grille : poteaux tous les 1,6 m, deux lisses, barreaux tous les 12 cm
     for (const [a, b] of RAILS) {
       const len = Math.hypot(b[0] - a[0], b[1] - a[1]), ang = -Math.atan2(b[1] - a[1], b[0] - a[0]), mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2
@@ -177,7 +198,11 @@ export function placeMesh(mesh: Mesh, sector: Sector, road: number) {
       for (let i = 0; i <= Math.round(len / 1.6); i++) { const f = i / Math.round(len / 1.6); box(a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, lift + 0.56, 0.07, 1.12, 0.07, '#1d1f21') }
     }
     // bacs verts à hortensias
-    for (const [x, z] of TUBS) { box(x, z, WALK_H + 0.35, 0.85, 0.7, 0.85, '#27402f'); box(x, z, WALK_H + 1.0, 1.0, 0.55, 1.0, '#c9789a', x); box(x, z, WALK_H + 0.8, 0.9, 0.3, 0.9, '#3f6a38', x + 0.7) }
+    for (const [x, z] of TUBS) {
+      box(x, z, WALK_H + 0.35, 0.85, 0.7, 0.85, '#27402f')
+      blob(x, z, WALK_H + 0.95, 1.15, 0.7, 1.15, '#3f6a38') // dôme de feuilles
+      for (let k = 0; k < 11; k++) { const a = hash(x, k) * 6.28, rr = 0.1 + hash(k, z) * 0.42, sz = 0.3 + hash(x + k, z) * 0.16; blob(x + Math.cos(a) * rr, z + Math.sin(a) * rr, WALK_H + 1.1 + (0.5 - rr) * 0.45 + hash(k, x) * 0.1, sz, sz * 0.8, sz, ['#c9789a', '#d98aa8', '#b96a8c'][k % 3]!) } // inflorescences roses
+    }
   }
   // tente blanche de la terrasse : toit à deux pans en trois dalles, quatre mâts, quelques tables dessous
   {

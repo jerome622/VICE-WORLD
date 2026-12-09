@@ -13,7 +13,7 @@ export type RoofMaterial = 'tuile' | 'ardoise' | 'zinc' | 'plat'
 export type Surface = { positions: number[]; uvs: number[]; colors: number[] }
 // boîte orientée : centre, taille (largeur le long du mur, hauteur, épaisseur), angle, couleur
 export type Box = [x: number, y: number, z: number, w: number, h: number, d: number, angle: number, color: string]
-export type Mesh = { surfaces: Map<string, Surface>; boxes: Box[]; glass: Box[]; discs: Box[]; own?: Mesh } // own : matières à lumière d'ombre neutre (rue de la photo 22)
+export type Mesh = { surfaces: Map<string, Surface>; boxes: Box[]; glass: Box[]; discs: Box[]; rounds?: Box[]; blobs?: Box[]; own?: Mesh } // own : matières à lumière d'ombre neutre (rue de la photo 22)
 type P = { x: number; y: number }
 
 export const emptyMesh = (): Mesh => ({ surfaces: new Map(), boxes: [], glass: [], discs: [] })
