@@ -103,12 +103,12 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,276,706.3,101.9,10.8,Rue de Lille,photo,
 1203_14141,277,716.7,91.1,10.1,Rue de Lille,reconstitue,
 1203_14141,278,740.4,90.1,6.2,(sans nom),reconstitue,
-1203_14141,279,731.1,80.6,8.7,Rue de Lille,reconstitue,
-1203_14141,280,722.7,80.5,11,Rue de Lille,reconstitue,
-1203_14141,281,718.9,86.5,11.4,Rue de Lille,reconstitue,
+1203_14141,279,731.1,80.6,8.7,Rue de Lille,verifie-sv,rue de Lille, bas de rue : fiche d'après Street View août 2016 (panorama La Poivrière), comparée à une capture du jeu ; teintes et détails estimés
+1203_14141,280,722.7,80.5,11,Rue de Lille,photo,
+1203_14141,281,718.9,86.5,11.4,Rue de Lille,photo,
 1203_14141,282,740.5,71.4,9.8,Rue de Lille,reconstitue,
 1203_14141,283,743.3,63.2,10.5,Rue de Lille,reconstitue,
-1203_14141,285,733.9,70.4,9.6,Rue de Lille,reconstitue,
+1203_14141,285,733.9,70.4,9.6,Rue de Lille,verifie-sv,rue de Lille, bas de rue : fiche d'après Street View août 2016 (panorama La Poivrière), comparée à une capture du jeu ; teintes et détails estimés
 1203_14141,286,707.1,108.9,9.5,Rue Henry,photo,
 1203_14141,287,709.1,107.0,6,Rue Henry,sans-fiche,
 1203_14141,288,740.6,55.8,12.5,Rue de Lille,reconstitue,
@@ -271,7 +271,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,883,728.0,34.6,7.9,Rue de Lille,reconstitue,
 1203_14141,884,742.5,11.3,10,Rue de Lille,reconstitue,
 1203_14141,885,744.0,10.5,10.1,Rue de Lille,reconstitue,
-1203_14141,886,713.8,65.1,8.6,Rue de Lille,reconstitue,
+1203_14141,886,713.8,65.1,8.6,Rue de Lille,verifie-sv,rue de Lille, bas de rue : fiche d'après Street View août 2016 (panorama La Poivrière), comparée à une capture du jeu ; teintes et détails estimés
 1203_14141,887,727.8,-10.2,3.7,(sans nom),sans-fiche,
 1203_14141,888,728.6,41.8,9.1,Rue de Lille,reconstitue,
 1203_14141,889,723.9,42.2,8.5,Rue de Lille,photo,
@@ -294,7 +294,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,906,747.8,10.6,10.5,Rue de Lille,reconstitue,
 1203_14141,907,721.7,32.4,6.4,Rue de Lille,reconstitue,
 1203_14141,908,715.0,33.0,7.3,(sans nom),reconstitue,
-1203_14141,909,708.3,73.7,10.5,Rue de Lille,reconstitue,
+1203_14141,909,708.3,73.7,10.5,Rue de Lille,verifie-sv,rue de Lille, bas de rue : fiche d'après Street View août 2016 (panorama La Poivrière), comparée à une capture du jeu ; teintes et détails estimés
 1203_14141,910,696.1,-1.4,2.7,Rue de la Providence,sans-fiche,
 1203_14141,911,700.4,6.4,2.9,Rue de la Providence,sans-fiche,
 1203_14141,912,699.0,3.9,2.8,Rue de la Providence,sans-fiche,

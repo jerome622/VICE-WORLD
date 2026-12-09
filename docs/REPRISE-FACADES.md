@@ -38,4 +38,10 @@ Règles : un seul agent qui modifie les fichiers, pas de test automobile, pas d'
 Rue de Lille : traiter dans l'ordre de liste.json, en commençant par les « R » du bas de la rue côté place Godefroy-de-Bouillon (272, 275, 277-281, 878), en cherchant des photos de ces bâtiments (Street View au bon cap, Commons) ; puis 866/285 ; puis stores/enseignes ; puis nuit ; puis rue suivante du suivi (Rue Saint-Martin : 42 bâtiments, aucune fiche).
 Sections de reprise : écrire ici « Dernier bâtiment traité : … / Prochain : … » à chaque commit.
 
-Dernier bâtiment traité : fontaine + 518 (commit ba5a801). Prochain : 272.
+Bas de la rue de Lille, côté place Godefroy (10/12, panorama Street View août 2016 « La Poivrière », seul panorama utilisable dans la rue ; il est toujours choisi quel que soit le point demandé de 713,80 à 728,58) :
+- fiches ajoutées (facades-donnees.ts, 1203_14141) : 279 (boutique gris ardoise, porte à gauche), 280 (crème), 281 (pierre grise), 285 (Le Swan, devanture bordeaux), 886 (restaurant La Poivrière, rez brun), 909 (encadrements brique). Vérifiés par capture du jeu : 279, 285, 886, 909. 280 et 281 : fiche posée, comparaison faible (statut « photo »).
+- Découverte : les « vues » doivent être à 1-2 m DEVANT la façade côté rue (les R de facades-reconstituees.ts ont des vues du mauvais côté). Côté sud-est de la rue = façades tournées vers le nord-ouest (cap de vue 128° = cap jeu -2.234) ; côté nord-ouest : cap 308° (-5.375). La rue va à peu près vers l'est (85°) dans ce tronçon, pas vers le nord-est.
+- 279 contient en fait 2 maisons (boutique grise 7 m + porte verte 2,5 m, emprise IGN fusionnée).
+Non fait : stores/enseignes, lanternes, nuit, autres rues.
+
+Dernier bâtiment traité : 909 (rue de Lille, bas). Prochain : 872, 871, 277, 272, 276, 878 (bas de rue, côté place Godefroy) ; Street View : réutiliser le panorama La Poivrière en faisant varier le cap (pano2.mjs, cap 215 pour le bas de rue).
