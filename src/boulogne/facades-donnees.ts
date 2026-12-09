@@ -100,6 +100,9 @@ export const FICHES: Record<string, Record<number, Fiche>> = {
     65: { photo: '28', fiabilite: 'P', vues: [[630, 158]], mur: ['moellon', '#9a8d74'], toit: ['ardoise', '#868c9a'], niveaux: 2, cadre: '#d2c9b2', arc: true },
   },
   '1204_14141': {
+    // rue de Lille, haut (Street View juin 2025)
+    516: { photo: 'Street View juin 2025 (54 rue de Lille)', fiabilite: 'P', vues: [[780.8, 6.4]], mur: ['enduit_vieux', '#e4dfcf'], toit: ['ardoise', '#868c9a'], niveaux: 1, travees: 3, cadre: '#f0ece0', bois: '#9a9ea0', arc: false, porte: 1, socle: '#2b2d30' },
+    518: { photo: 'Street View juin 2025 (The Vole Hole)', fiabilite: 'P', vues: [[776.3, 8.2]], mur: ['moellon', '#d2cab6'], toit: ['ardoise', '#8f95a0'], niveaux: 1, travees: 2, cadre: '#cfc7b2', bois: '#1d1f21', arc: false, porte: 1 },
     // rue de la Balance (photo 26)
     548: { photo: '26 (n° 17)', fiabilite: 'C', vues: [[800, 60]], mur: ['moellon', '#bdae8a'], toit: ['ardoise', '#70747c'], niveaux: 2, travees: 3, cadre: '#e0d6ba', bois: '#3a2a24', porte: 0, gardeCorps: true, voletsBas: '#4a2e26' },
     551: { photo: '26', fiabilite: 'P', vues: [[804, 66]], mur: ['moellon', '#a89a7e'], toit: ['tuile', '#a8887c'], niveaux: 1, cadre: '#d6ccb2', arc: true, voletsBas: '#2f4436' },
