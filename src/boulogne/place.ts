@@ -18,6 +18,17 @@ export const GARDEN: P[] = [RAIL_A, RAIL_B, [644.3, 78.4], [641.9, 73.5], [639.6
 export const SIDE: P[] = [[630, 64], [636.8, 64.6], RAIL_A, RAIL_B, [641.5, 88], [637, 78]]
 export const inPlace = (id: string, x: number, z: number) => placeOn(id) && (inRing(PLACE, x, z) || inRing(SIDE, x, z) || inRing(GARDEN, x, z))
 // la place et ses abords : sert à teinter les trottoirs automatiques voisins comme ceux de la place
+// rue Saint-Jean (axe relevé dans les données, 3 m de chaussée) : trottoirs en dalles rose-brun
+const SJ: P[] = [[647, -41], [615, 1], [612, 6], [603, 30]]
+export function saintJean(id: string, x: number, z: number) {
+  if (!placeOn(id) || z > 32) return false
+  for (let i = 0; i + 1 < SJ.length; i++) {
+    const [ax, az] = SJ[i]!, [bx, bz] = SJ[i + 1]!, dx = bx - ax, dz = bz - az
+    const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)))
+    if (Math.hypot(x - ax - t * dx, z - az - t * dz) < 7) return true
+  }
+  return false
+}
 export const placeNear = (id: string, x: number, z: number) => placeOn(id) && Math.hypot(x - 612, z - 50) < 48
 
 // trottoir de l'est, le long des façades (surélevé de 10 cm, ESTIMÉ ; largeur 2,2 m d'après Street View 2025) : bord est du contour décalé vers l'intérieur

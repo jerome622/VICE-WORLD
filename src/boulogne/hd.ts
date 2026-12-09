@@ -185,6 +185,8 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     asphalte: [() => photo('Asphalt033'), 3, 1],
     trottoir: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 5, cols: 5, joint: '#77746d', gap: 3, colors: ['#a9a69e', '#9f9c94', '#b2afa6', '#97948d'] }), 1.8), 2.5, 0.9],
     // dalles gris-rose du trottoir de la place (Street View 2025)
+    // rue Saint-Jean : dalles rectangulaires rose-brun (Street View juin 2025), joints sombres
+    trottoir_brique: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 8, cols: 4, joint: '#786a60', gap: 3, colors: ['#a97a64', '#9f705c', '#b08470', '#966756', '#a77862'] }), 1.8), 2.5, 0.9],
     trottoir_chaud: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 5, cols: 5, joint: '#857f7a', gap: 3, colors: ['#aba59f', '#a39d97', '#b4aea8', '#9c9690'] }), 1.8), 2.5, 0.9],
     enduit_vieux: [() => texture(1024, (c, h, r) => { flat('#e6e2d8', 90)(c, h, r); patina(c, r, 60, 0.28) }, 1.1), 3.2, 0.95],
     moellon: [() => texture(1024, (c, h, r) => { rubble(c, h, r) }, 3.4), 2.4, 0.93],
@@ -374,7 +376,7 @@ function signBoards(signs: Sign[]) {
 const unit = new THREE.BoxGeometry(1, 1, 1)
 const disc = new THREE.CylinderGeometry(0.5, 0.5, 1, 16)
 const ball = new THREE.SphereGeometry(0.5, 10, 7)
-const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
+const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'trottoir_brique', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
 function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
   const group = new THREE.Group()
   for (const [name, s] of mesh.surfaces) {

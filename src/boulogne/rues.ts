@@ -6,7 +6,7 @@ import { drapeAt, lilleAt, lilleBands, pave22, pilotAt, step2, streetDistance, w
 import { drape, soilAt, terrainOf } from './sol.ts'
 import { seeded, surfaceOf, type Context, type Mesh } from './batiments.ts'
 import { rondeRoads } from './ronde.ts'
-import { inPlace, placeNear, placeRaised } from './place.ts'
+import { inPlace, placeNear, placeRaised, saintJean } from './place.ts'
 
 export const ROAD = 0.05, KERB = 0.12 // hauteur de la chaussée au-dessus du relief, hauteur de bordure
 const STEP = 1.25, WALK = 2.2, FILL = 4 // pas d'échantillon, trottoir courant, largeur maximale jusqu'à la façade
@@ -246,7 +246,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       if (manual((from1 + to1) / 2, side * (half + 0.5))) continue
       const inner = side * (half + 0.15), la = lifted(from1), lb = lifted(to1)
       if (paved((from1 + to1) / 2, side * (half + 0.5))) { quad(mesh, 'pave_lille', point(from1, side * half, ROAD), point(from1, side * (half + w1), ROAD), point(to1, side * (half + w2), ROAD), point(to1, side * half, ROAD)); continue }
-      quad(mesh, pavement === 'trottoir' && placeNear(sector.id, here.x, here.z) ? 'trottoir_chaud' : pavement, point(from1, inner, la), point(from1, side * (half + w1), la), point(to1, side * (half + w2), lb), point(to1, inner, lb))
+      quad(mesh, pavement === 'trottoir' && saintJean(sector.id, here.x, here.z) ? 'trottoir_brique' : pavement === 'trottoir' && placeNear(sector.id, here.x, here.z) ? 'trottoir_chaud' : pavement, point(from1, inner, la), point(from1, side * (half + w1), la), point(to1, side * (half + w2), lb), point(to1, inner, lb))
       quad(mesh, 'bordure', point(from1, side * half, la), point(from1, inner, la + 0.002), point(to1, inner, lb + 0.002), point(to1, side * half, lb))
       if (!near) continue
       quad(mesh, 'bordure', point(from1, side * half, ROAD), point(to1, side * half, ROAD), point(to1, side * half, lb), point(from1, side * half, la), 0.8, true)
