@@ -5,6 +5,7 @@ import * as carModel from '../car-model'
 const { loadCarModels } = carModel
 import { buildGraph, heightAt, surfaceAt, largestComponent, route, type Ground, type Manifest, type Sector } from './data'
 import { createDistrict, createMaterials, warmUp, MID_FAR } from './hd'
+import { createWeather } from './meteo'
 import type { Attributes } from './batiments'
 import type { Decor } from './amenagements'
 import { createGame, SPAWN } from './jeu'
@@ -486,6 +487,7 @@ async function start() {
 
   step('programmes graphiques')
   await warmUp(renderer, scene, camera, materials, [material, sea.material])
+  const weather = createWeather(scene, camera, renderer, [materials.near, materials.far], (level) => graphics.setRain(level))
   step('premiers secteurs')
   const game = playing ? createGame(scene, camera, renderer.domElement, () => graphics.quality.live, world, [Math.min(...manifest.tiles.map((t) => t.x)) + 2, Math.max(...manifest.tiles.map((t) => t.x)) + 498, Math.min(...manifest.tiles.map((t) => t.z)) + 2, Math.max(...manifest.tiles.map((t) => t.z)) + 498]) : null
   if (game) {
@@ -540,7 +542,8 @@ async function start() {
     } else camera.rotation.set(pitch, yaw, 0, 'YXZ')
     speedNow = dt ? Math.hypot(camera.position.x - previous.x, camera.position.z - previous.z) / dt : 0
     previous.copy(camera.position)
-    if (query.get('cycle') === '1' && now - ticked > 2000) { ticked = now; graphics.setHour(hour = (hour + 0.1) % 24) }
+    weather.update(Math.min(dt, 0.1))
+    if ((query.get('cycle') ?? (playing && !query.has('heure') ? '1' : '0')) === '1' && now - ticked > 2000) { ticked = now; graphics.setHour(hour = (hour + 0.1) % 24) }
     if (!ready && (playing ? game?.player.root.visible && loaded.get(PILOT[0]!)?.district?.ready() : loaded.size > 0)) {
       step('jeu prêt')
       // &jeu=1&x=…&z=… : le personnage est déposé à cet endroit

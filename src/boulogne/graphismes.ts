@@ -212,6 +212,16 @@ export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     block.dispose()
     for (const tone of tones) tone.dispose()
   }
+  // temps de pluie (0 à 1) : ciel couvert et gris, soleil voilé
+  let sunBase = 4.2, rainy = 0
+  function setRain(level: number) {
+    rainy = level
+    u.cloudCoverage!.value = 0.45 + 0.5 * level
+    u.cloudDensity!.value = 0.55 + 0.4 * level
+    u.rayleigh!.value = 1.1 - 0.35 * level
+    u.turbidity!.value = 5 + 2 * level
+    sun.intensity = sunBase * (1 - 0.65 * level)
+  }
   // heure solaire (0 à 24) : lever vers 6 h, coucher vers 20 h ; la nuit reste bleutée et lisible
   function setHour(hour: number) {
     const day = Math.max(0, Math.sin((hour - 6) / 14 * Math.PI)), dark = hour < 6 || hour > 20
@@ -219,7 +229,8 @@ export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     setSun(elevation, 90 - (hour - 6) / 14 * 180 + 90)
     const warm = Math.min(1, day * 2)
     sun.color.set('#ff9a55').lerp(new THREE.Color('#ffe9c9'), warm)
-    sun.intensity = dark ? 0 : 1 + 3.2 * warm
+    sunBase = dark ? 0 : 1 + 3.2 * warm
+    sun.intensity = sunBase * (1 - 0.65 * rainy)
     fill.intensity = dark ? 1.6 : 0.4 + 0.5 * warm
     if (dark) fill.color.set('#8f9cc0'); else fill.color.set('#eeece8')
     fog.color.set('#141b28').lerp(new THREE.Color('#cdd0d2'), dark ? 0 : Math.min(1, 0.3 + warm))
@@ -292,7 +303,7 @@ export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene
   const right = new THREE.Vector3(), up = new THREE.Vector3(), centre = new THREE.Vector3()
   let frame = 0
   return {
-    get quality() { return q }, sun, setSun, setHour, resize, apply,
+    get quality() { return q }, sun, setSun, setHour, setRain, resize, apply,
     follow(position: THREE.Vector3) {
       sky.position.set(position.x, 0, position.z) // sinon le ciel est noir à plus de 5 km du centre
       // le centre des ombres avance par pas d'un point d'ombre : les bords ne scintillent plus
