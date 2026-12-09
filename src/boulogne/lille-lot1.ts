@@ -1,7 +1,7 @@
 // Rue de la photo 22 (rue de Lille) : façades reconstruites à la main d'après les photos 9 (2010) et 22 (2013),
 // voir docs/facades-lille. Disposition relevée sur photo, dimensions estimées. &lot1=non : sans ce lot ; &lille=non : sans tout le pilote.
 import * as THREE from 'three'
-import { heightAt } from './data.ts'
+import { heightAt, surfaceAt } from './data.ts'
 import { emptyMesh, surfaceOf, type Box, type Context, type Mesh } from './batiments.ts'
 
 const SECTOR = '1204_14141'
@@ -54,16 +54,16 @@ type Win = { w: number; low: number; high: number; arch?: boolean; surround?: st
 function window_(mesh: Mesh, e: Edge, u: number, ground: number, o: Win) {
   const add = putter(e), h = o.high - o.low, y = ground + o.low + h / 2, stone = o.surround ?? '#c2b394'
   add(mesh.glass, u, y, 0.02, o.w, h, 0.02, '#ffffff')
-  for (const s of [-1, 1]) add(mesh.boxes, u + s * o.w * 0.3, y, 0.035, o.w * 0.3, h * 0.94, 0.01, '#e6e4dc') // rideaux
-  for (const s of [-o.w / 2, 0, o.w / 2]) add(mesh.boxes, u + s, y, 0.04, s ? 0.05 : 0.07, h, 0.03, '#ecebe4')
-  for (let k = 0; k <= (o.panes ?? 4); k++) add(mesh.boxes, u, y - h / 2 + h * k / (o.panes ?? 4), 0.037, o.w, k && k < (o.panes ?? 4) ? 0.025 : 0.05, 0.025, '#ecebe4')
-  for (const s of [-1, 1]) add(mesh.boxes, u + s * (o.w / 2 + 0.07), y, 0.035, 0.13, h + 0.06, 0.07, stone)
-  add(mesh.boxes, u, y - h / 2 - 0.06, 0.08, o.w + 0.34, 0.1, 0.16, stone)
-  if (!o.arch) add(mesh.boxes, u, y + h / 2 + 0.09, 0.045, o.w + 0.27, 0.17, 0.09, stone)
+  for (const s of [-1, 1]) add(mesh.boxes, u + s * o.w * 0.34, y, 0.035, o.w * 0.2, h * 0.94, 0.01, '#bdb9ad') // rideaux
+  for (const s of [-o.w / 2, 0, o.w / 2]) add(mesh.boxes, u + s, y, 0.04, s ? 0.035 : 0.045, h, 0.03, '#d6d4ca')
+  for (let k = 0; k <= (o.panes ?? 4); k++) add(mesh.boxes, u, y - h / 2 + h * k / (o.panes ?? 4), 0.037, o.w, k && k < (o.panes ?? 4) ? 0.018 : 0.035, 0.025, '#d6d4ca')
+  for (const s of [-1, 1]) add(mesh.boxes, u + s * (o.w / 2 + 0.05), y, 0.025, 0.09, h + 0.06, 0.05, stone)
+  add(mesh.boxes, u, y - h / 2 - 0.05, 0.06, o.w + 0.22, 0.08, 0.12, stone)
+  if (!o.arch) add(mesh.boxes, u, y + h / 2 + 0.07, 0.03, o.w + 0.19, 0.13, 0.06, stone)
   else { // arc surbaissé lisse : claveaux de pierre et imposte vitrée
     const R = o.w / 2, top = ground + o.high, arc = (r: number, k: number): [number, number] => { const a = Math.PI * (1 - k / 10); return [u + Math.cos(a) * r, top + Math.sin(a) * 0.22 * r / R] }
     for (let k = 0; k < 10; k++) {
-      panel(mesh, e, 'enduit', [arc(R + 0.14, k), arc(R + 0.14, k + 1), arc(R, k + 1), arc(R, k)], 0.07, stone)
+      panel(mesh, e, 'enduit_vieux', [arc(R + 0.14, k), arc(R + 0.14, k + 1), arc(R, k + 1), arc(R, k)], 0.07, stone)
       panel(mesh, e, 'plat', [[u, top], arc(R, k), arc(R, k + 1), [u, top]], 0.03, '#39434f')
     }
   }
@@ -127,8 +127,8 @@ function chimney(mesh: Mesh, x: number, y: number, z: number, angle: number) {
 
 // immeuble d'angle : arêtes de l'emprise IGN. 4 = grande face (5 travées, porte au milieu), 3 = pan coupé, 2 = face droite (3 travées)
 function corner(mesh: Mesh, ring: P[], base: number, ground: number, near: boolean) {
-  const eave = base + 14.2, mansard = base + 17.8, stone = '#c6b490', white = '#d9d8d2'
-  walls(mesh, ring, ground - 1.2, eave, ground, 'moellon', '#c3ab84')
+  const eave = base + 14.2, mansard = base + 17.8, stone = '#bfb298', white = '#d9d8d2'
+  walls(mesh, ring, ground - 1.2, eave, ground, 'moellon', '#ada38c')
   roof(mesh, ring, eave, mansard, 1.3, '#aab0bd')
   if (!near) return
   const bays: Record<number, number> = { 0: 2, 1: 4, 2: 3, 3: 1, 4: 5, 5: 3 } // 0, 1 et 5 : faces non photographiées (estimées)
@@ -227,7 +227,7 @@ function lantern(mesh: Mesh, e: Edge, u: number, y: number) {
 // 196, façade blanche : 2 fenêtres par étage (1er plus hautes, cintrées), lucarne, bandeau, store. u = 0 côté basilique.
 function white(mesh: Mesh, context: Context, ring: P[], near: boolean) {
   const e = front(196), g = groundAt(context, e), add = putter(e), eave = g + 11, stone = '#d3cab2'
-  walls(mesh, ring, g - 1.2, eave, g, 'enduit', '#f4f1e8', 1.3, near ? { e, top: 3.5 } : undefined)
+  walls(mesh, ring, g - 1.2, eave, g, 'enduit_vieux', '#f4f1e8', 1.3, near ? { e, top: 3.5 } : undefined)
   roof(mesh, ring, eave, eave + 2.4, 2.4, '#b4b8c2')
   if (!near) return
   add(mesh.boxes, e.length / 2, eave - 0.1, 0.14, e.length, 0.22, 0.28, '#e7e2d4')
@@ -289,7 +289,7 @@ function bakery(mesh: Mesh, context: Context, ring: P[], height: number, near: b
   putter(ruin)(mesh.boxes, 0.2, g + 7.9, 0.22, 0.45, 0.9, 0.35, '#8a5040') // souche de cheminée en brique
   if (!near) return
   // rez-de-chaussée clair autour des baies
-  const wall = (a: number, b: number, y0: number, y1: number) => panel(mesh, e, 'enduit', [[a, g + y0], [b, g + y0], [b, g + y1], [a, g + y1]], 0.012, '#d8caa8', 1.2)
+  const wall = (a: number, b: number, y0: number, y1: number) => panel(mesh, e, 'enduit_vieux', [[a, g + y0], [b, g + y0], [b, g + y1], [a, g + y1]], 0.012, '#d8caa8', 1.2)
   let at = 0
   for (const [a, b, y0, y1] of BAYS) {
     wall(at, a, -0.3, 3)
@@ -307,18 +307,15 @@ function bakery(mesh: Mesh, context: Context, ring: P[], height: number, near: b
     window_(mesh, e, u, g, { w: 0.85, low: 4.2, high: 6.5, surround: stone, panes: 3 })
     window_(mesh, e, u, g, { w: 0.85, low: 7.4, high: 9.4, surround: stone, panes: 3 })
   }
-  // baguette sur potence
-  add(mesh.boxes, 4.3, g + 3.75, 0.5, 0.04, 0.04, 1, '#1d2022')
-  add(mesh.boxes, 4.3, g + 3.18, 0.92, 0.07, 1, 0.22, '#c4823a')
-  for (const y of [2.72, 3.64]) add(mesh.boxes, 4.3, g + y, 0.92, 0.07, 0.12, 0.15, '#c4823a')
-  add(mesh.boxes, 4.3, g + 3.18, 0.92, 0.09, 0.24, 0.26, '#8c2f25')
+  // potence de la baguette (dessin : voir lot1Signs), position mesurée sur la photo 22
+  add(mesh.boxes, 6.9, g + 4.05, 0.55, 0.04, 0.04, 1.1, '#1d2022')
 }
 
 // 521 : maison jaune à bow-window, sur ses deux faces sur rue (relevé photo 22 : docs/rue-photo22/geometrie)
 function yellowHouse(mesh: Mesh, context: Context, ring: P[], height: number, near: boolean) {
   const faces = [edge({ x: 769.7, y: 13.1 }, { x: 769.9, y: 11 }), edge({ x: 769.9, y: 11 }, { x: 773.4, y: 6.3 })]
   const g = groundAt(context, faces[0]!), eave = g + height
-  walls(mesh, ring, g - 1.2, eave, g, 'enduit', '#e6d9a4', 1.2) // murs à la hauteur IGN : la ruine reste posée dessus
+  walls(mesh, ring, g - 1.2, eave, g, 'enduit_vieux', '#e6d9a4', 1.2) // murs à la hauteur IGN : la ruine reste posée dessus
   roof(mesh, ring, eave, eave + 1.2, 2, '#7f848c')
   for (const [i, e] of faces.entries()) {
     const add = putter(e), mid = e.length / 2
@@ -349,18 +346,27 @@ export function pignon518(mesh: Mesh, context: Context, index: number, near: boo
   if (index !== 518 || !lot1On(context.sector.id, 521)) return
   const own = mesh.own ??= emptyMesh()
   const e = edge({ x: 773.4, y: 6.3 }, { x: 772.4, y: 5.5 }), g = groundAt(context, e), L = e.length, grey = '#9c9a92'
-  panel(own, e, 'enduit', [[0, g - 1.2], [L, g - 1.2], [L, g + 6.2], [0, g + 6.2]], 0.04, grey, 1.15)
+  panel(own, e, 'enduit_vieux', [[0, g - 1.2], [L, g - 1.2], [L, g + 6.2], [0, g + 6.2]], 0.04, grey, 1.15)
   // le haut avance devant le débord du toit automatique du 518
-  panel(own, e, 'enduit', [[0, g + 6.2], [L, g + 6.2], [L, g + 6.6], [0, g + 8.1]], 0.45, grey, 1.15)
-  panel(own, e, 'enduit', [[0, g + 8.1], [0.2, g + 8.5], [0.35, g + 8.1], [0.35, g + 8.1]], 0.45, grey, 1.15)
+  panel(own, e, 'enduit_vieux', [[0, g + 6.2], [L, g + 6.2], [L, g + 6.6], [0, g + 8.1]], 0.45, grey, 1.15)
+  panel(own, e, 'enduit_vieux', [[0, g + 8.1], [0.2, g + 8.5], [0.35, g + 8.1], [0.35, g + 8.1]], 0.45, grey, 1.15)
   if (!near) return
   const add = putter(e)
-  add(own.boxes, 0.62, g + 2.4, 0.09, 0.5, 0.5, 0.08, '#3a342c')
-  add(own.boxes, 0.62, g + 2.4, 0.14, 0.4, 0.4, 0.02, '#e8e0c8')
-  add(own.boxes, 0.62, g + 2.47, 0.155, 0.025, 0.15, 0.01, '#222222')
-  add(own.boxes, 0.68, g + 2.4, 0.155, 0.13, 0.025, 0.01, '#222222')
   add(own.boxes, 0.62, g + 1.3, 0.06, 0.42, 0.28, 0.03, '#cfccc2') // plaque
-  add(own.boxes, L - 0.08, g + 6.4, 0.12, 0.14, 0.14, 0.2, '#6c747a') // naissance de la gouttière
+  add(own.boxes, L - 0.1, g + 2.9, 0.12, 0.11, 5.8, 0.11, '#5c656b') // descente d'eau
+  for (let k = 0; k < 6; k++) add(own.boxes, L - 0.1 - k * 0.17, g + 5.85 + k * 0.07, 0.52, 0.2, 0.11, 0.11, '#5c656b') // coude
+  lantern(own, edge({ x: 772.4, y: 5.5 }, { x: 775.4, y: 2 }), 0.15, g + 4)
+}
+
+// pavé sous les rues du carrefour : cache le terrain lisse et clair entre les bandes de chaussée
+function paving(mesh: Mesh, context: Context, index: number) {
+  const s = context.sector, at = (x: number, z: number): [P, number, number] => [{ x, y: z }, surfaceAt(s, x, z) + 0.035, 0]
+  for (let x = 750; x < 790; x++) for (let z = -14; z < 32; z++) {
+    if (Math.hypot(x + 0.5 - 768, z + 0.5 - 9) > 19 || LOT1.find((i) => { const [a, b, c, d] = context.prints[i]!.box; return x > a - 12 && x < c + 11 && z > b - 12 && z < d + 11 }) !== index) continue // chaque carreau est dessiné par un bâtiment voisin
+    const q = [at(x, z), at(x + 1, z), at(x + 1, z + 1), at(x, z + 1)]
+    const g = surfaceOf(mesh, 'pave_lille')
+    for (const i of [0, 2, 1, 0, 3, 2]) { const [p, y] = q[i]!; g.positions.push(p.x, y, p.y); g.uvs.push(p.x, p.y); g.colors.push(1, 1, 1) }
+  }
 }
 
 // fanions bleus et jaunes tendus en biais, caniveau-grille au milieu de la rue (photo 22)
@@ -372,7 +378,7 @@ function street22(mesh: Mesh, context: Context) {
   for (let k = 0; k < count; k++) {
     const p = at(k / count), q = at((k + 0.55) / count), tip = at((k + 0.27) / count), n = at((k + 1) / count)
     const P2 = (v: THREE.Vector3, drop = 0): [P, number, number] => [{ x: v.x, y: v.z }, v.y - drop, 0]
-    face(mesh, 'enduit', [P2(p), P2(q), P2(tip, 0.45), P2(tip, 0.45)], k % 2 ? '#e8c531' : '#1d55b4', 1.2)
+    face(mesh, 'enduit_vieux', [P2(p), P2(q), P2(tip, 0.45), P2(tip, 0.45)], k % 2 ? '#e8c531' : '#1d55b4', 1.2)
     mesh.boxes.push([(p.x + n.x) / 2, (p.y + n.y) / 2, (p.z + n.z) / 2, p.distanceTo(n) + 0.02, 0.012, 0.012, angle, '#2b2d30'])
   }
 }
@@ -381,6 +387,7 @@ export function lot1(target: Mesh, context: Context, index: number, near: boolea
   const mesh = target.own ??= emptyMesh()
   const { sector } = context, b = sector.buildings[index]!, ring = context.prints[index]!.points
   const soil = Math.min(...ring.map((q) => heightAt(sector, q.x, q.y)))
+  paving(mesh, context, index)
   if (index === 184) {
     corner(mesh, ring, b.base ?? soil, soil, near)
     if (near) { const e = edge(ring[4]!, ring[5]!); lantern(mesh, e, 0.6, (b.base ?? soil) + 4.9) }
@@ -518,5 +525,37 @@ export function lot1Signs(context: { sector: Context['sector'] }, envMap: THREE.
     c.fillStyle = '#4c372a'; c.fillRect(0, 0, W, H)
     c.fillStyle = '#e8dcc0'; c.font = 'italic 54px Georgia'; c.fillText('Le Délice du Palais', W / 2, H / 2)
   })
+  { // horloge ronde « The Vole Hole » et baguette
+    const sign = (e: Edge, u: number, y: number, out: number, w: number, h: number, turn: number, draw: (c: CanvasRenderingContext2D, W: number, H: number) => void) => {
+      const canvas = document.createElement('canvas')
+      canvas.width = 256
+      canvas.height = Math.round(256 * h / w)
+      const c = canvas.getContext('2d')!
+      c.textAlign = 'center'; c.textBaseline = 'middle'
+      draw(c, canvas.width, canvas.height)
+      const map = new THREE.CanvasTexture(canvas)
+      map.colorSpace = THREE.SRGBColorSpace
+      const q = e.at(u, out), g = groundAt(context as Context, e)
+      const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: 0.5, roughness: 0.8, side: THREE.DoubleSide }))
+      m.position.set(q.x, g + y, q.y)
+      m.rotation.y = e.angle + turn
+      group.add(m)
+    }
+    sign(edge({ x: 773.4, y: 6.3 }, { x: 772.4, y: 5.5 }), 0.62, 2.4, 0.09, 0.62, 0.62, Math.PI, (c, W) => {
+      const mid = W / 2
+      c.fillStyle = '#3a342c'; c.beginPath(); c.arc(mid, mid, mid, 0, 7); c.fill()
+      c.fillStyle = '#e8e0c8'; c.beginPath(); c.arc(mid, mid, mid - 14, 0, 7); c.fill()
+      c.fillStyle = '#2a2620'; c.font = 'bold 30px Georgia'; c.fillText('The Vole Hole', mid, mid - 52); c.font = '24px Georgia'; c.fillText('World Shop', mid, mid + 62)
+      c.strokeStyle = '#2a2620'; c.lineWidth = 7; c.beginPath(); c.moveTo(mid, mid - 30); c.lineTo(mid, mid); c.lineTo(mid + 34, mid + 6); c.stroke()
+    })
+    sign(front(161), 6.9, 3.35, 0.9, 0.4, 1.3, -Math.PI / 2, (c, W, H) => {
+      c.fillStyle = '#e9e4d6'; c.beginPath(); c.roundRect(20, 10, W - 40, H - 20, 30); c.fill()
+      c.fillStyle = '#c4823a'; c.beginPath(); c.roundRect(70, 30, W - 140, H - 60, 60); c.fill()
+      c.strokeStyle = '#8a5424'; c.lineWidth = 12
+      for (let y = 90; y < H - 80; y += 120) { c.beginPath(); c.moveTo(85, y + 40); c.lineTo(W - 85, y); c.stroke() }
+      c.fillStyle = '#8c2f25'; c.fillRect(30, H * 0.36, W - 60, H * 0.2)
+      c.fillStyle = '#f0d9a0'; c.font = 'bold 90px Georgia'; c.fillText('B', W / 2, H * 0.44); c.font = 'bold 28px Georgia'; c.fillText('BAGUETTE', W / 2, H * 0.525)
+    })
+  }
   return group
 }
