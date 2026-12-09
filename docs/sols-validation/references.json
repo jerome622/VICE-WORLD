@@ -1,0 +1,86 @@
+[
+ {
+  "name": "haute-ville-rue",
+  "x": 776,
+  "z": -2,
+  "photo": null
+ },
+ {
+  "name": "haute-ville-place",
+  "x": 770,
+  "z": -60,
+  "photo": null
+ },
+ {
+  "name": "centre-thiers",
+  "x": -39,
+  "z": -8,
+  "photo": null
+ },
+ {
+  "name": "centre-faidherbe",
+  "x": -152.32673850248102,
+  "z": 190.08690448850393,
+  "y": 7,
+  "az": 359,
+  "photo": "2794ddfe-37cc-4b68-b7fd-5534a9c6c7f6",
+  "date": "2018-12-31",
+  "licence": "CC-BY-SA-4.0",
+  "auteur": "motocultrice",
+  "ecart": 59
+ },
+ {
+  "name": "port-gambetta",
+  "x": -189.8370843839366,
+  "z": 60.829520931467414,
+  "y": 7.1,
+  "az": 151,
+  "photo": "3963fd36-e64a-4a1a-9fce-53a87b5242ae",
+  "date": "2025-04-22",
+  "licence": "CC-BY-SA-4.0",
+  "auteur": "thetornado76",
+  "ecart": 2
+ },
+ {
+  "name": "port-capecure",
+  "x": -412.2128838952631,
+  "z": 392.27530357427895,
+  "y": 6.8,
+  "az": 217,
+  "photo": "5e1de71a-95a2-4c2a-aaa3-9fdaf90f2560",
+  "date": "2025-04-22",
+  "licence": "CC-BY-SA-4.0",
+  "auteur": "thetornado76",
+  "ecart": 46
+ },
+ {
+  "name": "port-quai",
+  "x": -950,
+  "z": -124,
+  "photo": null
+ },
+ {
+  "name": "mer-beuve",
+  "x": -589.6164831132628,
+  "z": -698.117717477493,
+  "y": 8.9,
+  "az": 353,
+  "photo": "2b21fc23-c4cd-4714-a5fe-4075e9f96433",
+  "date": "2018-12-31",
+  "licence": "CC-BY-SA-4.0",
+  "auteur": "motocultrice",
+  "ecart": 4
+ },
+ {
+  "name": "mer-nausicaa",
+  "x": -562.4318444279488,
+  "z": -584.1543737007305,
+  "y": 10.3,
+  "az": 146,
+  "photo": "f96d3f87-f0ef-49ec-8eac-1c4851209076",
+  "date": "2025-04-22",
+  "licence": "CC-BY-SA-4.0",
+  "auteur": "thetornado76",
+  "ecart": 5
+ }
+]

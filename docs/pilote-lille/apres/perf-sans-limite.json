@@ -1,0 +1,122 @@
+[
+ {
+  "pass": 1,
+  "version": "avant",
+  "vue": "10",
+  "fps": 240,
+  "calls": 475,
+  "triangles": 758397,
+  "textures": 89,
+  "manque": 0
+ },
+ {
+  "pass": 1,
+  "version": "avant",
+  "vue": "03",
+  "fps": 240,
+  "calls": 415,
+  "triangles": 716645,
+  "textures": 88,
+  "manque": 0
+ },
+ {
+  "pass": 1,
+  "version": "avant",
+  "vue": "22",
+  "fps": 240,
+  "calls": 366,
+  "triangles": 628816,
+  "textures": 87,
+  "manque": 0
+ },
+ {
+  "pass": 1,
+  "version": "apres",
+  "vue": "10",
+  "fps": 240,
+  "calls": 475,
+  "triangles": 750241,
+  "textures": 89,
+  "manque": 0
+ },
+ {
+  "pass": 1,
+  "version": "apres",
+  "vue": "03",
+  "fps": 240,
+  "calls": 415,
+  "triangles": 708633,
+  "textures": 88,
+  "manque": 0
+ },
+ {
+  "pass": 1,
+  "version": "apres",
+  "vue": "22",
+  "fps": 240,
+  "calls": 369,
+  "triangles": 621280,
+  "textures": 87,
+  "manque": 0
+ },
+ {
+  "pass": 2,
+  "version": "avant",
+  "vue": "10",
+  "fps": 240,
+  "calls": 475,
+  "triangles": 758397,
+  "textures": 90,
+  "manque": 0
+ },
+ {
+  "pass": 2,
+  "version": "avant",
+  "vue": "03",
+  "fps": 240,
+  "calls": 415,
+  "triangles": 716645,
+  "textures": 88,
+  "manque": 0
+ },
+ {
+  "pass": 2,
+  "version": "avant",
+  "vue": "22",
+  "fps": 240,
+  "calls": 366,
+  "triangles": 628816,
+  "textures": 87,
+  "manque": 0
+ },
+ {
+  "pass": 2,
+  "version": "apres",
+  "vue": "10",
+  "fps": 240,
+  "calls": 475,
+  "triangles": 750241,
+  "textures": 89,
+  "manque": 0
+ },
+ {
+  "pass": 2,
+  "version": "apres",
+  "vue": "03",
+  "fps": 240,
+  "calls": 415,
+  "triangles": 708633,
+  "textures": 88,
+  "manque": 0
+ },
+ {
+  "pass": 2,
+  "version": "apres",
+  "vue": "22",
+  "fps": 240,
+  "calls": 369,
+  "triangles": 621280,
+  "textures": 87,
+  "manque": 0
+ }
+]

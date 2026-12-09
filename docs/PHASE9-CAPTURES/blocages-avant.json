@@ -1,0 +1,3155 @@
+{
+ "virages": [
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": 93,
+   "x": 583,
+   "z": 57,
+   "cap": 0.56,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": -102,
+   "x": 395,
+   "z": -123,
+   "cap": 2.55,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": -41,
+   "x": 310,
+   "z": -49,
+   "cap": 1.81,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": -70,
+   "x": 358,
+   "z": -156,
+   "cap": -1.36,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": -110,
+   "x": 318,
+   "z": -178,
+   "cap": 2.59,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": 92,
+   "x": 707,
+   "z": -98,
+   "cap": 0.63,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": -82,
+   "x": 731,
+   "z": -56,
+   "cap": -0.86,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": 58,
+   "x": 301,
+   "z": 69,
+   "cap": -0.29,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": -67,
+   "x": 651,
+   "z": 100,
+   "cap": -1.4,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": 84,
+   "x": 662,
+   "z": -24,
+   "cap": 0.5,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": 71,
+   "x": 432,
+   "z": 12,
+   "cap": -4.17,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": -86,
+   "x": 546,
+   "z": -76,
+   "cap": -0.74,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": 51,
+   "x": 417,
+   "z": 14,
+   "cap": 1.49,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": 93,
+   "x": 483,
+   "z": -133,
+   "cap": 0.11,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": -106,
+   "x": 414,
+   "z": -147,
+   "cap": 0.76,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": 91,
+   "x": 507,
+   "z": -157,
+   "cap": 2.05,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": 90,
+   "x": 511,
+   "z": -157,
+   "cap": -2.37,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": 97,
+   "x": 718,
+   "z": -94,
+   "cap": -2.75,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": -107,
+   "x": 509,
+   "z": -247,
+   "cap": 0.48,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": -165,
+   "x": 741,
+   "z": -233,
+   "cap": -0.94,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": 65,
+   "x": 349,
+   "z": -200,
+   "cap": -0.97,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": 40,
+   "x": 367,
+   "z": -163,
+   "cap": -4.19,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": 47,
+   "x": 744,
+   "z": -159,
+   "cap": -0.82,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": -47,
+   "x": 801,
+   "z": -105,
+   "cap": -0.05,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": 56,
+   "x": 777,
+   "z": -87,
+   "cap": 1.38,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": -129,
+   "x": 680,
+   "z": 78,
+   "cap": 0.57,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": -103,
+   "x": 693,
+   "z": 101,
+   "cap": -1.91,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": -78,
+   "x": 690,
+   "z": 94,
+   "cap": 0.56,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": -99,
+   "x": 666,
+   "z": 121,
+   "cap": 2.42,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": -98,
+   "x": 674,
+   "z": 121,
+   "cap": -0.73,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": -90,
+   "x": 665,
+   "z": 120,
+   "cap": 0.96,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": 100,
+   "x": 713,
+   "z": 143,
+   "cap": -2.76,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": -81,
+   "x": 390,
+   "z": 138,
+   "cap": -1.65,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": 101,
+   "x": 742,
+   "z": 207,
+   "cap": -0.88,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": 104,
+   "x": 702,
+   "z": 155,
+   "cap": -0.91,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": -90,
+   "x": 658,
+   "z": 202,
+   "cap": -1.78,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": -83,
+   "x": 659,
+   "z": 208,
+   "cap": 3.94,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": -83,
+   "x": 621,
+   "z": 174,
+   "cap": 2.89,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": 96,
+   "x": 626,
+   "z": 174,
+   "cap": -2.36,
+   "obstacle": "bâtiment",
+   "recule": false
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": 73,
+   "x": 418,
+   "z": 193,
+   "cap": -2.88,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": 80,
+   "x": 450,
+   "z": 142,
+   "cap": 0.48,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": 78,
+   "x": 693,
+   "z": 150,
+   "cap": 1.74,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": 89,
+   "x": 540,
+   "z": 233,
+   "cap": 0.13,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": 93,
+   "x": 583,
+   "z": 57,
+   "cap": 0.56,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": -102,
+   "x": 395,
+   "z": -123,
+   "cap": 2.55,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": -41,
+   "x": 310,
+   "z": -49,
+   "cap": 1.81,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": -70,
+   "x": 358,
+   "z": -156,
+   "cap": -1.36,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": -110,
+   "x": 318,
+   "z": -178,
+   "cap": 2.59,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": 92,
+   "x": 707,
+   "z": -98,
+   "cap": 0.63,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": -82,
+   "x": 731,
+   "z": -56,
+   "cap": -0.86,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": 58,
+   "x": 301,
+   "z": 69,
+   "cap": -0.29,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": -67,
+   "x": 651,
+   "z": 100,
+   "cap": -1.4,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": 84,
+   "x": 662,
+   "z": -24,
+   "cap": 0.5,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": 71,
+   "x": 432,
+   "z": 12,
+   "cap": -4.17,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": -86,
+   "x": 546,
+   "z": -76,
+   "cap": -0.74,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": 51,
+   "x": 417,
+   "z": 14,
+   "cap": 1.49,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": 93,
+   "x": 483,
+   "z": -133,
+   "cap": 0.11,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": -106,
+   "x": 414,
+   "z": -147,
+   "cap": 0.76,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": 91,
+   "x": 507,
+   "z": -157,
+   "cap": 2.05,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": 90,
+   "x": 511,
+   "z": -157,
+   "cap": -2.37,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": 97,
+   "x": 718,
+   "z": -94,
+   "cap": -2.75,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": -107,
+   "x": 509,
+   "z": -247,
+   "cap": 0.48,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": -165,
+   "x": 744,
+   "z": -235,
+   "cap": -1.45,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": 65,
+   "x": 349,
+   "z": -200,
+   "cap": -0.97,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": 40,
+   "x": 367,
+   "z": -163,
+   "cap": -4.19,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": 47,
+   "x": 744,
+   "z": -159,
+   "cap": -0.82,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": -47,
+   "x": 792,
+   "z": -93,
+   "cap": -0.55,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": 56,
+   "x": 791,
+   "z": -92,
+   "cap": 2.1,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": -129,
+   "x": 680,
+   "z": 78,
+   "cap": 0.57,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": -103,
+   "x": 693,
+   "z": 101,
+   "cap": -1.91,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": -78,
+   "x": 690,
+   "z": 94,
+   "cap": 0.56,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": -99,
+   "x": 666,
+   "z": 121,
+   "cap": 2.42,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": -98,
+   "x": 674,
+   "z": 121,
+   "cap": -0.73,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": -90,
+   "x": 665,
+   "z": 120,
+   "cap": 0.96,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": 100,
+   "x": 713,
+   "z": 143,
+   "cap": -2.76,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": -81,
+   "x": 390,
+   "z": 138,
+   "cap": -1.65,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": 101,
+   "x": 742,
+   "z": 207,
+   "cap": -0.88,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": 104,
+   "x": 702,
+   "z": 155,
+   "cap": -0.91,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": -90,
+   "x": 658,
+   "z": 202,
+   "cap": -1.78,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": -83,
+   "x": 659,
+   "z": 208,
+   "cap": 3.94,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": -83,
+   "x": 621,
+   "z": 174,
+   "cap": 2.89,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": 96,
+   "x": 626,
+   "z": 174,
+   "cap": -2.36,
+   "obstacle": "bâtiment",
+   "recule": false
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": 73,
+   "x": 418,
+   "z": 193,
+   "cap": -2.88,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": 80,
+   "x": 450,
+   "z": 142,
+   "cap": 0.48,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": 78,
+   "x": 693,
+   "z": 150,
+   "cap": 1.74,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": 89,
+   "x": 540,
+   "z": 233,
+   "cap": 0.13,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": 87,
+   "x": 2047,
+   "z": -37,
+   "cap": 0.05,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": 91,
+   "x": 2045,
+   "z": -31,
+   "cap": 1.18,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": -104,
+   "x": 2055,
+   "z": 31,
+   "cap": -3.21,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": 104,
+   "x": 2050,
+   "z": 24,
+   "cap": 0.88,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": -76,
+   "x": 2057,
+   "z": 23,
+   "cap": -0.51,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": -90,
+   "x": 2080,
+   "z": -199,
+   "cap": 0.44,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 44,
+   "x": 2133,
+   "z": -207,
+   "cap": 1.55,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": -49,
+   "x": 2142,
+   "z": -208,
+   "cap": 0.31,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": -90,
+   "x": 2201,
+   "z": 3,
+   "cap": -0.85,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": -90,
+   "x": 2197,
+   "z": 10,
+   "cap": -2.9,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": -89,
+   "x": 1840,
+   "z": 64,
+   "cap": 2.37,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": 89,
+   "x": 1846,
+   "z": 57,
+   "cap": 0.15,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": 90,
+   "x": 1860,
+   "z": 61,
+   "cap": -2.97,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": 89,
+   "x": 1998,
+   "z": 37,
+   "cap": -1.78,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 88,
+   "x": 1993,
+   "z": 32,
+   "cap": 0.22,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": -83,
+   "x": 1980,
+   "z": 40,
+   "cap": -1.35,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": 93,
+   "x": 2101,
+   "z": -43,
+   "cap": -1.92,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": 87,
+   "x": 2098,
+   "z": -46,
+   "cap": 0.09,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 95,
+   "x": 1985,
+   "z": -236,
+   "cap": -1.22,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": -89,
+   "x": 1853,
+   "z": -176,
+   "cap": 1.93,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": -90,
+   "x": 2040,
+   "z": -49,
+   "cap": 0.59,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": 90,
+   "x": 2045,
+   "z": -44,
+   "cap": -1.34,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": -92,
+   "x": 2183,
+   "z": -65,
+   "cap": 0.23,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": 95,
+   "x": 2007,
+   "z": -163,
+   "cap": 1.91,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": 92,
+   "x": 1879,
+   "z": 56,
+   "cap": -2.22,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": -92,
+   "x": 1873,
+   "z": 52,
+   "cap": 0.19,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 84,
+   "x": 2024,
+   "z": -130,
+   "cap": 0.17,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": 114,
+   "x": 2100,
+   "z": 98,
+   "cap": -2.1,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": 35,
+   "x": 2104,
+   "z": 92,
+   "cap": -1.97,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": 89,
+   "x": 2054,
+   "z": 65,
+   "cap": -3.13,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 86,
+   "x": 1952,
+   "z": 38,
+   "cap": 1.21,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": -70,
+   "x": 1996,
+   "z": -32,
+   "cap": -2.62,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": 100,
+   "x": 1762,
+   "z": -86,
+   "cap": -0.55,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 93,
+   "x": 1813,
+   "z": -100,
+   "cap": -1.76,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": 95,
+   "x": 1792,
+   "z": -163,
+   "cap": 0.16,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": -85,
+   "x": 1796,
+   "z": -152,
+   "cap": -2.55,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 87,
+   "x": 2078,
+   "z": 234,
+   "cap": 2.82,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": -87,
+   "x": 2083,
+   "z": 228,
+   "cap": -1.68,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": -90,
+   "x": 1926,
+   "z": 202,
+   "cap": 3.05,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": -128,
+   "x": 1929,
+   "z": 166,
+   "cap": 0.57,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": -90,
+   "x": 2008,
+   "z": 189,
+   "cap": -0.05,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": 90,
+   "x": 2012,
+   "z": 193,
+   "cap": -1.14,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "berline",
+   "virage": 90,
+   "x": 1919,
+   "z": -60,
+   "cap": 0.03,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 40,
+   "x": 1893,
+   "z": 233,
+   "cap": -1.95,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": -46,
+   "x": 2029,
+   "z": 222,
+   "cap": -2.32,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": 46,
+   "x": 2018,
+   "z": 213,
+   "cap": 1.01,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": -80,
+   "x": -1049,
+   "z": 1998,
+   "cap": 2.09,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": 80,
+   "x": -1044,
+   "z": 1987,
+   "cap": 0.03,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": 97,
+   "x": -1038,
+   "z": 1993,
+   "cap": -1.25,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": 90,
+   "x": -1215,
+   "z": 2080,
+   "cap": -2.65,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": 85,
+   "x": -1222,
+   "z": 2077,
+   "cap": 1.99,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": -89,
+   "x": -1164,
+   "z": 2149,
+   "cap": 0.48,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": -139,
+   "x": -814,
+   "z": 1959,
+   "cap": 0.64,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": -89,
+   "x": -772,
+   "z": 1752,
+   "cap": 0.29,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": -91,
+   "x": -1204,
+   "z": 1810,
+   "cap": -2.69,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": 58,
+   "x": -1140,
+   "z": 2030,
+   "cap": 0.57,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": -81,
+   "x": -904,
+   "z": 2071,
+   "cap": 2.87,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": -92,
+   "x": -879,
+   "z": 2036,
+   "cap": 1.11,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": 88,
+   "x": -847,
+   "z": 2007,
+   "cap": -2.59,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": 89,
+   "x": -890,
+   "z": 1895,
+   "cap": 1.89,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": 92,
+   "x": -797,
+   "z": 2063,
+   "cap": 0.23,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": -89,
+   "x": -1156,
+   "z": 2043,
+   "cap": -0.64,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": 97,
+   "x": -1107,
+   "z": 1766,
+   "cap": -1.26,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": 91,
+   "x": -808,
+   "z": 2003,
+   "cap": 1.68,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": 91,
+   "x": -828,
+   "z": 1889,
+   "cap": -2.88,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": 84,
+   "x": -1193,
+   "z": 2066,
+   "cap": -0.05,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": 76,
+   "x": -991,
+   "z": 2169,
+   "cap": -0.13,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": 110,
+   "x": -996,
+   "z": 2177,
+   "cap": 2.44,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": -110,
+   "x": -988,
+   "z": 2178,
+   "cap": -2.42,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": -88,
+   "x": -966,
+   "z": 2236,
+   "cap": 2,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": -104,
+   "x": -1139,
+   "z": 1895,
+   "cap": 0.62,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": -77,
+   "x": -1134,
+   "z": 1894,
+   "cap": 0.39,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": 89,
+   "x": -1125,
+   "z": 1998,
+   "cap": 0.7,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": 91,
+   "x": -902,
+   "z": 2220,
+   "cap": -1.37,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": -73,
+   "x": -873,
+   "z": 1780,
+   "cap": 2.12,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": 89,
+   "x": -848,
+   "z": 1773,
+   "cap": -1.96,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": 100,
+   "x": -842,
+   "z": 1824,
+   "cap": -3.02,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": -97,
+   "x": -862,
+   "z": 1819,
+   "cap": 0.39,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": -94,
+   "x": -1181,
+   "z": 1793,
+   "cap": 0.4,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": -106,
+   "x": -867,
+   "z": 1894,
+   "cap": 3.34,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": -74,
+   "x": -863,
+   "z": 1889,
+   "cap": -1.15,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": -94,
+   "x": -956,
+   "z": 2248,
+   "cap": -2.76,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "SUV",
+   "virage": 107,
+   "x": -1157,
+   "z": 1981,
+   "cap": -1.25,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": 85,
+   "x": -1182,
+   "z": 2013,
+   "cap": 1.89,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -94,
+   "x": -2226,
+   "z": 1964,
+   "cap": -1.97,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 94,
+   "x": -2231,
+   "z": 1965,
+   "cap": 1.62,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": -84,
+   "x": -2231,
+   "z": 2060,
+   "cap": 1.06,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 87,
+   "x": -2161,
+   "z": 2098,
+   "cap": -2.43,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -87,
+   "x": -2164,
+   "z": 2094,
+   "cap": 0.28,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 85,
+   "x": -2166,
+   "z": 2098,
+   "cap": 2.36,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": -94,
+   "x": -2185,
+   "z": 2172,
+   "cap": 0.16,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 87,
+   "x": -2188,
+   "z": 2181,
+   "cap": 2.39,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": 94,
+   "x": -2180,
+   "z": 2181,
+   "cap": -1.85,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": -82,
+   "x": -2189,
+   "z": 2178,
+   "cap": 1.81,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 94,
+   "x": -2193,
+   "z": 2199,
+   "cap": 1.97,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 86,
+   "x": -2126,
+   "z": 2114,
+   "cap": -0.98,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": 57,
+   "x": -1846,
+   "z": 2080,
+   "cap": 1.01,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": -89,
+   "x": -1859,
+   "z": 2081,
+   "cap": 0.34,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": -68,
+   "x": -1929,
+   "z": 2083,
+   "cap": 1.49,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 127,
+   "x": -1914,
+   "z": 2086,
+   "cap": -2.34,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -86,
+   "x": -2218,
+   "z": 1922,
+   "cap": -0.57,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": -78,
+   "x": -2084,
+   "z": 2155,
+   "cap": 0.73,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": -103,
+   "x": -2087,
+   "z": 2159,
+   "cap": 2.22,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 78,
+   "x": -2153,
+   "z": 2179,
+   "cap": -2.09,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -93,
+   "x": -2180,
+   "z": 1994,
+   "cap": 0.82,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": -94,
+   "x": -2168,
+   "z": 1997,
+   "cap": -1.99,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 104,
+   "x": -2121,
+   "z": 2036,
+   "cap": -2.54,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": -69,
+   "x": -2127,
+   "z": 1933,
+   "cap": 2.92,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -84,
+   "x": -2113,
+   "z": 1895,
+   "cap": -0.05,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 71,
+   "x": -2115,
+   "z": 1896,
+   "cap": 0.05,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 77,
+   "x": -2145,
+   "z": 1951,
+   "cap": -0.55,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": -85,
+   "x": -2162,
+   "z": 1973,
+   "cap": -0.61,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -85,
+   "x": -2163,
+   "z": 1820,
+   "cap": -2.16,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 85,
+   "x": -2167,
+   "z": 1823,
+   "cap": 2.22,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 91,
+   "x": -2213,
+   "z": 1957,
+   "cap": -1,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 84,
+   "x": -2178,
+   "z": 2143,
+   "cap": 2.94,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -86,
+   "x": -1774,
+   "z": 2018,
+   "cap": -2.44,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 86,
+   "x": -1782,
+   "z": 2015,
+   "cap": 1.92,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 108,
+   "x": -1858,
+   "z": 1964,
+   "cap": 0.03,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 81,
+   "x": -1871,
+   "z": 1891,
+   "cap": 0.14,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -87,
+   "x": -1829,
+   "z": 1949,
+   "cap": -0.96,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 91,
+   "x": -2185,
+   "z": 1852,
+   "cap": 2.53,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 91,
+   "x": -1896,
+   "z": 1909,
+   "cap": 0.26,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 95,
+   "x": -1946,
+   "z": 1937,
+   "cap": 0.14,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": 130,
+   "x": -2064,
+   "z": 2152,
+   "cap": -2.05,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 112,
+   "x": -2207,
+   "z": 1942,
+   "cap": 0.25,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": -89,
+   "x": -2145,
+   "z": 1790,
+   "cap": -0.32,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": -92,
+   "x": -1811,
+   "z": 1836,
+   "cap": -1.83,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": -73,
+   "x": -2089,
+   "z": 1824,
+   "cap": -0.08,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": -85,
+   "x": -2070,
+   "z": 1992,
+   "cap": -2.15,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 94,
+   "x": -2209,
+   "z": 2231,
+   "cap": 1.12,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": 81,
+   "x": -2113,
+   "z": 2041,
+   "cap": -1.82,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 88,
+   "x": -2114,
+   "z": 2029,
+   "cap": 0.42,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": 88,
+   "x": -1751,
+   "z": 2005,
+   "cap": -2.54,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": 89,
+   "x": -1780,
+   "z": 1957,
+   "cap": 0.6,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": -93,
+   "x": -1742,
+   "z": 1929,
+   "cap": -0.96,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": 158,
+   "x": 646,
+   "z": -4994,
+   "cap": 1.03,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": 82,
+   "x": 676,
+   "z": -5146,
+   "cap": -0.18,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": -124,
+   "x": 681,
+   "z": -5135,
+   "cap": -2.28,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 85,
+   "x": 633,
+   "z": -4986,
+   "cap": 1.95,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": -78,
+   "x": 632,
+   "z": -4989,
+   "cap": 2.53,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": -102,
+   "x": 635,
+   "z": -4998,
+   "cap": 0.25,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 78,
+   "x": 668,
+   "z": -5172,
+   "cap": -2.7,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 95,
+   "x": 662,
+   "z": -5168,
+   "cap": -3.26,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": 57,
+   "x": 569,
+   "z": -5153,
+   "cap": 0.59,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": -89,
+   "x": 412,
+   "z": -5098,
+   "cap": 1.37,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": -63,
+   "x": 462,
+   "z": -5045,
+   "cap": 0.33,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": -54,
+   "x": 433,
+   "z": -4995,
+   "cap": -1.75,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": -86,
+   "x": 376,
+   "z": -5066,
+   "cap": 2.47,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": -85,
+   "x": 639,
+   "z": -4934,
+   "cap": -2.23,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 85,
+   "x": 628,
+   "z": -4943,
+   "cap": 1.24,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 90,
+   "x": 372,
+   "z": -4890,
+   "cap": 2.93,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": -91,
+   "x": 365,
+   "z": -4858,
+   "cap": 1.45,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": 86,
+   "x": 459,
+   "z": -4932,
+   "cap": -1.81,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 94,
+   "x": 452,
+   "z": -4933,
+   "cap": 2.63,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 87,
+   "x": 448,
+   "z": -4939,
+   "cap": 1.17,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": -90,
+   "x": 436,
+   "z": -4849,
+   "cap": 1.48,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": -99,
+   "x": 332,
+   "z": -5198,
+   "cap": 1.39,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 71,
+   "x": 332,
+   "z": -5193,
+   "cap": 2.34,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": -82,
+   "x": 381,
+   "z": -5146,
+   "cap": -0.83,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": 92,
+   "x": 510,
+   "z": -4995,
+   "cap": 1.33,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": 97,
+   "x": 316,
+   "z": -5157,
+   "cap": -1.39,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 91,
+   "x": 349,
+   "z": -5018,
+   "cap": -1.45,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 89,
+   "x": 623,
+   "z": -4841,
+   "cap": -0.21,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": 80,
+   "x": 631,
+   "z": -4928,
+   "cap": 2.31,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": -38,
+   "x": 283,
+   "z": -5219,
+   "cap": 4.13,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 90,
+   "x": 283,
+   "z": -4911,
+   "cap": -0.22,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": 84,
+   "x": 296,
+   "z": -4972,
+   "cap": -0.54,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": -95,
+   "x": 292,
+   "z": -4964,
+   "cap": 3.16,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": -90,
+   "x": 319,
+   "z": -4867,
+   "cap": 0.54,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": -91,
+   "x": 322,
+   "z": -4906,
+   "cap": -0.16,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": -89,
+   "x": 330,
+   "z": -4903,
+   "cap": -1.44,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": -92,
+   "x": 453,
+   "z": -4993,
+   "cap": 1.71,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 89,
+   "x": 464,
+   "z": -4993,
+   "cap": -1.91,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 75,
+   "x": 414,
+   "z": -5177,
+   "cap": -0.54,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": 93,
+   "x": 279,
+   "z": -4875,
+   "cap": 0.08,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": 91,
+   "x": 333,
+   "z": -4960,
+   "cap": -0.17,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 89,
+   "x": 387,
+   "z": -4946,
+   "cap": -2.04,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 85,
+   "x": 281,
+   "z": -5142,
+   "cap": -0.54,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": -85,
+   "x": 275,
+   "z": -5136,
+   "cap": 1.62,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": -92,
+   "x": 309,
+   "z": -4817,
+   "cap": 1.92,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": -90,
+   "x": 318,
+   "z": -4821,
+   "cap": -1.21,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": 87,
+   "x": 271,
+   "z": -4825,
+   "cap": 1.2,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": 93,
+   "x": 273,
+   "z": -4825,
+   "cap": -0.68,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": 90,
+   "x": 266,
+   "z": -4769,
+   "cap": 1.13,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 88,
+   "x": 307,
+   "z": -4764,
+   "cap": 2.51,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": -88,
+   "x": 313,
+   "z": -4766,
+   "cap": -1.59,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "sport",
+   "virage": -98,
+   "x": 297,
+   "z": -5022,
+   "cap": 1.68,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": 98,
+   "x": 301,
+   "z": -5028,
+   "cap": 0.3,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 75,
+   "x": 319,
+   "z": -5017,
+   "cap": 1.68,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": -90,
+   "x": 1045,
+   "z": -1306,
+   "cap": -0.14,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": 89,
+   "x": 1026,
+   "z": -1305,
+   "cap": 3.01,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": -90,
+   "x": 1063,
+   "z": -1602,
+   "cap": 1.61,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": -90,
+   "x": 1080,
+   "z": -1684,
+   "cap": 1.85,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": -83,
+   "x": 1125,
+   "z": -1701,
+   "cap": -2.68,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": -88,
+   "x": 1095,
+   "z": -1546,
+   "cap": 2.79,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": -98,
+   "x": 786,
+   "z": -1677,
+   "cap": -0.95,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": 92,
+   "x": 850,
+   "z": -1585,
+   "cap": 0.07,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": 85,
+   "x": 824,
+   "z": -1610,
+   "cap": 1.46,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": -51,
+   "x": 864,
+   "z": -1557,
+   "cap": 1.39,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": -45,
+   "x": 870,
+   "z": -1592,
+   "cap": 1.57,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": -155,
+   "x": 738,
+   "z": -1649,
+   "cap": 3.08,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": 97,
+   "x": 1174,
+   "z": -1322,
+   "cap": 1,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": 97,
+   "x": 1204,
+   "z": -1358,
+   "cap": -1.94,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": 90,
+   "x": 1144,
+   "z": -1522,
+   "cap": 2.49,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": -90,
+   "x": 1035,
+   "z": -1545,
+   "cap": -1.48,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": false
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": -81,
+   "x": 1154,
+   "z": -1546,
+   "cap": 1.64,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": 99,
+   "x": 1039,
+   "z": -1435,
+   "cap": -1.11,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": 90,
+   "x": 1043,
+   "z": -1426,
+   "cap": -2.61,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": 83,
+   "x": 1093,
+   "z": -1412,
+   "cap": 2.68,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": 98,
+   "x": 1111,
+   "z": -1413,
+   "cap": -0.32,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": -90,
+   "x": 1035,
+   "z": -1354,
+   "cap": -0.18,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": -95,
+   "x": 1091,
+   "z": -1340,
+   "cap": 1.71,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": 85,
+   "x": 1105,
+   "z": -1389,
+   "cap": 0.89,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": 91,
+   "x": 1134,
+   "z": -1488,
+   "cap": -0.6,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": 78,
+   "x": 1162,
+   "z": -1320,
+   "cap": -2.06,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": -92,
+   "x": 1086,
+   "z": -1260,
+   "cap": 3.01,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": -85,
+   "x": 881,
+   "z": -1546,
+   "cap": -1.46,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": -93,
+   "x": 901,
+   "z": -1295,
+   "cap": 0.56,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": 91,
+   "x": 838,
+   "z": -1347,
+   "cap": 1.9,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": -59,
+   "x": 872,
+   "z": -1370,
+   "cap": -0.36,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": 89,
+   "x": 957,
+   "z": -1329,
+   "cap": 1.89,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": -169,
+   "x": 942,
+   "z": -1475,
+   "cap": 1.39,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": -148,
+   "x": 721,
+   "z": -1481,
+   "cap": 3.16,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": 88,
+   "x": 871,
+   "z": -1429,
+   "cap": -3.11,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": 88,
+   "x": 892,
+   "z": -1450,
+   "cap": -3.08,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": -90,
+   "x": 914,
+   "z": -1394,
+   "cap": 2.78,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": -170,
+   "x": 1014,
+   "z": -1440,
+   "cap": -0.85,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": 93,
+   "x": 979,
+   "z": -1444,
+   "cap": 2.02,
+   "obstacle": "roues hors chaussée",
+   "recule": true
+  }
+ ],
+ "ponts": []
+}

@@ -1,0 +1,82 @@
+[
+ {
+  "vue": "photo22",
+  "version": "avant",
+  "fps": 240,
+  "calls": 369,
+  "triangles": 621254,
+  "textures": 89
+ },
+ {
+  "vue": "photo22",
+  "version": "apres",
+  "fps": 240,
+  "calls": 371,
+  "triangles": 632590,
+  "textures": 89
+ },
+ {
+  "vue": "angle",
+  "version": "avant",
+  "fps": 240,
+  "calls": 338,
+  "triangles": 2301081,
+  "textures": 89
+ },
+ {
+  "vue": "angle",
+  "version": "apres",
+  "fps": 240,
+  "calls": 338,
+  "triangles": 2312355,
+  "textures": 89
+ },
+ {
+  "vue": "angle-gauche",
+  "version": "avant",
+  "fps": 240,
+  "calls": 441,
+  "triangles": 1933303,
+  "textures": 88
+ },
+ {
+  "vue": "angle-gauche",
+  "version": "apres",
+  "fps": 240,
+  "calls": 441,
+  "triangles": 1941879,
+  "textures": 88
+ },
+ {
+  "vue": "maisons",
+  "version": "avant",
+  "fps": 240,
+  "calls": 276,
+  "triangles": 611563,
+  "textures": 89
+ },
+ {
+  "vue": "maisons",
+  "version": "apres",
+  "fps": 240,
+  "calls": 278,
+  "triangles": 622899,
+  "textures": 89
+ },
+ {
+  "vue": "maisons-face",
+  "version": "avant",
+  "fps": 240,
+  "calls": 530,
+  "triangles": 808118,
+  "textures": 98
+ },
+ {
+  "vue": "maisons-face",
+  "version": "apres",
+  "fps": 240,
+  "calls": 531,
+  "triangles": 819424,
+  "textures": 98
+ }
+]

@@ -1,0 +1,5148 @@
+{
+ "1201_14140": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 118,
+  "attributsIGN": 118,
+  "rues": 123,
+  "arbres": 150,
+  "voituresGarees": 31,
+  "passagesReleves": 36,
+  "ajouts": {
+   "lampadaires reconstitués": 106,
+   "abribus": 6,
+   "poubelle": 6,
+   "stop": 3,
+   "banc": 4,
+   "conteneur": 2,
+   "clôtures": 1,
+   "enseignes de commerces": 4,
+   "noms d’équipements": 3,
+   "plaques de rue": 33
+  },
+  "ms": 197
+ },
+ "1201_14141": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 40,
+  "attributsIGN": 40,
+  "rues": 17,
+  "arbres": 128,
+  "voituresGarees": 50,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires reconstitués": 14,
+   "stop": 5,
+   "arbre": 13,
+   "abribus": 2,
+   "clôtures": 3,
+   "noms d’équipements": 2,
+   "plaques de rue": 5
+  },
+  "ms": 54
+ },
+ "1201_14142": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 336,
+  "attributsIGN": 336,
+  "rues": 97,
+  "arbres": 692,
+  "voituresGarees": 9,
+  "passagesReleves": 16,
+  "ajouts": {
+   "lampadaires reconstitués": 81,
+   "stop": 4,
+   "abribus": 4,
+   "boîte aux lettres": 2,
+   "murets et murs": 2,
+   "clôtures": 1,
+   "noms d’équipements": 16,
+   "enseignes de commerces": 1,
+   "plaques de rue": 21
+  },
+  "ms": 199
+ },
+ "1202_14140": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 447,
+  "attributsIGN": 447,
+  "rues": 142,
+  "arbres": 226,
+  "voituresGarees": 107,
+  "passagesReleves": 79,
+  "ajouts": {
+   "lampadaires relevés": 5,
+   "lampadaires reconstitués": 110,
+   "abribus": 24,
+   "banc": 19,
+   "poubelle": 24,
+   "conteneur": 9,
+   "arbre": 38,
+   "feu": 7,
+   "boîte aux lettres": 2,
+   "borne": 2,
+   "stop": 2,
+   "clôtures": 1,
+   "noms d’équipements": 54,
+   "enseignes de commerces": 59,
+   "plaques de rue": 44
+  },
+  "ms": 349
+ },
+ "1202_14141": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 879,
+  "attributsIGN": 879,
+  "rues": 158,
+  "arbres": 222,
+  "voituresGarees": 290,
+  "passagesReleves": 85,
+  "ajouts": {
+   "lampadaires reconstitués": 164,
+   "stop": 6,
+   "abribus": 8,
+   "poubelle": 9,
+   "conteneur": 3,
+   "boîte aux lettres": 3,
+   "arbre": 14,
+   "banc": 2,
+   "feu": 7,
+   "clôtures": 1,
+   "noms d’équipements": 100,
+   "enseignes de commerces": 142,
+   "plaques de rue": 67
+  },
+  "ms": 521
+ },
+ "1202_14142": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 1067,
+  "attributsIGN": 1067,
+  "rues": 106,
+  "arbres": 515,
+  "voituresGarees": 32,
+  "passagesReleves": 37,
+  "ajouts": {
+   "lampadaires reconstitués": 136,
+   "abribus": 7,
+   "boîte aux lettres": 1,
+   "stop": 1,
+   "noms d’équipements": 5,
+   "enseignes de commerces": 1,
+   "plaques de rue": 36
+  },
+  "ms": 281
+ },
+ "1203_14140": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 1005,
+  "attributsIGN": 1005,
+  "rues": 81,
+  "arbres": 412,
+  "voituresGarees": 165,
+  "passagesReleves": 35,
+  "ajouts": {
+   "lampadaires relevés": 6,
+   "lampadaires reconstitués": 98,
+   "boîte aux lettres": 3,
+   "arbre": 21,
+   "abribus": 6,
+   "stop": 3,
+   "feu": 3,
+   "banc": 6,
+   "poubelle": 12,
+   "conteneur": 5,
+   "noms d’équipements": 22,
+   "enseignes de commerces": 17,
+   "plaques de rue": 36
+  },
+  "ms": 331
+ },
+ "1203_14141": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 955,
+  "attributsIGN": 955,
+  "rues": 121,
+  "arbres": 472,
+  "voituresGarees": 315,
+  "passagesReleves": 47,
+  "ajouts": {
+   "lampadaires relevés": 3,
+   "lampadaires reconstitués": 135,
+   "poubelle": 15,
+   "banc": 18,
+   "boîte aux lettres": 2,
+   "arbre": 10,
+   "abribus": 7,
+   "stop": 1,
+   "feu": 2,
+   "murets et murs": 1,
+   "haies": 2,
+   "noms d’équipements": 49,
+   "enseignes de commerces": 19,
+   "plaques de rue": 52
+  },
+  "ms": 384
+ },
+ "1203_14142": {
+  "ok": true,
+  "zone": "port (prototype)",
+  "batiments": 1060,
+  "attributsIGN": 1060,
+  "rues": 77,
+  "arbres": 824,
+  "voituresGarees": 8,
+  "passagesReleves": 35,
+  "ajouts": {
+   "lampadaires reconstitués": 119,
+   "abribus": 2,
+   "stop": 1,
+   "noms d’équipements": 7,
+   "plaques de rue": 26
+  },
+  "ms": 298
+ },
+ "1204_14140": {
+  "ok": true,
+  "zone": "est : vieille ville et Saint-Martin",
+  "batiments": 824,
+  "attributsIGN": 824,
+  "rues": 69,
+  "arbres": 719,
+  "voituresGarees": 0,
+  "passagesReleves": 34,
+  "ajouts": {
+   "lampadaires relevés": 33,
+   "lampadaires reconstitués": 60,
+   "banc": 3,
+   "poubelle": 5,
+   "conteneur": 2,
+   "boîte aux lettres": 4,
+   "abribus": 7,
+   "stop": 2,
+   "enseignes de commerces": 2,
+   "noms d’équipements": 5,
+   "plaques de rue": 24
+  },
+  "ms": 277
+ },
+ "1204_14141": {
+  "ok": true,
+  "zone": "est : vieille ville et Saint-Martin",
+  "batiments": 715,
+  "attributsIGN": 715,
+  "rues": 125,
+  "arbres": 602,
+  "voituresGarees": 211,
+  "passagesReleves": 43,
+  "ajouts": {
+   "lampadaires relevés": 6,
+   "lampadaires reconstitués": 83,
+   "feu": 5,
+   "arbre": 3,
+   "abribus": 8,
+   "poubelle": 26,
+   "banc": 32,
+   "conteneur": 3,
+   "boîte aux lettres": 1,
+   "stop": 1,
+   "clôtures": 2,
+   "noms d’équipements": 38,
+   "enseignes de commerces": 22,
+   "plaques de rue": 33
+  },
+  "ms": 297
+ },
+ "1204_14142": {
+  "ok": true,
+  "zone": "est : vieille ville et Saint-Martin",
+  "batiments": 593,
+  "attributsIGN": 593,
+  "rues": 37,
+  "arbres": 745,
+  "voituresGarees": 0,
+  "passagesReleves": 32,
+  "ajouts": {
+   "lampadaires relevés": 41,
+   "lampadaires reconstitués": 64,
+   "abribus": 8,
+   "poubelle": 3,
+   "boîte aux lettres": 2,
+   "conteneur": 2,
+   "stop": 5,
+   "feu": 3,
+   "murets et murs": 1,
+   "noms d’équipements": 15,
+   "enseignes de commerces": 5,
+   "plaques de rue": 14
+  },
+  "ms": 196
+ },
+ "1201_14139": {
+  "ok": true,
+  "zone": "sud : Capécure et Outreau",
+  "batiments": 133,
+  "attributsIGN": 133,
+  "rues": 118,
+  "arbres": 1152,
+  "voituresGarees": 163,
+  "passagesReleves": 16,
+  "ajouts": {
+   "lampadaires relevés": 2,
+   "lampadaires reconstitués": 74,
+   "abribus": 5,
+   "stop": 2,
+   "boîte aux lettres": 1,
+   "conteneur": 1,
+   "plaques de rue": 19
+  },
+  "ms": 232
+ },
+ "1202_14139": {
+  "ok": true,
+  "zone": "sud : Capécure et Outreau",
+  "batiments": 134,
+  "attributsIGN": 134,
+  "rues": 67,
+  "arbres": 264,
+  "voituresGarees": 234,
+  "passagesReleves": 27,
+  "ajouts": {
+   "lampadaires relevés": 29,
+   "lampadaires reconstitués": 61,
+   "abribus": 7,
+   "banc": 11,
+   "conteneur": 16,
+   "poubelle": 14,
+   "stop": 3,
+   "boîte aux lettres": 2,
+   "murets et murs": 1,
+   "noms d’équipements": 3,
+   "plaques de rue": 22
+  },
+  "ms": 172
+ },
+ "1203_14139": {
+  "ok": true,
+  "zone": "sud : Capécure et Outreau",
+  "batiments": 289,
+  "attributsIGN": 289,
+  "rues": 109,
+  "arbres": 257,
+  "voituresGarees": 197,
+  "passagesReleves": 48,
+  "ajouts": {
+   "lampadaires relevés": 43,
+   "lampadaires reconstitués": 44,
+   "abribus": 7,
+   "arbre": 18,
+   "conteneur": 12,
+   "banc": 6,
+   "stop": 9,
+   "boîte aux lettres": 2,
+   "poubelle": 13,
+   "clôtures": 1,
+   "noms d’équipements": 14,
+   "enseignes de commerces": 21,
+   "plaques de rue": 32
+  },
+  "ms": 211
+ },
+ "1198_14137": {
+  "ok": true,
+  "zone": "Le Portel, côte",
+  "batiments": 927,
+  "attributsIGN": 927,
+  "rues": 99,
+  "arbres": 385,
+  "voituresGarees": 198,
+  "passagesReleves": 67,
+  "ajouts": {
+   "lampadaires relevés": 9,
+   "lampadaires reconstitués": 121,
+   "abribus": 3,
+   "stop": 7,
+   "boîte aux lettres": 1,
+   "poubelle": 2,
+   "clôtures": 1,
+   "enseignes de commerces": 14,
+   "noms d’équipements": 23,
+   "plaques de rue": 43
+  },
+  "ms": 310
+ },
+ "1199_14137": {
+  "ok": true,
+  "zone": "Le Portel, côte",
+  "batiments": 292,
+  "attributsIGN": 292,
+  "rues": 96,
+  "arbres": 447,
+  "voituresGarees": 0,
+  "passagesReleves": 49,
+  "ajouts": {
+   "lampadaires reconstitués": 95,
+   "abribus": 8,
+   "stop": 4,
+   "borne": 1,
+   "noms d’équipements": 1,
+   "plaques de rue": 24
+  },
+  "ms": 210
+ },
+ "1203_14151": {
+  "ok": true,
+  "zone": "Wimereux, front de mer",
+  "batiments": 571,
+  "attributsIGN": 571,
+  "rues": 110,
+  "arbres": 453,
+  "voituresGarees": 72,
+  "passagesReleves": 46,
+  "ajouts": {
+   "lampadaires reconstitués": 120,
+   "borne": 4,
+   "abribus": 2,
+   "banc": 1,
+   "boîte aux lettres": 1,
+   "conteneur": 1,
+   "poubelle": 1,
+   "stop": 1,
+   "murets et murs": 2,
+   "clôtures": 4,
+   "noms d’équipements": 30,
+   "enseignes de commerces": 11,
+   "plaques de rue": 38
+  },
+  "ms": 265
+ },
+ "1204_14151": {
+  "ok": true,
+  "zone": "Wimereux, front de mer",
+  "batiments": 102,
+  "attributsIGN": 102,
+  "rues": 23,
+  "arbres": 727,
+  "voituresGarees": 0,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires reconstitués": 12,
+   "banc": 2,
+   "clôtures": 6,
+   "murets et murs": 2,
+   "noms d’équipements": 1,
+   "plaques de rue": 6
+  },
+  "ms": 58
+ },
+ "1203_14152": {
+  "ok": true,
+  "zone": "Wimereux, front de mer",
+  "batiments": 337,
+  "attributsIGN": 337,
+  "rues": 52,
+  "arbres": 665,
+  "voituresGarees": 1,
+  "passagesReleves": 9,
+  "ajouts": {
+   "lampadaires reconstitués": 48,
+   "abribus": 3,
+   "borne": 2,
+   "clôtures": 5,
+   "noms d’équipements": 2,
+   "plaques de rue": 19
+  },
+  "ms": 100
+ },
+ "1204_14152": {
+  "ok": true,
+  "zone": "Wimereux, front de mer",
+  "batiments": 314,
+  "attributsIGN": 314,
+  "rues": 14,
+  "arbres": 982,
+  "voituresGarees": 0,
+  "passagesReleves": 3,
+  "ajouts": {
+   "lampadaires reconstitués": 36,
+   "murets et murs": 10,
+   "noms d’équipements": 2,
+   "plaques de rue": 7
+  },
+  "ms": 77
+ },
+ "1206_14149": {
+  "ok": true,
+  "zone": "Wimille, village et campagne",
+  "batiments": 246,
+  "attributsIGN": 246,
+  "rues": 44,
+  "arbres": 2301,
+  "voituresGarees": 0,
+  "passagesReleves": 15,
+  "ajouts": {
+   "lampadaires reconstitués": 29,
+   "banc": 2,
+   "abribus": 4,
+   "stop": 1,
+   "boîte aux lettres": 1,
+   "arbre": 1,
+   "poubelle": 1,
+   "murets et murs": 1,
+   "noms d’équipements": 5,
+   "plaques de rue": 7
+  },
+  "ms": 138
+ },
+ "1207_14149": {
+  "ok": true,
+  "zone": "Wimille, village et campagne",
+  "batiments": 23,
+  "attributsIGN": 23,
+  "rues": 15,
+  "arbres": 1721,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "poubelle": 1,
+   "plaques de rue": 5
+  },
+  "ms": 88
+ },
+ "1198_14142": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Le Portel",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 3,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 17
+ },
+ "1199_14141": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Le Portel",
+  "batiments": 22,
+  "attributsIGN": 22,
+  "rues": 42,
+  "arbres": 107,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires reconstitués": 20,
+   "enseignes de commerces": 1,
+   "plaques de rue": 4
+  },
+  "ms": 72
+ },
+ "1199_14142": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Le Portel",
+  "batiments": 14,
+  "attributsIGN": 14,
+  "rues": 55,
+  "arbres": 79,
+  "voituresGarees": 147,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "stop": 1,
+   "plaques de rue": 4
+  },
+  "ms": 36
+ },
+ "1200_14138": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Outreau, Le Portel",
+  "batiments": 1107,
+  "attributsIGN": 1107,
+  "rues": 71,
+  "arbres": 297,
+  "voituresGarees": 0,
+  "passagesReleves": 22,
+  "ajouts": {
+   "lampadaires relevés": 23,
+   "lampadaires reconstitués": 96,
+   "abribus": 4,
+   "boîte aux lettres": 1,
+   "noms d’équipements": 3,
+   "plaques de rue": 24
+  },
+  "ms": 237
+ },
+ "1200_14139": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Outreau, Le Portel",
+  "batiments": 588,
+  "attributsIGN": 588,
+  "rues": 122,
+  "arbres": 461,
+  "voituresGarees": 25,
+  "passagesReleves": 35,
+  "ajouts": {
+   "lampadaires relevés": 2,
+   "lampadaires reconstitués": 116,
+   "abribus": 6,
+   "stop": 5,
+   "boîte aux lettres": 3,
+   "clôtures": 1,
+   "noms d’équipements": 5,
+   "enseignes de commerces": 3,
+   "plaques de rue": 36
+  },
+  "ms": 266
+ },
+ "1200_14140": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Le Portel",
+  "batiments": 273,
+  "attributsIGN": 273,
+  "rues": 77,
+  "arbres": 771,
+  "voituresGarees": 16,
+  "passagesReleves": 15,
+  "ajouts": {
+   "lampadaires reconstitués": 83,
+   "abribus": 3,
+   "stop": 2,
+   "boîte aux lettres": 2,
+   "murets et murs": 1,
+   "enseignes de commerces": 2,
+   "noms d’équipements": 1,
+   "plaques de rue": 25
+  },
+  "ms": 141
+ },
+ "1200_14141": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Le Portel",
+  "batiments": 63,
+  "attributsIGN": 63,
+  "rues": 65,
+  "arbres": 151,
+  "voituresGarees": 0,
+  "passagesReleves": 10,
+  "ajouts": {
+   "lampadaires reconstitués": 51,
+   "stop": 12,
+   "boîte aux lettres": 1,
+   "noms d’équipements": 2,
+   "enseignes de commerces": 3,
+   "plaques de rue": 11
+  },
+  "ms": 71
+ },
+ "1200_14142": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer",
+  "batiments": 14,
+  "attributsIGN": 14,
+  "rues": 19,
+  "arbres": 49,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 12,
+   "conteneur": 1,
+   "murets et murs": 1,
+   "noms d’équipements": 2,
+   "plaques de rue": 2
+  },
+  "ms": 36
+ },
+ "1200_14143": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 10
+ },
+ "1201_14138": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Outreau",
+  "batiments": 657,
+  "attributsIGN": 657,
+  "rues": 122,
+  "arbres": 1443,
+  "voituresGarees": 1,
+  "passagesReleves": 31,
+  "ajouts": {
+   "lampadaires relevés": 39,
+   "lampadaires reconstitués": 71,
+   "abribus": 7,
+   "stop": 3,
+   "boîte aux lettres": 3,
+   "noms d’équipements": 4,
+   "plaques de rue": 42
+  },
+  "ms": 246
+ },
+ "1201_14143": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer",
+  "batiments": 137,
+  "attributsIGN": 137,
+  "rues": 39,
+  "arbres": 1630,
+  "voituresGarees": 95,
+  "passagesReleves": 25,
+  "ajouts": {
+   "lampadaires reconstitués": 43,
+   "banc": 2,
+   "abribus": 4,
+   "poubelle": 1,
+   "clôtures": 2,
+   "murets et murs": 1,
+   "noms d’équipements": 4,
+   "plaques de rue": 9
+  },
+  "ms": 105
+ },
+ "1201_14144": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer",
+  "batiments": 174,
+  "attributsIGN": 174,
+  "rues": 33,
+  "arbres": 1657,
+  "voituresGarees": 0,
+  "passagesReleves": 14,
+  "ajouts": {
+   "lampadaires reconstitués": 45,
+   "abribus": 3,
+   "boîte aux lettres": 1,
+   "plaques de rue": 9
+  },
+  "ms": 111
+ },
+ "1201_14145": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Wimereux",
+  "batiments": 27,
+  "attributsIGN": 27,
+  "rues": 89,
+  "arbres": 397,
+  "voituresGarees": 305,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 6,
+   "abribus": 1,
+   "noms d’équipements": 1,
+   "plaques de rue": 3
+  },
+  "ms": 66
+ },
+ "1201_14146": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Wimereux",
+  "batiments": 7,
+  "attributsIGN": 7,
+  "rues": 44,
+  "arbres": 490,
+  "voituresGarees": 0,
+  "passagesReleves": 3,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "abribus": 2,
+   "noms d’équipements": 1,
+   "plaques de rue": 2
+  },
+  "ms": 38
+ },
+ "1201_14147": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Wimereux",
+  "batiments": 7,
+  "attributsIGN": 7,
+  "rues": 6,
+  "arbres": 334,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "murets et murs": 1
+  },
+  "ms": 20
+ },
+ "1202_14138": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Outreau",
+  "batiments": 43,
+  "attributsIGN": 43,
+  "rues": 72,
+  "arbres": 191,
+  "voituresGarees": 0,
+  "passagesReleves": 10,
+  "ajouts": {
+   "lampadaires relevés": 24,
+   "lampadaires reconstitués": 27,
+   "stop": 9,
+   "abribus": 3,
+   "arbre": 8,
+   "banc": 4,
+   "poubelle": 5,
+   "murets et murs": 2,
+   "plaques de rue": 11
+  },
+  "ms": 136
+ },
+ "1202_14143": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer",
+  "batiments": 585,
+  "attributsIGN": 585,
+  "rues": 140,
+  "arbres": 367,
+  "voituresGarees": 0,
+  "passagesReleves": 43,
+  "ajouts": {
+   "lampadaires reconstitués": 134,
+   "banc": 12,
+   "conteneur": 7,
+   "poubelle": 3,
+   "abribus": 7,
+   "boîte aux lettres": 2,
+   "noms d’équipements": 13,
+   "enseignes de commerces": 2,
+   "plaques de rue": 39
+  },
+  "ms": 293
+ },
+ "1202_14144": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer",
+  "batiments": 95,
+  "attributsIGN": 95,
+  "rues": 28,
+  "arbres": 536,
+  "voituresGarees": 0,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires reconstitués": 18,
+   "conteneur": 3,
+   "noms d’équipements": 1,
+   "plaques de rue": 7
+  },
+  "ms": 67
+ },
+ "1202_14145": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Wimereux",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 5,
+  "arbres": 1645,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "murets et murs": 1
+  },
+  "ms": 25
+ },
+ "1203_14138": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne, Outreau",
+  "batiments": 619,
+  "attributsIGN": 619,
+  "rues": 56,
+  "arbres": 238,
+  "voituresGarees": 0,
+  "passagesReleves": 15,
+  "ajouts": {
+   "lampadaires relevés": 109,
+   "lampadaires reconstitués": 10,
+   "poubelle": 5,
+   "boîte aux lettres": 1,
+   "abribus": 7,
+   "stop": 5,
+   "conteneur": 3,
+   "noms d’équipements": 6,
+   "enseignes de commerces": 5,
+   "plaques de rue": 18
+  },
+  "ms": 183
+ },
+ "1203_14143": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer",
+  "batiments": 599,
+  "attributsIGN": 599,
+  "rues": 91,
+  "arbres": 521,
+  "voituresGarees": 95,
+  "passagesReleves": 30,
+  "ajouts": {
+   "lampadaires reconstitués": 114,
+   "banc": 17,
+   "boîte aux lettres": 1,
+   "poubelle": 1,
+   "conteneur": 1,
+   "abribus": 6,
+   "stop": 4,
+   "haies": 1,
+   "noms d’équipements": 17,
+   "enseignes de commerces": 8,
+   "plaques de rue": 26
+  },
+  "ms": 210
+ },
+ "1203_14144": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Wimille",
+  "batiments": 383,
+  "attributsIGN": 383,
+  "rues": 59,
+  "arbres": 257,
+  "voituresGarees": 7,
+  "passagesReleves": 23,
+  "ajouts": {
+   "lampadaires reconstitués": 53,
+   "conteneur": 3,
+   "banc": 3,
+   "boîte aux lettres": 1,
+   "abribus": 3,
+   "stop": 1,
+   "noms d’équipements": 5,
+   "enseignes de commerces": 3,
+   "plaques de rue": 15
+  },
+  "ms": 135
+ },
+ "1203_14145": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Wimille, Wimereux",
+  "batiments": 26,
+  "attributsIGN": 26,
+  "rues": 12,
+  "arbres": 597,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "noms d’équipements": 1,
+   "plaques de rue": 1
+  },
+  "ms": 30
+ },
+ "1203_14146": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Wimille, Wimereux",
+  "batiments": 14,
+  "attributsIGN": 14,
+  "rues": 14,
+  "arbres": 1155,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 4,
+   "stop": 1,
+   "plaques de rue": 2
+  },
+  "ms": 42
+ },
+ "1204_14138": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 593,
+  "attributsIGN": 593,
+  "rues": 52,
+  "arbres": 759,
+  "voituresGarees": 0,
+  "passagesReleves": 14,
+  "ajouts": {
+   "lampadaires relevés": 102,
+   "lampadaires reconstitués": 12,
+   "abribus": 3,
+   "boîte aux lettres": 1,
+   "noms d’équipements": 3,
+   "plaques de rue": 18
+  },
+  "ms": 141
+ },
+ "1204_14139": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 1593,
+  "attributsIGN": 1593,
+  "rues": 60,
+  "arbres": 585,
+  "voituresGarees": 0,
+  "passagesReleves": 17,
+  "ajouts": {
+   "lampadaires relevés": 87,
+   "lampadaires reconstitués": 18,
+   "arbre": 10,
+   "abribus": 6,
+   "haies": 4,
+   "enseignes de commerces": 2,
+   "noms d’équipements": 5,
+   "plaques de rue": 24
+  },
+  "ms": 263
+ },
+ "1204_14143": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 329,
+  "attributsIGN": 329,
+  "rues": 77,
+  "arbres": 1223,
+  "voituresGarees": 0,
+  "passagesReleves": 7,
+  "ajouts": {
+   "lampadaires relevés": 19,
+   "lampadaires reconstitués": 40,
+   "abribus": 3,
+   "conteneur": 1,
+   "boîte aux lettres": 3,
+   "enseignes de commerces": 3,
+   "noms d’équipements": 5,
+   "plaques de rue": 14
+  },
+  "ms": 179
+ },
+ "1204_14144": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne, Wimille",
+  "batiments": 512,
+  "attributsIGN": 512,
+  "rues": 106,
+  "arbres": 805,
+  "voituresGarees": 21,
+  "passagesReleves": 34,
+  "ajouts": {
+   "lampadaires reconstitués": 91,
+   "banc": 15,
+   "borne": 1,
+   "abribus": 4,
+   "poubelle": 4,
+   "conteneur": 1,
+   "boîte aux lettres": 1,
+   "murets et murs": 4,
+   "noms d’équipements": 13,
+   "enseignes de commerces": 5,
+   "plaques de rue": 26
+  },
+  "ms": 202
+ },
+ "1205_14139": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 285,
+  "attributsIGN": 285,
+  "rues": 45,
+  "arbres": 474,
+  "voituresGarees": 30,
+  "passagesReleves": 4,
+  "ajouts": {
+   "lampadaires relevés": 35,
+   "lampadaires reconstitués": 10,
+   "abribus": 2,
+   "boîte aux lettres": 1,
+   "clôtures": 2,
+   "haies": 3,
+   "plaques de rue": 8
+  },
+  "ms": 136
+ },
+ "1205_14140": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 299,
+  "attributsIGN": 299,
+  "rues": 74,
+  "arbres": 1113,
+  "voituresGarees": 200,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires relevés": 2,
+   "lampadaires reconstitués": 39,
+   "abribus": 3,
+   "stop": 1,
+   "boîte aux lettres": 1,
+   "plaques de rue": 5
+  },
+  "ms": 229
+ },
+ "1205_14141": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 628,
+  "attributsIGN": 628,
+  "rues": 80,
+  "arbres": 770,
+  "voituresGarees": 82,
+  "passagesReleves": 9,
+  "ajouts": {
+   "lampadaires reconstitués": 62,
+   "abribus": 4,
+   "banc": 1,
+   "poubelle": 1,
+   "stop": 4,
+   "boîte aux lettres": 1,
+   "murets et murs": 2,
+   "plaques de rue": 15
+  },
+  "ms": 164
+ },
+ "1205_14142": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 616,
+  "attributsIGN": 616,
+  "rues": 58,
+  "arbres": 857,
+  "voituresGarees": 0,
+  "passagesReleves": 12,
+  "ajouts": {
+   "lampadaires relevés": 4,
+   "lampadaires reconstitués": 79,
+   "abribus": 3,
+   "boîte aux lettres": 1,
+   "banc": 2,
+   "murets et murs": 3,
+   "noms d’équipements": 3,
+   "enseignes de commerces": 1,
+   "plaques de rue": 25
+  },
+  "ms": 187
+ },
+ "1205_14143": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 411,
+  "attributsIGN": 411,
+  "rues": 92,
+  "arbres": 515,
+  "voituresGarees": 0,
+  "passagesReleves": 29,
+  "ajouts": {
+   "lampadaires relevés": 87,
+   "lampadaires reconstitués": 53,
+   "abribus": 8,
+   "boîte aux lettres": 1,
+   "banc": 2,
+   "enseignes de commerces": 3,
+   "noms d’équipements": 4,
+   "plaques de rue": 24
+  },
+  "ms": 214
+ },
+ "1205_14144": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne, Wimille",
+  "batiments": 254,
+  "attributsIGN": 254,
+  "rues": 81,
+  "arbres": 1246,
+  "voituresGarees": 255,
+  "passagesReleves": 28,
+  "ajouts": {
+   "lampadaires relevés": 39,
+   "lampadaires reconstitués": 30,
+   "abribus": 6,
+   "feu": 4,
+   "boîte aux lettres": 1,
+   "enseignes de commerces": 6,
+   "noms d’équipements": 4,
+   "plaques de rue": 16
+  },
+  "ms": 150
+ },
+ "1206_14140": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 51,
+  "attributsIGN": 51,
+  "rues": 85,
+  "arbres": 563,
+  "voituresGarees": 429,
+  "passagesReleves": 14,
+  "ajouts": {
+   "lampadaires reconstitués": 32,
+   "abribus": 3,
+   "stop": 1,
+   "haies": 2,
+   "noms d’équipements": 3,
+   "plaques de rue": 9
+  },
+  "ms": 115
+ },
+ "1206_14141": {
+  "ok": true,
+  "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne",
+  "batiments": 593,
+  "attributsIGN": 593,
+  "rues": 62,
+  "arbres": 464,
+  "voituresGarees": 180,
+  "passagesReleves": 34,
+  "ajouts": {
+   "lampadaires relevés": 9,
+   "lampadaires reconstitués": 76,
+   "borne": 2,
+   "abribus": 8,
+   "feu": 3,
+   "arbre": 1,
+   "boîte aux lettres": 2,
+   "conteneur": 1,
+   "clôtures": 10,
+   "haies": 6,
+   "noms d’équipements": 15,
+   "enseignes de commerces": 3,
+   "plaques de rue": 22
+  },
+  "ms": 163
+ },
+ "1203_14136": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Outreau",
+  "batiments": 38,
+  "attributsIGN": 38,
+  "rues": 81,
+  "arbres": 1659,
+  "voituresGarees": 116,
+  "passagesReleves": 22,
+  "ajouts": {
+   "lampadaires relevés": 78,
+   "lampadaires reconstitués": 2,
+   "abribus": 2,
+   "stop": 16,
+   "poubelle": 3,
+   "banc": 3,
+   "clôtures": 6,
+   "haies": 1,
+   "enseignes de commerces": 1,
+   "plaques de rue": 11
+  },
+  "ms": 130
+ },
+ "1203_14137": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Outreau",
+  "batiments": 212,
+  "attributsIGN": 212,
+  "rues": 35,
+  "arbres": 553,
+  "voituresGarees": 0,
+  "passagesReleves": 14,
+  "ajouts": {
+   "lampadaires relevés": 79,
+   "lampadaires reconstitués": 5,
+   "stop": 7,
+   "abribus": 6,
+   "banc": 10,
+   "poubelle": 11,
+   "arbre": 1,
+   "conteneur": 3,
+   "clôtures": 1,
+   "plaques de rue": 10
+  },
+  "ms": 119
+ },
+ "1204_14136": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 36,
+  "attributsIGN": 36,
+  "rues": 6,
+  "arbres": 2673,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 25,
+   "haies": 2,
+   "plaques de rue": 2
+  },
+  "ms": 73
+ },
+ "1204_14137": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 318,
+  "attributsIGN": 318,
+  "rues": 43,
+  "arbres": 1396,
+  "voituresGarees": 40,
+  "passagesReleves": 13,
+  "ajouts": {
+   "lampadaires relevés": 75,
+   "lampadaires reconstitués": 3,
+   "abribus": 4,
+   "stop": 1,
+   "boîte aux lettres": 1,
+   "noms d’équipements": 2,
+   "enseignes de commerces": 2,
+   "plaques de rue": 20
+  },
+  "ms": 138
+ },
+ "1205_14136": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 6,
+  "attributsIGN": 6,
+  "rues": 12,
+  "arbres": 652,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 8,
+   "clôtures": 6,
+   "plaques de rue": 4
+  },
+  "ms": 39
+ },
+ "1205_14137": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 78,
+  "attributsIGN": 78,
+  "rues": 16,
+  "arbres": 2179,
+  "voituresGarees": 0,
+  "passagesReleves": 4,
+  "ajouts": {
+   "lampadaires relevés": 31,
+   "lampadaires reconstitués": 1,
+   "abribus": 3,
+   "haies": 4,
+   "plaques de rue": 9
+  },
+  "ms": 88
+ },
+ "1205_14138": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 170,
+  "attributsIGN": 170,
+  "rues": 19,
+  "arbres": 744,
+  "voituresGarees": 0,
+  "passagesReleves": 3,
+  "ajouts": {
+   "lampadaires relevés": 46,
+   "lampadaires reconstitués": 2,
+   "abribus": 1,
+   "stop": 1,
+   "plaques de rue": 9
+  },
+  "ms": 68
+ },
+ "1206_14136": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 20,
+  "arbres": 8,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "clôtures": 10,
+   "plaques de rue": 3
+  },
+  "ms": 30
+ },
+ "1206_14137": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 5,
+  "attributsIGN": 5,
+  "rues": 16,
+  "arbres": 511,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "clôtures": 12,
+   "haies": 3,
+   "plaques de rue": 2
+  },
+  "ms": 162
+ },
+ "1206_14138": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 93,
+  "attributsIGN": 93,
+  "rues": 17,
+  "arbres": 508,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires relevés": 42,
+   "abribus": 2,
+   "haies": 3,
+   "plaques de rue": 9
+  },
+  "ms": 59
+ },
+ "1206_14139": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 39,
+  "attributsIGN": 39,
+  "rues": 24,
+  "arbres": 1434,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires relevés": 32,
+   "murets et murs": 1,
+   "clôtures": 3,
+   "plaques de rue": 5
+  },
+  "ms": 59
+ },
+ "1206_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 661,
+  "attributsIGN": 661,
+  "rues": 56,
+  "arbres": 498,
+  "voituresGarees": 107,
+  "passagesReleves": 28,
+  "ajouts": {
+   "lampadaires reconstitués": 76,
+   "abribus": 2,
+   "stop": 1,
+   "murets et murs": 5,
+   "noms d’équipements": 3,
+   "plaques de rue": 17
+  },
+  "ms": 170
+ },
+ "1206_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 96,
+  "attributsIGN": 96,
+  "rues": 23,
+  "arbres": 994,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 17,
+   "murets et murs": 5,
+   "plaques de rue": 6
+  },
+  "ms": 96
+ },
+ "1206_14144": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 6,
+  "attributsIGN": 6,
+  "rues": 14,
+  "arbres": 375,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "arbre": 1,
+   "plaques de rue": 2
+  },
+  "ms": 216
+ },
+ "1207_14137": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 13,
+  "attributsIGN": 13,
+  "rues": 20,
+  "arbres": 768,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "borne": 4,
+   "clôtures": 23,
+   "murets et murs": 6,
+   "haies": 1,
+   "plaques de rue": 4
+  },
+  "ms": 49
+ },
+ "1207_14138": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 7,
+  "arbres": 15,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "clôtures": 1,
+   "haies": 2,
+   "plaques de rue": 2
+  },
+  "ms": 27
+ },
+ "1207_14139": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 110,
+  "attributsIGN": 110,
+  "rues": 6,
+  "arbres": 820,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires relevés": 13,
+   "lampadaires reconstitués": 1,
+   "abribus": 2,
+   "boîte aux lettres": 1,
+   "haies": 5,
+   "plaques de rue": 1
+  },
+  "ms": 41
+ },
+ "1207_14140": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 105,
+  "attributsIGN": 105,
+  "rues": 24,
+  "arbres": 1956,
+  "voituresGarees": 1,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires relevés": 25,
+   "lampadaires reconstitués": 4,
+   "abribus": 3,
+   "boîte aux lettres": 1,
+   "feu": 2,
+   "stop": 2,
+   "haies": 2,
+   "plaques de rue": 4
+  },
+  "ms": 73
+ },
+ "1207_14141": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 637,
+  "attributsIGN": 637,
+  "rues": 45,
+  "arbres": 636,
+  "voituresGarees": 46,
+  "passagesReleves": 20,
+  "ajouts": {
+   "lampadaires relevés": 5,
+   "lampadaires reconstitués": 72,
+   "abribus": 6,
+   "feu": 5,
+   "stop": 8,
+   "noms d’équipements": 3,
+   "enseignes de commerces": 2,
+   "plaques de rue": 13
+  },
+  "ms": 161
+ },
+ "1207_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 65,
+  "attributsIGN": 65,
+  "rues": 33,
+  "arbres": 231,
+  "voituresGarees": 489,
+  "passagesReleves": 9,
+  "ajouts": {
+   "lampadaires reconstitués": 29,
+   "stop": 4,
+   "haies": 1,
+   "enseignes de commerces": 1,
+   "noms d’équipements": 1,
+   "plaques de rue": 7
+  },
+  "ms": 68
+ },
+ "1207_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 9,
+  "attributsIGN": 9,
+  "rues": 9,
+  "arbres": 693,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "plaques de rue": 2
+  },
+  "ms": 104
+ },
+ "1207_14144": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 9,
+  "attributsIGN": 9,
+  "rues": 10,
+  "arbres": 2423,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "murets et murs": 1
+  },
+  "ms": 74
+ },
+ "1207_14145": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 38,
+  "attributsIGN": 38,
+  "rues": 5,
+  "arbres": 1069,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "murets et murs": 1
+  },
+  "ms": 71
+ },
+ "1208_14138": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 1,
+  "arbres": 1841,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 15
+ },
+ "1208_14139": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 8,
+  "attributsIGN": 8,
+  "rues": 8,
+  "arbres": 178,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 6,
+   "haies": 2,
+   "clôtures": 1,
+   "plaques de rue": 3
+  },
+  "ms": 47
+ },
+ "1208_14140": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 7,
+  "attributsIGN": 7,
+  "rues": 49,
+  "arbres": 829,
+  "voituresGarees": 0,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires relevés": 44,
+   "lampadaires reconstitués": 2,
+   "feu": 3,
+   "abribus": 2,
+   "stop": 3,
+   "haies": 2,
+   "plaques de rue": 7
+  },
+  "ms": 72
+ },
+ "1208_14141": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 18,
+  "attributsIGN": 18,
+  "rues": 72,
+  "arbres": 1251,
+  "voituresGarees": 313,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires relevés": 9,
+   "lampadaires reconstitués": 15,
+   "stop": 1,
+   "noms d’équipements": 5,
+   "enseignes de commerces": 6,
+   "plaques de rue": 7
+  },
+  "ms": 108
+ },
+ "1208_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 13,
+  "attributsIGN": 13,
+  "rues": 52,
+  "arbres": 1351,
+  "voituresGarees": 538,
+  "passagesReleves": 9,
+  "ajouts": {
+   "lampadaires relevés": 18,
+   "lampadaires reconstitués": 26,
+   "abribus": 1,
+   "stop": 2,
+   "haies": 1,
+   "enseignes de commerces": 1,
+   "noms d’équipements": 1,
+   "plaques de rue": 4
+  },
+  "ms": 93
+ },
+ "1208_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 16,
+  "attributsIGN": 16,
+  "rues": 22,
+  "arbres": 751,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 3,
+   "lampadaires reconstitués": 2,
+   "haies": 1,
+   "plaques de rue": 1
+  },
+  "ms": 113
+ },
+ "1208_14144": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 1,
+  "arbres": 1003,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 30
+ },
+ "1209_14138": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 0,
+  "arbres": 3617,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 28
+ },
+ "1209_14139": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 53,
+  "attributsIGN": 53,
+  "rues": 7,
+  "arbres": 1959,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires relevés": 10,
+   "clôtures": 2,
+   "noms d’équipements": 1,
+   "plaques de rue": 3
+  },
+  "ms": 39
+ },
+ "1209_14140": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 36,
+  "attributsIGN": 36,
+  "rues": 4,
+  "arbres": 409,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires relevés": 11,
+   "abribus": 2,
+   "haies": 1,
+   "plaques de rue": 3
+  },
+  "ms": 55
+ },
+ "1209_14141": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 17,
+  "attributsIGN": 17,
+  "rues": 24,
+  "arbres": 2804,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 1,
+   "lampadaires reconstitués": 1,
+   "plaques de rue": 1
+  },
+  "ms": 38
+ },
+ "1209_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 5,
+  "attributsIGN": 5,
+  "rues": 20,
+  "arbres": 1605,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 20,
+   "lampadaires reconstitués": 1,
+   "stop": 1,
+   "haies": 1,
+   "plaques de rue": 3
+  },
+  "ms": 100
+ },
+ "1209_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 6,
+  "attributsIGN": 6,
+  "rues": 10,
+  "arbres": 785,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 2
+  },
+  "ms": 79
+ },
+ "1210_14138": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 13,
+  "attributsIGN": 13,
+  "rues": 2,
+  "arbres": 1295,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2
+  },
+  "ms": 35
+ },
+ "1210_14139": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 226,
+  "attributsIGN": 226,
+  "rues": 47,
+  "arbres": 658,
+  "voituresGarees": 0,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires relevés": 60,
+   "lampadaires reconstitués": 2,
+   "abribus": 2,
+   "plaques de rue": 13
+  },
+  "ms": 119
+ },
+ "1210_14140": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 8,
+  "attributsIGN": 8,
+  "rues": 1,
+  "arbres": 558,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 36
+ },
+ "1210_14141": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 3,
+  "attributsIGN": 3,
+  "rues": 2,
+  "arbres": 61,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "plaques de rue": 1
+  },
+  "ms": 47
+ },
+ "1210_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 13,
+  "attributsIGN": 13,
+  "rues": 42,
+  "arbres": 718,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "stop": 2,
+   "plaques de rue": 4
+  },
+  "ms": 79
+ },
+ "1210_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 6,
+  "attributsIGN": 6,
+  "rues": 4,
+  "arbres": 467,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 99
+ },
+ "1211_14138": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 24,
+  "attributsIGN": 24,
+  "rues": 3,
+  "arbres": 934,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires relevés": 9,
+   "abribus": 2,
+   "plaques de rue": 2
+  },
+  "ms": 80
+ },
+ "1211_14139": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 64,
+  "attributsIGN": 64,
+  "rues": 17,
+  "arbres": 831,
+  "voituresGarees": 34,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires relevés": 17,
+   "lampadaires reconstitués": 3,
+   "plaques de rue": 2
+  },
+  "ms": 86
+ },
+ "1211_14140": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 6,
+  "arbres": 347,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 41
+ },
+ "1211_14141": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 6,
+  "attributsIGN": 6,
+  "rues": 5,
+  "arbres": 150,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 24
+ },
+ "1211_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 41,
+  "attributsIGN": 41,
+  "rues": 45,
+  "arbres": 600,
+  "voituresGarees": 453,
+  "passagesReleves": 4,
+  "ajouts": {
+   "lampadaires reconstitués": 29,
+   "abribus": 4,
+   "haies": 1,
+   "clôtures": 2,
+   "enseignes de commerces": 5,
+   "noms d’équipements": 1,
+   "plaques de rue": 1
+  },
+  "ms": 93
+ },
+ "1211_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 30,
+  "attributsIGN": 30,
+  "rues": 12,
+  "arbres": 1177,
+  "voituresGarees": 157,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 12,
+   "enseignes de commerces": 1,
+   "noms d’équipements": 1,
+   "plaques de rue": 2
+  },
+  "ms": 75
+ },
+ "1211_14144": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 68,
+  "attributsIGN": 68,
+  "rues": 13,
+  "arbres": 600,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "haies": 1,
+   "plaques de rue": 3
+  },
+  "ms": 93
+ },
+ "1212_14138": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 123,
+  "attributsIGN": 123,
+  "rues": 43,
+  "arbres": 1234,
+  "voituresGarees": 0,
+  "passagesReleves": 10,
+  "ajouts": {
+   "lampadaires relevés": 23,
+   "lampadaires reconstitués": 19,
+   "abribus": 2,
+   "stop": 4,
+   "enseignes de commerces": 1,
+   "plaques de rue": 9
+  },
+  "ms": 128
+ },
+ "1212_14139": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 12,
+  "attributsIGN": 12,
+  "rues": 10,
+  "arbres": 1876,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 2,
+   "lampadaires reconstitués": 2,
+   "plaques de rue": 1
+  },
+  "ms": 83
+ },
+ "1212_14140": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 32,
+  "attributsIGN": 32,
+  "rues": 3,
+  "arbres": 1538,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 1
+  },
+  "ms": 68
+ },
+ "1212_14141": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 12,
+  "attributsIGN": 12,
+  "rues": 6,
+  "arbres": 164,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 4,
+   "abribus": 1,
+   "stop": 1,
+   "plaques de rue": 2
+  },
+  "ms": 38
+ },
+ "1212_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 70,
+  "attributsIGN": 70,
+  "rues": 11,
+  "arbres": 278,
+  "voituresGarees": 295,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 30,
+   "abribus": 2,
+   "stop": 2,
+   "haies": 2,
+   "enseignes de commerces": 3,
+   "noms d’équipements": 2,
+   "plaques de rue": 2
+  },
+  "ms": 57
+ },
+ "1212_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 86,
+  "attributsIGN": 86,
+  "rues": 34,
+  "arbres": 112,
+  "voituresGarees": 2061,
+  "passagesReleves": 30,
+  "ajouts": {
+   "lampadaires reconstitués": 10,
+   "abribus": 3,
+   "haies": 5,
+   "noms d’équipements": 3,
+   "enseignes de commerces": 11,
+   "plaques de rue": 2
+  },
+  "ms": 93
+ },
+ "1212_14144": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 72,
+  "attributsIGN": 72,
+  "rues": 10,
+  "arbres": 835,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 5,
+   "plaques de rue": 1
+  },
+  "ms": 87
+ },
+ "1213_14139": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 4,
+  "arbres": 994,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 57
+ },
+ "1213_14140": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 4,
+  "attributsIGN": 4,
+  "rues": 1,
+  "arbres": 2189,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 25
+ },
+ "1213_14141": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 17,
+  "attributsIGN": 17,
+  "rues": 8,
+  "arbres": 763,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "abribus": 1,
+   "stop": 1
+  },
+  "ms": 41
+ },
+ "1213_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 43,
+  "attributsIGN": 43,
+  "rues": 33,
+  "arbres": 1034,
+  "voituresGarees": 0,
+  "passagesReleves": 7,
+  "ajouts": {
+   "lampadaires reconstitués": 11,
+   "abribus": 2,
+   "stop": 1,
+   "conteneur": 1,
+   "noms d’équipements": 1,
+   "plaques de rue": 5
+  },
+  "ms": 69
+ },
+ "1213_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 52,
+  "attributsIGN": 52,
+  "rues": 60,
+  "arbres": 543,
+  "voituresGarees": 0,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires reconstitués": 14,
+   "stop": 1,
+   "abribus": 2,
+   "enseignes de commerces": 5,
+   "plaques de rue": 5
+  },
+  "ms": 128
+ },
+ "1213_14144": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne, Wimille",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 13,
+  "arbres": 2194,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 23
+ },
+ "1214_14142": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 65,
+  "attributsIGN": 65,
+  "rues": 8,
+  "arbres": 442,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "plaques de rue": 4
+  },
+  "ms": 49
+ },
+ "1214_14143": {
+  "ok": true,
+  "zone": "Saint-Martin-Boulogne",
+  "batiments": 177,
+  "attributsIGN": 177,
+  "rues": 17,
+  "arbres": 1323,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires reconstitués": 15,
+   "abribus": 2,
+   "stop": 1,
+   "plaques de rue": 5
+  },
+  "ms": 92
+ },
+ "1197_14134": {
+  "ok": true,
+  "zone": "Outreau, Le Portel",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 4,
+  "arbres": 15,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 2
+  },
+  "ms": 16
+ },
+ "1197_14135": {
+  "ok": true,
+  "zone": "Outreau, Le Portel",
+  "batiments": 37,
+  "attributsIGN": 37,
+  "rues": 10,
+  "arbres": 147,
+  "voituresGarees": 1,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "plaques de rue": 2
+  },
+  "ms": 27
+ },
+ "1197_14136": {
+  "ok": true,
+  "zone": "Outreau, Le Portel",
+  "batiments": 487,
+  "attributsIGN": 487,
+  "rues": 60,
+  "arbres": 150,
+  "voituresGarees": 0,
+  "passagesReleves": 20,
+  "ajouts": {
+   "lampadaires reconstitués": 77,
+   "borne": 2,
+   "abribus": 2,
+   "stop": 10,
+   "banc": 2,
+   "murets et murs": 1,
+   "noms d’équipements": 2,
+   "plaques de rue": 27
+  },
+  "ms": 128
+ },
+ "1198_14132": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 21,
+  "attributsIGN": 21,
+  "rues": 5,
+  "arbres": 112,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 3,
+   "plaques de rue": 1
+  },
+  "ms": 48
+ },
+ "1198_14133": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 25,
+  "arbres": 17,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "stop": 2,
+   "plaques de rue": 6
+  },
+  "ms": 50
+ },
+ "1198_14134": {
+  "ok": true,
+  "zone": "Outreau, Le Portel",
+  "batiments": 35,
+  "attributsIGN": 35,
+  "rues": 52,
+  "arbres": 152,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires reconstitués": 22,
+   "abribus": 2,
+   "stop": 2,
+   "noms d’équipements": 2,
+   "plaques de rue": 6
+  },
+  "ms": 76
+ },
+ "1198_14135": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 184,
+  "attributsIGN": 184,
+  "rues": 43,
+  "arbres": 480,
+  "voituresGarees": 0,
+  "passagesReleves": 9,
+  "ajouts": {
+   "lampadaires reconstitués": 45,
+   "stop": 7,
+   "abribus": 9,
+   "noms d’équipements": 1,
+   "enseignes de commerces": 1,
+   "plaques de rue": 12
+  },
+  "ms": 114
+ },
+ "1198_14136": {
+  "ok": true,
+  "zone": "Outreau, Le Portel",
+  "batiments": 744,
+  "attributsIGN": 744,
+  "rues": 80,
+  "arbres": 475,
+  "voituresGarees": 1,
+  "passagesReleves": 20,
+  "ajouts": {
+   "lampadaires reconstitués": 107,
+   "stop": 5,
+   "abribus": 4,
+   "clôtures": 2,
+   "noms d’équipements": 1,
+   "plaques de rue": 25
+  },
+  "ms": 220
+ },
+ "1199_14131": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 4,
+  "attributsIGN": 4,
+  "rues": 7,
+  "arbres": 75,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 33
+ },
+ "1199_14132": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 31,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 2
+  },
+  "ms": 12
+ },
+ "1199_14133": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 2571,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 25
+ },
+ "1199_14134": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 0,
+  "arbres": 56,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 18
+ },
+ "1199_14135": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 227,
+  "attributsIGN": 227,
+  "rues": 103,
+  "arbres": 489,
+  "voituresGarees": 0,
+  "passagesReleves": 23,
+  "ajouts": {
+   "lampadaires reconstitués": 63,
+   "stop": 6,
+   "abribus": 5,
+   "enseignes de commerces": 2,
+   "noms d’équipements": 3,
+   "plaques de rue": 16
+  },
+  "ms": 146
+ },
+ "1199_14136": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 76,
+  "attributsIGN": 76,
+  "rues": 59,
+  "arbres": 1147,
+  "voituresGarees": 0,
+  "passagesReleves": 12,
+  "ajouts": {
+   "lampadaires reconstitués": 29,
+   "abribus": 2,
+   "stop": 2,
+   "banc": 1,
+   "clôtures": 1,
+   "noms d’équipements": 2,
+   "plaques de rue": 8
+  },
+  "ms": 102
+ },
+ "1199_14138": {
+  "ok": true,
+  "zone": "Outreau, Le Portel",
+  "batiments": 508,
+  "attributsIGN": 508,
+  "rues": 99,
+  "arbres": 352,
+  "voituresGarees": 0,
+  "passagesReleves": 52,
+  "ajouts": {
+   "lampadaires relevés": 2,
+   "lampadaires reconstitués": 105,
+   "stop": 12,
+   "abribus": 4,
+   "boîte aux lettres": 1,
+   "clôtures": 2,
+   "noms d’équipements": 9,
+   "enseignes de commerces": 2,
+   "plaques de rue": 23
+  },
+  "ms": 247
+ },
+ "1200_14131": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 20,
+  "arbres": 2905,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 51
+ },
+ "1200_14132": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 10,
+  "arbres": 915,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 27
+ },
+ "1200_14133": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 316,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 15
+ },
+ "1200_14134": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 2,
+  "arbres": 372,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 14
+ },
+ "1200_14135": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 451,
+  "attributsIGN": 451,
+  "rues": 49,
+  "arbres": 247,
+  "voituresGarees": 67,
+  "passagesReleves": 22,
+  "ajouts": {
+   "lampadaires reconstitués": 71,
+   "stop": 3,
+   "abribus": 8,
+   "clôtures": 1,
+   "murets et murs": 1,
+   "noms d’équipements": 2,
+   "plaques de rue": 20
+  },
+  "ms": 123
+ },
+ "1200_14136": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 366,
+  "attributsIGN": 366,
+  "rues": 82,
+  "arbres": 307,
+  "voituresGarees": 52,
+  "passagesReleves": 25,
+  "ajouts": {
+   "lampadaires reconstitués": 71,
+   "abribus": 9,
+   "feu": 3,
+   "boîte aux lettres": 1,
+   "borne": 1,
+   "clôtures": 19,
+   "murets et murs": 5,
+   "enseignes de commerces": 5,
+   "noms d’équipements": 6,
+   "plaques de rue": 19
+  },
+  "ms": 154
+ },
+ "1200_14137": {
+  "ok": true,
+  "zone": "Outreau, Le Portel",
+  "batiments": 713,
+  "attributsIGN": 713,
+  "rues": 95,
+  "arbres": 268,
+  "voituresGarees": 1,
+  "passagesReleves": 43,
+  "ajouts": {
+   "lampadaires relevés": 10,
+   "lampadaires reconstitués": 111,
+   "abribus": 6,
+   "enseignes de commerces": 3,
+   "noms d’équipements": 7,
+   "plaques de rue": 33
+  },
+  "ms": 224
+ },
+ "1201_14131": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 14,
+  "arbres": 1259,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 44
+ },
+ "1201_14132": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 23,
+  "attributsIGN": 23,
+  "rues": 7,
+  "arbres": 451,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 3
+  },
+  "ms": 72
+ },
+ "1201_14133": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 255,
+  "attributsIGN": 255,
+  "rues": 14,
+  "arbres": 280,
+  "voituresGarees": 0,
+  "passagesReleves": 9,
+  "ajouts": {
+   "lampadaires relevés": 57,
+   "lampadaires reconstitués": 1,
+   "plaques de rue": 4
+  },
+  "ms": 93
+ },
+ "1201_14134": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 168,
+  "attributsIGN": 168,
+  "rues": 15,
+  "arbres": 1298,
+  "voituresGarees": 0,
+  "passagesReleves": 9,
+  "ajouts": {
+   "lampadaires relevés": 94,
+   "lampadaires reconstitués": 2,
+   "plaques de rue": 10
+  },
+  "ms": 77
+ },
+ "1201_14135": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 265,
+  "attributsIGN": 265,
+  "rues": 23,
+  "arbres": 1151,
+  "voituresGarees": 0,
+  "passagesReleves": 4,
+  "ajouts": {
+   "lampadaires relevés": 20,
+   "lampadaires reconstitués": 22,
+   "abribus": 2,
+   "stop": 1,
+   "plaques de rue": 14
+  },
+  "ms": 115
+ },
+ "1201_14136": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 375,
+  "attributsIGN": 375,
+  "rues": 55,
+  "arbres": 2088,
+  "voituresGarees": 71,
+  "passagesReleves": 16,
+  "ajouts": {
+   "lampadaires relevés": 53,
+   "lampadaires reconstitués": 29,
+   "stop": 6,
+   "feu": 7,
+   "abribus": 5,
+   "clôtures": 2,
+   "plaques de rue": 26
+  },
+  "ms": 145
+ },
+ "1201_14137": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 671,
+  "attributsIGN": 671,
+  "rues": 50,
+  "arbres": 825,
+  "voituresGarees": 1,
+  "passagesReleves": 23,
+  "ajouts": {
+   "lampadaires relevés": 22,
+   "lampadaires reconstitués": 81,
+   "abribus": 6,
+   "stop": 3,
+   "noms d’équipements": 2,
+   "plaques de rue": 21
+  },
+  "ms": 225
+ },
+ "1202_14132": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 28,
+  "attributsIGN": 28,
+  "rues": 10,
+  "arbres": 547,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 8,
+   "lampadaires reconstitués": 1,
+   "plaques de rue": 1
+  },
+  "ms": 73
+ },
+ "1202_14133": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 214,
+  "attributsIGN": 214,
+  "rues": 22,
+  "arbres": 836,
+  "voituresGarees": 1,
+  "passagesReleves": 15,
+  "ajouts": {
+   "lampadaires relevés": 73,
+   "lampadaires reconstitués": 6,
+   "abribus": 5,
+   "stop": 2,
+   "borne": 5,
+   "clôtures": 3,
+   "noms d’équipements": 3,
+   "plaques de rue": 14
+  },
+  "ms": 96
+ },
+ "1202_14134": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 94,
+  "attributsIGN": 94,
+  "rues": 14,
+  "arbres": 1053,
+  "voituresGarees": 0,
+  "passagesReleves": 3,
+  "ajouts": {
+   "lampadaires relevés": 61,
+   "lampadaires reconstitués": 2,
+   "abribus": 7,
+   "stop": 4,
+   "conteneur": 1,
+   "clôtures": 15,
+   "murets et murs": 3,
+   "noms d’équipements": 1,
+   "enseignes de commerces": 1,
+   "plaques de rue": 8
+  },
+  "ms": 77
+ },
+ "1202_14135": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 63,
+  "attributsIGN": 63,
+  "rues": 22,
+  "arbres": 2432,
+  "voituresGarees": 380,
+  "passagesReleves": 4,
+  "ajouts": {
+   "lampadaires relevés": 47,
+   "lampadaires reconstitués": 2,
+   "abribus": 6,
+   "stop": 20,
+   "murets et murs": 3,
+   "clôtures": 9,
+   "enseignes de commerces": 5,
+   "noms d’équipements": 1,
+   "plaques de rue": 8
+  },
+  "ms": 98
+ },
+ "1202_14136": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 152,
+  "attributsIGN": 152,
+  "rues": 15,
+  "arbres": 1188,
+  "voituresGarees": 408,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires relevés": 21,
+   "lampadaires reconstitués": 6,
+   "abribus": 2,
+   "stop": 17,
+   "boîte aux lettres": 1,
+   "clôtures": 2,
+   "noms d’équipements": 2,
+   "plaques de rue": 6
+  },
+  "ms": 85
+ },
+ "1202_14137": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 67,
+  "attributsIGN": 67,
+  "rues": 9,
+  "arbres": 262,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires relevés": 14,
+   "lampadaires reconstitués": 15,
+   "abribus": 2,
+   "plaques de rue": 2
+  },
+  "ms": 58
+ },
+ "1203_14135": {
+  "ok": true,
+  "zone": "Outreau",
+  "batiments": 53,
+  "attributsIGN": 53,
+  "rues": 51,
+  "arbres": 1234,
+  "voituresGarees": 79,
+  "passagesReleves": 4,
+  "ajouts": {
+   "lampadaires relevés": 94,
+   "lampadaires reconstitués": 1,
+   "abribus": 2,
+   "stop": 10,
+   "clôtures": 17,
+   "murets et murs": 1,
+   "haies": 4,
+   "enseignes de commerces": 3,
+   "noms d’équipements": 1,
+   "plaques de rue": 9
+  },
+  "ms": 106
+ },
+ "1196_14137": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 0,
+  "arbres": 4,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "noms d’équipements": 1
+  },
+  "ms": 20
+ },
+ "1196_14134": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 10,
+  "attributsIGN": 10,
+  "rues": 4,
+  "arbres": 17,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "murets et murs": 1
+  },
+  "ms": 11
+ },
+ "1196_14135": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 19,
+  "attributsIGN": 19,
+  "rues": 16,
+  "arbres": 108,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "murets et murs": 2,
+   "noms d’équipements": 2,
+   "plaques de rue": 3
+  },
+  "ms": 20
+ },
+ "1196_14136": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 27,
+  "arbres": 5,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 16
+ },
+ "1196_14140": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 10
+ },
+ "1196_14141": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 9
+ },
+ "1196_14142": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 10
+ },
+ "1197_14133": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 3,
+  "attributsIGN": 3,
+  "rues": 4,
+  "arbres": 115,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 21
+ },
+ "1197_14137": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 744,
+  "attributsIGN": 744,
+  "rues": 78,
+  "arbres": 76,
+  "voituresGarees": 1,
+  "passagesReleves": 39,
+  "ajouts": {
+   "lampadaires reconstitués": 91,
+   "borne": 2,
+   "stop": 4,
+   "banc": 17,
+   "conteneur": 1,
+   "poubelle": 7,
+   "murets et murs": 8,
+   "noms d’équipements": 12,
+   "enseignes de commerces": 4,
+   "plaques de rue": 43
+  },
+  "ms": 213
+ },
+ "1197_14138": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 8,
+  "attributsIGN": 8,
+  "rues": 12,
+  "arbres": 14,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "clôtures": 1
+  },
+  "ms": 18
+ },
+ "1197_14139": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "clôtures": 1
+  },
+  "ms": 9
+ },
+ "1197_14140": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 7,
+  "attributsIGN": 7,
+  "rues": 13,
+  "arbres": 62,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 12,
+   "clôtures": 1
+  },
+  "ms": 37
+ },
+ "1197_14141": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 8,
+  "attributsIGN": 8,
+  "rues": 7,
+  "arbres": 68,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 18,
+   "clôtures": 1,
+   "plaques de rue": 1
+  },
+  "ms": 19
+ },
+ "1197_14142": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 13
+ },
+ "1197_14143": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 11
+ },
+ "1197_14144": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 0,
+  "arbres": 10,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 12
+ },
+ "1198_14138": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 178,
+  "attributsIGN": 178,
+  "rues": 48,
+  "arbres": 264,
+  "voituresGarees": 113,
+  "passagesReleves": 16,
+  "ajouts": {
+   "lampadaires relevés": 6,
+   "lampadaires reconstitués": 39,
+   "banc": 1,
+   "stop": 9,
+   "clôtures": 4,
+   "murets et murs": 1,
+   "noms d’équipements": 2,
+   "enseignes de commerces": 1,
+   "plaques de rue": 14
+  },
+  "ms": 81
+ },
+ "1198_14139": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 15,
+  "attributsIGN": 15,
+  "rues": 40,
+  "arbres": 468,
+  "voituresGarees": 111,
+  "passagesReleves": 3,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "stop": 3,
+   "poubelle": 3,
+   "banc": 1,
+   "murets et murs": 6,
+   "noms d’équipements": 1
+  },
+  "ms": 46
+ },
+ "1198_14140": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 13,
+  "attributsIGN": 13,
+  "rues": 10,
+  "arbres": 26,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "stop": 2,
+   "plaques de rue": 2
+  },
+  "ms": 39
+ },
+ "1198_14141": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 4,
+  "attributsIGN": 4,
+  "rues": 5,
+  "arbres": 25,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 6
+  },
+  "ms": 15
+ },
+ "1199_14139": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 209,
+  "attributsIGN": 209,
+  "rues": 87,
+  "arbres": 1472,
+  "voituresGarees": 277,
+  "passagesReleves": 15,
+  "ajouts": {
+   "lampadaires relevés": 8,
+   "lampadaires reconstitués": 51,
+   "banc": 8,
+   "stop": 8,
+   "abribus": 1,
+   "clôtures": 10,
+   "murets et murs": 2,
+   "noms d’équipements": 1,
+   "plaques de rue": 13
+  },
+  "ms": 110
+ },
+ "1199_14140": {
+  "ok": true,
+  "zone": "Le Portel",
+  "batiments": 79,
+  "attributsIGN": 79,
+  "rues": 43,
+  "arbres": 1056,
+  "voituresGarees": 0,
+  "passagesReleves": 10,
+  "ajouts": {
+   "lampadaires reconstitués": 65,
+   "stop": 6,
+   "plaques de rue": 5
+  },
+  "ms": 64
+ },
+ "1203_14147": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 24,
+  "attributsIGN": 24,
+  "rues": 27,
+  "arbres": 694,
+  "voituresGarees": 246,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 39
+ },
+ "1203_14148": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 10,
+  "arbres": 428,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 33
+ },
+ "1203_14149": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 285,
+  "attributsIGN": 285,
+  "rues": 72,
+  "arbres": 855,
+  "voituresGarees": 0,
+  "passagesReleves": 14,
+  "ajouts": {
+   "lampadaires reconstitués": 58,
+   "borne": 2,
+   "abribus": 2,
+   "conteneur": 1,
+   "clôtures": 1,
+   "plaques de rue": 19
+  },
+  "ms": 120
+ },
+ "1204_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 9,
+  "attributsIGN": 9,
+  "rues": 3,
+  "arbres": 587,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "banc": 8,
+   "murets et murs": 3
+  },
+  "ms": 46
+ },
+ "1204_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 40,
+  "attributsIGN": 40,
+  "rues": 9,
+  "arbres": 530,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 4,
+   "plaques de rue": 5
+  },
+  "ms": 94
+ },
+ "1204_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 5,
+  "attributsIGN": 5,
+  "rues": 2,
+  "arbres": 84,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 25
+ },
+ "1204_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 3,
+  "arbres": 9,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 2
+  },
+  "ms": 26
+ },
+ "1204_14149": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 135,
+  "attributsIGN": 135,
+  "rues": 42,
+  "arbres": 330,
+  "voituresGarees": 0,
+  "passagesReleves": 5,
+  "ajouts": {
+   "lampadaires reconstitués": 27,
+   "banc": 2,
+   "poubelle": 1,
+   "plaques de rue": 8
+  },
+  "ms": 97
+ },
+ "1204_14150": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 430,
+  "attributsIGN": 430,
+  "rues": 45,
+  "arbres": 441,
+  "voituresGarees": 0,
+  "passagesReleves": 11,
+  "ajouts": {
+   "lampadaires reconstitués": 51,
+   "abribus": 4,
+   "boîte aux lettres": 1,
+   "poubelle": 1,
+   "murets et murs": 1,
+   "enseignes de commerces": 2,
+   "noms d’équipements": 3,
+   "plaques de rue": 14
+  },
+  "ms": 212
+ },
+ "1205_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 436,
+  "attributsIGN": 436,
+  "rues": 52,
+  "arbres": 221,
+  "voituresGarees": 0,
+  "passagesReleves": 10,
+  "ajouts": {
+   "lampadaires relevés": 44,
+   "lampadaires reconstitués": 17,
+   "abribus": 1,
+   "noms d’équipements": 2,
+   "plaques de rue": 14
+  },
+  "ms": 149
+ },
+ "1205_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 14,
+  "attributsIGN": 14,
+  "rues": 24,
+  "arbres": 804,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "lampadaires relevés": 15,
+   "lampadaires reconstitués": 4,
+   "stop": 1,
+   "plaques de rue": 2
+  },
+  "ms": 89
+ },
+ "1205_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 1,
+  "arbres": 39,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 50
+ },
+ "1205_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 177,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {},
+  "ms": 63
+ },
+ "1205_14149": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 209,
+  "attributsIGN": 209,
+  "rues": 66,
+  "arbres": 2411,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 37,
+   "plaques de rue": 13
+  },
+  "ms": 94
+ },
+ "1205_14150": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 329,
+  "attributsIGN": 329,
+  "rues": 60,
+  "arbres": 1077,
+  "voituresGarees": 33,
+  "passagesReleves": 5,
+  "ajouts": {
+   "lampadaires reconstitués": 48,
+   "abribus": 2,
+   "stop": 1,
+   "banc": 3,
+   "haies": 2,
+   "clôtures": 1,
+   "noms d’équipements": 1,
+   "plaques de rue": 11
+  },
+  "ms": 112
+ },
+ "1205_14151": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 11,
+  "attributsIGN": 11,
+  "rues": 0,
+  "arbres": 225,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 29
+ },
+ "1205_14152": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 80,
+  "attributsIGN": 80,
+  "rues": 10,
+  "arbres": 602,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 6,
+   "stop": 1,
+   "plaques de rue": 5
+  },
+  "ms": 26
+ },
+ "1205_14153": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 188,
+  "attributsIGN": 188,
+  "rues": 53,
+  "arbres": 1908,
+  "voituresGarees": 0,
+  "passagesReleves": 5,
+  "ajouts": {
+   "lampadaires reconstitués": 62,
+   "arbre": 3,
+   "abribus": 2,
+   "noms d’équipements": 4,
+   "plaques de rue": 12
+  },
+  "ms": 103
+ },
+ "1206_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 9,
+  "attributsIGN": 9,
+  "rues": 7,
+  "arbres": 1177,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 2,
+   "lampadaires reconstitués": 2,
+   "plaques de rue": 1
+  },
+  "ms": 49
+ },
+ "1206_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 5,
+  "attributsIGN": 5,
+  "rues": 28,
+  "arbres": 1064,
+  "voituresGarees": 36,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 15,
+   "clôtures": 1,
+   "plaques de rue": 4
+  },
+  "ms": 62
+ },
+ "1206_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 20,
+  "attributsIGN": 20,
+  "rues": 10,
+  "arbres": 436,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 2,
+   "plaques de rue": 4
+  },
+  "ms": 53
+ },
+ "1206_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 58,
+  "attributsIGN": 58,
+  "rues": 28,
+  "arbres": 946,
+  "voituresGarees": 0,
+  "passagesReleves": 6,
+  "ajouts": {
+   "lampadaires reconstitués": 21,
+   "abribus": 4,
+   "plaques de rue": 5
+  },
+  "ms": 111
+ },
+ "1206_14150": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 231,
+  "attributsIGN": 231,
+  "rues": 41,
+  "arbres": 1999,
+  "voituresGarees": 5,
+  "passagesReleves": 11,
+  "ajouts": {
+   "lampadaires reconstitués": 35,
+   "banc": 3,
+   "stop": 2,
+   "abribus": 2,
+   "boîte aux lettres": 1,
+   "murets et murs": 1,
+   "noms d’équipements": 4,
+   "plaques de rue": 9
+  },
+  "ms": 121
+ },
+ "1206_14151": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 31,
+  "attributsIGN": 31,
+  "rues": 20,
+  "arbres": 210,
+  "voituresGarees": 0,
+  "passagesReleves": 3,
+  "ajouts": {
+   "lampadaires reconstitués": 4,
+   "noms d’équipements": 1
+  },
+  "ms": 72
+ },
+ "1206_14152": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 12,
+  "attributsIGN": 12,
+  "rues": 9,
+  "arbres": 198,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 11,
+   "stop": 4,
+   "enseignes de commerces": 1,
+   "plaques de rue": 4
+  },
+  "ms": 55
+ },
+ "1206_14153": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 41,
+  "attributsIGN": 41,
+  "rues": 32,
+  "arbres": 1499,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 11,
+   "abribus": 1,
+   "stop": 2,
+   "plaques de rue": 7
+  },
+  "ms": 69
+ },
+ "1206_14154": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 277,
+  "attributsIGN": 277,
+  "rues": 41,
+  "arbres": 1299,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 47,
+   "abribus": 5,
+   "plaques de rue": 14
+  },
+  "ms": 100
+ },
+ "1206_14155": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 7,
+  "attributsIGN": 7,
+  "rues": 5,
+  "arbres": 670,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2
+  },
+  "ms": 24
+ },
+ "1206_14156": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 18,
+  "attributsIGN": 18,
+  "rues": 3,
+  "arbres": 46,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "enseignes de commerces": 1,
+   "plaques de rue": 1
+  },
+  "ms": 31
+ },
+ "1206_14157": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 7,
+  "attributsIGN": 7,
+  "rues": 5,
+  "arbres": 3692,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 32
+ },
+ "1206_14158": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 66,
+  "attributsIGN": 66,
+  "rues": 7,
+  "arbres": 1680,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "plaques de rue": 1
+  },
+  "ms": 46
+ },
+ "1207_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 0,
+  "arbres": 886,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 14
+ },
+ "1207_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 5,
+  "arbres": 538,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 27
+ },
+ "1207_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 6,
+  "attributsIGN": 6,
+  "rues": 1,
+  "arbres": 236,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 37
+ },
+ "1207_14150": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 24,
+  "attributsIGN": 24,
+  "rues": 22,
+  "arbres": 881,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 3,
+   "plaques de rue": 2
+  },
+  "ms": 77
+ },
+ "1207_14151": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 34,
+  "attributsIGN": 34,
+  "rues": 4,
+  "arbres": 698,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires relevés": 10,
+   "lampadaires reconstitués": 2,
+   "feu": 1,
+   "noms d’équipements": 1
+  },
+  "ms": 37
+ },
+ "1207_14152": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 2,
+  "arbres": 75,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 37
+ },
+ "1207_14153": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 5,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 43
+ },
+ "1207_14154": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 3,
+  "attributsIGN": 3,
+  "rues": 1,
+  "arbres": 74,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 27
+ },
+ "1207_14155": {
+  "ok": true,
+  "zone": "Wimille, Wimereux",
+  "batiments": 13,
+  "attributsIGN": 13,
+  "rues": 2,
+  "arbres": 237,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "noms d’équipements": 1,
+   "plaques de rue": 1
+  },
+  "ms": 56
+ },
+ "1207_14156": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 3,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 2
+  },
+  "ms": 32
+ },
+ "1207_14157": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 6,
+  "attributsIGN": 6,
+  "rues": 1,
+  "arbres": 746,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 18
+ },
+ "1207_14158": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 8,
+  "attributsIGN": 8,
+  "rues": 7,
+  "arbres": 699,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 19
+ },
+ "1207_14159": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 12
+ },
+ "1208_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 67,
+  "attributsIGN": 67,
+  "rues": 7,
+  "arbres": 1295,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 4,
+   "plaques de rue": 3
+  },
+  "ms": 52
+ },
+ "1208_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 18,
+  "attributsIGN": 18,
+  "rues": 3,
+  "arbres": 362,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2
+  },
+  "ms": 34
+ },
+ "1208_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 3,
+  "arbres": 94,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 67
+ },
+ "1208_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 0,
+  "arbres": 725,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 42
+ },
+ "1208_14149": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 3,
+  "attributsIGN": 3,
+  "rues": 2,
+  "arbres": 37,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 93
+ },
+ "1208_14150": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 4,
+  "attributsIGN": 4,
+  "rues": 3,
+  "arbres": 86,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 57
+ },
+ "1208_14151": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 35,
+  "attributsIGN": 35,
+  "rues": 43,
+  "arbres": 563,
+  "voituresGarees": 33,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 20,
+   "lampadaires reconstitués": 16,
+   "poubelle": 1,
+   "plaques de rue": 6
+  },
+  "ms": 113
+ },
+ "1208_14152": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 9,
+  "attributsIGN": 9,
+  "rues": 3,
+  "arbres": 331,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 6,
+   "noms d’équipements": 1
+  },
+  "ms": 51
+ },
+ "1208_14153": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 21,
+  "attributsIGN": 21,
+  "rues": 5,
+  "arbres": 39,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 3,
+   "plaques de rue": 1
+  },
+  "ms": 46
+ },
+ "1208_14154": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 1,
+  "arbres": 1095,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 27
+ },
+ "1208_14155": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 1,
+  "arbres": 437,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 18
+ },
+ "1208_14156": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 6,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 19
+ },
+ "1208_14157": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 4,
+  "arbres": 23,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 26
+ },
+ "1208_14158": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 18,
+  "attributsIGN": 18,
+  "rues": 3,
+  "arbres": 310,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 51
+ },
+ "1208_14159": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 0,
+  "arbres": 138,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 17
+ },
+ "1209_14144": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 36,
+  "attributsIGN": 36,
+  "rues": 3,
+  "arbres": 263,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 3,
+   "plaques de rue": 1
+  },
+  "ms": 52
+ },
+ "1209_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 59,
+  "attributsIGN": 59,
+  "rues": 8,
+  "arbres": 1067,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 6,
+   "plaques de rue": 1
+  },
+  "ms": 54
+ },
+ "1209_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 15,
+  "attributsIGN": 15,
+  "rues": 2,
+  "arbres": 820,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "clôtures": 1
+  },
+  "ms": 79
+ },
+ "1209_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 10,
+  "attributsIGN": 10,
+  "rues": 2,
+  "arbres": 36,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 32
+ },
+ "1209_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 28,
+  "attributsIGN": 28,
+  "rues": 2,
+  "arbres": 317,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "plaques de rue": 1
+  },
+  "ms": 62
+ },
+ "1209_14149": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 5,
+  "arbres": 25,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1,
+   "plaques de rue": 1
+  },
+  "ms": 100
+ },
+ "1209_14150": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 19
+ },
+ "1209_14151": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 27,
+  "arbres": 106,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires relevés": 10,
+   "lampadaires reconstitués": 2,
+   "plaques de rue": 2
+  },
+  "ms": 42
+ },
+ "1209_14152": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 5,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 51
+ },
+ "1209_14153": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 2,
+  "arbres": 86,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 65
+ },
+ "1209_14154": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 4,
+  "arbres": 4580,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 2
+  },
+  "ms": 39
+ },
+ "1209_14155": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 1,
+  "arbres": 1378,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 25
+ },
+ "1209_14156": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 1,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 15
+ },
+ "1209_14157": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 4,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 16
+ },
+ "1209_14158": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 15,
+  "attributsIGN": 15,
+  "rues": 2,
+  "arbres": 78,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 30
+ },
+ "1209_14159": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 10
+ },
+ "1210_14144": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 9,
+  "attributsIGN": 9,
+  "rues": 1,
+  "arbres": 966,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 31
+ },
+ "1210_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 5,
+  "arbres": 153,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 50
+ },
+ "1210_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 7,
+  "attributsIGN": 7,
+  "rues": 7,
+  "arbres": 976,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "plaques de rue": 2
+  },
+  "ms": 38
+ },
+ "1210_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 15,
+  "attributsIGN": 15,
+  "rues": 1,
+  "arbres": 236,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 4
+  },
+  "ms": 62
+ },
+ "1210_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 5,
+  "attributsIGN": 5,
+  "rues": 1,
+  "arbres": 359,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "noms d’équipements": 1
+  },
+  "ms": 113
+ },
+ "1210_14149": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 23,
+  "attributsIGN": 23,
+  "rues": 6,
+  "arbres": 577,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 5,
+   "plaques de rue": 1
+  },
+  "ms": 91
+ },
+ "1210_14152": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 267,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 25
+ },
+ "1210_14153": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 11,
+  "attributsIGN": 11,
+  "rues": 4,
+  "arbres": 46,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 3
+  },
+  "ms": 78
+ },
+ "1210_14154": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 20,
+  "attributsIGN": 20,
+  "rues": 19,
+  "arbres": 280,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 9,
+   "plaques de rue": 3
+  },
+  "ms": 141
+ },
+ "1210_14155": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 66,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 27
+ },
+ "1210_14156": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 9,
+  "attributsIGN": 9,
+  "rues": 6,
+  "arbres": 182,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 88
+ },
+ "1210_14157": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 69,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 20
+ },
+ "1210_14158": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 8,
+  "attributsIGN": 8,
+  "rues": 3,
+  "arbres": 11,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 1
+  },
+  "ms": 60
+ },
+ "1210_14159": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 10,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 14
+ },
+ "1211_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 27,
+  "attributsIGN": 27,
+  "rues": 6,
+  "arbres": 662,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 69
+ },
+ "1211_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 4,
+  "attributsIGN": 4,
+  "rues": 4,
+  "arbres": 49,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 125
+ },
+ "1211_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 6,
+  "attributsIGN": 6,
+  "rues": 3,
+  "arbres": 183,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 118
+ },
+ "1211_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 7,
+  "attributsIGN": 7,
+  "rues": 7,
+  "arbres": 400,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 2
+  },
+  "ms": 136
+ },
+ "1211_14154": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 98,
+  "attributsIGN": 98,
+  "rues": 11,
+  "arbres": 409,
+  "voituresGarees": 1,
+  "passagesReleves": 3,
+  "ajouts": {
+   "lampadaires reconstitués": 10,
+   "abribus": 3,
+   "noms d’équipements": 3,
+   "plaques de rue": 4
+  },
+  "ms": 81
+ },
+ "1211_14155": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 3,
+  "arbres": 114,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "plaques de rue": 1
+  },
+  "ms": 154
+ },
+ "1211_14156": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 77,
+  "attributsIGN": 77,
+  "rues": 5,
+  "arbres": 721,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 11
+  },
+  "ms": 101
+ },
+ "1212_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 8,
+  "attributsIGN": 8,
+  "rues": 4,
+  "arbres": 2736,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 52
+ },
+ "1212_14146": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 10,
+  "attributsIGN": 10,
+  "rues": 0,
+  "arbres": 157,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 67
+ },
+ "1212_14147": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 3,
+  "attributsIGN": 3,
+  "rues": 1,
+  "arbres": 3,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 86
+ },
+ "1212_14148": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 13,
+  "attributsIGN": 13,
+  "rues": 6,
+  "arbres": 342,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 118
+ },
+ "1213_14145": {
+  "ok": true,
+  "zone": "Wimille",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 15,
+  "arbres": 3925,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 38
+ },
+ "1202_14146": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 40,
+  "attributsIGN": 40,
+  "rues": 3,
+  "arbres": 1242,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 5,
+   "murets et murs": 1,
+   "noms d’équipements": 5,
+   "plaques de rue": 1
+  },
+  "ms": 34
+ },
+ "1202_14147": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 12,
+  "attributsIGN": 12,
+  "rues": 7,
+  "arbres": 373,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "clôtures": 2,
+   "plaques de rue": 1
+  },
+  "ms": 40
+ },
+ "1202_14148": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 13,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 2,
+  "ajouts": {
+   "abribus": 2,
+   "clôtures": 1,
+   "plaques de rue": 1
+  },
+  "ms": 37
+ },
+ "1202_14149": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 25,
+  "attributsIGN": 25,
+  "rues": 20,
+  "arbres": 48,
+  "voituresGarees": 0,
+  "passagesReleves": 1,
+  "ajouts": {
+   "lampadaires reconstitués": 7,
+   "banc": 1,
+   "clôtures": 3,
+   "noms d’équipements": 2,
+   "plaques de rue": 2
+  },
+  "ms": 35
+ },
+ "1202_14150": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 9,
+  "attributsIGN": 9,
+  "rues": 12,
+  "arbres": 7,
+  "voituresGarees": 0,
+  "passagesReleves": 4,
+  "ajouts": {
+   "lampadaires reconstitués": 3,
+   "banc": 1,
+   "plaques de rue": 3
+  },
+  "ms": 19
+ },
+ "1202_14151": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 10
+ },
+ "1202_14152": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "clôtures": 1
+  },
+  "ms": 11
+ },
+ "1202_14153": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 0,
+  "arbres": 4,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "clôtures": 1
+  },
+  "ms": 11
+ },
+ "1202_14154": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 0,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "clôtures": 3
+  },
+  "ms": 12
+ },
+ "1202_14155": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 4,
+  "arbres": 0,
+  "voituresGarees": 80,
+  "passagesReleves": 0,
+  "ajouts": {
+   "abribus": 1,
+   "murets et murs": 2
+  },
+  "ms": 14
+ },
+ "1202_14157": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 0,
+  "arbres": 25,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 10
+ },
+ "1202_14158": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 12,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 9
+ },
+ "1202_14159": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 163,
+  "attributsIGN": 163,
+  "rues": 38,
+  "arbres": 472,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 31
+  },
+  "ms": 79
+ },
+ "1203_14150": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 835,
+  "attributsIGN": 835,
+  "rues": 121,
+  "arbres": 374,
+  "voituresGarees": 87,
+  "passagesReleves": 57,
+  "ajouts": {
+   "lampadaires reconstitués": 171,
+   "abribus": 4,
+   "arbre": 3,
+   "stop": 7,
+   "conteneur": 3,
+   "poubelle": 1,
+   "boîte aux lettres": 2,
+   "murets et murs": 5,
+   "clôtures": 1,
+   "enseignes de commerces": 23,
+   "noms d’équipements": 33,
+   "plaques de rue": 43
+  },
+  "ms": 324
+ },
+ "1203_14153": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 247,
+  "attributsIGN": 247,
+  "rues": 65,
+  "arbres": 204,
+  "voituresGarees": 0,
+  "passagesReleves": 14,
+  "ajouts": {
+   "lampadaires reconstitués": 47,
+   "abribus": 5,
+   "stop": 2,
+   "clôtures": 3,
+   "haies": 2,
+   "noms d’équipements": 3,
+   "enseignes de commerces": 1,
+   "plaques de rue": 16
+  },
+  "ms": 121
+ },
+ "1203_14154": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 94,
+  "attributsIGN": 94,
+  "rues": 33,
+  "arbres": 345,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 30,
+   "clôtures": 2,
+   "enseignes de commerces": 1,
+   "noms d’équipements": 2,
+   "plaques de rue": 6
+  },
+  "ms": 71
+ },
+ "1203_14155": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 4,
+  "attributsIGN": 4,
+  "rues": 17,
+  "arbres": 1723,
+  "voituresGarees": 83,
+  "passagesReleves": 0,
+  "ajouts": {
+   "stop": 2
+  },
+  "ms": 37
+ },
+ "1203_14156": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 7,
+  "arbres": 1937,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 19
+ },
+ "1203_14157": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 1,
+  "arbres": 1790,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 18
+ },
+ "1203_14158": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 0,
+  "arbres": 2403,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 18
+ },
+ "1203_14159": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 85,
+  "attributsIGN": 85,
+  "rues": 26,
+  "arbres": 1031,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 20
+  },
+  "ms": 73
+ },
+ "1204_14153": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 492,
+  "attributsIGN": 492,
+  "rues": 86,
+  "arbres": 414,
+  "voituresGarees": 1,
+  "passagesReleves": 24,
+  "ajouts": {
+   "lampadaires reconstitués": 92,
+   "abribus": 3,
+   "borne": 2,
+   "arbre": 16,
+   "boîte aux lettres": 1,
+   "stop": 2,
+   "noms d’équipements": 1,
+   "enseignes de commerces": 2,
+   "plaques de rue": 26
+  },
+  "ms": 159
+ },
+ "1204_14154": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 173,
+  "attributsIGN": 173,
+  "rues": 66,
+  "arbres": 1243,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 37,
+   "borne": 5,
+   "noms d’équipements": 1,
+   "plaques de rue": 13
+  },
+  "ms": 105
+ },
+ "1204_14155": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 42,
+  "attributsIGN": 42,
+  "rues": 5,
+  "arbres": 696,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 3,
+   "plaques de rue": 2
+  },
+  "ms": 52
+ },
+ "1204_14156": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 2,
+  "attributsIGN": 2,
+  "rues": 3,
+  "arbres": 3717,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "banc": 1,
+   "clôtures": 1
+  },
+  "ms": 51
+ },
+ "1204_14157": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 2,
+  "arbres": 5462,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 54
+ },
+ "1204_14158": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 24,
+  "attributsIGN": 24,
+  "rues": 28,
+  "arbres": 4614,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 3
+  },
+  "ms": 50
+ },
+ "1205_14154": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 414,
+  "attributsIGN": 414,
+  "rues": 80,
+  "arbres": 394,
+  "voituresGarees": 17,
+  "passagesReleves": 7,
+  "ajouts": {
+   "lampadaires reconstitués": 81,
+   "borne": 1,
+   "boîte aux lettres": 1,
+   "abribus": 5,
+   "enseignes de commerces": 1,
+   "noms d’équipements": 1,
+   "plaques de rue": 24
+  },
+  "ms": 151
+ },
+ "1205_14155": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 34,
+  "attributsIGN": 34,
+  "rues": 5,
+  "arbres": 1099,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 2,
+   "noms d’équipements": 1
+  },
+  "ms": 42
+ },
+ "1205_14156": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 0,
+  "attributsIGN": 0,
+  "rues": 1,
+  "arbres": 1893,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 19
+ },
+ "1205_14157": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 1,
+  "attributsIGN": 1,
+  "rues": 2,
+  "arbres": 5742,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {},
+  "ms": 33
+ },
+ "1205_14158": {
+  "ok": true,
+  "zone": "Wimereux",
+  "batiments": 116,
+  "attributsIGN": 116,
+  "rues": 12,
+  "arbres": 4193,
+  "voituresGarees": 0,
+  "passagesReleves": 0,
+  "ajouts": {
+   "lampadaires reconstitués": 22
+  },
+  "ms": 74
+ }
+}

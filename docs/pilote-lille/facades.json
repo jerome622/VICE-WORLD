@@ -1,0 +1,917 @@
+[
+ {
+  "numero": "2",
+  "cote": "sud-est",
+  "x": 702.3,
+  "z": 98.3,
+  "secteur": "1203_14141",
+  "batiment": 276,
+  "distance_m": 0.1,
+  "hauteur_m": 10.8,
+  "etages": 4,
+  "murs": "10",
+  "toit": "20",
+  "commerces_osm": [
+   "Minireves"
+  ]
+ },
+ {
+  "numero": "3",
+  "cote": "nord-ouest",
+  "x": 704.0,
+  "z": 86.0,
+  "secteur": "1203_14141",
+  "batiment": 872,
+  "distance_m": 1.2,
+  "hauteur_m": 11.9,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ },
+ {
+  "numero": "4",
+  "cote": "sud-est",
+  "x": 707.5,
+  "z": 93.3,
+  "secteur": "1203_14141",
+  "batiment": 272,
+  "distance_m": 0.0,
+  "hauteur_m": 8.1,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "La Cave de Monsieur Guy",
+   "La grange de Monsieur Guy"
+  ]
+ },
+ {
+  "numero": "5",
+  "cote": "nord-ouest",
+  "x": 707.4,
+  "z": 82.0,
+  "secteur": "1203_14141",
+  "batiment": 871,
+  "distance_m": 0.5,
+  "hauteur_m": 7.4,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "La belle époque"
+  ]
+ },
+ {
+  "numero": "6",
+  "cote": "sud-est",
+  "x": 710.7,
+  "z": 88.6,
+  "secteur": "1203_14141",
+  "batiment": 277,
+  "distance_m": 0.1,
+  "hauteur_m": 10.1,
+  "etages": null,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "La grange de Monsieur Guy"
+  ]
+ },
+ {
+  "numero": "7",
+  "cote": "nord-ouest",
+  "x": 710.8,
+  "z": 76.6,
+  "secteur": "1203_14141",
+  "batiment": 909,
+  "distance_m": 1.1,
+  "hauteur_m": 10.5,
+  "etages": 1,
+  "murs": "00",
+  "toit": "00",
+  "commerces_osm": []
+ },
+ {
+  "numero": "8",
+  "cote": "sud-est",
+  "x": 712.9,
+  "z": 85.1,
+  "secteur": "1203_14141",
+  "batiment": 281,
+  "distance_m": 0.7,
+  "hauteur_m": 11.4,
+  "etages": 4,
+  "murs": "10",
+  "toit": "10",
+  "commerces_osm": [
+   "La grange de Monsieur Guy",
+   "L'étoile des mers"
+  ]
+ },
+ {
+  "numero": "9",
+  "cote": "nord-ouest",
+  "x": 713.3,
+  "z": 72.8,
+  "secteur": "1203_14141",
+  "batiment": 886,
+  "distance_m": 1.3,
+  "hauteur_m": 8.6,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ },
+ {
+  "numero": "10",
+  "cote": "sud-est",
+  "x": 715.7,
+  "z": 82.6,
+  "secteur": "1203_14141",
+  "batiment": 281,
+  "distance_m": 0.2,
+  "hauteur_m": 11.4,
+  "etages": 4,
+  "murs": "10",
+  "toit": "10",
+  "commerces_osm": [
+   "La grange de Monsieur Guy",
+   "L'étoile des mers"
+  ]
+ },
+ {
+  "numero": "11",
+  "cote": "nord-ouest",
+  "x": 715.7,
+  "z": 70.9,
+  "secteur": "1203_14141",
+  "batiment": 886,
+  "distance_m": 1.0,
+  "hauteur_m": 8.6,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ },
+ {
+  "numero": "12",
+  "cote": "sud-est",
+  "x": 719.3,
+  "z": 78.4,
+  "secteur": "1203_14141",
+  "batiment": 280,
+  "distance_m": 0.1,
+  "hauteur_m": 11,
+  "etages": 4,
+  "murs": "20",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "14",
+  "cote": "sud-est",
+  "x": 721.7,
+  "z": 75.4,
+  "secteur": "1203_14141",
+  "batiment": 279,
+  "distance_m": 0.2,
+  "hauteur_m": 8.7,
+  "etages": 3,
+  "murs": "15",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "15",
+  "cote": "nord-ouest",
+  "x": 721.3,
+  "z": 64.4,
+  "secteur": "1203_14141",
+  "batiment": 867,
+  "distance_m": 1.1,
+  "hauteur_m": 13.9,
+  "etages": 4,
+  "murs": "10",
+  "toit": "30",
+  "commerces_osm": [
+   "La Poivrière"
+  ]
+ },
+ {
+  "numero": "16",
+  "cote": "sud-est",
+  "x": 724.2,
+  "z": 72.2,
+  "secteur": "1203_14141",
+  "batiment": 279,
+  "distance_m": 0.2,
+  "hauteur_m": 8.7,
+  "etages": 3,
+  "murs": "15",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "17",
+  "cote": "nord-ouest",
+  "x": 722.8,
+  "z": 62.4,
+  "secteur": "1203_14141",
+  "batiment": 867,
+  "distance_m": 1.1,
+  "hauteur_m": 13.9,
+  "etages": 4,
+  "murs": "10",
+  "toit": "30",
+  "commerces_osm": [
+   "La Poivrière"
+  ]
+ },
+ {
+  "numero": "18",
+  "cote": "sud-est",
+  "x": 728.0,
+  "z": 66.3,
+  "secteur": "1203_14141",
+  "batiment": 285,
+  "distance_m": 0.8,
+  "hauteur_m": 9.6,
+  "etages": 4,
+  "murs": "10",
+  "toit": "10",
+  "commerces_osm": [
+   "Le Swan"
+  ]
+ },
+ {
+  "numero": "19",
+  "cote": "nord-ouest",
+  "x": 727.5,
+  "z": 56.4,
+  "secteur": "1203_14141",
+  "batiment": 866,
+  "distance_m": 1.1,
+  "hauteur_m": 12.9,
+  "etages": 4,
+  "murs": "14",
+  "toit": "10",
+  "commerces_osm": [
+   "La Pierre chaude"
+  ]
+ },
+ {
+  "numero": "21",
+  "cote": "nord-ouest",
+  "x": 730.9,
+  "z": 52.3,
+  "secteur": "1203_14141",
+  "batiment": 889,
+  "distance_m": 1.4,
+  "hauteur_m": 8.5,
+  "etages": 4,
+  "murs": "00",
+  "toit": "00",
+  "commerces_osm": [
+   "Froggy Blues"
+  ]
+ },
+ {
+  "numero": "21bis",
+  "cote": "nord-ouest",
+  "x": 728.9,
+  "z": 52.6,
+  "secteur": "1203_14141",
+  "batiment": 889,
+  "distance_m": 0.2,
+  "hauteur_m": 8.5,
+  "etages": 4,
+  "murs": "00",
+  "toit": "00",
+  "commerces_osm": [
+   "Froggy Blues"
+  ]
+ },
+ {
+  "numero": "22",
+  "cote": "sud-est",
+  "x": 730.5,
+  "z": 62.8,
+  "secteur": "1203_14141",
+  "batiment": 282,
+  "distance_m": 0.7,
+  "hauteur_m": 9.8,
+  "etages": null,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ },
+ {
+  "numero": "23",
+  "cote": "nord-ouest",
+  "x": 730.6,
+  "z": 50.7,
+  "secteur": "1203_14141",
+  "batiment": 889,
+  "distance_m": 0.2,
+  "hauteur_m": 8.5,
+  "etages": 4,
+  "murs": "00",
+  "toit": "00",
+  "commerces_osm": [
+   "Froggy Blues"
+  ]
+ },
+ {
+  "numero": "24",
+  "cote": "sud-est",
+  "x": 732.3,
+  "z": 61.3,
+  "secteur": "1203_14141",
+  "batiment": 282,
+  "distance_m": 0.1,
+  "hauteur_m": 9.8,
+  "etages": null,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ },
+ {
+  "numero": "25",
+  "cote": "nord-ouest",
+  "x": 733.6,
+  "z": 48.9,
+  "secteur": "1203_14141",
+  "batiment": 888,
+  "distance_m": 1.1,
+  "hauteur_m": 9.1,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "Minéraux Fossile Coquillage"
+  ]
+ },
+ {
+  "numero": "26",
+  "cote": "sud-est",
+  "x": 734.8,
+  "z": 58.0,
+  "secteur": "1203_14141",
+  "batiment": 283,
+  "distance_m": 0.1,
+  "hauteur_m": 10.5,
+  "etages": 3,
+  "murs": "40",
+  "toit": "10",
+  "commerces_osm": [
+   "La belle barbue"
+  ]
+ },
+ {
+  "numero": "27",
+  "cote": "nord-ouest",
+  "x": 735.4,
+  "z": 46.3,
+  "secteur": "1203_14141",
+  "batiment": 888,
+  "distance_m": 1.0,
+  "hauteur_m": 9.1,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "Minéraux Fossile Coquillage"
+  ]
+ },
+ {
+  "numero": "28",
+  "cote": "sud-est",
+  "x": 736.1,
+  "z": 55.9,
+  "secteur": "1203_14141",
+  "batiment": 283,
+  "distance_m": 0.3,
+  "hauteur_m": 10.5,
+  "etages": 3,
+  "murs": "40",
+  "toit": "10",
+  "commerces_osm": [
+   "La belle barbue"
+  ]
+ },
+ {
+  "numero": "29",
+  "cote": "nord-ouest",
+  "x": 737.6,
+  "z": 43.7,
+  "secteur": "1203_14141",
+  "batiment": 883,
+  "distance_m": 1.1,
+  "hauteur_m": 7.9,
+  "etages": 3,
+  "murs": "10",
+  "toit": "10",
+  "commerces_osm": [
+   "La petite boutique de Paris"
+  ]
+ },
+ {
+  "numero": "30",
+  "cote": "sud-est",
+  "x": 737.8,
+  "z": 54.0,
+  "secteur": "1203_14141",
+  "batiment": 288,
+  "distance_m": 0.2,
+  "hauteur_m": 12.5,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "Galerie d'Art"
+  ]
+ },
+ {
+  "numero": "32",
+  "cote": "sud-est",
+  "x": 740.4,
+  "z": 50.4,
+  "secteur": "1203_14141",
+  "batiment": 289,
+  "distance_m": 0.1,
+  "hauteur_m": 14.1,
+  "etages": 3,
+  "murs": "50",
+  "toit": "10",
+  "commerces_osm": [
+   "Galerie d'Art"
+  ]
+ },
+ {
+  "numero": "34",
+  "cote": "sud-est",
+  "x": 746.3,
+  "z": 42.4,
+  "secteur": "1204_14141",
+  "batiment": 26,
+  "distance_m": 0.2,
+  "hauteur_m": 9.2,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "La grillardine"
+  ]
+ },
+ {
+  "numero": "35",
+  "cote": "nord-ouest",
+  "x": 743.7,
+  "z": 36.2,
+  "secteur": "1203_14141",
+  "batiment": 854,
+  "distance_m": 1.1,
+  "hauteur_m": 7.8,
+  "etages": 3,
+  "murs": "10",
+  "toit": "12",
+  "commerces_osm": [
+   "Au Panier gourmand"
+  ]
+ },
+ {
+  "numero": "35bis",
+  "cote": "nord-ouest",
+  "x": 742.2,
+  "z": 34.0,
+  "secteur": "1203_14141",
+  "batiment": 854,
+  "distance_m": 0,
+  "hauteur_m": 7.8,
+  "etages": 3,
+  "murs": "10",
+  "toit": "12",
+  "commerces_osm": [
+   "Au Panier gourmand"
+  ]
+ },
+ {
+  "numero": "37",
+  "cote": "nord-ouest",
+  "x": 746.4,
+  "z": 32.7,
+  "secteur": "1203_14141",
+  "batiment": 855,
+  "distance_m": 1.1,
+  "hauteur_m": 9.4,
+  "etages": 2,
+  "murs": "10",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "38",
+  "cote": "sud-est",
+  "x": 750.0,
+  "z": 37.6,
+  "secteur": "1204_14141",
+  "batiment": 27,
+  "distance_m": 0.1,
+  "hauteur_m": 9.9,
+  "etages": 3,
+  "murs": "00",
+  "toit": "00",
+  "commerces_osm": [
+   "L'Ilot Vert"
+  ]
+ },
+ {
+  "numero": "39",
+  "cote": "nord-ouest",
+  "x": 748.5,
+  "z": 28.9,
+  "secteur": "1203_14141",
+  "batiment": 853,
+  "distance_m": 1.1,
+  "hauteur_m": 8.8,
+  "etages": 4,
+  "murs": "00",
+  "toit": "00",
+  "commerces_osm": [
+   "Casanova"
+  ]
+ },
+ {
+  "numero": "40",
+  "cote": "sud-est",
+  "x": 752.1,
+  "z": 34.8,
+  "secteur": "1204_14141",
+  "batiment": 27,
+  "distance_m": 0.1,
+  "hauteur_m": 9.9,
+  "etages": 3,
+  "murs": "00",
+  "toit": "00",
+  "commerces_osm": [
+   "L'Ilot Vert"
+  ]
+ },
+ {
+  "numero": "41",
+  "cote": "nord-ouest",
+  "x": 750.7,
+  "z": 25.5,
+  "secteur": "1203_14141",
+  "batiment": 879,
+  "distance_m": 1.1,
+  "hauteur_m": 9.6,
+  "etages": 2,
+  "murs": "13",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "42",
+  "cote": "sud-est",
+  "x": 755.4,
+  "z": 30.4,
+  "secteur": "1204_14141",
+  "batiment": 157,
+  "distance_m": 0.1,
+  "hauteur_m": 12.7,
+  "etages": 4,
+  "murs": "40",
+  "toit": "10",
+  "commerces_osm": [
+   "La Ferme Gourmande"
+  ]
+ },
+ {
+  "numero": "43",
+  "cote": "nord-ouest",
+  "x": 752.6,
+  "z": 23.2,
+  "secteur": "1203_14141",
+  "batiment": 880,
+  "distance_m": 1.2,
+  "hauteur_m": 10.2,
+  "etages": 3,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "Tazka"
+  ]
+ },
+ {
+  "numero": "44",
+  "cote": "sud-est",
+  "x": 758.5,
+  "z": 26.0,
+  "secteur": "1204_14141",
+  "batiment": 157,
+  "distance_m": 0.1,
+  "hauteur_m": 12.7,
+  "etages": 4,
+  "murs": "40",
+  "toit": "10",
+  "commerces_osm": [
+   "La Ferme Gourmande"
+  ]
+ },
+ {
+  "numero": "46",
+  "cote": "sud-est",
+  "x": 763.7,
+  "z": 18.6,
+  "secteur": "1204_14141",
+  "batiment": 161,
+  "distance_m": 0.0,
+  "hauteur_m": 11.9,
+  "etages": 3,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "Le délice du palais"
+  ]
+ },
+ {
+  "numero": "47",
+  "cote": "nord-ouest",
+  "x": 756.2,
+  "z": 19.8,
+  "secteur": "1203_14141",
+  "batiment": 906,
+  "distance_m": 1.1,
+  "hauteur_m": 10.5,
+  "etages": 1,
+  "murs": "20",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "48",
+  "cote": "sud-est",
+  "x": 770.2,
+  "z": 10.0,
+  "secteur": "1204_14141",
+  "batiment": 521,
+  "distance_m": 0.4,
+  "hauteur_m": 7,
+  "etages": 2,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "La Gourmandise"
+  ]
+ },
+ {
+  "numero": "50",
+  "cote": "sud-est",
+  "x": 772.1,
+  "z": 6.5,
+  "secteur": "1204_14141",
+  "batiment": 521,
+  "distance_m": 0.9,
+  "hauteur_m": 7,
+  "etages": 2,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "La Gourmandise"
+  ]
+ },
+ {
+  "numero": "51",
+  "cote": "nord-ouest",
+  "x": 760.2,
+  "z": 14.9,
+  "secteur": "1204_14141",
+  "batiment": 194,
+  "distance_m": 1.2,
+  "hauteur_m": 10.5,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ },
+ {
+  "numero": "52",
+  "cote": "sud-est",
+  "x": 774.2,
+  "z": 3.7,
+  "secteur": "1204_14141",
+  "batiment": 518,
+  "distance_m": 0,
+  "hauteur_m": 6.4,
+  "etages": 2,
+  "murs": "10",
+  "toit": "10",
+  "commerces_osm": [
+   "The Vole Hole"
+  ]
+ },
+ {
+  "numero": "53",
+  "cote": "nord-ouest",
+  "x": 761.3,
+  "z": 13.3,
+  "secteur": "1204_14141",
+  "batiment": 194,
+  "distance_m": 1.0,
+  "hauteur_m": 10.5,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ },
+ {
+  "numero": "54",
+  "cote": "sud-est",
+  "x": 776.0,
+  "z": 1.0,
+  "secteur": "1204_14141",
+  "batiment": 516,
+  "distance_m": 0.3,
+  "hauteur_m": 8.6,
+  "etages": null,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ },
+ {
+  "numero": "55",
+  "cote": "nord-ouest",
+  "x": 764.1,
+  "z": 9.7,
+  "secteur": "1204_14141",
+  "batiment": 196,
+  "distance_m": 1.1,
+  "hauteur_m": 10.1,
+  "etages": 4,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "Bazilic"
+  ]
+ },
+ {
+  "numero": "56",
+  "cote": "sud-est",
+  "x": 779.0,
+  "z": -2.4,
+  "secteur": "1204_14141",
+  "batiment": 520,
+  "distance_m": 1.2,
+  "hauteur_m": 7.8,
+  "etages": 4,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "Haute-Ville"
+  ]
+ },
+ {
+  "numero": "60",
+  "cote": "sud-est",
+  "x": 785.9,
+  "z": -6.8,
+  "secteur": "1204_14141",
+  "batiment": 520,
+  "distance_m": 0.1,
+  "hauteur_m": 7.8,
+  "etages": 4,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": [
+   "Haute-Ville"
+  ]
+ },
+ {
+  "numero": "61",
+  "cote": "nord-ouest",
+  "x": 817.1,
+  "z": -40.2,
+  "secteur": "1204_14141",
+  "batiment": 189,
+  "distance_m": 1.2,
+  "hauteur_m": 10,
+  "etages": 3,
+  "murs": "00",
+  "toit": "00",
+  "commerces_osm": []
+ },
+ {
+  "numero": "62",
+  "cote": "sud-est",
+  "x": 790.8,
+  "z": -11.1,
+  "secteur": "1204_14141",
+  "batiment": 527,
+  "distance_m": 0.2,
+  "hauteur_m": 13.2,
+  "etages": 4,
+  "murs": "14",
+  "toit": "12",
+  "commerces_osm": []
+ },
+ {
+  "numero": "63",
+  "cote": "nord-ouest",
+  "x": 822.4,
+  "z": -44.6,
+  "secteur": "1204_14141",
+  "batiment": 187,
+  "distance_m": 1.2,
+  "hauteur_m": 9.7,
+  "etages": 3,
+  "murs": "10",
+  "toit": "20",
+  "commerces_osm": []
+ },
+ {
+  "numero": "64",
+  "cote": "sud-est",
+  "x": 795.1,
+  "z": -14.7,
+  "secteur": "1204_14141",
+  "batiment": 527,
+  "distance_m": 0.2,
+  "hauteur_m": 13.2,
+  "etages": 4,
+  "murs": "14",
+  "toit": "12",
+  "commerces_osm": []
+ },
+ {
+  "numero": "70",
+  "cote": "sud-est",
+  "x": 823.8,
+  "z": -38.6,
+  "secteur": "1204_14141",
+  "batiment": 572,
+  "distance_m": 0.1,
+  "hauteur_m": 8.7,
+  "etages": 3,
+  "murs": "10",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "74",
+  "cote": "sud-est",
+  "x": 844.7,
+  "z": -56.0,
+  "secteur": "1204_14141",
+  "batiment": 612,
+  "distance_m": 0,
+  "hauteur_m": 15.5,
+  "etages": 4,
+  "murs": "10",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "76",
+  "cote": "sud-est",
+  "x": 849.8,
+  "z": -60.9,
+  "secteur": "1204_14141",
+  "batiment": 610,
+  "distance_m": 0,
+  "hauteur_m": 15.6,
+  "etages": 5,
+  "murs": "20",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "78",
+  "cote": "sud-est",
+  "x": 858.1,
+  "z": -68.9,
+  "secteur": "1204_14141",
+  "batiment": 611,
+  "distance_m": 0,
+  "hauteur_m": 15.5,
+  "etages": 4,
+  "murs": "14",
+  "toit": "10",
+  "commerces_osm": []
+ },
+ {
+  "numero": "4032",
+  "cote": "nord-ouest",
+  "x": 848.5,
+  "z": -82.2,
+  "secteur": "1204_14141",
+  "batiment": 669,
+  "distance_m": 0.7,
+  "hauteur_m": 4.5,
+  "etages": 1,
+  "murs": null,
+  "toit": null,
+  "commerces_osm": []
+ }
+]
