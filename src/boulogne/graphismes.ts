@@ -5,6 +5,8 @@ import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js'
 import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
+import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 
 export const QUALITIES = {
   faible: { label: 'Faible', pixels: 0.8, samples: 0, shadow: 0, live: false, ao: false, near: 400, far: 700, detail: 90, hd: 80 },
@@ -15,6 +17,25 @@ export const QUALITIES = {
 export type QualityName = keyof typeof QUALITIES
 
 const clock = { value: 0 }
+// étalonnage « cinéma » façon GTA IV/V (après tone mapping) : contraste en S, ombres bleu-vert, hautes lumières chaudes, couleurs saturées, vignettage, léger grain
+const GRADE = {
+  uniforms: { tDiffuse: { value: null }, time: clock },
+  vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+  fragmentShader: `uniform sampler2D tDiffuse; uniform float time; varying vec2 vUv;
+    void main() {
+      vec2 d = vUv - 0.5;
+      float ca = dot(d, d) * 0.004; // aberration chromatique de lentille, sur les bords seulement
+      vec3 c = vec3(texture2D(tDiffuse, vUv + d * ca).r, texture2D(tDiffuse, vUv).g, texture2D(tDiffuse, vUv - d * ca).b);
+      float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+      c = mix(vec3(l), c, 1.18);
+      c = mix(c, c * c * (3.0 - 2.0 * c), 0.45);
+      c += (vec3(-0.012, 0.004, 0.018) * (1.0 - l) + vec3(0.022, 0.01, -0.016) * l) * 0.9;
+      c *= 1.0 - dot(d, d) * 0.85;
+      c += (fract(sin(dot(vUv * 1000.0 + fract(time), vec2(12.9898, 78.233))) * 43758.5453) - 0.5) * 0.018;
+      gl_FragColor = vec4(c, 1.0);
+    }`,
+}
+
 export const night = { value: 0 } // 0 le jour, 1 la nuit : fenêtres, lampadaires, enseignes
 const NOISE = `
   float viceHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } // sans sin() : reste net aux grandes coordonnées du monde
@@ -38,7 +59,12 @@ function patch(material: THREE.Material, key: string, fragment: Array<[string, s
 export function weather(material: THREE.Material) {
   patch(material, 'vice-weather', [['#include <map_fragment>', `
     float viceStain = viceNoise(viceWorld.xz * 0.23 + viceWorld.y * 0.31) * 0.6 + viceNoise(viceWorld.xz * 1.7 + viceWorld.y * 2.3) * 0.4;
-    diffuseColor.rgb *= 0.8 + 0.4 * viceStain;`]])
+    float viceAlong = viceWorld.x + viceWorld.z;
+    float viceRain = viceNoise(vec2(viceAlong * 2.3, viceWorld.y * 0.12)) * viceNoise(vec2(viceAlong * 0.7 + 9.0, viceWorld.y * 0.05)); // traînées de ruissellement verticales
+    float viceLow = 0.0; // shortcut: l'altitude du pied de mur n'est pas connue du shader (relief variable) ; éclaboussures/mousse à faire avec un attribut par sommet
+    diffuseColor.rgb *= 0.8 + 0.4 * viceStain;
+    diffuseColor.rgb *= 1.0 - 0.38 * smoothstep(0.12, 0.4, viceRain);
+    float viceWear = viceStain;`], ['#include <roughnessmap_fragment>', 'roughnessFactor = clamp(roughnessFactor * (0.85 + 0.3 * viceWear) + 0.18 * viceLow, 0.05, 1.0);']])
 }
 
 // sol des secteurs pilotes : joints, grain, réparations et fissures calculés à l'écran selon la matière (nets de près).
@@ -254,7 +280,9 @@ export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene
       }
       passes.push(ao)
     }
+    if (name !== 'faible') passes.push(new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.16, 0.7, 0.92)) // halo des vitres, du soleil et des phares
     passes.push(new OutputPass())
+    if (name !== 'faible') passes.push(new ShaderPass(GRADE))
     for (const pass of passes) composer.addPass(pass as RenderPass)
     resize()
   }

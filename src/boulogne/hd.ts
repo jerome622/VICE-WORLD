@@ -51,38 +51,6 @@ function texture(size: number, draw: (c: CanvasRenderingContext2D, h: CanvasRend
   return { map: make(c.canvas, true), normalMap: make(normal.canvas, false) }
 }
 
-// enrobé : granulats, reprises de chaussée et fissures
-function asphalt(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random: () => number) {
-  const size = c.canvas.width
-  c.fillStyle = '#4b4d50'
-  c.fillRect(0, 0, size, size)
-  for (let i = 0; i < 26000; i++) {
-    const x = random() * size, y = random() * size, v = 45 + random() * 80 | 0
-    c.fillStyle = `rgb(${v},${v},${v + 3})`
-    c.fillRect(x, y, 2, 2)
-    h.fillStyle = `rgb(${v + 60},${v + 60},${v + 60})`
-    h.fillRect(x, y, 2, 2)
-  }
-  for (let i = 0; i < 7; i++) {
-    c.fillStyle = random() < 0.6 ? 'rgba(25,26,28,0.45)' : 'rgba(135,132,128,0.25)'
-    c.fillRect(random() * size, random() * size, 50 + random() * 190, 30 + random() * 90)
-  }
-  for (let i = 0; i < 16; i++) {
-    let x = random() * size, y = random() * size, angle = random() * 7
-    c.beginPath()
-    c.moveTo(x, y)
-    for (let k = 0; k < 14; k++) {
-      angle += (random() - 0.5) * 1.3
-      x += Math.cos(angle) * 14
-      y += Math.sin(angle) * 14
-      c.lineTo(x, y)
-    }
-    c.strokeStyle = 'rgba(12,12,14,0.7)'
-    c.lineWidth = 1.5
-    c.stroke()
-  }
-}
-
 // lignes de blocs décalés (brique, pierre, tuile, ardoise)
 function courses(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random: () => number, o: { rows: number; cols: number; joint: string; gap: number; colors: string[]; slope?: boolean }) {
   const size = c.canvas.width, rh = size / o.rows, cw = size / o.cols
@@ -165,6 +133,20 @@ function rubble(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random
   }
 }
 
+// matière photographique CC0 (ambientCG, voir public/textures/pbr/LICENCES.md) : couleur, relief et rugosité réels
+async function photo(name: string) {
+  const loader = new THREE.TextureLoader()
+  const load = async (kind: string, srgb: boolean) => {
+    const t = await loader.loadAsync(`/textures/pbr/${name}-${kind}.jpg`)
+    t.wrapS = t.wrapT = THREE.RepeatWrapping
+    t.anisotropy = 8
+    if (srgb) t.colorSpace = THREE.SRGBColorSpace
+    return t
+  }
+  const [map, normalMap, roughnessMap] = await Promise.all([load('Color', true), load('NormalGL', false), load('Roughness', false)])
+  return { map, normalMap, roughnessMap }
+}
+
 export async function createMaterials(renderer: THREE.WebGLRenderer) {
   const flat = (color: string, bump: number) => (c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random: () => number) => {
     c.fillStyle = color
@@ -173,16 +155,16 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   }
   // chaque entrée : texture, taille réelle couverte (m), force du relief, rugosité
   const specs = {
-    brique: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 28, cols: 9, joint: '#b9ab99', gap: 3, colors: ['#9c4a34', '#a8543b', '#8d3f2d', '#b0604a', '#7f3a2c'] }), 3), 2, 0.92],
-    pierre: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 9, cols: 4, joint: '#a69d8b', gap: 4, colors: ['#cfc4aa', '#c4b89c', '#d8cfb8', '#bdb298'] }), 2.2), 2.4, 0.9],
-    enduit: [() => texture(256, flat('#e9e5dc', 70), 1.1), 2.5, 0.95],
+    brique: [() => photo('Bricks105'), 2, 1],
+    pierre: [() => photo('PavingStones153'), 2.4, 1],
+    enduit: [() => photo('Plaster001'), 2.5, 1],
     beton: [() => texture(512, (c, h, r) => { courses(c, h, r, { rows: 3, cols: 2, joint: '#8f8d87', gap: 3, colors: ['#bdbbb4', '#b6b4ad', '#c3c1ba'] }) }, 1.4), 6, 0.88],
     metal: [() => texture(256, (c, h) => { for (let x = 0; x < 256; x += 16) { c.fillStyle = '#d4d6d8'; c.fillRect(x, 0, 9, 256); c.fillStyle = '#b4b8bc'; c.fillRect(x + 9, 0, 7, 256); h.fillStyle = '#e0e0e0'; h.fillRect(x, 0, 9, 256); h.fillStyle = '#505050'; h.fillRect(x + 9, 0, 7, 256) } }, 2), 3, 0.55],
     tuile: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 14, cols: 18, joint: '#5c2e22', gap: 3, colors: ['#a4503a', '#95462f', '#b35c42', '#83402f'], slope: true }), 3), 4, 0.8],
-    ardoise: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 16, cols: 14, joint: '#2a2e35', gap: 2, colors: ['#4a515c', '#424853', '#555c66', '#3b414b'], slope: true }), 2.5), 4, 0.6],
+    ardoise: [() => photo('RoofingTiles013A'), 2, 1],
     zinc: [() => texture(256, (c, h) => { c.fillStyle = '#8e969c'; c.fillRect(0, 0, 256, 256); for (let x = 0; x < 256; x += 42) { c.fillStyle = '#a9b0b5'; c.fillRect(x, 0, 4, 256); h.fillStyle = '#f0f0f0'; h.fillRect(x, 0, 4, 256) } }, 2), 3, 0.45],
     plat: [() => texture(256, flat('#6f6d68', 160), 2), 4, 0.98],
-    asphalte: [() => texture(1024, asphalt, 1.6), 9, 0.93],
+    asphalte: [() => photo('Asphalt033'), 3, 1],
     trottoir: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 5, cols: 5, joint: '#77746d', gap: 3, colors: ['#a9a69e', '#9f9c94', '#b2afa6', '#97948d'] }), 1.8), 2.5, 0.9],
     moellon: [() => texture(1024, (c, h, r) => { rubble(c, h, r) }, 3.4), 2.4, 0.93],
     // pavés usés : tailles, teintes et alignement irréguliers, joints sombres
@@ -200,9 +182,10 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   const near = new Map<string, THREE.Material>(), far = new Map<string, THREE.Material>()
   for (const [name, [make, metres, roughness]] of Object.entries(specs)) {
     await new Promise((done) => requestAnimationFrame(done)) // une texture par image : plus de blocage à l'ouverture
-    const t = make()
-    for (const map of [t.map, t.normalMap]) map.repeat.set(1 / metres, 1 / metres)
-    const material = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughness, metalness: name === 'zinc' || name === 'metal' ? 0.35 : 0, vertexColors: true, side: THREE.DoubleSide })
+    const t = await make()
+    for (const map of [t.map, t.normalMap, (t as { roughnessMap?: THREE.Texture }).roughnessMap]) map?.repeat.set(1 / metres, 1 / metres)
+    const material = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: (t as { roughnessMap?: THREE.Texture }).roughnessMap, roughness, metalness: name === 'zinc' || name === 'metal' ? 0.35 : 0, vertexColors: true, side: THREE.DoubleSide })
+    if (name === 'pierre') { material.emissive.set('#d8c9a8'); material.emissiveMap = t.map; material.emissiveIntensity = 0.32 } // la pierre de Boulogne est crème : la photo est trop sombre et verte
     near.set(name, material)
     // à moyenne distance, les fenêtres sont peintes dans la façade (une travée 2,4 m × 2,9 m)
     if (name === 'brique' || name === 'pierre' || name === 'enduit' || name === 'beton') { // moellon : lot 1, volume nu au loin
