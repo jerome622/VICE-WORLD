@@ -163,6 +163,21 @@ function rubble(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random
     }
     y += tall
   }
+  patina(c, random, 46)
+}
+
+// salissures : taches larges et coulures verticales, répétées sans raccord
+function patina(c: CanvasRenderingContext2D, random: () => number, count: number, strength = 1) {
+  const size = c.canvas.width
+  for (let i = 0; i < count; i++) {
+    const x = random() * size, y = random() * size, r = size * (0.03 + random() * 0.1), dark = random() < 0.7
+    for (const dx of [-size, 0, size]) for (const dy of [-size, 0, size]) {
+      const g = c.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r)
+      g.addColorStop(0, dark ? `rgba(52,45,34,${0.2 * strength})` : `rgba(232,222,198,${0.14 * strength})`); g.addColorStop(1, 'rgba(52,45,34,0)')
+      c.fillStyle = g; c.fillRect(x + dx - r, y + dy - r, r * 2, r * 2)
+    }
+    if (i % 3 === 0) { c.fillStyle = `rgba(55,48,36,${0.1 * strength})`; c.fillRect(x, y, size * (0.004 + random() * 0.01), r * 2.5) }
+  }
 }
 
 export async function createMaterials(renderer: THREE.WebGLRenderer) {
@@ -184,6 +199,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     plat: [() => texture(256, flat('#6f6d68', 160), 2), 4, 0.98],
     asphalte: [() => texture(1024, asphalt, 1.6), 9, 0.93],
     trottoir: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 5, cols: 5, joint: '#77746d', gap: 3, colors: ['#a9a69e', '#9f9c94', '#b2afa6', '#97948d'] }), 1.8), 2.5, 0.9],
+    enduit_vieux: [() => texture(1024, (c, h, r) => { flat('#e6e2d8', 90)(c, h, r); patina(c, r, 60, 0.28) }, 1.1), 3.2, 0.95],
     moellon: [() => texture(1024, (c, h, r) => { rubble(c, h, r) }, 3.4), 2.4, 0.93],
     // pavés usés : tailles, teintes et alignement irréguliers, joints sombres
     pave_lille: [() => texture(1024, (c, h, r) => { setts(c, h, r, '#3f3b35', ['#77736a', '#66635c', '#87817a', '#5b5852', '#726a5e', '#7d7a74'], 26, 30, 46) }, 3), 2.6, 0.84],

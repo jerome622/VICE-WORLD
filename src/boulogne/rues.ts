@@ -2,7 +2,7 @@
 // L'IGN ne décrit ni trottoirs ni marquages : ils sont déduits de la largeur de chaussée, des bâtiments et des carrefours.
 import { surfaceAt, type Sector } from './data.ts'
 import { inZone, raisedAt } from './gambetta.ts'
-import { lilleAt, lilleBands } from './lille.ts'
+import { lilleAt, lilleBands, pave22 } from './lille.ts'
 import { seeded, surfaceOf, type Context, type Mesh } from './batiments.ts'
 
 export const ROAD = 0.05, KERB = 0.12 // hauteur de la chaussée au-dessus du relief, hauteur de bordure
@@ -109,7 +109,7 @@ export function streetNetwork(sector: Sector, context: Context) {
   const net = { roads, sector, onRoad, deck, inBuilding, junctions, crossings, onWalk, spaces }
   // hauteur du trottoir sous un point (0 hors trottoir)
   function onWalk(x: number, z: number): number {
-    if (lilleAt(sector.id, x, z)) return 0 // sol plat
+    if (lilleAt(sector.id, x, z) || pave22(sector.id, x, z)) return 0 // sol plat
     if (inZone(sector.id, x, z)) { const h = raisedAt(x, z); return h ? h + ROAD : 0 }
     for (const [road, i] of cells.get(`${Math.floor(x / 20)},${Math.floor(z / 20)}`) ?? []) {
       const a = road.pts[i - 1]!, b = road.pts[i]!, dx = b[0] - a[0], dz = b[2] - a[2], l = dx * dx + dz * dz
@@ -185,7 +185,8 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
   // les pavés suivent le sens de la rue : coordonnées (travers, longueur) au lieu de celles du monde
   // rond-point tracé à la main : rien d'automatique à l'intérieur
   const manual = (s: number, offset: number) => { const f = frame(road, s); return inZone(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
-  const strip = (name: string, a: number, b: number, o1: number, o2: number, lift: number) => manual((a + b) / 2, (o1 + o2) / 2) || quad(mesh, name, point(a, o1, lift), point(a, o2, lift), point(b, o2, lift), point(b, o1, lift), 1, false, name === 'pave_gres' ? [[o1, a], [o2, a], [o2, b], [o1, b]] : undefined)
+  const paved = (s: number, offset: number) => { const f = frame(road, s); return pave22(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
+  const strip = (name: string, a: number, b: number, o1: number, o2: number, lift: number) => manual((a + b) / 2, (o1 + o2) / 2) || (paved((a + b) / 2, (o1 + o2) / 2) && (name === 'peinture' || name === 'caniveau' || !(name = 'pave_lille'))) || quad(mesh, name, point(a, o1, lift), point(a, o2, lift), point(b, o2, lift), point(b, o1, lift), 1, false, name === 'pave_gres' ? [[o1, a], [o2, a], [o2, b], [o1, b]] : undefined)
   const half = road.w / 2, path = road.kind === 'Sentier', stony = road.kind === 'Route empierrée'
   const surface = path || stony ? 'allee' : road.sol === 'paves' ? 'pave_gres' : 'asphalte'
   const columns = Math.max(1, Math.ceil(road.w / 2.5))
@@ -225,6 +226,7 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
       }
       if (manual((from1 + to1) / 2, side * (half + 0.5))) continue
       const inner = side * (half + 0.15), la = lifted(from1), lb = lifted(to1)
+      if (paved((from1 + to1) / 2, side * (half + 0.5))) { quad(mesh, 'pave_lille', point(from1, side * half, ROAD), point(from1, side * (half + w1), ROAD), point(to1, side * (half + w2), ROAD), point(to1, side * half, ROAD)); continue }
       quad(mesh, pavement, point(from1, inner, la), point(from1, side * (half + w1), la), point(to1, side * (half + w2), lb), point(to1, inner, lb))
       quad(mesh, 'bordure', point(from1, side * half, la), point(from1, inner, la + 0.002), point(to1, inner, lb + 0.002), point(to1, side * half, lb))
       if (!near) continue
@@ -238,7 +240,7 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
     const f = frame(road, s), lift = path ? ROAD - 0.012 : ROAD - 0.003
     const centre: Corner = [f.x, surfaceAt(sector, f.x, f.z) + lift, f.z]
     const rim = (angle: number): Corner => { const x = f.x + Math.cos(angle) * half, z = f.z + Math.sin(angle) * half; return [x, surfaceAt(sector, x, z) + lift, z] }
-    for (let k = 0; k < 10; k++) quad(mesh, surface, centre, rim(k * Math.PI / 5), rim((k + 1) * Math.PI / 5), centre)
+    for (let k = 0; k < 10; k++) quad(mesh, pave22(sector.id, f.x, f.z) ? 'pave_lille' : surface, centre, rim(k * Math.PI / 5), rim((k + 1) * Math.PI / 5), centre)
   }
   // carrefours des secteurs pilotes : un fond de chaussée comble les encoches entre les branches (forme estimée)
   if (sector.releves && road.level === 0) for (const s of net.junctions.get(road.id) ?? []) {
@@ -262,7 +264,7 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
     // polygone étoilé autour du nœud : les points triés par angle
     arms.sort((a, b) => Math.atan2(a[1]! - f.z, a[0]! - f.x) - Math.atan2(b[1]! - f.z, b[0]! - f.x))
     const at = (x: number, z: number): Corner => [x, surfaceAt(sector, x, z) + ROAD - 0.006, z]
-    arms.forEach((a, k) => { const b = arms[(k + 1) % arms.length]!; quad(mesh, surface, at(f.x, f.z), at(a[0]!, a[1]!), at(b[0]!, b[1]!), at(f.x, f.z)) })
+    arms.forEach((a, k) => { const b = arms[(k + 1) % arms.length]!; quad(mesh, pave22(sector.id, f.x, f.z) ? 'pave_lille' : surface, at(f.x, f.z), at(a[0]!, a[1]!), at(b[0]!, b[1]!), at(f.x, f.z)) })
   }
   if (!near || path || stony) return
   for (const space of net.spaces.get(road.id) ?? []) {
