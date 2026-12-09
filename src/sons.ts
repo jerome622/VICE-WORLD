@@ -2,6 +2,7 @@
 // Les nœuds sont créés une seule fois puis seulement réglés. Ces moteurs n'imitent aucun modèle réel.
 import { baseStyle, type BaseStyle, type CarStyle } from './car-model'
 import { createSportSamples } from './sons-sport'
+import { createEngineSamples } from './sons-moteur'
 
 // order : explosions par tour ; waves : harmoniques ; cut : brillance ; knock : claquement ; hiss : souffle
 const PROFILES: Record<BaseStyle, { order: number; waves: number[]; cut: number; gain: number; knock: number; hiss: number }> = {
@@ -21,6 +22,8 @@ export function createSounds() {
   let ctx: AudioContext | null = null
   let nodes: ReturnType<typeof build> | null = null
   let sport: ReturnType<typeof createSportSamples> | null = null
+  let engine: ReturnType<typeof createEngineSamples> | null = null
+  const PITCH: Record<string, number> = { sedan: 1, compact: 1.12, wagon: 0.97, suv: 0.88, van: 0.8 }
   const synthOnly = new URLSearchParams(location.search).get('son') === 'ancien'
   let style: CarStyle | null = null, gear = 1, rpm = 900, started = 0, clock = 0
   const volume = { moteurs: stored('son-moteurs'), effets: stored('son-effets') }
@@ -66,7 +69,7 @@ export function createSounds() {
 
   // les navigateurs n'autorisent le son qu'après une touche ou un clic
   const wake = () => {
-    if (!ctx) { ctx = new AudioContext(); nodes = build(ctx); if (!synthOnly) sport = createSportSamples(ctx, nodes.motors) }
+    if (!ctx) { ctx = new AudioContext(); nodes = build(ctx); if (!synthOnly) { sport = createSportSamples(ctx, nodes.motors); engine = createEngineSamples(ctx, nodes.motors) } }
     if (ctx.state === 'suspended' && !document.hidden) void ctx.resume()
   }
   addEventListener('keydown', wake)
@@ -98,6 +101,7 @@ export function createSounds() {
     const set = (p: AudioParam, v: number, tau = 0.04) => p.setTargetAtTime(v, now, tau)
     if (!car) {
       sport?.stop()
+      engine?.stop()
       if (style) { style = null; for (const g of [n.engine, n.squeal, n.road]) set(g.gain, 0, 0.18); set(n.main.frequency, 12, 0.25); set(n.sub.frequency, 6, 0.25) }
       return
     }
@@ -125,6 +129,8 @@ export function createSounds() {
     set(n.hiss.gain, p.hiss * (load * 0.5 + (load === 0 && rpm > 2500 ? 0.8 : 0)) * rpm / 7000)
     // vrais enregistrements pour la sportive : le moteur synthétique se tait
     if (car.style === 'sport' && sport?.ready) { set(n.engine.gain, 0, 0.025); sport.update(rpm, load, car.shifting, dt) } else sport?.stop()
+    const base = baseStyle(car.style)
+    if (base !== 'sport' && engine?.ready && !cranking) { set(n.engine.gain, 0, 0.025); engine.update(rpm, load, (PITCH[base] ?? 1) * (car.shifting ? 0.97 : 1)) } else engine?.stop()
     if (car.gear !== gear) {
       gear = car.gear
       n.thud.gain.cancelScheduledValues(now)

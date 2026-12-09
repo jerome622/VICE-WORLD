@@ -27,3 +27,9 @@ Copies : public/sons/sport/regime1.wav (139,5-150,5 s), regime2.wav (184-193 s),
 Vitesse de lecture limitée à 0,75-1,35. Décélération : mêmes boucles, étouffées et baissées (pas de vraie prise pied levé).
 Ralenti, démarrage, arrêt : inchangés (Carlo Ascrizzi). Membrans et charge.wav ne sont plus utilisés.
 Retour à la version précédente : F:\VICE-WORLD-sauvegarde-avant-nissan-20261208. NON validé à l'oreille.
+
+## Autres véhicules (09/12/2026), NON validé à l'oreille
+Berlines, citadines, break, SUV, fourgon : six boucles CC0 d'OpenGameArt (domasx2), voir `public/sons/moteur/LICENCES.md`.
+Code : `src/sons-moteur.ts`, branché dans `src/sons.ts` ; hauteur propre à chaque carrosserie (citadine plus aiguë, SUV et fourgon plus graves).
+Boucles faites pour un jeu, pas des prises de vraies voitures ; les prises Sonniss de la sportive restent seules à être de vrais enregistrements.
+Retour au son synthétique : `&son=ancien`.
