@@ -18,7 +18,7 @@ Comparaisons : `docs/rue-photo22/fidelite/`. Référence : état de 2013 (photo 
 
 ### Différences majeures
 - [ ] Lumière et ciel : jeu ensoleillé, bleuté et contrasté ; photos sous ciel gris et plus sombres.
-- [ ] Mur en ruine derrière la maison jaune : pas visible, emplacement non confirmé (il faut une photo prise d'ailleurs).
+- [ ] Mur en ruine : replacé mais partiel ; profondeur et partie gauche non confirmées (il faut une photo prise d'ailleurs).
 - [ ] Devantures trop simples : cadres rouges unis, vitrines sombres, portes absentes, colonne de la boulangerie absente.
 - [ ] Auvents plats et sans épaisseur ; store de la boulangerie et lettrage différents de l'original.
 - [ ] Moellons encore trop gros et réguliers ; joints et pierres d'angle à reprendre.
@@ -28,17 +28,17 @@ Comparaisons : `docs/rue-photo22/fidelite/`. Référence : état de 2013 (photo 
 - [ ] Maison jaune : angle trop marqué, avancée du rez-de-chaussée et petit store absents.
 
 ### Éléments absents
-- [ ] Trottoir et potelets devant l'immeuble d'angle, panneaux sens interdit et fléché fidèles.
-- [ ] Mur d'enclos, arbre et maison à lucarne au fond (le jeu montre une maison en brique rouge).
+- [ ] Trottoir et suite des potelets devant l'immeuble d'angle, panneaux sens interdit et fléché fidèles.
+- [ ] Mur d'enclos : portail, piliers, jardinières ; arbre plus naturel ; maison à lucarne (aile trop haute : 11 m au lieu d'environ 5, lucarne absente).
 - [ ] Panneau « Les Terrasses de l'Enclos », présentoir au milieu de la rue, voiture, personne assise.
 - [ ] Terrasse plus remplie, tables de la boulangerie, chevalets, bacs à fleurs.
 - [ ] Dessin de la maison sur le chevalet de La Petite Auberge.
 - [ ] De loin, les bâtiments reconstruits restent des volumes sans fenêtres.
 
 ### Coupole de la basilique
-- [ ] Couverture : nervures, teinte bleu-gris claire, croix, étoile et petites ouvertures du dôme.
-- [ ] Colonnes et chapiteaux corinthiens, balustrades, corniches moulurées.
-- [ ] Lanterneau et flèche plus fins ; aile blanche à droite (fenêtres cintrées, balustrade).
+- [ ] Couverture trop sombre et brillante, nervures peu visibles de loin.
+- [ ] Feuillage des chapiteaux corinthiens, moulures des corniches.
+- [ ] Aile blanche à droite (fenêtres cintrées, balustrade).
 
 ### Non vérifié
 - [ ] Distances, largeurs et angles des façades : les deux photos sont prises presque au même endroit.

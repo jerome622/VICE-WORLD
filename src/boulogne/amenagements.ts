@@ -1,6 +1,8 @@
 // Arbres, haies, jardinières et voitures garées du secteur détaillé (sans rendu, testable avec node).
 // Les bois, haies et parkings viennent de l'IGN ; le détail de leur contenu est composé.
 import { surfaceAt, type Sector } from './data.ts'
+import { step2 } from './lille.ts'
+import { drawnAt } from './sol.ts'
 import { footprint, inside, seeded, type Context } from './batiments.ts'
 import { frame, ROAD, type Network } from './rues.ts'
 
@@ -160,6 +162,8 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
   // hauteur du sol sous les pieds : relief, chaussée ou trottoir
   const height = (x: number, z: number) => {
     const low = surfaceAt(sector, x, z)
+    // pilote rue de Lille : la surface réellement dessinée (hors ponts et écarts anormaux)
+    if (step2(sector.id, x, z) && net.deck(x, z, 0.3) === null) { const y = drawnAt(x, z); if (y !== null && Math.abs(y - low) < 0.4) return y }
     if (net.onRoad(x, z)) return low + ROAD
     // sur un pont : le tablier. shortcut: à moins de 8 m sous un pont (hors chaussée et hors eau) on monte dessus ; étages à gérer si ça gêne
     const top = net.deck(x, z, 0.3)

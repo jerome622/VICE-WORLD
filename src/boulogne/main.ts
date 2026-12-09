@@ -322,7 +322,8 @@ async function start() {
       renderer.initTexture(paved.map!)
       await pause()
       if (!ready) step(`quartier détaillé ${tile.id}`)
-      district = await createDistrict(data, shapes, attributes, materials, decor, playing && tile.id === PILOT[0] ? { ...SPAWN, count: 7 } : undefined, osm, pause, { hidden: monuments.hidden(tile.id), obstacles: monuments.obstacles.filter(([x, z]) => x * 10 >= data.x && x * 10 < data.x + data.size && z * 10 >= data.z && z * 10 < data.z + data.size) })
+      if (tile.id === '1203_14141') data.beside ??= await (await fetch('/data/boulogne/1204_14141.json')).json() as Sector // pilote des sols : la rue de Lille dépasse sur 1204
+        district = await createDistrict(data, shapes, attributes, materials, decor, playing && tile.id === PILOT[0] ? { ...SPAWN, count: 7 } : undefined, osm, pause, { hidden: monuments.hidden(tile.id), obstacles: monuments.obstacles.filter(([x, z]) => x * 10 >= data.x && x * 10 < data.x + data.size && z * 10 >= data.z && z * 10 < data.z + data.size) })
     }
     kept.delete(tile.id)
     kept.set(tile.id, { paved: paved!, district: district! })
@@ -511,7 +512,7 @@ async function start() {
       choice.blur() // sinon les touches changent la liste au lieu de conduire
     })
     document.body.append(choice)
-    Object.assign(window, { __son: () => game.sounds.probe(), __cap: (v: number) => game.look(v), __auto: (x: number, z: number, h: number) => game.cars[0]?.place(x, z, h), __tp: (x: number, z: number, heading: number) => game.player.setPose(new THREE.Vector3(x, 0, z), heading), __voitures: () => game.cars.map((car) => ({ x: car.position.x, z: car.position.z, heading: car.heading, kmh: car.speedKmh, box: car.box() })), __jeu: () => ({ driving: game.driven ? game.cars.indexOf(game.driven) : -1,  pos: game.player.position.toArray(), visible: game.player.root.visible, camera: camera.position.toArray(), arm: game.arm }) })
+    Object.assign(window, { __son: () => game.sounds.probe(), __cap: (v: number) => game.look(v), __auto: (x: number, z: number, h: number) => game.cars[0]?.place(x, z, h), __tp: (x: number, z: number, heading: number) => game.player.setPose(new THREE.Vector3(x, 0, z), heading), __voitures: () => game.cars.map((car) => ({ x: car.position.x, y: car.position.y, z: car.position.z, heading: car.heading, kmh: car.speedKmh, box: car.box() })), __jeu: () => ({ driving: game.driven ? game.cars.indexOf(game.driven) : -1,  pos: game.player.position.toArray(), visible: game.player.root.visible, camera: camera.position.toArray(), arm: game.arm }) })
   }
 
   let last = performance.now(), frames = 0, since = last, fps = 0

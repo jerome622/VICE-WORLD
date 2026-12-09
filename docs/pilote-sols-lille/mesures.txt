@@ -1,0 +1,41 @@
+AVANT (étape 1) {
+  triangles: 10935,
+  millisecondes: 527,
+  points: 7339,
+  surelevationMin: 0.032,
+  surelevationMax: 0.172,
+  terrainTraverse: 0,
+  flottant: 0,
+  ecartCorde: 0,
+  cordeSup2cm: 0,
+  superposes: 41,
+  marches: 416,
+  pieds: 2175,
+  piedsPlus6cm: 613,
+  piedsMax: 0.172,
+  facadeMax: 0.171,
+  facadeHaute: 238,
+  facadeHauteRue: 54,
+  aLaFacade: 573
+}
+APRÈS (étape 2) {
+  triangles: 10935,
+  millisecondes: 450,
+  points: 7339,
+  surelevationMin: 0.032,
+  surelevationMax: 0.171,
+  terrainTraverse: 0,
+  flottant: 0,
+  ecartCorde: 0,
+  cordeSup2cm: 0,
+  superposes: 41,
+  marches: 28,
+  pieds: 0,
+  piedsPlus6cm: 0,
+  piedsMax: 0.006,
+  facadeMax: 0.17,
+  facadeHaute: 10,
+  facadeHauteRue: 0,
+  aLaFacade: 573
+}
+points couverts avant et plus après (trous) : 0 

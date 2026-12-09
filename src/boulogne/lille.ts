@@ -12,6 +12,19 @@ export function lilleAt(sector: string, x: number, z: number) {
   })
 }
 
+// Pilote des sols : toute la rue de Lille (axe OSM) et ses raccords immédiats, à 9 m. &drape=non : revoir avant.
+const STREET = [...AXIS, [771.5, 3], [776, -2.2], [785.9, -12.2], [801.6, -26.6], [807.9, -31.5], [822.4, -42.4], [831.1, -50.1], [857.3, -75.1]]
+export function streetDistance(x: number, z: number) {
+  return Math.min(...STREET.slice(1).map(([bx, bz], i) => {
+    const [ax, az] = STREET[i]!, dx = bx! - ax!, dz = bz! - az!, t = Math.max(0, Math.min(1, ((x - ax!) * dx + (z - az!) * dz) / (dx * dx + dz * dz)))
+    return Math.hypot(x - ax! - dx * t, z - az! - dz * t)
+  }))
+}
+export const drapeAt = (sector: string, x: number, z: number) => SECTORS.includes(sector) && !(typeof location !== 'undefined' && location.search.includes('drape=non')) && streetDistance(x, z) < 9
+
+// deuxième étape du pilote (pieds sur le dessin, bordure basse en haut de rue) ; &sol2=non : revoir avant
+export const step2 = (sector: string, x: number, z: number) => drapeAt(sector, x, z) && !(typeof location !== 'undefined' && location.search.includes('sol2=non'))
+
 // carrefour de la photo 22 : les deux photos montrent du pavé partout, sans trottoir clair ni marquage
 export const pave22 = (sector: string, x: number, z: number) => sector === '1204_14141' && !off() && Math.hypot(x - 768, z - 9) < 19
 
@@ -40,6 +53,7 @@ const FACADES: Record<string, Record<number, Facade>> = {
     26: { wall: 'enduit', tint: '#e2dac6' }, 27: { wall: 'enduit', tint: '#dcd5c4' }, // photo 10 : idem, teinte estimée
     161: { wall: 'pierre', tint: '#9a9484' }, // photo 22 : Le Délice du Palais
     184: { wall: 'pierre', tint: '#b0a48c', roof: 'ardoise' }, // photos 22 et 9 : immeuble d'angle devant la basilique
+    697: { wall: 'pierre', tint: '#9c968a', roof: 'ardoise' }, // photo 22 : maison à lucarne au fond (pas de brique)
     194: { wall: 'pierre', tint: '#a29d8e' }, 196: { wall: 'enduit', tint: '#eeece5' }, // photo 22 : La Petite Auberge
   },
 }

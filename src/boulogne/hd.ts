@@ -103,7 +103,7 @@ function setts(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random:
 // moellons : rangs de hauteurs inégales, pierres aux angles irréguliers, joints de mortier clair
 function rubble(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random: () => number) {
   const size = c.canvas.width, rows: number[] = []
-  for (let sum = 0; sum < size;) { const v = 70 + random() * 75; rows.push(v); sum += v }
+  for (let sum = 0; sum < size;) { const v = 48 + random() * 105; rows.push(v); sum += v }
   const scale = size / rows.reduce((a, b) => a + b)
   c.fillStyle = '#a79f8b'
   c.fillRect(0, 0, size, size)
@@ -113,9 +113,9 @@ function rubble(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random
   for (const row of rows) {
     const tall = row * scale
     for (let x = random() * 90, end = x + size; x < end - 8;) {
-      let w = 80 + random() * 190
+      let w = 45 + random() * random() * 280
       if (end - x - w < 90) w = end - x
-      const colour = ['#b9aa86', '#9b8f74', '#cbbd9a', '#857c66', '#ada28a', '#a39070'][Math.floor(random() * 6)]!, v = 150 + random() * 100 | 0
+      const colour = ['#b9aa86', '#8d816a', '#cbbd9a', '#746c58', '#ada28a', '#a38a68', '#9c9a8c', '#c0a578'][Math.floor(random() * 8)]!, v = 150 + random() * 100 | 0
       const j = () => random() * 16, q = [[4 + j(), 4 + j()], [w * 0.5, 3 + j() * 0.5], [w - 4 - j(), 4 + j()], [w - 4 - j() * 0.5, tall * 0.5], [w - 4 - j(), tall - 4 - j()], [w * 0.5, tall - 3 - j() * 0.5], [4 + j(), tall - 4 - j()], [4 + j() * 0.5, tall * 0.5]]
       const speckles = Array.from({ length: 14 }, () => [random() * w * 0.8 + w * 0.1, random() * tall * 0.7 + tall * 0.15, 2 + random() * 6, random()])
       for (const dx of [0, -size]) {
@@ -184,7 +184,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     enduit_vieux: [() => texture(1024, (c, h, r) => { flat('#e6e2d8', 90)(c, h, r); patina(c, r, 60, 0.28) }, 1.1), 3.2, 0.95],
     moellon: [() => texture(1024, (c, h, r) => { rubble(c, h, r) }, 3.4), 2.4, 0.93],
     // pavés usés : tailles, teintes et alignement irréguliers, joints sombres
-    pave_lille: [() => texture(1024, (c, h, r) => { setts(c, h, r, '#3f3b35', ['#77736a', '#66635c', '#87817a', '#5b5852', '#726a5e', '#7d7a74'], 26, 30, 46) }, 3), 2.6, 0.84],
+    pave_lille: [() => texture(1024, (c, h, r) => { setts(c, h, r, '#3f3b35', ['#77736a', '#66635c', '#8f897f', '#524f49', '#7a6f60', '#848079', '#6b6a66', '#5f574c'], 26, 24, 58); patina(c, r, 55, 0.9) }, 3), 2.6, 0.84],
     bande_brique: [() => texture(1024, (c, h, r) => { setts(c, h, r, '#37302b', ['#6e463a', '#5f3d34', '#7a5043', '#56392f', '#68493d'], 30, 52, 78) }, 3), 2.6, 0.86],
     dalle_sombre: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 6, cols: 4, joint: '#3f3d3a', gap: 3, colors: ['#5a5753', '#524f4b', '#625e58'] }), 1.6), 2.4, 0.86],
     velo_rouge: [() => texture(256, flat('#8a4a42', 60), 1.2), 2, 0.92],

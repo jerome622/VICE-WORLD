@@ -4,6 +4,7 @@ export type Sector = {
   sol?: boolean
   // relevés OpenStreetMap des secteurs pilotes (mètres)
   releves?: { passages: number[][]; arrets: number[][]; places: number[][]; axes: number[]; velo: number[][] } // matières du sol relevées pour ce secteur
+  beside?: Sector // relief du secteur voisin (pilote des sols de la rue de Lille)
   heights: number[] // grille (size/step + 1)², ligne 0 au nord, colonne 0 à l'ouest
   buildings: Array<{ h: number | null; base: number | null; ring: number[] }> // h en mètres, base = altitude NGF en m, ring = [x,z,…]
   roads: Array<{ w: number; kind: string; oneway: -1 | 0 | 1; level: number; sol?: string; pts: number[] }> // pts = [x,y,z,…]

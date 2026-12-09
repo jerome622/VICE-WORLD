@@ -3,6 +3,7 @@
 import * as THREE from 'three'
 import { heightAt, surfaceAt } from './data.ts'
 import { emptyMesh, surfaceOf, type Box, type Context, type Mesh } from './batiments.ts'
+import { drape } from './sol.ts'
 
 const SECTOR = '1204_14141'
 // Lumière d'ombre de la rue : le ciel du jeu teinte tout en bleu. Pour ces matières seulement, la lumière
@@ -277,16 +278,6 @@ function bakery(mesh: Mesh, context: Context, ring: P[], height: number, near: b
     panel(mesh, f, 'moellon', [[0, foot], [f.length, foot], [f.length, eave], [0, eave]], 0, '#a49d8a', 1.3)
   })
   roof(mesh, ring, eave, eave + 2.6, 2.4, '#8d929c')
-  // mur en ruine (emplacement non confirmé) derrière la maison jaune : plan et crête relevés sur la photo, sans ouverture ni enduit neuf
-  const ruin = edge({ x: 769.7, y: 13.1 }, { x: 775.7, y: 21 })
-  const crest: Array<[number, number]> = [[-0.25, 7], [0.05, 7.6], [0.38, 7.9], [0.65, 8.35], [0.95, 8.4], [1.4, 9.1], [1.9, 9.4], [2.6, 8.6], [3.2, 7]]
-  for (let k = 0; k + 1 < crest.length; k++) {
-    const [a, ha] = crest[k]!, [b, hb] = crest[k + 1]!
-    for (const out of [0, 0.45]) panel(mesh, ruin, 'moellon', [[a, g + 6.9], [b, g + 6.9], // part du haut du mur existant, épaisseur vers l'intérieur
-       [b, g + hb], [a, g + ha]], out, '#9d988a', 1.15)
-    panel(mesh, ruin, 'moellon', [[a, g + ha], [b, g + hb], [b, g + hb], [a, g + ha]], [0, 0, 0.45, 0.45], '#7c776c')
-  }
-  putter(ruin)(mesh.boxes, 0.2, g + 7.9, 0.22, 0.45, 0.9, 0.35, '#8a5040') // souche de cheminée en brique
   if (!near) return
   // rez-de-chaussée clair autour des baies
   const wall = (a: number, b: number, y0: number, y1: number) => panel(mesh, e, 'enduit_vieux', [[a, g + y0], [b, g + y0], [b, g + y1], [a, g + y1]], 0.012, '#d8caa8', 1.2)
@@ -311,15 +302,53 @@ function bakery(mesh: Mesh, context: Context, ring: P[], height: number, near: b
   add(mesh.boxes, 6.9, g + 4.05, 0.55, 0.04, 0.04, 1.1, '#1d2022')
 }
 
+// Mur en ruine au-dessus de la maison jaune. Crête relevée sur la photo 22 dans un plan 1 m derrière la façade du 521 :
+// la profondeur est estimée ; le laser IGN confirme 8 à 9 m côté boulangerie, pas le reste (docs/rue-photo22/coupole-ruine).
+function ruin(mesh: Mesh, face_: Edge, g: number) {
+  const crest: Array<[number, number]> = [[-1.5, 7.9], [-1.1, 8.15], [-0.5, 8.2], [0.2, 8.05], [0.8, 8.5], [1.45, 8.55], [2, 8.35], [2.65, 8.5], [3.4, 8.95], [4.3, 8.9], [5, 9.2], [5.6, 8.7], [5.9, 7.4]]
+  for (let k = 0; k + 1 < crest.length; k++) {
+    const [a, ha] = crest[k]!, [b, hb] = crest[k + 1]!
+    for (const out of [-1, -1.45]) panel(mesh, face_, 'moellon', [[a, g + 6.3], [b, g + 6.3], [b, g + hb], [a, g + ha]], out, '#aaa493', 1.35)
+    panel(mesh, face_, 'moellon', [[a, g + ha], [b, g + hb], [b, g + hb], [a, g + ha]], [-1, -1, -1.45, -1.45], '#857f70')
+  }
+}
+
+// derrière l'immeuble d'angle : mur d'enclos entre le 184 et le 697 (photos 22 et 4), arbre mesuré au laser IGN
+// (centre, hauteur 12 m, rayon 4 m) et potelets du trottoir (photo 4)
+export const BOLLARDS: Array<[number, number]> = [[771, -3.6], [772.4, -3.85], [773.8, -4.1], [775.2, -4.35], [776.6, -4.6]]
+const ENCLOS = [{ x: 783.6, y: -15.4 }, { x: 797.4, y: -27.3 }] as const
+function enclosure(mesh: Mesh, context: Context, near: boolean) {
+  const e = edge(ENCLOS[0], ENCLOS[1]), ground = (u: number) => { const q = e.at(u, 0); return heightAt(context.sector, q.x, q.y) }
+  for (let u = 0; u < e.length - 0.1; u += 2) {
+    const w = Math.min(2, e.length - u), g = ground(u + w / 2), add = putter(e)
+    for (const out of [0.23, -0.23]) panel(mesh, e, 'moellon', [[u, g - 0.2], [u + w, g - 0.2], [u + w, g + 3], [u, g + 3]], out, '#9a9484', 1.2)
+    add(mesh.boxes, u + w / 2, g + 3.05, 0, w + 0.04, 0.16, 0.6, '#a39c8a')
+  }
+  const gt = heightAt(context.sector, 789.8, -26)
+  mesh.boxes.push([789.8, gt + 3, -26, 0.5, 6, 0.5, 0, '#4a3a2a'])
+  // feuillage : petits cubes tournés, répartis dans une boule de 4 m de rayon (suite fixe)
+  let seed = 7
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  for (let i = 0; i < (near ? 520 : 90); i++) {
+    const a = rnd() * Math.PI * 2, up = rnd() * 2 - 1, r = Math.cbrt(rnd()) * 4, flat = Math.sqrt(1 - up * up), size = (near ? 0.55 : 1.3) + rnd() * 0.5
+    mesh.boxes.push([789.8 + Math.cos(a) * flat * r, gt + 7.8 + up * r * 1.05, -26 + Math.sin(a) * flat * r, size, size * 0.6, size, rnd() * 3, ['#33482a', '#3d5531', '#2c3f24', '#47603a'][i % 4]!])
+  }
+  if (!near) return
+  for (const [x, z] of BOLLARDS) {
+    const g = heightAt(context.sector, x, z)
+    mesh.boxes.push([x, g + 0.5, z, 0.12, 1, 0.12, 0, '#23262a'], [x, g + 1.03, z, 0.18, 0.1, 0.18, 0, '#23262a'])
+  }
+}
+
 // 521 : maison jaune à bow-window, sur ses deux faces sur rue (relevé photo 22 : docs/rue-photo22/geometrie)
-function yellowHouse(mesh: Mesh, context: Context, ring: P[], height: number, near: boolean) {
+function yellowHouse(mesh: Mesh, context: Context, ring: P[], near: boolean) {
   const faces = [edge({ x: 769.7, y: 13.1 }, { x: 769.9, y: 11 }), edge({ x: 769.9, y: 11 }, { x: 773.4, y: 6.3 })]
-  const g = groundAt(context, faces[0]!), eave = g + height
-  walls(mesh, ring, g - 1.2, eave, g, 'enduit_vieux', '#e6d9a4', 1.2) // murs à la hauteur IGN : la ruine reste posée dessus
-  roof(mesh, ring, eave, eave + 1.2, 2, '#7f848c')
+  const g = groundAt(context, faces[0]!), eave = g + 6.3 // mesuré au laser IGN derrière la façade (6,2 m)
+  walls(mesh, ring, g - 1.2, eave, g, 'enduit_vieux', '#e6d9a4', 1.2)
+  roof(mesh, ring, eave, eave + 0.2, 2, '#7f848c')
+  ruin(mesh, faces[1]!, g)
   for (const [i, e] of faces.entries()) {
     const add = putter(e), mid = e.length / 2
-    panel(mesh, e, 'ardoise', [[0, g + 6.35], [e.length, g + 6.35], [e.length, eave], [0, eave]], 0.012, '#7f848c')
     add(mesh.boxes, mid, g + 6.15, 0.14, e.length, 0.3, 0.28, '#d8cc98')
     add(mesh.boxes, mid, g + 6.37, 0.3, e.length, 0.12, 0.12, '#6c747a')
     if (!near) continue
@@ -359,7 +388,8 @@ export function pignon518(mesh: Mesh, context: Context, index: number, near: boo
 }
 
 // pavé sous les rues du carrefour : cache le terrain lisse et clair entre les bandes de chaussée
-function paving(mesh: Mesh, context: Context, index: number) {
+function paving(target: Mesh, context: Context, index: number) {
+  const mesh: Mesh = { ...target, surfaces: new Map() }
   const s = context.sector, at = (x: number, z: number): [P, number, number] => [{ x, y: z }, surfaceAt(s, x, z) + 0.035, 0]
   for (let x = 750; x < 790; x++) for (let z = -14; z < 32; z++) {
     if (Math.hypot(x + 0.5 - 768, z + 0.5 - 9) > 19 || LOT1.find((i) => { const [a, b, c, d] = context.prints[i]!.box; return x > a - 12 && x < c + 11 && z > b - 12 && z < d + 11 }) !== index) continue // chaque carreau est dessiné par un bâtiment voisin
@@ -367,6 +397,7 @@ function paving(mesh: Mesh, context: Context, index: number) {
     const g = surfaceOf(mesh, 'pave_lille')
     for (const i of [0, 2, 1, 0, 3, 2]) { const [p, y] = q[i]!; g.positions.push(p.x, y, p.y); g.uvs.push(p.x, p.y); g.colors.push(1, 1, 1) }
   }
+  drape(target, mesh.surfaces, context.sector)
 }
 
 // fanions bleus et jaunes tendus en biais, caniveau-grille au milieu de la rue (photo 22)
@@ -390,14 +421,17 @@ export function lot1(target: Mesh, context: Context, index: number, near: boolea
   paving(mesh, context, index)
   if (index === 184) {
     corner(mesh, ring, b.base ?? soil, soil, near)
+    enclosure(mesh, context, near)
     if (near) { const e = edge(ring[4]!, ring[5]!); lantern(mesh, e, 0.6, (b.base ?? soil) + 4.9) }
   } else if (index === 196) { white(mesh, context, ring, near); if (near) street22(mesh, context) }
   else if (index === 194) stoneHouse(mesh, context, ring, near)
   else if (index === 161) bakery(mesh, context, ring, b.h ?? 11, near)
-  else yellowHouse(mesh, context, ring, b.h ?? 7, near)
+  else yellowHouse(mesh, context, ring, near)
 }
 
 export const lot1Obstacles = (sector: string): Array<[number, number, number]> => !lot1On(sector, 196) ? [] : [
+  ...BOLLARDS.map(([x, z]) => [x, z, 0.12] as [number, number, number]),
+  ...Array.from({ length: 37 }, (_, k) => [ENCLOS[0].x + (ENCLOS[1].x - ENCLOS[0].x) * k / 36, ENCLOS[0].y + (ENCLOS[1].y - ENCLOS[0].y) * k / 36, 0.3] as [number, number, number]),
   ...TERRACE.map(([u, out, at]) => { const q = front(at).at(u, out); return [q.x, q.y, 0.45] as [number, number, number] }),
   ...[-0.5, 0, 0.5].map((k) => { const q = front(194).at(2.9 + k, 0.75); return [q.x, q.y, 0.2] as [number, number, number] }),
 ]

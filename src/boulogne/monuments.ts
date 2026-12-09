@@ -60,7 +60,7 @@ function materials() {
   return {
     moellon: m('#b4ab96', 'moellon'), beffroi: lit(m('#aaa18c', 'moellon')), taille: m('#e0d2ae', 'taille'), basilique: lit(m('#c9b894', 'taille')),
     brique: m('#a8563b', 'brique'), ardoise: m('#4b525c', 'ardoise', { roughness: 0.6 }), plomb: lit(m('#9aa0a4', 'ardoise', { roughness: 0.45, metalness: 0.35 })),
-    coupole: lit(m('#d9dbda', 'ardoise', { roughness: 0.75, metalness: 0.05 })), // gris clair d'après les photos
+    coupole: lit(m('#c8d2dc', 'uni', { roughness: 0.55, metalness: 0.15 })), // zinc bleu-gris lisse d'après la photo 4
     blanc: m('#e9e8e2', 'uni', { roughness: 0.6 }), metal: m('#2a2e33', 'uni', { roughness: 0.5, metalness: 0.5 }), rouge: m('#a8362c', 'uni'), bleu: m('#2c6393', 'uni'),
     bois: m('#7d684e', 'brique'), roche: m('#6d685f', 'moellon'), beton: m('#a5a39b', 'taille'), or: m('#b8952f', 'uni', { metalness: 0.6, roughness: 0.35 }), verre: glass,
   }
@@ -248,39 +248,90 @@ function basilique(l: Lot, [x, y, z]: V3) {
   l.cyl('basilique', c, 20, 0, 14, 14, 12, 8)
   l.cyl('taille', c, 32, 0, 14.5, 14.5, 1.2, 32)
   l.cyl('basilique', c, 33.2, 0, 9.5, 9.5, 18, 32)
-  for (let k = 0; k < 24; k++) { // chapiteaux et arcades entre les colonnes
-    const a = k * Math.PI / 12, b = a + Math.PI / 24
-    l.box('taille', c + Math.cos(a) * 12, 48.4, Math.sin(a) * 12, 1.5, 0.9, 1.5, -a, true)
-    if (!(k % 2)) l.arch('taille', c + Math.cos(b) * 9.5, 38, Math.sin(b) * 9.5, 1.6, 6, Math.PI / 2 - b, 0.12)
+  const at = (r: number, a: number) => [c + Math.cos(a) * r, Math.sin(a) * r] as const, step = Math.PI / 8
+  const a0 = 0.135 // une travée face à la rue de Lille, comme sur la photo 4
+  const ring = (r: number, y: number, count: number, w: number, h: number, d: number) => { // denticules d'une corniche
+    for (let k = 0; k < count; k++) { const a = k * Math.PI * 2 / count, [x, z] = at(r, a); l.box('taille', x, y, z, d, h, w, -a, true) }
   }
-  l.cyl('taille', c, 49.2, 0, 12.8, 12.8, 2.2, 32)
-  for (let k = 0; k < 24; k++) {
-    const a = k * Math.PI / 12
-    l.cyl('taille', c + Math.cos(a) * 12, 33.2, Math.sin(a) * 12, 0.62, 0.52, 16, 8)
-    if (k % 2) l.arch('verre', c + Math.cos(a) * 9.5, 37, Math.sin(a) * 9.5, 2, 8, Math.PI / 2 - a)
-  }
-  l.cyl('taille', c, 49.2, 0, 12.8, 12.8, 2.2, 32)
-  l.cyl('basilique', c, 51.4, 0, 10.4, 10.4, 8, 32)
-  // attique : colonnettes et petites baies cintrées encadrées de pierre claire (photo 4)
-  for (let k = 0; k < 32; k++) { const a = k * Math.PI / 16; l.cyl('taille', c + Math.cos(a) * 11, 51.4, Math.sin(a) * 11, 0.24, 0.2, 7.4, 6, true) }
+  // tambour : 16 colonnes à chapiteau évasé, arcades entre elles, baie cintrée encadrée à petits bois
   for (let k = 0; k < 16; k++) {
-    const a = k * Math.PI / 8 + Math.PI / 16
-    l.arch('taille', c + Math.cos(a) * 10.4, 52.4, Math.sin(a) * 10.4, 2.1, 5.4, Math.PI / 2 - a, 0.12)
-    l.arch('verre', c + Math.cos(a) * 10.55, 52.8, Math.sin(a) * 10.55, 1.2, 4.2, Math.PI / 2 - a)
+    const a = a0 + k * step, b = a + step / 2, [x, z] = at(12, a)
+    l.cyl('taille', x, 33.2, z, 0.56, 0.46, 12.6, 10)
+    l.cyl('taille', x, 45.8, z, 0.46, 0.82, 1.1, 10, true)
+    l.box('taille', x, 46.9, z, 1.55, 0.3, 1.55, -a, true)
+    const half = 12 * Math.sin(step / 2), [mx, mz] = at(12 * Math.cos(step / 2), b)
+    l.add('taille', new THREE.TorusGeometry(half - 0.2, 0.3, 5, 12, Math.PI).rotateY(-b - Math.PI / 2).translate(mx, 47, mz), true)
+    const [fx, fz] = at(9.5, b), [gx, gz] = at(9.64, b), [px, pz] = at(9.72, b), turn = Math.PI / 2 - b
+    l.arch('taille', fx, 37, fz, 2.6, 9, turn, 0.2)
+    l.arch('verre', gx, 37.6, gz, 1.7, 7.8, turn)
+    l.box('taille', px, 37.6, pz, 0.1, 6.9, 0.08, turn, true)
+    for (const y of [40, 42.4, 44.6]) l.box('taille', px, y, pz, 1.7, 0.1, 0.08, turn, true)
   }
-  l.cyl('taille', c, 59.4, 0, 11.4, 11.4, 1.2, 32)
-  const roof = typeof location !== 'undefined' && location.search.includes('lille=non') ? 'plomb' : 'coupole'
-  // coupole moins haute : rapport hauteur / largeur relevé sur la photo 4
-  l.dome(roof, c, 60.6, 0, 10.6, 15, 32)
-  for (let k = 0; k < 16; k++) l.add('taille', new THREE.TorusGeometry(10.6, 0.22, 5, 14, Math.PI / 2 - 0.2).scale(1, 15 / 10.6, 1).rotateY(k * Math.PI / 8).translate(c, 60.6, 0), true)
-  l.cyl('taille', c, 75, 0, 4, 4, 1.4, 16)
-  l.cyl('basilique', c, 76.4, 0, 1.8, 1.8, 9, 12)
-  for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4; l.cyl('taille', c + Math.cos(a) * 3, 76.4, Math.sin(a) * 3, 0.35, 0.3, 8, 8) }
-  l.cyl('taille', c, 84.4, 0, 3.5, 3.5, 1, 16)
-  l.dome(roof, c, 85.4, 0, 2.8, 5, 16)
-  l.cyl('basilique', c, 90, 0, 0.8, 0.4, 5, 8)
-  l.cyl('or', c, 95, 0, 0.14, 0.14, 6, 6) // sommet à 101 m conservé
-  l.box('or', c, 99.4, 0, 0.2, 0.2, 1.8)
+  ring(12.5, 48.9, 72, 0.34, 0.3, 0.7)
+  l.cyl('taille', c, 49.2, 0, 12.3, 12.6, 0.8, 48)
+  l.cyl('basilique', c, 50, 0, 12.2, 12.2, 0.8, 48)
+  l.cyl('taille', c, 50.8, 0, 12.9, 13.1, 0.6, 48)
+  // balustrade de l'attique
+  for (let k = 0; k < 64; k++) { const [x, z] = at(12.3, k * Math.PI / 32); l.box('taille', x, 51.4, z, 0.1, 1.1, 0.1, 0, true) }
+  l.add('taille', new THREE.TorusGeometry(12.3, 0.1, 4, 64).rotateX(Math.PI / 2).translate(c, 52.55, 0), true)
+  l.cyl('basilique', c, 51.4, 0, 10.2, 10.2, 8, 48)
+  // attique : 16 paires de colonnettes fines, niches cintrées et petite baie
+  for (let k = 0; k < 16; k++) {
+    const a = a0 + k * step, b = a + step / 2, turn = Math.PI / 2 - b
+    for (const s of [-0.033, 0.033]) {
+      const [x, z] = at(10.9, a + s)
+      l.cyl('taille', x, 51.4, z, 0.23, 0.19, 7.1, 8, true)
+      l.box('taille', x, 58.5, z, 0.52, 0.42, 0.52, -a, true)
+    }
+    l.box('taille', ...[at(10.5, a)[0], 58.9, at(10.5, a)[1]] as const, 1.1, 0.5, 1.25, -a, true)
+    const [fx, fz] = at(10.2, b), [gx, gz] = at(10.34, b), [px, pz] = at(10.42, b)
+    l.arch('taille', fx, 52.4, fz, 2.5, 6, turn, 0.18)
+    l.arch('verre', gx, 53, gz, 1.3, 4.4, turn)
+    l.box('taille', px, 53, pz, 0.09, 4.1, 0.07, turn, true)
+    l.box('taille', px, 55.6, pz, 1.3, 0.09, 0.07, turn, true)
+  }
+  l.cyl('taille', c, 59.4, 0, 11.1, 11.3, 0.5, 48)
+  ring(11.25, 59.9, 64, 0.3, 0.25, 0.5)
+  l.cyl('taille', c, 60.15, 0, 11.55, 11.55, 0.45, 48)
+  const old = typeof location !== 'undefined' && location.search.includes('lille=non'), roof = old ? 'plomb' : 'coupole'
+  // coupole : hauteur / largeur relevée sur la photo 4, nervures par paires
+  l.dome(roof, c, 60.6, 0, 10.6, 15, 48)
+  for (let k = 0; k < 16; k++) for (const s of [-0.036, 0.036]) l.add('blanc', new THREE.TorusGeometry(10.62, 0.09, 4, 18, Math.PI / 2 - 0.22).scale(1, 15 / 10.6, 1).rotateY(-(a0 + k * step + s)).translate(c, 60.6, 0), true)
+  // croix, étoile et œil-de-bœuf de la face vue depuis la rue (photo 4)
+  const on = (b: number, e: number, out = 0.12) => [c + Math.cos(e) * (10.6 + out) * Math.cos(b), 60.6 + Math.sin(e) * (15 + out), Math.cos(e) * (10.6 + out) * Math.sin(b)] as const
+  {
+    const cross = a0 + 7.5 * step, eye = a0 + 6.5 * step // au milieu de deux travées
+    const [x, y, z] = on(cross, 0.62), t = Math.PI / 2 - cross
+    l.box('metal', x, y - 1, z, 0.3, 2.1, 0.3, t, true)
+    l.box('metal', x, y + 0.15, z, 1.6, 0.3, 0.3, t, true)
+    const [ex, ey, ez] = on(eye, 0.42)
+    for (const [mat, r, d] of [['taille', 1, 0.5], ['verre', 0.72, 0.62]] as const) l.add(mat, new THREE.CylinderGeometry(r, r, d, 14).rotateX(Math.PI / 2).rotateY(Math.PI / 2 - eye).translate(ex, ey, ez), true)
+    l.box('taille', ...on(eye, 0.376, 0.45), 0.1, 1.45, 0.1, Math.PI / 2 - eye, true)
+    const [sx, sy, sz] = on(eye, 0.66)
+    for (const r of [0, Math.PI / 3, -Math.PI / 3]) l.add('metal', new THREE.BoxGeometry(0.95, 0.17, 0.2).rotateZ(r).rotateY(Math.PI / 2 - eye).translate(sx, sy, sz), true)
+  }
+  // lanterneau : socle à corniche, 8 piliers et arcs ouverts, chapeau bombé, flèche
+  l.cyl('basilique', c, 75, 0, 3.4, 3.1, 2.2, 24)
+  l.cyl('taille', c, 77.2, 0, 4, 4, 0.5, 24)
+  ring(3.75, 76.8, 24, 0.3, 0.4, 0.5)
+  for (let k = 0; k < 8; k++) {
+    const a = a0 + k * Math.PI / 4, b = a + Math.PI / 8, [x, z] = at(2.7, a), [mx, mz] = at(2.7 * Math.cos(Math.PI / 8), b)
+    l.box('basilique', x, 77.7, z, 0.75, 6.3, 0.8, -a)
+    const [ox, oz] = at(3.15, a)
+    l.cyl('taille', ox, 77.7, oz, 0.19, 0.16, 5.8, 8, true)
+    l.add('taille', new THREE.TorusGeometry(2.7 * Math.sin(Math.PI / 8) - 0.2, 0.3, 5, 10, Math.PI).rotateY(-b - Math.PI / 2).translate(mx, 83, mz), true)
+    const [rx, rz] = at(3.1, b)
+    l.box('taille', rx, 79, rz, 0.1, 0.1, 2.2, -b, true) // garde-corps
+  }
+  l.cyl('basilique', c, 77.7, 0, 0.9, 0.9, 6.3, 8)
+  l.cyl('taille', c, 84, 0, 3.2, 3.2, 0.9, 24)
+  l.cyl('taille', c, 84.9, 0, 3.6, 3.6, 0.5, 24)
+  l.dome(roof, c, 85.4, 0, 2.7, 3.2, 24)
+  l.cyl('taille', c, 88.4, 0, 0.9, 0.7, 1, 10)
+  l.cyl('basilique', c, 89.4, 0, 0.55, 0.16, 7, 8)
+  l.cyl('taille', c, 96.4, 0, 0.34, 0.34, 0.5, 8)
+  l.cyl('or', c, 96.9, 0, 0.09, 0.09, 4.1, 6) // sommet à 101 m conservé
+  l.box('or', c, 99.4, 0, 0.14, 0.14, 1.4)
 }
 
 function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {

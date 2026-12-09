@@ -1,0 +1,32 @@
+{
+  median: -0.055,
+  q: [ -6.286323852539056, 0.873307609558104 ],
+  seam: 0.007500000000035811,
+  m2: 21364.25,
+  terrain: 21153,
+  total: {
+    surface_flottante: 3148,
+    pieds_decales: 10117,
+    marche: 11304,
+    terrain_traverse: 4594,
+    surfaces_confondues: 1510,
+    trottoir_dans_porte: 4221,
+    relief_imprecis: 7972,
+    terrain_creux: 3777,
+    terrain_bosse: 599,
+    ondulation: 465,
+    devers: 1374
+  },
+  escaliers: 1
+}
+surface_flottante hors rue nommée n=1284 pire=0.6 @754.5,247 ; Promenade des Remparts n=634 pire=0.6 @607,221 ; Parvis Notre-Dame n=395 pire=0.599 @752.5,-14.5 ; Rue de Lille n=395 pire=0.57 @750.5,26.5 ; Rue de l'Oratoire n=262 pire=0.595 @718.5,139.5
+pieds_decales Promenade des Remparts n=4397 pire=8.012 @785,232.5 ; hors rue nommée n=2281 pire=-0.6 @754.5,247 ; Rue de Lille n=1085 pire=-0.57 @750.5,26.5 ; Promenade des Douves n=861 pire=4.357 @899.5,18.5 ; Parvis Notre-Dame n=499 pire=-0.599 @752.5,-14.5
+marche Promenade des Remparts n=2951 pire=0.623 @750,269 ; Rue Saint-Jean n=808 pire=0.138 @660.5,-56.5 ; Promenade des Douves n=693 pire=0.446 @933.5,-34 ; Rue Saint-Martin n=672 pire=0.166 @757,225.5 ; Rue de l'Oratoire n=670 pire=0.175 @749.5,123.5
+terrain_traverse Promenade des Remparts n=3607 pire=-0.572 @495,114.5 ; hors rue nommée n=602 pire=-0.591 @781,-89 ; Promenade des Douves n=314 pire=-0.284 @934,56 ; Enclos Évéché n=37 pire=-0.043 @754.5,-124.5 ; Rue du Château n=13 pire=-0.093 @886,59
+surfaces_confondues Promenade des Remparts n=214 pire=0.233 @913.5,46.5 ; Rue d'Aumont n=213 pire=0.063 @673,123 ; Enclos Évéché n=178 pire=0.063 @715,-95 ; Rue de Lille n=164 pire=0.069 @692,100 ; Rue de la Providence n=131 pire=0.057 @650,-40
+trottoir_dans_porte Rue Saint-Jean n=481 pire=0.196 @606.5,28.5 ; Rue Saint-Martin n=446 pire=0.252 @890,65 ; Rue de l'Oratoire n=426 pire=0.593 @743,130.5 ; Rue de la Providence n=343 pire=0.194 @675,15 ; Rue du Cloître n=302 pire=0.191 @665,-23
+relief_imprecis Promenade des Remparts n=762 pire=-0.296 @919,69 ; Rue Saint-Jean n=762 pire=-0.278 @598,34 ; Place de la Résistance n=709 pire=0.3 @626,88 ; Rue de Lille n=608 pire=-0.288 @783,6 ; hors rue nommée n=606 pire=0.299 @566,215
+terrain_creux Promenade des Remparts n=3438 pire=-8.763 @869,-82 ; Promenade des Douves n=149 pire=-4.556 @928,-32 ; Rue d'Aumont n=46 pire=-7.141 @783,241 ; Porte Neuve n=44 pire=-8.741 @862,-75 ; Porte des Dunes n=28 pire=-6.65 @544,29
+terrain_bosse Promenade des Douves n=238 pire=5.303 @925,55 ; hors rue nommée n=90 pire=1.041 @589,235 ; Promenade des Remparts n=54 pire=2.243 @593,207 ; Parvis Notre-Dame n=44 pire=0.684 @746,-30 ; Place de la Résistance n=43 pire=0.362 @577,57
+ondulation Promenade des Remparts n=290 pire=2.728 @594.7,207.2 ; Promenade des Douves n=115 pire=3.33 @924.9,54.7 ; hors rue nommée n=18 pire=-0.449 @696.9,328.2 ; Rue d'Aumont n=13 pire=2.501 @774.9,238.1 ; Porte des Dunes n=9 pire=-2.713 @547.5,32.4
+devers Promenade des Remparts n=968 pire=-2.008 @860,-80 ; Promenade des Douves n=150 pire=1.332 @926.1,-29.7 ; hors rue nommée n=52 pire=0.503 @583.2,218.2 ; Rue Saint-Martin n=32 pire=-0.105 @813.8,147 ; Place Godefroy de Bouillon n=24 pire=-0.199 @663.2,131.1

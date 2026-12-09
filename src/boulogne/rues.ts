@@ -2,7 +2,8 @@
 // L'IGN ne décrit ni trottoirs ni marquages : ils sont déduits de la largeur de chaussée, des bâtiments et des carrefours.
 import { surfaceAt, type Sector } from './data.ts'
 import { inZone, raisedAt } from './gambetta.ts'
-import { lilleAt, lilleBands, pave22 } from './lille.ts'
+import { drapeAt, lilleAt, lilleBands, pave22, step2, streetDistance } from './lille.ts'
+import { drape, soilAt, terrainOf } from './sol.ts'
 import { seeded, surfaceOf, type Context, type Mesh } from './batiments.ts'
 
 export const ROAD = 0.05, KERB = 0.12 // hauteur de la chaussée au-dessus du relief, hauteur de bordure
@@ -176,11 +177,20 @@ function quad(mesh: Mesh, name: string, a: Corner, b: Corner, c: Corner, d: Corn
 
 // Une voie découpée en tranches [from, to] pour être fabriquée petit à petit.
 export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: number, to: number, near: boolean) {
+  const raw: Mesh = { ...mesh, surfaces: new Map() } // objets et disques vont directement dans `mesh`
+  lay(raw, obstacles, net, road, from, to, near)
+  // pilote : une voie qui croise la rue de Lille passe 6 mm dessous, pour ne pas se superposer à elle
+  const here = frame(road, (from + to) / 2), middle = frame(road, road.length / 2)
+  const crossing = drapeAt(net.sector.id, here.x, here.z) && streetDistance(middle.x, middle.z) > 2
+  if (road.level > 0) for (const [name, s] of raw.surfaces) { const t = surfaceOf(mesh, name); t.positions.push(...s.positions); t.uvs.push(...s.uvs); t.colors.push(...s.colors) }
+  else drape(mesh, raw.surfaces, net.sector, crossing ? 0.006 : 0)
+}
+
+function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: number, to: number, near: boolean) {
   const { sector } = net, random = seeded(road.id, Math.round(from))
   const point = (s: number, offset: number, lift: number): Corner => {
     const f = frame(road, s), x = f.x + f.nx * offset, z = f.z + f.nz * offset
-    const outside = x * 10 < sector.x || x * 10 > sector.x + sector.size || z * 10 < sector.z || z * 10 > sector.z + sector.size
-    return [x, (road.level > 0 || outside ? f.y : surfaceAt(sector, x, z)) + lift, z]
+    return [x, (road.level > 0 || !terrainOf(sector, x, z) ? f.y : soilAt(sector, x, z)) + lift, z]
   }
   // les pavés suivent le sens de la rue : coordonnées (travers, longueur) au lieu de celles du monde
   // rond-point tracé à la main : rien d'automatique à l'intérieur
@@ -196,8 +206,11 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
   // photos Panoramax du port et du front de mer : trottoirs en enrobé ; Haute-Ville (1203, 1204) sans photo, inchangée
     const pavement = !sector.sol && road.id % 3 === 2 ? 'paves' : sector.sol && !/^120[34]_/.test(sector.id) ? 'trottoir_enrobe' : 'trottoir'
   const widths = [-1, 1].map((side) => Array.from({ length: steps + 1 }, (_, i) => walkWidth(net, road, from + (to - from) * i / steps, side)))
-  const top = ROAD + KERB
-  const lifted = (v: number) => ROAD + kerbAt(net, road, v)
+  // pilote, haut de la rue de Lille (photo 20 : trottoir bas) : bordure de 3 cm (hauteur estimée) pour ne plus monter dans les portes
+  const middle = frame(road, road.length / 2), lille = streetDistance(middle.x, middle.z) <= 2
+  const kerb = (v: number) => { const f = frame(road, v); return lille && step2(sector.id, f.x, f.z) ? Math.min(0.03, kerbAt(net, road, v)) : kerbAt(net, road, v) }
+  const top = ROAD + (lille && step2(sector.id, middle.x, middle.z) ? 0.03 : KERB)
+  const lifted = (v: number) => ROAD + kerb(v)
   for (let i = 0; i < steps; i++) {
     const a = from + (to - from) * i / steps, b = from + (to - from) * (i + 1) / steps
     const here = frame(road, (a + b) / 2)
@@ -237,9 +250,9 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
   // extrémités et coudes : un disque de chaussée comble les encoches
   if (road.level === 0) for (const s of road.lengths) {
     if (s < from || s > to || manual(s, 0)) continue
-    const f = frame(road, s), lift = path ? ROAD - 0.012 : ROAD - 0.003
-    const centre: Corner = [f.x, surfaceAt(sector, f.x, f.z) + lift, f.z]
-    const rim = (angle: number): Corner => { const x = f.x + Math.cos(angle) * half, z = f.z + Math.sin(angle) * half; return [x, surfaceAt(sector, x, z) + lift, z] }
+    const f = frame(road, s), lift = path ? ROAD - 0.012 : ROAD - (drapeAt(sector.id, f.x, f.z) ? 0.01 : 0.003)
+    const centre: Corner = [f.x, soilAt(sector, f.x, f.z) + lift, f.z]
+    const rim = (angle: number): Corner => { const x = f.x + Math.cos(angle) * half, z = f.z + Math.sin(angle) * half; return [x, soilAt(sector, x, z) + lift, z] }
     for (let k = 0; k < 10; k++) quad(mesh, pave22(sector.id, f.x, f.z) ? 'pave_lille' : surface, centre, rim(k * Math.PI / 5), rim((k + 1) * Math.PI / 5), centre)
   }
   // carrefours des secteurs pilotes : un fond de chaussée comble les encoches entre les branches (forme estimée)
@@ -263,7 +276,7 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
     if (arms.length < 6) continue
     // polygone étoilé autour du nœud : les points triés par angle
     arms.sort((a, b) => Math.atan2(a[1]! - f.z, a[0]! - f.x) - Math.atan2(b[1]! - f.z, b[0]! - f.x))
-    const at = (x: number, z: number): Corner => [x, surfaceAt(sector, x, z) + ROAD - 0.006, z]
+    const at = (x: number, z: number): Corner => [x, soilAt(sector, x, z) + ROAD - (drapeAt(sector.id, x, z) ? 0.012 : 0.006), z]
     arms.forEach((a, k) => { const b = arms[(k + 1) % arms.length]!; quad(mesh, pave22(sector.id, f.x, f.z) ? 'pave_lille' : surface, at(f.x, f.z), at(a[0]!, a[1]!), at(b[0]!, b[1]!), at(f.x, f.z)) })
   }
   if (!near || path || stony) return
