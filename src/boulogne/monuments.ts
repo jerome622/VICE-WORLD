@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { litWindows, night } from './graphismes'
 import { rempartsOff } from './remparts.ts'
-import { escalierBoites, escalierCercles, escalierOuvertures, rondeCoudes, rondeDist, rondeDuSegment, rondeRaccord } from './ronde.ts'
+import { escalierBoites, escalierCercles, escalierOuvertures, rondeCoudes, rondeDist, rondeDuSegment, rondeRaccord, rondeBouchons, tourDegres, ESCALIERS, TOUR_R } from './ronde.ts'
 
 type V3 = [number, number, number]
 type Shape = { ring: number[]; base: number; h: number }
@@ -80,7 +80,7 @@ function materials() {
   return {
     // moellons beiges des courtines et des portes (photos P. Poschadel, Commons)
     rempart: m('#c2b18c', 'rempart'),
-    moellon: m('#b4ab96', 'moellon'), beffroi: lit(m('#aaa18c', 'moellon')), taille: m('#e0d2ae', 'taille'), basilique: lit(m('#c9b894', 'taille')),
+    moellon: m('#b4ab96', 'moellon'), beffroi: lit(m('#aaa18c', 'moellon')), taille: m('#e0d2ae', 'taille'), palais: m('#c8b994', 'taille'), palme: m('#3f5f2a', 'uni'), palaisSombre: m('#a39878', 'taille'), basilique: lit(m('#c9b894', 'taille')),
     brique: m('#a8563b', 'brique'), ardoise: m('#4b525c', 'ardoise', { roughness: 0.6 }), plomb: lit(m('#9aa0a4', 'ardoise', { roughness: 0.45, metalness: 0.35 })),
     coupole: lit(m('#c8d2dc', 'uni', { roughness: 0.55, metalness: 0.15 })), // zinc bleu-gris lisse d'après la photo 4
     blanc: m('#e9e8e2', 'uni', { roughness: 0.6 }), metal: m('#2a2e33', 'uni', { roughness: 0.5, metalness: 0.5 }), rouge: m('#a8362c', 'uni'), bleu: m('#2c6393', 'uni'),
@@ -403,6 +403,42 @@ function porteNeuve(l: Lot, g: Monuments['gates'][number], obstacles: Obstacle[]
   l.add('metal', new THREE.SphereGeometry(0.17, 8, 6).translate(sx, g.y + 8.15, sz))
 }
 
+// RECONSTITUÉ : terrasse de la tour ouest de la porte des Degrés au niveau du chemin de ronde, avec un parapet fermé (sauf côté chemin) ; dimensions estimées
+function tourPraticable(l: Lot, obstacles: Obstacle[]) {
+  const t = tourDegres(), R = 1.7, N = 24, ouvert = Math.atan2(t.fin[1] - t.z, t.fin[0] - t.x), surface = t.y + 0.08
+  l.cyl('taille', t.x, surface - 0.16, t.z, 2.05, 2.05, 0.16, 20)
+  const ecart = (a: number) => Math.abs(Math.atan2(Math.sin(a - ouvert), Math.cos(a - ouvert)))
+  for (let k = 0; k < N; k++) {
+    const a = 2 * Math.PI * k / N
+    if (ecart(a) < 0.84) continue // ouverture côté chemin (≈ 48°)
+    const x = t.x + Math.cos(a) * R, z = t.z + Math.sin(a) * R, ang = Math.atan2(-Math.cos(a), -Math.sin(a)), len = 2 * R * Math.tan(Math.PI / N) + 0.06
+    l.box('rempart', x, surface, z, len, 0.95, 0.45, ang)
+    l.box('taille', x, surface + 0.95, z, len, 0.12, 0.6, ang, true)
+  }
+  for (let s = 0; s < 2 * Math.PI * R; s += 0.35) { const a = s / R; if (ecart(a) >= 0.84) obstacles.push([t.x + Math.cos(a) * R, t.z + Math.sin(a) * R, 0.2]) }
+}
+
+// RECONSTITUÉ : garde-corps en fer de l'escalier (montants et lisse), posés sur les points de collision déjà en place ; hauteur 0,95 m, forme estimée
+function gardeCorpsEscalier(l: Lot) {
+  for (const e of ESCALIERS) gardeCorps1(l, e)
+}
+function gardeCorps1(l: Lot, e: (typeof ESCALIERS)[number]) {
+  const [A, B] = e.routes[0]!.pts as [[number, number, number], [number, number, number]], pts = e.cercles
+  const dx = B[0] - A[0], dz = B[2] - A[2], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L
+  const niveau = (x: number, z: number) => { const t = ((x - A[0]) * ux + (z - A[2]) * uz) / L, lat = Math.abs(-(x - A[0]) * uz + (z - A[2]) * ux); return t > -0.02 && t < 1.02 && lat < 1.2 ? { y: A[1] + 0.05 + (B[1] - A[1]) * Math.max(0, Math.min(1, t)), k: Math.round(t * L / 0.35) } : { y: B[1] + 0.03, k: -1 } }
+  pts.forEach(([x, z], i) => {
+    const n = niveau(x!, z!)
+    if (n.k >= 0 ? n.k % 3 === 0 : i % 2 === 0) l.box('metal', x!, n.y, z!, 0.06, 0.98, 0.06, 0, true)
+    for (let j = i + 1; j < pts.length; j++) {
+      const [x2, z2] = pts[j]!, d = Math.hypot(x2! - x!, z2! - z!)
+      if (d > 0.42) continue
+      const m = niveau((x! + x2!) / 2, (z! + z2!) / 2)
+      l.box('metal', (x! + x2!) / 2, m.y + 0.9, (z! + z2!) / 2, d + 0.03, 0.05, 0.05, Math.atan2(-(z2! - z!), x2! - x!), true)
+    }
+  })
+}
+
+const GARDE_R = 0.2 // rayon d'un cercle de garde-fou (valeur d'origine, validée aux essais de chute)
 function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
   l.place(0, 0, 0)
   const old = rempartsOff(), stone: Name = old ? 'moellon' : 'rempart'
@@ -432,7 +468,7 @@ function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
         l.box('taille', ox, top + 1.03, oz, length + 0.1, 0.12, 0.6, angle, true)
       }
         // garde-fou : une rangée de petits cercles sur chaque parapet, les coudes sont fermés par rondeArcs()
-      for (const side of [-1, 1]) for (let t = coudes?.trims.get(index)?.a[side === 1 ? 1 : 0] ?? 0; t <= length - (coudes?.trims.get(index)?.b[side === 1 ? 1 : 0] ?? 0); t += 0.35) { const gx = x0 + (x1 - x0) * t / length + nx * side * 1.3, gz = z0 + (z1 - z0) * t / length + nz * side * 1.3; if (rondeDist(gx, gz) > 0.6 && !ouvertures.some(([qx, qz]) => Math.hypot(qx - gx, qz - gz) < 1.7)) obstacles.push([gx, gz, 0.2]) }
+      for (const side of [-1, 1]) for (let t = coudes?.trims.get(index)?.a[side === 1 ? 1 : 0] ?? 0; t <= length - (coudes?.trims.get(index)?.b[side === 1 ? 1 : 0] ?? 0); t += 0.35) { const gx = x0 + (x1 - x0) * t / length + nx * side * 1.3, gz = z0 + (z1 - z0) * t / length + nz * side * 1.3; if (rondeDist(gx, gz) > 0.6 && !ouvertures.some(([qx, qz]) => Math.hypot(qx - gx, qz - gz) < 1.7)) obstacles.push([gx, gz, GARDE_R]) }
     } else l.box('taille', x, top, z, length + 0.25, 0.22, thick + 0.25, angle, true)
     if (high && !old) {
       // RECONSTITUÉ : talus de pied (formes courantes des courtines ; non relevés sur place)
@@ -443,9 +479,10 @@ function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
   if (!old) {
     for (const [x, y, z, w, h, d, angle, mat] of escalierBoites().map(([m, ...r]) => [...(r as number[]), m] as [number, number, number, number, number, number, number, string])) l.box(mat as Name, x, y, z, w, h, d, angle)
     for (const [x, z] of escalierCercles()) obstacles.push([x, z, 0.2])
+    gardeCorpsEscalier(l)
   }
-  if (!old) for (const [x, z] of rondeRaccord()) obstacles.push([x, z, 0.2])
-  if (coudes) for (const [x, z] of coudes.arcs) if (rondeDist(x, z) > 0.6) obstacles.push([x, z, 0.2])
+  if (!old) for (const [x, z] of [...rondeRaccord(), ...rondeBouchons()]) obstacles.push([x, z, GARDE_R])
+  if (coudes) for (const [x, z] of coudes.arcs) if (rondeDist(x, z) > 0.6) obstacles.push([x, z, GARDE_R])
   // portes : deux tours rondes et un passage voûté
   for (const g of data.gates) {
     const small = g.half < 3, r = small ? 2 : 3.6, h = small ? 8 : 12, angle = Math.atan2(-g.uz, g.ux)
@@ -454,10 +491,12 @@ function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
     for (const side of [-1, 1]) {
       const x = g.x + g.ux * side * (g.half + r - 0.6), z = g.z + g.uz * side * (g.half + r - 0.6)
       l.cyl(stone, x, g.y - 1.5, z, r * 1.08, r, h + 1.5, 20)
+      if (!old && g.name === 'Porte des Degrés' && side === -1) { tourPraticable(l, obstacles) } else {
       l.cyl('taille', x, g.y + h, z, r + 0.3, r + 0.3, 0.5, 20)
       l.cyl(stone, x, g.y + h + 0.5, z, r, r, 0.9, 20)
+      }
       for (const face of [-1, 1]) l.box('metal', x + nx * face * r, g.y + h * 0.55, z + nz * face * r, 0.35, 1.3, 0.25, angle, true)
-      obstacles.push([x, z, r])
+      obstacles.push([x, z, !old && g.name === 'Porte des Degrés' && side === -1 ? TOUR_R : r])
       // porte des Dunes (photos) : une petite porte en arc dans chaque tour, deux baies au-dessus
       if (g.name === 'Porte des Dunes') for (const face of [-1, 1]) {
         const out = Math.atan2(nx * face, nz * face), at = (w: number, d: number) => [x + nx * face * d + g.ux * w, z + nz * face * d + g.uz * w] as const
@@ -557,6 +596,121 @@ function townHouse(l: Lot, shape: Shape, wall: Name, floors: number[], flags: bo
     l.cyl('metal', px, y + floors[1]!, pz, 0.05, 0.05, 3.4, 6, true)
     l.box(colour, px - nz * 0.45, y + floors[1]! + 2.2, pz + nx * 0.45, 0.9, 1.1, 0.06, angle, true)
   }
+}
+
+// palais de justice (1852) : façade classique reconstituée d'après les photos de Wikimedia Commons (2011-2025).
+// CONFIRMÉ par les photos : trois grandes baies cintrées à l'étage et au rez-de-chaussée, pilastres cannelés, fronton sculpté, niches à statues
+// dans les travées de côté, deux candélabres sur le perron, toit d'ardoise bas. ESTIMÉ : largeur (limitée à l'emprise OSM de 19 m), hauteurs, nombre de marches.
+function palaisJustice(l: Lot, shape: Shape, obstacles: Obstacle[]) {
+  const r = shape.ring, n = r.length / 2, y = shape.base
+  // la façade suit la ligne du coin est (594,7 ; 28,6) au coin ouest (578,9 ; 48,5) : 25 m, les petits décrochements du plan IGN sont alignés
+  const near = (qx: number, qz: number) => { let k = 0, m = 1e9; for (let i = 0; i < n; i++) { const d = Math.hypot(r[2 * i]! - qx, r[2 * i + 1]! - qz); if (d < m) { m = d; k = i } } return k }
+  const at = near(594.7, 28.6), j = near(578.9, 48.5), ax = r[2 * at]!, az = r[2 * at + 1]!, bx = r[2 * j]!, bz = r[2 * j + 1]!
+  const L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L
+  let nx = uz, nz = -ux
+  const cx = r.filter((_, k) => k % 2 === 0).reduce((a, b) => a + b, 0) / n, cz = r.filter((_, k) => k % 2 === 1).reduce((a, b) => a + b, 0) / n
+  if (((ax + bx) / 2 - cx) * nx + ((az + bz) / 2 - cz) * nz < 0) { nx = -nx; nz = -nz }
+  const W = L + 0.3, hw = L / 2
+  const mx = (ax + bx) / 2, mz = (az + bz) / 2, a = Math.atan2(-uz, ux)
+  const P = (s: number, d: number): [number, number] => [mx + ux * s + nx * d, mz + uz * s + nz * d]
+  const points = outline(shape.ring), top = 15.8
+  l.place(0, 0, 0)
+  l.prism('palais', points, y - 3, y + top)
+  mansard(l, points, y + top, 2.4, 1.6)
+  const box = (m: Name, s: number, d: number, h0: number, w: number, h: number, depth: number) => { const [x, z] = P(s, d); l.box(m, x, y + h0, z, w, h, depth, a, true) }
+  const arch = (m: Name, s: number, d: number, h0: number, w: number, h: number, depth: number) => { const [x, z] = P(s, d); l.arch(m, x, y + h0, z, w, h, a, depth, true) }
+  const GF = 4.4, G2 = 9.0 // niveaux du rez-de-chaussée et de l'étage noble ; le sol de la place est à y + 3,2 m devant la façade (mesuré)
+  // soubassement, terrasse et perron (marches ESTIMÉES : trois)
+  box('palais', 0, 0.35, 0, W, GF, 0.7)
+  box('palais', 0, 1.1, 0, W, GF - 0.05, 1.5)
+  for (const [k, d, h] of [[0, 2.15, 3.5], [1, 2.55, 3.8], [2, 2.95, 4.1]] as const) { box('palais', 0, d, 0, 7.2 - k * 0.0, h, 0.42); box('palaisSombre', 0, d + 0.2, h - 0.04, 7.2, 0.04, 0.06) }
+  for (const side of [-1, 1]) { box('palais', side * 3.8, 2.55, 0, 0.5, 4.2, 1.5); box('palaisSombre', side * 3.8, 2.55, 4.2, 0.62, 0.1, 1.62) }
+  // parapet bas de la terrasse, interrompu devant le perron (CONFIRMÉ : photo de 2023)
+  for (const side of [-1, 1]) { box('palais', side * ((4.1 + hw - 0.3) / 2), 1.8, GF - 0.05, hw - 4.4, 0.75, 0.4); box('palaisSombre', side * ((4.1 + hw - 0.3) / 2), 1.8, GF + 0.7, hw - 4.2, 0.1, 0.5) }
+  // assises du rez-de-chaussée : joints horizontaux en léger relief, plus sombres que la pierre
+  for (let h = GF; h < G2 - 0.6; h += 0.62) box('palaisSombre', 0, 0.02, h, W - 0.1, 0.04, 0.03)
+  box('palaisSombre', 0, 0.4, 0, W + 0.1, 1.0, 0.06) // socle plus sombre
+  // bandeaux et corniches
+  box('palais', 0, 0.2, G2 - 0.45, W + 0.1, 0.6, 0.4)
+  box('palais', 0, 0.2, top - 1.1, W + 0.1, 1.0, 0.5)
+  box('palais', 0, 0.45, top - 0.15, W + 0.3, 0.5, 1.0)
+  box('palais', 0, 0.25, top + 0.35, W, 0.6, 0.5)
+  // pilastres (rez-de-chaussée puis étage) avec chapiteaux
+  for (const s of [-hw + 0.35, -10.25, -6.95, -2.3, 2.3, 6.95, 10.25, hw - 0.35]) for (const [h0, h1] of [[GF, G2 - 0.5], [G2 + 0.2, top - 1.2]] as const) {
+    box('palais', s, 0.18, h0, 0.7, h1 - h0, 0.36)
+    box('palais', s, 0.25, h1 - 0.35, 0.95, 0.35, 0.5)
+    for (const k of [-0.2, 0, 0.2]) box('metal', s + k, 0.38, h0 + 0.3, 0.04, h1 - h0 - 0.8, 0.04) // cannelures
+  }
+  // trois grandes baies cintrées, rez-de-chaussée (portes vitrées) et étage (fenêtres à petits bois)
+  for (const s of [-4.6, 0, 4.6]) {
+    arch('palais', s, 0.1, GF, 3.5, 3.8, 0.3)
+    arch('verre', s, 0.33, GF + 0.1, 2.9, 3.5, 0.1)
+    box('metal', s, 0.4, GF + 0.1, 0.07, 2.6, 0.05); box('metal', s - 0.9, 0.4, GF + 0.1, 0.05, 2.6, 0.05); box('metal', s + 0.9, 0.4, GF + 0.1, 0.05, 2.6, 0.05)
+    arch('palais', s, 0.1, G2 + 0.4, 3.5, 5.1, 0.3)
+    arch('verre', s, 0.33, G2 + 0.5, 2.9, 4.8, 0.1)
+    for (const k of [-0.95, -0.32, 0.32, 0.95]) box('metal', s + k, 0.4, G2 + 0.5, 0.05, 3.7, 0.05)
+    for (const h of [1.3, 2.3, 3.3]) box('metal', s, 0.4, G2 + 0.5 + h, 2.9, 0.05, 0.05)
+    box('palais', s, 0.05, G2 - 0.1, 3.9, 0.3, 0.5) // appui de la baie d'étage
+  }
+  // travées de côté (CONFIRMÉ : photo d'avril 2025) : à côté des trois grandes baies, une travée à niche à statue (petite baie cintrée en bas),
+  // puis une travée à fenêtre rectangulaire surmontée d'un fronton triangulaire, à l'étage comme au rez-de-chaussée
+  const fronton = (s: number, d: number, h0: number, w: number) => {
+    const [x, z] = P(s, d)
+    l.add('palais', new THREE.ExtrudeGeometry(new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(0, w * 0.28)]), { depth: 0.3, bevelEnabled: false }).rotateY(a).translate(x, y + h0, z))
+  }
+  for (const side of [-1, 1]) {
+    const s = side * 8.6
+    arch('palais', s, 0.1, GF + 0.5, 1.5, 2.9, 0.3); arch('verre', s, 0.33, GF + 0.6, 1.1, 2.6, 0.1); box('metal', s, 0.4, GF + 0.6, 0.05, 1.9, 0.05)
+    box('palais', s, 0.3, G2 + 1.0, 1.9, 0.5, 0.5)
+    arch('palais', s, 0.1, G2 + 1.1, 1.7, 3.4, 0.3); arch('palaisSombre', s, 0.3, G2 + 1.3, 1.25, 3.0, 0.1)
+    const [x, z] = P(s, 0.4)
+    l.box('palais', x, y + G2 + 1.2, z, 0.9, 0.6, 0.6, a, true)
+    l.cyl('palaisSombre', x, y + G2 + 1.8, z, 0.3, 0.2, 1.5, 10, true); l.cyl('palaisSombre', x, y + G2 + 3.3, z, 0.17, 0.17, 0.3, 8, true)
+    const w = side * 11.3
+    for (const [h0, h] of [[GF + 0.7, 2.3], [G2 + 1.2, 2.6]] as const) {
+      box('palais', w, 0.1, h0 - 0.15, 1.7, h + 0.3, 0.3) // encadrement
+      box('verre', w, 0.33, h0, 1.2, h, 0.1); box('metal', w, 0.4, h0, 0.05, h, 0.05); box('metal', w, 0.4, h0 + h * 0.62, 1.2, 0.05, 0.05)
+      box('palais', w, 0.25, h0 + h + 0.15, 2.0, 0.22, 0.45) // corniche de la fenêtre
+      fronton(w, 0.6, h0 + h + 0.35, 1.9)
+    }
+  }
+  // fronton triangulaire : cadre moulé en relief, tympan en retrait, figures groupées (ESTIMÉES : sept personnages)
+  const tri = (hw: number, hh: number) => new THREE.Shape([new THREE.Vector2(-hw, 0), new THREE.Vector2(hw, 0), new THREE.Vector2(0, hh)])
+  const frame = tri(8.3, 3.1); frame.holes.push(new THREE.Path([new THREE.Vector2(-7.0, 0), new THREE.Vector2(7.0, 0), new THREE.Vector2(0, 2.4)].reverse()))
+  const [gx, gz] = P(0, 1.1), [tx, tz] = P(0, 0.6)
+  l.add('palaisSombre', new THREE.ExtrudeGeometry(tri(7.0, 2.4), { depth: 0.4, bevelEnabled: false }).rotateY(a).translate(tx, y + top + 0.95, tz)) // tympan en retrait
+  l.add('palais', new THREE.ExtrudeGeometry(frame, { depth: 1.3, bevelEnabled: false }).rotateY(a).translate(gx, y + top + 0.8, gz)) // cadre en relief
+  box('palais', 0, 0.55, top + 0.7, 17.0, 0.35, 1.6) // corniche horizontale du fronton
+  // figures : trois personnages debout au centre, deux allongés de chaque côté
+  for (const [s, h] of [[-1.7, 1.5], [0, 1.9], [1.7, 1.5]] as const) {
+    const [x, z] = P(s, 0.75)
+    l.cyl('palais', x, y + top + 1.35, z, 0.38, 0.22, h, 8, true); l.cyl('palais', x, y + top + 1.35 + h, z, 0.2, 0.2, 0.34, 8, true)
+  }
+  for (const s of [-5.4, -3.6, 3.6, 5.4]) { box('palais', s, 0.75, top + 1.35, 1.5, 0.4, 0.5); box('palais', s + (s < 0 ? -0.5 : 0.5), 0.75, top + 1.75, 0.4, 0.3, 0.3) }
+  // candélabres du perron et drapeaux
+  for (const s of [-3.4, 3.4]) {
+    const [x, z] = P(s, 1.2)
+    l.cyl('metal', x, y + GF, z, 0.14, 0.09, 3.4, 8, true); l.cyl('metal', x, y + GF + 3.2, z, 0.1, 0.1, 0.3, 8, true)
+    for (const k of [-0.5, 0.5]) { const [lx, lz] = P(s + k, 1.2); l.box('verre', lx, y + GF + 3.1, lz, 0.28, 0.4, 0.28, a, true) }
+    box('metal', s, 1.2, GF + 3.2, 1.0, 0.05, 0.05)
+  }
+  for (const [k, colour] of [[-1, 'bleu'], [0, 'blanc'], [1, 'rouge']] as const) {
+    const [px, pz] = P(-1.4 + k * 0.5, 0.45)
+    l.cyl('metal', px, y + G2 + 0.6, pz, 0.04, 0.04, 2.6, 6, true)
+    l.box(colour, px, y + G2 + 2.0, pz, 0.06, 0.9, 0.7, a + Math.PI / 2, true)
+  }
+  // trois bacs gris à palmiers devant la travée de gauche (CONFIRMÉ : photo de 2023 ; positions ESTIMÉES)
+  for (const s of [-hw + 3.0, -hw + 4.6, -hw + 6.2]) {
+    const [x, z] = P(s, 3.4)
+    l.box('metal', x, y + 3.2, z, 1.0, 0.9, 1.0, a, true)
+    l.cyl('bois', x, y + 4.1, z, 0.14, 0.1, 2.4, 6, true)
+    l.cyl('palme', x, y + 6.3, z, 0.12, 1.15, 0.55, 8, true) // palmes retombantes
+    l.cyl('palme', x, y + 6.0, z, 0.9, 0.12, 0.35, 8, true)
+    obstacles.push([x, z, 0.55])
+  }
+  // collisions : terrasse, parapet et marches ne se traversent pas
+  for (let s = -hw + 0.4; s <= hw - 0.4; s += 1.2) for (const d of [0.9, 1.7]) obstacles.push([...P(s, d), 0.8] as [number, number, number])
+  for (let s = -3.5; s <= 3.5; s += 1.1) obstacles.push([...P(s, 2.6), 0.8] as [number, number, number])
 }
 
 function colonne(l: Lot, [x, y, z]: V3) {
@@ -670,7 +824,7 @@ export function createMonuments(data: Monuments) {
   site('château', (l) => chateau(l, data.chateau))
   if (!rempartsOff()) site('fontaine Louis XVI', louis16)
   site('hôtel de ville', (l) => { for (const s of data.hotel) townHouse(l, s, 'brique', [0, 4.4, 8.8, 12], true) })
-  site('palais de justice', (l) => townHouse(l, data.palais, 'taille', [0, 5.5, 11, 15], true))
+  site('palais de justice', (l) => palaisJustice(l, data.palais, obstacles))
   site('colonne', (l) => colonne(l, data.colonne))
   site('phare d’Alprech', (l) => alprech(l, data.alprech))
   site('Nausicaá', (l) => nausicaa(l, data.nausicaa)).root.add(sign(data.nausicaa))

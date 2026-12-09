@@ -28,6 +28,11 @@ export type Fiche = {
   devanture?: { bois: string; fond: string; objets: string[]; porte?: number }
   portail?: boolean // porche cintré à vantaux gris et portail à fronton (photos 17 et 33)
   niches?: number[] // travées d'étage en niches de pierre aveugles
+  hauteur?: number // hauteur de gouttière RECONSTITUÉE depuis le sol (m), quand la hauteur IGN est manifestement inférieure à la photo ; l'emprise ne change pas
+  faitage?: number // hauteur du toit mansardé reconstituée (m)
+  balcons?: boolean // petits balcons en fer forgé au premier étage seulement (photo de 2023 du bâtiment d'angle en brique)
+  auvent?: boolean // auvent métallique au-dessus de la porte (même photo)
+  lucarnesCotes?: boolean // lucarnes aussi sur les façades de côté vues de la rue
 }
 
 const RESISTANCE: [number, number] = [596, 62], GODEFROY: [number, number] = [678, 100], PARVIS: [number, number] = [762, -12]
@@ -41,8 +46,8 @@ export const FICHES: Record<string, Record<number, Fiche>> = {
     446: { photo: '19, 22', fiabilite: 'C', vues: [RESISTANCE], mur: ['enduit_vieux', '#a39f92'], toit: ['ardoise', '#8f95a0'], niveaux: 3, travees: 3, cadre: '#b9cbda', bois: '#54382a', porte: 0, gardeCorps: true, cheminees: true },
     430: { photo: '22', fiabilite: 'C', vues: [RESISTANCE], mur: ['enduit_vieux', '#c2ccb6'], toit: ['ardoise', '#8f95a0'], niveaux: 3, travees: 2, cadre: '#dfe2d6', bois: '#3f7078', porte: 0, gardeCorps: true, lucarnes: 1 },
     426: { photo: '22 (Les Annonciades)', fiabilite: 'P', vues: [RESISTANCE], mur: ['enduit_vieux', '#eae4d2'], toit: ['tuile', '#ffffff'], niveaux: 2, travees: 4, cadre: '#d9d3c0', arc: true, vitrine: '#6c6c6a', lucarnes: 2, cheminees: true },
-    431: { photo: '22, SOURCES 16', fiabilite: 'P', vues: [RESISTANCE], mur: ['brique', '#ffd9c4'], toit: ['ardoise', '#9097a4'], niveaux: 2, travees: 1, cadre: '#bdbab0', arc: true, chaines: '#bdbab0', bandeaux: '#bdbab0', gardeCorps: true, lucarnes: 1, cheminees: true },
-    432: { photo: '22', fiabilite: 'P', vues: [[640, 70]], mur: ['brique', '#ffd9c4'], toit: ['ardoise', '#9097a4'], niveaux: 1, travees: 5, cadre: '#bdbab0', arc: true, porte: 2, chaines: '#bdbab0', bandeaux: '#bdbab0', gardeCorps: true, lucarnes: 5 },
+    431: { photo: '22, SOURCES 16', fiabilite: 'P', vues: [RESISTANCE], mur: ['brique', '#ffd9c4'], toit: ['ardoise', '#9097a4'], niveaux: 2, travees: 1, cadre: '#bdbab0', arc: true, chaines: '#bdbab0', bandeaux: '#bdbab0', balcons: true, lucarnes: 1, cheminees: true, faitage: 4.6 },
+    432: { photo: '22 ; Wikimedia 2023 (corner brick building)', fiabilite: 'P', vues: [[640, 70], RESISTANCE], mur: ['brique', '#ffd9c4'], toit: ['ardoise', '#9097a4'], niveaux: 2, travees: 5, cadre: '#bdbab0', arc: true, porte: 2, chaines: '#bdbab0', bandeaux: '#bdbab0', balcons: true, auvent: true, lucarnesCotes: true, lucarnes: 5, hauteur: 11.4, faitage: 4.8 },
     // place Godefroy-de-Bouillon (photos 07, 09, 21)
     878: { photo: '21 (pharmacie, n° 13)', fiabilite: 'C', vues: [GODEFROY, [710, 85]], mur: ['enduit_vieux', '#a09b8d'], toit: ['ardoise', '#9a9aa4'], niveaux: 3, travees: 4, cadre: '#ebe4cd', bois: '#6a3a2c', porte: 3, vitrine: '#2f4c39', bandeaux: '#e6dfc9', chaines: '#e6dfc9', gardeCorps: true, lucarnes: 2, cheminees: true, devanture: { bois: '#2f4c39', fond: '#ddd6c2', objets: ['#7fa88a', '#e8e4d8', '#d9a0b0', '#4a7a66'] } },
     873: { photo: '07, 21', fiabilite: 'C', vues: [GODEFROY], mur: ['moellon', '#b2a796'], toit: ['tuile', '#ffffff'], niveaux: 2, travees: 2, cadre: '#d9d0b8', bois: '#4e342a', arc: true, porte: 0, cheminees: true },
@@ -66,7 +71,7 @@ export const FICHES: Record<string, Record<number, Fiche>> = {
     84: { photo: '29', fiabilite: 'P', vues: [[708, 117]], mur: ['enduit_vieux', '#bdb4a0'], toit: ['ardoise', '#70747c'], niveaux: 3, cadre: '#d3ccb8', bois: '#3a3430', porte: 1, gardeCorps: true, cheminees: true },
     271: { photo: '29', fiabilite: 'P', vues: [[696, 122]], mur: ['moellon', '#a99f8a'], toit: ['ardoise', '#70747c'], niveaux: 2, cadre: '#e6dab0', voletsBas: '#3a2c24', lucarnes: 2 },
     // rue Saint-Jean, côté impair à côté du palais de justice (photo 30)
-    650: { photo: '30', fiabilite: 'C', vues: [[606, 22]], mur: ['moellon', '#a49a82'], toit: ['ardoise', '#868c9a'], niveaux: 2, cadre: '#cfc6ad', bois: '#4a4038', arc: true, lucarnes: 4, cheminees: true },
+    650: { photo: '30 ; photos Wikimedia 2023 et 2025 : grand bâtiment de moellons gris-brun, quatre niveaux, toit mansardé à lucarnes', fiabilite: 'C', vues: [[606, 22]], mur: ['moellon', '#8f8268'], toit: ['ardoise', '#6f7683'], niveaux: 3, cadre: '#cfc6ad', bois: '#4a4038', arc: true, bandeaux: '#a89d84', lucarnes: 6, cheminees: true },
     652: { photo: '30', fiabilite: 'C', vues: [[613, 14]], mur: ['moellon', '#a49a82'], toit: ['ardoise', '#868c9a'], niveaux: 2, cadre: '#cfc6ad', bois: '#4a4038', arc: true, lucarnes: 2 },
     655: { photo: '30', fiabilite: 'C', vues: [[620, 4]], mur: ['moellon', '#a49a82'], toit: ['ardoise', '#868c9a'], niveaux: 2, cadre: '#cfc6ad', bois: '#4a4038', arc: true, porte: 3, lucarnes: 3, cheminees: true },
     453: { photo: '30', fiabilite: 'P', vues: [[600, 10]], mur: ['enduit_vieux', '#dcd7ca'], toit: ['ardoise', '#868c9a'], niveaux: 1, cadre: '#cbc4b2', arc: true },

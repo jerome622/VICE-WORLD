@@ -4,6 +4,7 @@ import { surfaceAt, type Sector } from './data.ts'
 import { step2 } from './lille.ts'
 import { arbresMesures } from './espaces-arbres.ts'
 import { inRemparts, rempartsOff } from './remparts.ts'
+import { TOUR_R } from './ronde.ts'
 import { drawnAt } from './sol.ts'
 import { footprint, inside, seeded, type Context } from './batiments.ts'
 import { frame, ROAD, type Network } from './rues.ts'
@@ -106,6 +107,7 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
   for (let x = sector.x / 10 + 6; x < (sector.x + sector.size) / 10 - 6; x += 9) for (let z = sector.z / 10 + 6; z < (sector.z + sector.size) / 10 - 6; z += 9) {
     const px = x + (random() - 0.5) * 8, pz = z + (random() - 0.5) * 8, draw = random()
     if (!clear(px, pz, 4.5, 3.5) || !free(px, pz, 2)) continue
+    if (Math.hypot(px - 594, pz - 42) < 30) continue // place du palais de justice : bacs dessinés à la main, pas de mobilier tiré au hasard
     // en ville seulement : un bâtiment à moins de 25 m
     if (![0, 1, 2, 3, 4, 5].some((k) => [9, 17, 25].some((d) => net.inBuilding(px + d * Math.cos(k), pz + d * Math.sin(k))))) continue
     if (draw < 0.28) plant(px, pz, 0.6 + random() * 0.45, Math.floor(random() * 3), random)
@@ -170,7 +172,7 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
     // la mer et les bassins, sauf sur une chaussée qui les franchit
     if (around(radius).some(([dx, dz]) => wet(x + dx!, z + dz!)) && !net.onRoad(x, z) && net.deck(x, z, 0.3) === null) return 'eau'
     for (let i = Math.floor((x - 2) / 8); i <= Math.floor((x + 2) / 8); i++) for (let j = Math.floor((z - 2) / 8); j <= Math.floor((z + 2) / 8); j++)
-      for (const [a, b, r] of cells.get(`${i},${j}`) ?? []) if ((a - x) ** 2 + (b - z) ** 2 < (r + radius) ** 2 && !(r === 0.9 && net.onRonde(x, z))) return 'obstacle' // shortcut: r = 0,9 identifie les hautes courtines ; sur leur chemin de ronde elles ne bloquent pas
+      for (const [a, b, r] of cells.get(`${i},${j}`) ?? []) if ((a - x) ** 2 + (b - z) ** 2 < (r + radius) ** 2 && !((r === 0.9 || r === TOUR_R) && net.onRonde(x, z))) return 'obstacle' // shortcut: r = 0,9 identifie les hautes courtines ; sur leur chemin de ronde elles ne bloquent pas
     return null
   }
   // hauteur du sol sous les pieds : relief, chaussée ou trottoir

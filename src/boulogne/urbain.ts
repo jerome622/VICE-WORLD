@@ -151,7 +151,9 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
     })
     const b = best as { x: number; z: number; angle: number; d: number; length: number; ground: number } | null
     if (!b || b.d > 22 || !inside(b.x, b.z) || signs.some((o) => Math.hypot(o.x - b.x, o.z - b.z) < 2.2)) continue
-    signs.push({ x: b.x, y: Math.max(b.ground, y(b.x, b.z)) + 3, z: b.z, angle: b.angle, text: p.name, kind: p.shop ? 'commerce' : 'public', width: Math.min(3.4, b.length - 0.3) })
+    // palais de justice : la plaque se pose devant les pilastres (qui avancent de 0,36 m) et reste petite, comme sur la photo
+    const tribunal = p.name === 'Tribunal judiciaire', out = tribunal ? 0.55 : 0
+    signs.push({ x: b.x + Math.sin(b.angle) * out, y: Math.max(b.ground, y(b.x, b.z)) + 3, z: b.z + Math.cos(b.angle) * out, angle: b.angle, text: p.name, kind: p.shop ? 'commerce' : 'public', width: tribunal ? 2.2 : Math.min(3.4, b.length - 0.3) })
     add(p.shop ? 'enseignes de commerces' : 'noms d’équipements')
   }
 

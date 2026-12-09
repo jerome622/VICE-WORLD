@@ -151,8 +151,9 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
   const base = plan(context, index)
   const ux = (main.to.x - main.from.x) / main.length, uy = (main.to.y - main.from.y) / main.length
   const across = ring.map((q) => -uy * q.x + ux * q.y), middle = (Math.min(...across) + Math.max(...across)) / 2, half = Math.max(0.5, (Math.max(...across) - Math.min(...across)) / 2)
-  const rise = Math.min(4, Math.max(2, base.a?.faitage ?? 2.4)), side = (q: P) => -uy * q.x + ux * q.y - middle
-  const p = { ...base, wall: f.mur[0] as typeof base.wall, roof: f.toit[0], tint: f.mur[1], rise, ux, uy, middle, half, side, top: (q: P) => base.eave + rise * Math.max(0, 1 - Math.abs(side(q)) / half) }
+  const rise = f.faitage ?? Math.min(4, Math.max(2, base.a?.faitage ?? 2.4)), side = (q: P) => -uy * q.x + ux * q.y - middle
+  const eaveVisuel = f.hauteur ? base.ground + f.hauteur : base.eave // hauteur IGN conservée tant que la fiche ne donne pas de hauteur reconstituée
+  const p = { ...base, eave: eaveVisuel, wall: f.mur[0] as typeof base.wall, roof: f.toit[0], tint: f.mur[1], rise, ux, uy, middle, half, side, top: (q: P) => eaveVisuel + rise * Math.max(0, 1 - Math.abs(side(q)) / half) }
   // volume et toit dans la couche commune (dans l'emprise, contrôlés par test-hd) ; détails dans la couche locale
   const paint = (name: string, draw: () => void, k: number[]) => {
     const before = target.surfaces.get(name)?.colors.length ?? 0
@@ -165,7 +166,8 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
   walls(target, p, sector)
   paint(f.toit[0], () => roof(target, { ...p, random: () => 0 }), tint) // random 0 : teinte blanche de la matière
   const wallTint = new THREE.Color(f.mur[1])
-  const eave = base.eave, spacing = f.travees ? main.length / f.travees : 2
+  const eave = eaveVisuel, spacing = f.travees ? main.length / f.travees : 2
+  const brisis = f.faitage ? Math.min(3.4, f.faitage * 0.7) : 2.3 // hauteur du brisis raide (ancienne valeur fixe : 2,3 m)
   for (const e of list) {
     const seen = fronts.includes(e), add = putter(e)
     const free = (u: number, y: number) => {
@@ -192,6 +194,14 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
       if (seen && f.niches?.includes(bay)) { niche(mesh, e, u, g, low, low + wh, w, f.cadre, f.mur[1], f.mur[0]); continue }
       window_(mesh, e, u, g, { w, low, high: low + wh, arch: f.arc, surround: f.cadre, panes: 3 })
       if (f.volets && seen) for (const s of [-1, 1]) add(mesh.boxes, u + s * (w * 0.75 + 0.12), g + low + wh / 2, 0.09, w / 2, wh, 0.05, f.volets)
+      if (f.balcons && seen && floor === 0) { // balcon en fer forgé : dalle sur consoles, garde-corps à barreaux et retours latéraux
+        const bw = w + 0.7, iron = '#1c1e20'
+        add(mesh.boxes, u, g + low - 0.06, 0.32, bw, 0.1, 0.64, '#6e6a62')
+        for (const t of [-1, 1]) add(mesh.boxes, u + t * (bw / 2 - 0.2), g + low - 0.4, 0.2, 0.1, 0.5, 0.36, '#6e6a62')
+        add(mesh.boxes, u, g + low + 1.0, 0.64, bw, 0.05, 0.04, iron)
+        for (let k = -bw / 2 + 0.05; k <= bw / 2 + 0.01; k += 0.14) add(mesh.boxes, u + k, g + low + 0.5, 0.64, 0.02, 1.0, 0.02, iron)
+        for (const t of [-1, 1]) { add(mesh.boxes, u + t * (bw / 2 - 0.02), g + low + 1.0, 0.32, 0.04, 0.05, 0.64, iron); add(mesh.boxes, u + t * (bw / 2 - 0.02), g + low + 0.5, 0.32, 0.03, 1.0, 0.03, iron) }
+      }
       if (f.gardeCorps && seen) {
         add(mesh.boxes, u, g + low + 0.55, 0.15, w + 0.1, 0.035, 0.03, '#202326')
         for (let k = -w / 2; k <= w / 2 + 0.01; k += w / 6) add(mesh.boxes, u + k, g + low + 0.28, 0.15, 0.02, 0.55, 0.02, '#202326')
@@ -212,11 +222,17 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
         add(mesh.boxes, u, g + h / 2, 0.05, width, h, 0.08, f.bois ?? '#3a332c')
         for (const s of [-1, 1]) add(mesh.boxes, u + s * (width / 2 + 0.14), g + h / 2, 0.1, 0.28, h, 0.2, f.cadre)
         add(mesh.boxes, u, g + h + 0.16, 0.1, width + 0.56, 0.32, 0.2, f.cadre)
-      } else if (seen && bay === f.porte) {
+      } else if (seen && bay === f.porte && (!f.auvent || e === main)) { // avec auvent : la porte n'existe que sur la façade principale (la photo ne la montre qu'une fois)
         add(mesh.boxes, u, g + h / 2, 0.04, 1.05, h, 0.07, f.bois ?? '#4a2f22')
         for (const s of [-0.65, 0.65]) add(mesh.boxes, u + s, g + h / 2, 0.08, 0.2, h, 0.16, f.cadre)
         add(mesh.boxes, u, g + h + 0.12, 0.1, 1.6, 0.24, 0.2, f.cadre)
         add(mesh.boxes, u, g + 0.06, 0.22, 1.3, 0.16, 0.4, '#8d8678')
+        if (f.auvent && e === main) { // auvent métallique sur deux consoles de pierre
+          for (const t of [-0.8, 0.8]) add(mesh.boxes, u + t, g + h + 0.35, 0.3, 0.12, 0.5, 0.5, f.cadre)
+          add(mesh.boxes, u, g + h + 0.64, 0.5, 2.1, 0.07, 1.0, '#3b4146')
+          add(mesh.boxes, u, g + h + 0.7, 0.98, 2.1, 0.14, 0.04, '#3b4146')
+          add(mesh.glass, u, g + h + 0.6, 0.5, 1.9, 0.02, 0.9, '#ffffff')
+        }
       } else if (seen && f.devanture) devanture(mesh, e, u, g, step, h, f.devanture, bay === f.devanture.porte)
       else if (seen && f.vitrine) {
         const width = step - 0.3
@@ -236,7 +252,15 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
       const width = k % 2 ? 0.4 : 0.62
       add(mesh.boxes, end ? e.length - width / 2 : width / 2, g + y, 0.05, width, 0.4, 0.1, f.chaines)
     }
-    if (e !== main) continue
+    if (e !== main) {
+      if (f.lucarnesCotes && seen && e.length >= 3.6) { // façade de côté : brisis raccourci de 1,2 m à chaque bout pour ne pas croiser celui de la façade principale
+        const slope = surfaceOf(mesh, f.toit[0]), tone = tint.map((c) => c * 0.9), u0 = 1.2, span = e.length - 2.4, count = Math.max(1, Math.round(span / 2.2))
+        const q = [[u0, 0, 0.1], [u0 + span, 0, 0.1], [u0 + span, brisis, -1.2], [u0, brisis, -1.2]].map(([u, y, out]) => [e.at(u!, out!), eave + y!, u!] as const)
+        for (const i of [0, 1, 2, 0, 2, 3]) { const [v, y, u] = q[i]!; slope.positions.push(v.x, y, v.y); slope.uvs.push(u, y * 1.2); slope.colors.push(tone[0]!, tone[1]!, tone[2]!) }
+        for (let k = 0; k < count; k++) dormer(mesh, e, u0 + span * (k + 0.5) / count, eave + 0.05, f.cadre)
+      }
+      continue
+    }
     if (f.fronton) { // pilastres entre les travées centrales et fronton triangulaire
       for (let k = 1; k < n; k++) add(mesh.boxes, step * k, g + (ground + high - 0.7) / 2, 0.14, 0.55, high - ground - 0.7, 0.2, f.cadre)
       add(mesh.boxes, e.length / 2, eave - 0.6, 0.12, e.length, 0.5, 0.22, f.cadre)
@@ -245,7 +269,7 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
     }
     if (f.lucarnes) { // brisis raide devant le toit : les lucarnes ne flottent pas
       const slope = surfaceOf(mesh, f.toit[0]), tone = tint.map((c) => c * 0.9)
-      const q = [[0, 0, 0.1], [e.length, 0, 0.1], [e.length, 2.3, -1], [0, 2.3, -1]].map(([u, y, out]) => [e.at(u!, out!), eave + y!, u!] as const)
+      const q = [[0, 0, 0.1], [e.length, 0, 0.1], [e.length, brisis, -1.2], [0, brisis, -1.2]].map(([u, y, out]) => [e.at(u!, out!), eave + y!, u!] as const)
       for (const i of [0, 1, 2, 0, 2, 3]) { const [v, y, u] = q[i]!; slope.positions.push(v.x, y, v.y); slope.uvs.push(u, y * 1.2); slope.colors.push(tone[0]!, tone[1]!, tone[2]!) }
     }
     for (let k = 0; k < (f.lucarnes ?? 0); k++) dormer(mesh, e, e.length * (k + 0.5) / f.lucarnes!, eave + 0.05, f.cadre)
