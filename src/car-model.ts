@@ -106,9 +106,9 @@ function beam(bucket: Bucket, part: Part, from: THREE.Vector3, to: THREE.Vector3
 
 const bodies = new Map<CarStyle, ReturnType<typeof merge>>()
 
-export function carBody(style: CarStyle) {
+export function carBody(style: CarStyle, withoutWheels = false) {
   const real = models.get(style)
-  if (real) return [[`model:${style}` as Part, real.geometry]] as ReturnType<typeof merge>
+  if (real) return [[`model:${style}` as Part, withoutWheels && real.wheels.length ? real.body : real.geometry]] as ReturnType<typeof merge>
   const cached = bodies.get(style)
   if (cached) return cached
   const s = CAR_SPECS[style]
@@ -257,7 +257,45 @@ tameSpecular(carMaterials.chrome, 0.3)
 // Vrais modèles de véhicules (CC0, voir public/models/cars/LICENCES.md) : carrosserie et roues dans un seul maillage.
 // Les styles sans modèle gardent la carrosserie générée plus haut. yaw : le modèle regarde +Z, la voiture du jeu -Z.
 const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', sport: 'white-compact-coupe' }
-const models = new Map<CarStyle, { geometry: THREE.BufferGeometry; material: THREE.MeshStandardMaterial }>()
+type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number }
+const models = new Map<CarStyle, { geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; material: THREE.MeshStandardMaterial }>()
+export const carModelWheels = (style: CarStyle) => models.get(style)?.wheels ?? []
+
+// le modèle est un seul maillage : on en détache les roues pour qu'elles tournent et braquent.
+// Centre de chaque roue : milieu des points qui touchent le sol ; un triangle est une roue s'il est dans le disque de la roue, côté flanc
+function splitWheels(source: THREE.BufferGeometry, radius: number) {
+  const g = source.index ? source.toNonIndexed() : source.clone()
+  const pos = g.attributes.position!, count = pos.count / 3
+  const centres = new Map<number, { x: number; z: number; n: number }>()
+  for (let i = 0; i < pos.count; i++) {
+    if (pos.getY(i) > 0.07) continue
+    const side = pos.getX(i) > 0 ? 1 : 0, end = pos.getZ(i) < 0 ? 0 : 1, c = centres.get(side * 2 + end) ?? { x: 0, z: 0, n: 0 }
+    c.x += pos.getX(i); c.z += pos.getZ(i); c.n++
+    centres.set(side * 2 + end, c)
+  }
+  if (centres.size !== 4) return null
+  const wheels = [...centres.entries()].map(([key, c]) => ({ key, x: c.x / c.n, y: radius, z: c.z / c.n }))
+  const reach = radius * 1.1, owner = new Int8Array(count).fill(-1)
+  for (let t = 0; t < count; t++) {
+    let cx = 0, cy = 0, cz = 0
+    for (let k = 0; k < 3; k++) { cx += pos.getX(t * 3 + k) / 3; cy += pos.getY(t * 3 + k) / 3; cz += pos.getZ(t * 3 + k) / 3 }
+    wheels.forEach((w, i) => { if (Math.sign(cx) === Math.sign(w.x) && Math.abs(cx) > Math.abs(w.x) - 0.32 && Math.hypot(cy - w.y, cz - w.z) < reach) owner[t] = i })
+  }
+  const names = Object.keys(g.attributes)
+  const build = (pick: (t: number) => boolean, shift?: { x: number; y: number; z: number }) => {
+    const out = new THREE.BufferGeometry()
+    for (const name of names) {
+      const a = g.attributes[name]! as THREE.BufferAttribute, size = a.itemSize, list: number[] = []
+      for (let t = 0; t < count; t++) if (pick(t)) for (let k = 0; k < 3; k++) for (let c = 0; c < size; c++) list.push(a.array[(t * 3 + k) * size + c]!)
+      out.setAttribute(name, new THREE.BufferAttribute(new Float32Array(list), size))
+    }
+    if (shift) out.translate(-shift.x, -shift.y, -shift.z)
+    out.computeBoundingSphere()
+    return out
+  }
+  return { body: build((t) => owner[t] === -1), wheels: wheels.map((w, i) => ({ geometry: build((t) => owner[t] === i, w), x: w.x, y: w.y, z: w.z })) }
+}
+
 export const hasCarModel = (style: CarStyle) => models.has(style)
 
 export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/models/cars/') {
@@ -286,7 +324,8 @@ export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/mode
       material.side = THREE.FrontSide
       material.envMap = environment
       material.envMapIntensity = 1
-      models.set(style as CarStyle, { geometry, material })
+      const split = splitWheels(geometry, spec.wheel)
+      models.set(style as CarStyle, { geometry, body: split?.body ?? geometry, wheels: split?.wheels ?? [], material })
     } catch (error) { console.warn('modèle de véhicule indisponible, carrosserie générée conservée :', file, error) }
   }))
 }

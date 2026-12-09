@@ -6,7 +6,6 @@ import { GTAOPass } from 'three/addons/postprocessing/GTAOPass.js'
 import { OutputPass } from 'three/addons/postprocessing/OutputPass.js'
 import { RenderPass } from 'three/addons/postprocessing/RenderPass.js'
 import { ShaderPass } from 'three/addons/postprocessing/ShaderPass.js'
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js'
 
 export const QUALITIES = {
   faible: { label: 'Faible', pixels: 0.8, samples: 0, shadow: 0, live: false, ao: false, near: 400, far: 700, detail: 90, hd: 80 },
@@ -282,7 +281,6 @@ export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene
       }
       passes.push(ao)
     }
-    if (name !== 'faible') passes.push(new UnrealBloomPass(new THREE.Vector2(innerWidth / 2, innerHeight / 2), 0.16, 0.7, 0.92)) // halo des vitres, du soleil et des phares
     passes.push(new OutputPass())
     if (name !== 'faible') passes.push(new ShaderPass(GRADE))
     for (const pass of passes) composer.addPass(pass as RenderPass)

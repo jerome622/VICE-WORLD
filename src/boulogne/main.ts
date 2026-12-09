@@ -1,7 +1,8 @@
 // Prototype technique Boulogne-sur-Mer : page séparée, désactivée sans ?boulogne=1. Ne touche pas au jeu.
 import * as THREE from 'three'
 import { createGrass } from './herbe'
-import { loadCarModels } from '../car-model'
+import * as carModel from '../car-model'
+const { loadCarModels } = carModel
 import { buildGraph, heightAt, surfaceAt, largestComponent, route, type Ground, type Manifest, type Sector } from './data'
 import { createDistrict, createMaterials, warmUp, MID_FAR } from './hd'
 import type { Attributes } from './batiments'
@@ -473,7 +474,7 @@ async function start() {
   })
   addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); graphics.resize() })
   // lecture seule, pour les mesures
-  Object.assign(window, { __herbe: () => grass, __monde: world, __pos: () => [camera.position.x, camera.position.y, camera.position.z], __world: () => [...loaded.values()].find((l) => l.district)?.district?.world })
+  Object.assign(window, { __carModel: carModel, __herbe: () => grass, __monde: world, __pos: () => [camera.position.x, camera.position.y, camera.position.z], __world: () => [...loaded.values()].find((l) => l.district)?.district?.world })
   Object.assign(window, { __boulogne: () => ({ info: { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures }, hd: [...loaded.values()].flatMap((l) => l.district ? [{ ...l.district.stats, built: l.district.built, obstacles: l.district.obstacles().length }] : []), built, loaded: loaded.size, geometries: renderer.info.memory.geometries, gpuBytes: [...loaded.values()].flatMap((l) => [l.low, ...l.full.children as THREE.Mesh[]]).reduce((sum, m) => sum + Object.values(m.geometry.attributes).reduce((s, a) => s + a.array.byteLength, 0), 0) }) })
   // contrôle visuel (visite libre) : placer la caméra, puis savoir si les secteurs proches sont dessinés
   Object.assign(window, {
