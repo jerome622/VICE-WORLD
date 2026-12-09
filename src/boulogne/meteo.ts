@@ -28,6 +28,21 @@ export function createWeather(scene: THREE.Scene, camera: THREE.Camera, renderer
   let level = fixed === '1' ? 1 : 0, target = level, next = 60 + Math.random() * 60
   addEventListener('keydown', (e) => { if (e.code === 'KeyP' && !e.repeat) target = target > 0 ? 0 : 1 })
 
+  // Bruit de pluie : bruit blanc filtré, créé au premier geste (le navigateur interdit l'audio avant).
+  let rainGain: GainNode | null = null
+  const startSound = () => {
+    if (rainGain) return
+    const ctx = new AudioContext(), buffer = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = buffer.getChannelData(0)
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1
+    const source = ctx.createBufferSource(), filter = ctx.createBiquadFilter()
+    source.buffer = buffer; source.loop = true
+    filter.type = 'bandpass'; filter.frequency.value = 3200; filter.Q.value = 0.4
+    rainGain = ctx.createGain(); rainGain.gain.value = 0
+    source.connect(filter).connect(rainGain).connect(ctx.destination)
+    source.start()
+  }
+  for (const e of ['pointerdown', 'keydown'] as const) addEventListener(e, startSound, { once: true })
+
   return {
     get level() { return level },
     update(dt: number) {
@@ -35,6 +50,7 @@ export function createWeather(scene: THREE.Scene, camera: THREE.Camera, renderer
       if (fixed !== null) target = fixed === '1' ? 1 : 0
       level += Math.max(-dt * 0.12, Math.min(dt * 0.12, target - level)) // la pluie monte et retombe en une dizaine de secondes
       rain.visible = level > 0.01
+      if (rainGain) rainGain.gain.value = 0.12 * level
       onLevel(level)
       for (const w of wet) {
         w.material.roughness = w.roughness * (1 - 0.7 * level)
