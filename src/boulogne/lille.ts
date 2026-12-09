@@ -12,6 +12,9 @@ export function lilleAt(sector: string, x: number, z: number) {
   })
 }
 
+// carrefour de la photo 22 : les deux photos montrent du pavé partout, sans trottoir clair ni marquage
+export const pave22 = (sector: string, x: number, z: number) => sector === '1204_14141' && !off() && Math.hypot(x - 768, z - 9) < 19
+
 // bandes en travers de la rue, de la façade nord-ouest (a) à la façade sud-est (b) : [matière, de, à]
 export function lilleBands(a: number, b: number, z: number): Array<[string, number, number]> {
   // calé sur l'axe de la rue (m = 0) : la bande reste droite quand les façades avancent ou reculent
