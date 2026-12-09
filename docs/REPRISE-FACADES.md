@@ -1,0 +1,41 @@
+# Reprise du chantier des façades (Haute-Ville, Boulogne-sur-Mer)
+
+Dernier commit local : ba5a801 (rien poussé sur GitHub, ne rien pousser).
+Lien de test : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=800&z=-26&cap=1.05
+
+## Objectif
+1. Terminer toutes les façades de la rue de Lille.
+2. Puis toutes les rues à l'intérieur des remparts, rue par rue (liste : docs/FACADES-SUIVI.csv, 25 rues nommées + 50 bâtiments sans nom, 519 bâtiments).
+3. Routes et chaussées SEULEMENT après la validation de toutes les façades.
+Règles : un seul agent qui modifie les fichiers, pas de test automobile, pas d'audit FPS, aucun push GitHub, ne rien inventer (noter l'incertitude), ne pas refaire ce qui est fini, ne pas toucher à : tribunal et voisins, place de la Résistance, jardin du beffroi, rue Saint-Jean, bâtiments 650/431/432.
+
+## Ce qui est fait (rue de Lille)
+- Fiches Street View (juin 2025) : 516, 517 (portail cintré, Maison du Croissant probable), 518 (rideau métallique), 575, 187, 189, 610, 611, 612, 867, 889 ; vérifiées par capture : 518, 187, 189, 575, 610, 611, 612.
+- Moteur : option de fiche `rideau` (devanture à rideau métallique) et `gris` (pierre refroidie), dans src/boulogne/facades-donnees.ts et facades-rendu.ts.
+- Fontaine à coquille : src/boulogne/commerces.ts (constante FONTAINE, branche secteur 1204), position estimée (~1-2 m).
+- 527 et 541 sont des murs pleins : pas de fiche (ne pas en remettre).
+- Déjà présents avant : lot 1 détaillé (161, 184, 194, 196, 521) dans lille-lot1.ts, commerces documentés dans commerces.ts.
+
+## Reste à faire (rue de Lille)
+- Environ 40 façades sans fiche fiable (les « R » de src/boulogne/facades-reconstituees.ts : 272-289, 866 La Pierre chaude, 285 Le Swan, 515, 520, 572, 576, 613, etc.). Street View est rare dans la rue piétonne : en dehors des images valides, garder les R et noter l'incertitude dans le suivi.
+- Mur de la fontaine : le jeu a un mur en moellon orangé, le vrai est enduit gris à chaperon de pierre.
+- Stores, lanternes, enseignes documentés (photos Commons c0..c11, Street View). Lanterne et store existent déjà dans lille-lot1.ts (fonctions lantern, awning) et commerces.ts (awning, board).
+- Captures de nuit (HEURE=23), contrôle des 516, 517, 867, 889 en image (cadrage à refaire).
+- Bâtiments écartés faute de référence fiable : 276, 878, 272, 576, 572, 613, 697, 520.
+
+## Outils et méthode
+- Captures du jeu : cd F:\VICE-WORLD-tests ; node tribunal-vue.mjs <préfixe> '[[x,z,cap],…]' → F:\VICE-WORLD\docs\chantier-remparts\visuel-actif\<préfixe>-<n>.jpg. cap = −(cap boussole Street View en radians). Caméra trop près d'un mur : reculer de 3 à 5 m. HEURE=23 pour la nuit.
+- Street View : node F:\VICE-WORLD-tests\place2\pano2.mjs '[["nom",x,z,cap_boussole_degres,fov],…]' → place2/sv-<nom>.jpg (attention : le panorama le plus proche est choisi, certaines images sont des intérieurs ou identiques).
+- Données : F:\VICE-WORLD-tests\lille (liste.json : 52 bâtiments, groupes.json, game-g.json, commons/c0..c11.jpg), rattachement commerce → bâtiment : lille/attrib.mjs.
+- Fiches : FICHES (photo, facades-donnees.ts, par secteur '1203_14141' / '1204_14141', clé = indice du bâtiment) priment sur FICHES_RECONSTITUEES. `vues` = un point dans la rue en FACE de la façade (si la fiche ne s'applique pas, la façade n'est pas reconnue : essayer un point à 1-2 m de la façade).
+- Textures : 'moellon' (orangé : teintes claires + gris:true), 'enduit_vieux', 'brique'.
+- Vérifier : cd F:\VICE-WORLD ; npx tsc --noEmit ; for f in tools/boulogne/test*.mjs; do node $f; done (node : /c/Program Files/nodejs dans le PATH).
+- Suivi : mettre à jour docs/FACADES-VERIFIEES.json (clé "secteur:indice") puis node tools/boulogne/suivi-facades.mjs > docs/FACADES-SUIVI.csv. Ne marquer « vérifié » qu'avec une capture après modification.
+- Sauvegarde avant gros changement : copie du dossier à côté (ex. F:\VICE-WORLD-sauvegarde-…). Dernier : F:\VICE-WORLD-sauvegarde-avant-lille-20261209.
+- Commit local régulier, avec la ligne Co-Authored-By de la session. Mettre à jour ce fichier et la mémoire (C:\Users\AMO\.claude\projects\C--Users-AMO\memory\vice-world-reprise.md) à chaque groupe.
+
+## Prochain bâtiment
+Rue de Lille : traiter dans l'ordre de liste.json, en commençant par les « R » du bas de la rue côté place Godefroy-de-Bouillon (272, 275, 277-281, 878), en cherchant des photos de ces bâtiments (Street View au bon cap, Commons) ; puis 866/285 ; puis stores/enseignes ; puis nuit ; puis rue suivante du suivi (Rue Saint-Martin : 42 bâtiments, aucune fiche).
+Sections de reprise : écrire ici « Dernier bâtiment traité : … / Prochain : … » à chaque commit.
+
+Dernier bâtiment traité : fontaine + 518 (commit ba5a801). Prochain : 272.
