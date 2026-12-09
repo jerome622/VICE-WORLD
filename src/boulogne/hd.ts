@@ -4,7 +4,7 @@ import type { Ground, Sector } from './data.ts'
 import { detailed, emptyMesh, footprint, inside, occupancy, simple, type Attributes, type Context, type Mesh } from './batiments.ts'
 import { drivable, furnish, solids, world, type Decor } from './amenagements.ts'
 import { createNature } from './nature.ts'
-import { glow, litWindows, weather } from './graphismes.ts'
+import { dayGlow, glow, litWindows, night, weather } from './graphismes.ts'
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
@@ -201,7 +201,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     const t = await make()
     for (const map of [t.map, t.normalMap, (t as { roughnessMap?: THREE.Texture }).roughnessMap]) map?.repeat.set(1 / metres, 1 / metres)
     const material = new THREE.MeshStandardMaterial({ map: t.map, normalMap: t.normalMap, roughnessMap: (t as { roughnessMap?: THREE.Texture }).roughnessMap, roughness, metalness: name === 'zinc' || name === 'metal' ? 0.35 : 0, vertexColors: true, side: THREE.DoubleSide })
-    if (name === 'pierre') { material.emissive.set('#d8c9a8'); material.emissiveMap = t.map; material.emissiveIntensity = 0.32 } // la pierre de Boulogne est crème : la photo est trop sombre et verte
+    if (name === 'pierre') { material.emissive.set('#d8c9a8'); material.emissiveMap = t.map; material.emissiveIntensity = 0.32 * (1 - night.value); dayGlow.push(material) } // la pierre de Boulogne est crème : la photo est trop sombre et verte
     near.set(name, material)
     // à moyenne distance, les fenêtres sont peintes dans la façade (une travée 2,4 m × 2,9 m)
     if (name === 'brique' || name === 'pierre' || name === 'enduit' || name === 'beton') { // moellon : lot 1, volume nu au loin

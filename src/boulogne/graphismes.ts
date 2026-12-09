@@ -36,6 +36,7 @@ const GRADE = {
     }`,
 }
 
+export const dayGlow: Array<{ emissiveIntensity: number }> = [] // matériaux éclaircis le jour seulement (pierre crème) : ils ne doivent pas luire la nuit
 export const night = { value: 0 } // 0 le jour, 1 la nuit : fenêtres, lampadaires, enseignes
 const NOISE = `
   float viceHash(vec2 p) { vec3 q = fract(vec3(p.xyx) * 0.1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); } // sans sin() : reste net aux grandes coordonnées du monde
@@ -225,6 +226,7 @@ export function createGraphics(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     fog.color.set('#141b28').lerp(new THREE.Color('#cdd0d2'), dark ? 0 : Math.min(1, 0.3 + warm))
     scene.environmentIntensity = dark ? 0.5 : 0.45
     night.value = dark ? 1 : Math.max(0, 1 - day * 3)
+    for (const m of dayGlow) m.emissiveIntensity = 0.32 * (1 - night.value)
     renderer.shadowMap.needsUpdate = true
   }
   setSun(34, 140) // fin de matinée, sud-est
