@@ -6,6 +6,7 @@ import { MovementInput } from '../controls'
 import { Player } from '../player'
 import { createRig, place, type Blocks } from './camera'
 import { createCars } from './voitures'
+import { createPassants } from './passants'
 import type { World } from './monde'
 import type { createDistrict } from './hd'
 
@@ -24,6 +25,7 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
   camera.position.set(SPAWN.x, 80, SPAWN.z) // le secteur se charge autour du point d'apparition
   let yaw = SPAWN.heading, pitch = 0.24, pivotY = 0
   const rig = createRig(), carRig = createRig(7.5)
+  const passants = createPassants(scene, ground)
   let cars: ReturnType<typeof createCars> = []
   let driven: (typeof cars)[number] | null = null
   let idle = 0 // temps sans toucher à la souris
@@ -65,6 +67,7 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
       camera.position.set(player.position.x, 80, player.position.z) // le chargement suit la caméra
       return
     }
+    passants.update(dt, player.position)
     // E : monter ou descendre
     const close = cars.find((car) => car.canEnter(player.position))
     if (input.consumeInteract()) {
