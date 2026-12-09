@@ -1,0 +1,3164 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-08T13:32:01Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 847296354,
+  "lat": 50.7253712,
+  "lon": 1.6066728
+},
+{
+  "type": "node",
+  "id": 1082963750,
+  "lat": 50.7251836,
+  "lon": 1.6068796
+},
+{
+  "type": "node",
+  "id": 1082963766,
+  "lat": 50.7246861,
+  "lon": 1.6074255
+},
+{
+  "type": "node",
+  "id": 1113051634,
+  "lat": 50.7253630,
+  "lon": 1.6068840
+},
+{
+  "type": "node",
+  "id": 1113052727,
+  "lat": 50.7250840,
+  "lon": 1.6076650
+},
+{
+  "type": "node",
+  "id": 1113054677,
+  "lat": 50.7252770,
+  "lon": 1.6073280
+},
+{
+  "type": "node",
+  "id": 1113054810,
+  "lat": 50.7251350,
+  "lon": 1.6078090
+},
+{
+  "type": "node",
+  "id": 1113055882,
+  "lat": 50.7248370,
+  "lon": 1.6075250
+},
+{
+  "type": "node",
+  "id": 1113056011,
+  "lat": 50.7252590,
+  "lon": 1.6072630
+},
+{
+  "type": "node",
+  "id": 1113056744,
+  "lat": 50.7253010,
+  "lon": 1.6066710
+},
+{
+  "type": "node",
+  "id": 1113057362,
+  "lat": 50.7250070,
+  "lon": 1.6074670
+},
+{
+  "type": "node",
+  "id": 1113057490,
+  "lat": 50.7253050,
+  "lon": 1.6072120
+},
+{
+  "type": "node",
+  "id": 1113057736,
+  "lat": 50.7254020,
+  "lon": 1.6068350
+},
+{
+  "type": "node",
+  "id": 1113057908,
+  "lat": 50.7253440,
+  "lon": 1.6070490
+},
+{
+  "type": "node",
+  "id": 1113058404,
+  "lat": 50.7250320,
+  "lon": 1.6077920
+},
+{
+  "type": "node",
+  "id": 1113058460,
+  "lat": 50.7249330,
+  "lon": 1.6075950
+},
+{
+  "type": "node",
+  "id": 1113058684,
+  "lat": 50.7251160,
+  "lon": 1.6067350
+},
+{
+  "type": "node",
+  "id": 1113059173,
+  "lat": 50.7249840,
+  "lon": 1.6076670
+},
+{
+  "type": "node",
+  "id": 1113059886,
+  "lat": 50.7251410,
+  "lon": 1.6066120
+},
+{
+  "type": "node",
+  "id": 1113060900,
+  "lat": 50.7247880,
+  "lon": 1.6067510
+},
+{
+  "type": "node",
+  "id": 1113062135,
+  "lat": 50.7251570,
+  "lon": 1.6072810
+},
+{
+  "type": "node",
+  "id": 1113063557,
+  "lat": 50.7251700,
+  "lon": 1.6074740
+},
+{
+  "type": "node",
+  "id": 1113066063,
+  "lat": 50.7247350,
+  "lon": 1.6066680
+},
+{
+  "type": "node",
+  "id": 1113067625,
+  "lat": 50.7249740,
+  "lon": 1.6070700
+},
+{
+  "type": "node",
+  "id": 1113068147,
+  "lat": 50.7250840,
+  "lon": 1.6069460
+},
+{
+  "type": "node",
+  "id": 1113068839,
+  "lat": 50.7251990,
+  "lon": 1.6075500
+},
+{
+  "type": "node",
+  "id": 1113072194,
+  "lat": 50.7254140,
+  "lon": 1.6068820
+},
+{
+  "type": "node",
+  "id": 1113073302,
+  "lat": 50.7252810,
+  "lon": 1.6069650
+},
+{
+  "type": "node",
+  "id": 1113073595,
+  "lat": 50.7246610,
+  "lon": 1.6067960
+},
+{
+  "type": "node",
+  "id": 1113073738,
+  "lat": 50.7253850,
+  "lon": 1.6071470
+},
+{
+  "type": "node",
+  "id": 1113073805,
+  "lat": 50.7250370,
+  "lon": 1.6071360
+},
+{
+  "type": "node",
+  "id": 1113073910,
+  "lat": 50.7253130,
+  "lon": 1.6074540
+},
+{
+  "type": "node",
+  "id": 1113074377,
+  "lat": 50.7253070,
+  "lon": 1.6069320
+},
+{
+  "type": "node",
+  "id": 1113074547,
+  "lat": 50.7250070,
+  "lon": 1.6074800
+},
+{
+  "type": "node",
+  "id": 1113075086,
+  "lat": 50.7247690,
+  "lon": 1.6070770
+},
+{
+  "type": "node",
+  "id": 1113075140,
+  "lat": 50.7249900,
+  "lon": 1.6074260
+},
+{
+  "type": "node",
+  "id": 1113075367,
+  "lat": 50.7251760,
+  "lon": 1.6065720
+},
+{
+  "type": "node",
+  "id": 1113075490,
+  "lat": 50.7249600,
+  "lon": 1.6073590
+},
+{
+  "type": "node",
+  "id": 1113075699,
+  "lat": 50.7249250,
+  "lon": 1.6075770
+},
+{
+  "type": "node",
+  "id": 1113075887,
+  "lat": 50.7251900,
+  "lon": 1.6073940
+},
+{
+  "type": "node",
+  "id": 1113076108,
+  "lat": 50.7250010,
+  "lon": 1.6068000
+},
+{
+  "type": "node",
+  "id": 1113076383,
+  "lat": 50.7249180,
+  "lon": 1.6072630
+},
+{
+  "type": "node",
+  "id": 1113077236,
+  "lat": 50.7250040,
+  "lon": 1.6073510
+},
+{
+  "type": "node",
+  "id": 1113077465,
+  "lat": 50.7249580,
+  "lon": 1.6076780
+},
+{
+  "type": "node",
+  "id": 1113077499,
+  "lat": 50.7252680,
+  "lon": 1.6070790
+},
+{
+  "type": "node",
+  "id": 1113078212,
+  "lat": 50.7246760,
+  "lon": 1.6072820
+},
+{
+  "type": "node",
+  "id": 1113078594,
+  "lat": 50.7251130,
+  "lon": 1.6067290
+},
+{
+  "type": "node",
+  "id": 1113078873,
+  "lat": 50.7253560,
+  "lon": 1.6068900
+},
+{
+  "type": "node",
+  "id": 1113079576,
+  "lat": 50.7251720,
+  "lon": 1.6066730
+},
+{
+  "type": "node",
+  "id": 1113082840,
+  "lat": 50.7248750,
+  "lon": 1.6074890
+},
+{
+  "type": "node",
+  "id": 1113083174,
+  "lat": 50.7252380,
+  "lon": 1.6071900
+},
+{
+  "type": "node",
+  "id": 1113083986,
+  "lat": 50.7254080,
+  "lon": 1.6072790
+},
+{
+  "type": "node",
+  "id": 1113084394,
+  "lat": 50.7250630,
+  "lon": 1.6075760
+},
+{
+  "type": "node",
+  "id": 1113085243,
+  "lat": 50.7254350,
+  "lon": 1.6068050
+},
+{
+  "type": "node",
+  "id": 1113085523,
+  "lat": 50.7253360,
+  "lon": 1.6070270
+},
+{
+  "type": "node",
+  "id": 1113085867,
+  "lat": 50.7249410,
+  "lon": 1.6075310
+},
+{
+  "type": "node",
+  "id": 1113086228,
+  "lat": 50.7252280,
+  "lon": 1.6069300
+},
+{
+  "type": "node",
+  "id": 1113086442,
+  "lat": 50.7249700,
+  "lon": 1.6075160
+},
+{
+  "type": "node",
+  "id": 1113086765,
+  "lat": 50.7250730,
+  "lon": 1.6067730
+},
+{
+  "type": "node",
+  "id": 1113087572,
+  "lat": 50.7249880,
+  "lon": 1.6076750
+},
+{
+  "type": "node",
+  "id": 1113088129,
+  "lat": 50.7252930,
+  "lon": 1.6069580
+},
+{
+  "type": "node",
+  "id": 1113089144,
+  "lat": 50.7248910,
+  "lon": 1.6066030
+},
+{
+  "type": "node",
+  "id": 1113089891,
+  "lat": 50.7251730,
+  "lon": 1.6073350
+},
+{
+  "type": "node",
+  "id": 1113091769,
+  "lat": 50.7253320,
+  "lon": 1.6068130
+},
+{
+  "type": "node",
+  "id": 1113093695,
+  "lat": 50.7251630,
+  "lon": 1.6074790
+},
+{
+  "type": "node",
+  "id": 1113093890,
+  "lat": 50.7250360,
+  "lon": 1.6073180
+},
+{
+  "type": "node",
+  "id": 1113093939,
+  "lat": 50.7252290,
+  "lon": 1.6076880
+},
+{
+  "type": "node",
+  "id": 1113094286,
+  "lat": 50.7250150,
+  "lon": 1.6064800
+},
+{
+  "type": "node",
+  "id": 1113094305,
+  "lat": 50.7253510,
+  "lon": 1.6071840
+},
+{
+  "type": "node",
+  "id": 1113094565,
+  "lat": 50.7249020,
+  "lon": 1.6069140
+},
+{
+  "type": "node",
+  "id": 1113095808,
+  "lat": 50.7252430,
+  "lon": 1.6076770
+},
+{
+  "type": "node",
+  "id": 1113097059,
+  "lat": 50.7250470,
+  "lon": 1.6068030
+},
+{
+  "type": "node",
+  "id": 1113098795,
+  "lat": 50.7251410,
+  "lon": 1.6072130
+},
+{
+  "type": "node",
+  "id": 1113099256,
+  "lat": 50.7248940,
+  "lon": 1.6072900
+},
+{
+  "type": "node",
+  "id": 1113099434,
+  "lat": 50.7250830,
+  "lon": 1.6072250
+},
+{
+  "type": "node",
+  "id": 1113099969,
+  "lat": 50.7252910,
+  "lon": 1.6069490
+},
+{
+  "type": "node",
+  "id": 1113100354,
+  "lat": 50.7253320,
+  "lon": 1.6069080
+},
+{
+  "type": "node",
+  "id": 1113101206,
+  "lat": 50.7247340,
+  "lon": 1.6070680
+},
+{
+  "type": "node",
+  "id": 1113101327,
+  "lat": 50.7253380,
+  "lon": 1.6073250
+},
+{
+  "type": "node",
+  "id": 1113101414,
+  "lat": 50.7249290,
+  "lon": 1.6076060
+},
+{
+  "type": "node",
+  "id": 1113101721,
+  "lat": 50.7249930,
+  "lon": 1.6073250
+},
+{
+  "type": "node",
+  "id": 1113102277,
+  "lat": 50.7249440,
+  "lon": 1.6075280
+},
+{
+  "type": "node",
+  "id": 1113102559,
+  "lat": 50.7248700,
+  "lon": 1.6074780
+},
+{
+  "type": "node",
+  "id": 1113102568,
+  "lat": 50.7252330,
+  "lon": 1.6073590
+},
+{
+  "type": "node",
+  "id": 1113102633,
+  "lat": 50.7251050,
+  "lon": 1.6077240
+},
+{
+  "type": "node",
+  "id": 1113104877,
+  "lat": 50.7252870,
+  "lon": 1.6071490
+},
+{
+  "type": "node",
+  "id": 1113105551,
+  "lat": 50.7253760,
+  "lon": 1.6074590
+},
+{
+  "type": "node",
+  "id": 1113105865,
+  "lat": 50.7253490,
+  "lon": 1.6071760
+},
+{
+  "type": "node",
+  "id": 1113105988,
+  "lat": 50.7253050,
+  "lon": 1.6072090
+},
+{
+  "type": "node",
+  "id": 1113106131,
+  "lat": 50.7251590,
+  "lon": 1.6066460
+},
+{
+  "type": "node",
+  "id": 1113106179,
+  "lat": 50.7247640,
+  "lon": 1.6073080
+},
+{
+  "type": "node",
+  "id": 1113107627,
+  "lat": 50.7251240,
+  "lon": 1.6067310
+},
+{
+  "type": "node",
+  "id": 1113108289,
+  "lat": 50.7252220,
+  "lon": 1.6071330
+},
+{
+  "type": "node",
+  "id": 1113109713,
+  "lat": 50.7247520,
+  "lon": 1.6074420
+},
+{
+  "type": "node",
+  "id": 1113109814,
+  "lat": 50.7251940,
+  "lon": 1.6072550
+},
+{
+  "type": "node",
+  "id": 1113109930,
+  "lat": 50.7250390,
+  "lon": 1.6078080
+},
+{
+  "type": "node",
+  "id": 1113110691,
+  "lat": 50.7249410,
+  "lon": 1.6074170
+},
+{
+  "type": "node",
+  "id": 1113112161,
+  "lat": 50.7251310,
+  "lon": 1.6068920
+},
+{
+  "type": "node",
+  "id": 1113113180,
+  "lat": 50.7249930,
+  "lon": 1.6076700
+},
+{
+  "type": "node",
+  "id": 1113113488,
+  "lat": 50.7252270,
+  "lon": 1.6069350
+},
+{
+  "type": "node",
+  "id": 1113113514,
+  "lat": 50.7251120,
+  "lon": 1.6072370
+},
+{
+  "type": "node",
+  "id": 1113114928,
+  "lat": 50.7251750,
+  "lon": 1.6073330
+},
+{
+  "type": "node",
+  "id": 1113115725,
+  "lat": 50.7250970,
+  "lon": 1.6072530
+},
+{
+  "type": "node",
+  "id": 1113116027,
+  "lat": 50.7250730,
+  "lon": 1.6070960
+},
+{
+  "type": "node",
+  "id": 1113116357,
+  "lat": 50.7252800,
+  "lon": 1.6068710
+},
+{
+  "type": "node",
+  "id": 1113116648,
+  "lat": 50.7252460,
+  "lon": 1.6070010
+},
+{
+  "type": "node",
+  "id": 1113118664,
+  "lat": 50.7248010,
+  "lon": 1.6076100
+},
+{
+  "type": "node",
+  "id": 1113119383,
+  "lat": 50.7249170,
+  "lon": 1.6075760
+},
+{
+  "type": "node",
+  "id": 1113119766,
+  "lat": 50.7250380,
+  "lon": 1.6074380
+},
+{
+  "type": "node",
+  "id": 1113120209,
+  "lat": 50.7254460,
+  "lon": 1.6074120
+},
+{
+  "type": "node",
+  "id": 1113120561,
+  "lat": 50.7251500,
+  "lon": 1.6074330
+},
+{
+  "type": "node",
+  "id": 1113121736,
+  "lat": 50.7250910,
+  "lon": 1.6078490
+},
+{
+  "type": "node",
+  "id": 1113122660,
+  "lat": 50.7251020,
+  "lon": 1.6072070
+},
+{
+  "type": "node",
+  "id": 1113123350,
+  "lat": 50.7249710,
+  "lon": 1.6073860
+},
+{
+  "type": "node",
+  "id": 1113123664,
+  "lat": 50.7253450,
+  "lon": 1.6069490
+},
+{
+  "type": "node",
+  "id": 1113125095,
+  "lat": 50.7250260,
+  "lon": 1.6067650
+},
+{
+  "type": "node",
+  "id": 1113125306,
+  "lat": 50.7248910,
+  "lon": 1.6075230
+},
+{
+  "type": "node",
+  "id": 1113125486,
+  "lat": 50.7247280,
+  "lon": 1.6070570
+},
+{
+  "type": "node",
+  "id": 1113125536,
+  "lat": 50.7249100,
+  "lon": 1.6074480
+},
+{
+  "type": "node",
+  "id": 1113125600,
+  "lat": 50.7250110,
+  "lon": 1.6077330
+},
+{
+  "type": "node",
+  "id": 1113126277,
+  "lat": 50.7249840,
+  "lon": 1.6073070
+},
+{
+  "type": "node",
+  "id": 1113127007,
+  "lat": 50.7249660,
+  "lon": 1.6075050
+},
+{
+  "type": "node",
+  "id": 1113127565,
+  "lat": 50.7250970,
+  "lon": 1.6074800
+},
+{
+  "type": "node",
+  "id": 1113127852,
+  "lat": 50.7249060,
+  "lon": 1.6074400
+},
+{
+  "type": "node",
+  "id": 1113128193,
+  "lat": 50.7250770,
+  "lon": 1.6077500
+},
+{
+  "type": "node",
+  "id": 1113129862,
+  "lat": 50.7247730,
+  "lon": 1.6075350
+},
+{
+  "type": "node",
+  "id": 1113131073,
+  "lat": 50.7253970,
+  "lon": 1.6075310
+},
+{
+  "type": "node",
+  "id": 1113131203,
+  "lat": 50.7254820,
+  "lon": 1.6069970
+},
+{
+  "type": "node",
+  "id": 1113131975,
+  "lat": 50.7251860,
+  "lon": 1.6070090
+},
+{
+  "type": "node",
+  "id": 1113132034,
+  "lat": 50.7252980,
+  "lon": 1.6067030
+},
+{
+  "type": "node",
+  "id": 1113132423,
+  "lat": 50.7249960,
+  "lon": 1.6064490
+},
+{
+  "type": "node",
+  "id": 1113132488,
+  "lat": 50.7253690,
+  "lon": 1.6070940
+},
+{
+  "type": "node",
+  "id": 1113139067,
+  "lat": 50.7249450,
+  "lon": 1.6075410
+},
+{
+  "type": "node",
+  "id": 1113139386,
+  "lat": 50.7251330,
+  "lon": 1.6067290
+},
+{
+  "type": "node",
+  "id": 1113139810,
+  "lat": 50.7247640,
+  "lon": 1.6066320
+},
+{
+  "type": "node",
+  "id": 1113140891,
+  "lat": 50.7250150,
+  "lon": 1.6072730
+},
+{
+  "type": "node",
+  "id": 1113147309,
+  "lat": 50.7247480,
+  "lon": 1.6074710
+},
+{
+  "type": "node",
+  "id": 1113156476,
+  "lat": 50.7249130,
+  "lon": 1.6075580
+},
+{
+  "type": "node",
+  "id": 1113159207,
+  "lat": 50.7250670,
+  "lon": 1.6072850
+},
+{
+  "type": "node",
+  "id": 1113159226,
+  "lat": 50.7250080,
+  "lon": 1.6077080
+},
+{
+  "type": "node",
+  "id": 1113159594,
+  "lat": 50.7251880,
+  "lon": 1.6072330
+},
+{
+  "type": "node",
+  "id": 1113160233,
+  "lat": 50.7251650,
+  "lon": 1.6069990
+},
+{
+  "type": "node",
+  "id": 1113162031,
+  "lat": 50.7249530,
+  "lon": 1.6075330
+},
+{
+  "type": "node",
+  "id": 1113162985,
+  "lat": 50.7254560,
+  "lon": 1.6068790
+},
+{
+  "type": "node",
+  "id": 1113166099,
+  "lat": 50.7251960,
+  "lon": 1.6075510
+},
+{
+  "type": "node",
+  "id": 1113166543,
+  "lat": 50.7249110,
+  "lon": 1.6075600
+},
+{
+  "type": "node",
+  "id": 1113166713,
+  "lat": 50.7251610,
+  "lon": 1.6072830
+},
+{
+  "type": "node",
+  "id": 1113171463,
+  "lat": 50.7253050,
+  "lon": 1.6069340
+},
+{
+  "type": "node",
+  "id": 1113173048,
+  "lat": 50.7253230,
+  "lon": 1.6069910
+},
+{
+  "type": "node",
+  "id": 1113179798,
+  "lat": 50.7252230,
+  "lon": 1.6065140
+},
+{
+  "type": "node",
+  "id": 1113180152,
+  "lat": 50.7252260,
+  "lon": 1.6067840
+},
+{
+  "type": "node",
+  "id": 1113180227,
+  "lat": 50.7247880,
+  "lon": 1.6070420
+},
+{
+  "type": "node",
+  "id": 1113183703,
+  "lat": 50.7254860,
+  "lon": 1.6070160
+},
+{
+  "type": "node",
+  "id": 1113187844,
+  "lat": 50.7250660,
+  "lon": 1.6077840
+},
+{
+  "type": "node",
+  "id": 1113189267,
+  "lat": 50.7254200,
+  "lon": 1.6073240
+},
+{
+  "type": "node",
+  "id": 1113190121,
+  "lat": 50.7247500,
+  "lon": 1.6066940
+},
+{
+  "type": "node",
+  "id": 1113194834,
+  "lat": 50.7251930,
+  "lon": 1.6066060
+},
+{
+  "type": "node",
+  "id": 1113194836,
+  "lat": 50.7247090,
+  "lon": 1.6069760
+},
+{
+  "type": "node",
+  "id": 1113195080,
+  "lat": 50.7252830,
+  "lon": 1.6069690
+},
+{
+  "type": "node",
+  "id": 1113195437,
+  "lat": 50.7253710,
+  "lon": 1.6069160
+},
+{
+  "type": "node",
+  "id": 1113196643,
+  "lat": 50.7247380,
+  "lon": 1.6070470
+},
+{
+  "type": "node",
+  "id": 1113196885,
+  "lat": 50.7250300,
+  "lon": 1.6077150
+},
+{
+  "type": "node",
+  "id": 1113197599,
+  "lat": 50.7249480,
+  "lon": 1.6072320
+},
+{
+  "type": "node",
+  "id": 1113198245,
+  "lat": 50.7248560,
+  "lon": 1.6073310
+},
+{
+  "type": "node",
+  "id": 1113198327,
+  "lat": 50.7250600,
+  "lon": 1.6077660
+},
+{
+  "type": "node",
+  "id": 1113199491,
+  "lat": 50.7248220,
+  "lon": 1.6074880
+},
+{
+  "type": "node",
+  "id": 1113200984,
+  "lat": 50.7252650,
+  "lon": 1.6066000
+},
+{
+  "type": "node",
+  "id": 1113201729,
+  "lat": 50.7253930,
+  "lon": 1.6068070
+},
+{
+  "type": "node",
+  "id": 1113201978,
+  "lat": 50.7253540,
+  "lon": 1.6070430
+},
+{
+  "type": "node",
+  "id": 1113202448,
+  "lat": 50.7250550,
+  "lon": 1.6076920
+},
+{
+  "type": "node",
+  "id": 1113202749,
+  "lat": 50.7250940,
+  "lon": 1.6076570
+},
+{
+  "type": "node",
+  "id": 1113203659,
+  "lat": 50.7249610,
+  "lon": 1.6076890
+},
+{
+  "type": "node",
+  "id": 1113205198,
+  "lat": 50.7251860,
+  "lon": 1.6068310
+},
+{
+  "type": "node",
+  "id": 1113205489,
+  "lat": 50.7247860,
+  "lon": 1.6067530
+},
+{
+  "type": "node",
+  "id": 1113206143,
+  "lat": 50.7249800,
+  "lon": 1.6074930
+},
+{
+  "type": "node",
+  "id": 1113206213,
+  "lat": 50.7249880,
+  "lon": 1.6074990
+},
+{
+  "type": "node",
+  "id": 1113206469,
+  "lat": 50.7249790,
+  "lon": 1.6071990
+},
+{
+  "type": "node",
+  "id": 1113206640,
+  "lat": 50.7251370,
+  "lon": 1.6072160
+},
+{
+  "type": "node",
+  "id": 1113210249,
+  "lat": 50.7247740,
+  "lon": 1.6070760
+},
+{
+  "type": "node",
+  "id": 1113211708,
+  "lat": 50.7246800,
+  "lon": 1.6069070
+},
+{
+  "type": "node",
+  "id": 1113212157,
+  "lat": 50.7250530,
+  "lon": 1.6077720
+},
+{
+  "type": "node",
+  "id": 1113214498,
+  "lat": 50.7253730,
+  "lon": 1.6069250
+},
+{
+  "type": "node",
+  "id": 1113214597,
+  "lat": 50.7250080,
+  "lon": 1.6071680
+},
+{
+  "type": "node",
+  "id": 1113215470,
+  "lat": 50.7253760,
+  "lon": 1.6067630
+},
+{
+  "type": "node",
+  "id": 1113216788,
+  "lat": 50.7249790,
+  "lon": 1.6077350
+},
+{
+  "type": "node",
+  "id": 1113217678,
+  "lat": 50.7249220,
+  "lon": 1.6075630
+},
+{
+  "type": "node",
+  "id": 1113218256,
+  "lat": 50.7246690,
+  "lon": 1.6068830
+},
+{
+  "type": "node",
+  "id": 1113218915,
+  "lat": 50.7251640,
+  "lon": 1.6072800
+},
+{
+  "type": "node",
+  "id": 1113221556,
+  "lat": 50.7251150,
+  "lon": 1.6075270
+},
+{
+  "type": "node",
+  "id": 1113221611,
+  "lat": 50.7252950,
+  "lon": 1.6070110
+},
+{
+  "type": "node",
+  "id": 1113221791,
+  "lat": 50.7252060,
+  "lon": 1.6074470
+},
+{
+  "type": "node",
+  "id": 1113221846,
+  "lat": 50.7246770,
+  "lon": 1.6068310
+},
+{
+  "type": "node",
+  "id": 1113224552,
+  "lat": 50.7247940,
+  "lon": 1.6070560
+},
+{
+  "type": "node",
+  "id": 1113225162,
+  "lat": 50.7249990,
+  "lon": 1.6067970
+},
+{
+  "type": "node",
+  "id": 1113226790,
+  "lat": 50.7252930,
+  "lon": 1.6073840
+},
+{
+  "type": "node",
+  "id": 1113230477,
+  "lat": 50.7253510,
+  "lon": 1.6073720
+},
+{
+  "type": "node",
+  "id": 1113230516,
+  "lat": 50.7252630,
+  "lon": 1.6067420
+},
+{
+  "type": "node",
+  "id": 1113233874,
+  "lat": 50.7248620,
+  "lon": 1.6077700
+},
+{
+  "type": "node",
+  "id": 1113234002,
+  "lat": 50.7254730,
+  "lon": 1.6069340
+},
+{
+  "type": "node",
+  "id": 1113234372,
+  "lat": 50.7252190,
+  "lon": 1.6066560
+},
+{
+  "type": "node",
+  "id": 1113234377,
+  "lat": 50.7246040,
+  "lon": 1.6070940
+},
+{
+  "type": "node",
+  "id": 1113234861,
+  "lat": 50.7248190,
+  "lon": 1.6073710
+},
+{
+  "type": "node",
+  "id": 3382623194,
+  "lat": 50.7254050,
+  "lon": 1.6070153
+},
+{
+  "type": "node",
+  "id": 3382623493,
+  "lat": 50.7252973,
+  "lon": 1.6072799
+},
+{
+  "type": "node",
+  "id": 3382623494,
+  "lat": 50.7254496,
+  "lon": 1.6071828
+},
+{
+  "type": "node",
+  "id": 6247968263,
+  "lat": 50.7247072,
+  "lon": 1.6074042,
+  "tags": {
+    "crossing": "marked",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 6247968266,
+  "lat": 50.7253514,
+  "lon": 1.6066357,
+  "tags": {
+    "crossing": "marked",
+    "crossing:markings": "zebra",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 6247968267,
+  "lat": 50.7252024,
+  "lon": 1.6069455,
+  "tags": {
+    "crossing": "marked",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 6321842026,
+  "lat": 50.7246979,
+  "lon": 1.6069393
+},
+{
+  "type": "node",
+  "id": 6321842027,
+  "lat": 50.7250327,
+  "lon": 1.6065708
+},
+{
+  "type": "node",
+  "id": 9245789712,
+  "lat": 50.7253141,
+  "lon": 1.6072692
+},
+{
+  "type": "node",
+  "id": 9245789713,
+  "lat": 50.7253408,
+  "lon": 1.6072521
+},
+{
+  "type": "node",
+  "id": 13031469918,
+  "lat": 50.7248853,
+  "lon": 1.6078042,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "59",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Félix Adam"
+  }
+},
+{
+  "type": "node",
+  "id": 13031469921,
+  "lat": 50.7248390,
+  "lon": 1.6076818,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "57",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Félix Adam"
+  }
+},
+{
+  "type": "node",
+  "id": 13031469922,
+  "lat": 50.7247997,
+  "lon": 1.6075667,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "55",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Félix Adam"
+  }
+},
+{
+  "type": "node",
+  "id": 13031469923,
+  "lat": 50.7247735,
+  "lon": 1.6074958,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "53",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Félix Adam"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400630,
+  "lat": 50.7254017,
+  "lon": 1.6067473,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "36",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400631,
+  "lat": 50.7253581,
+  "lon": 1.6068014,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "32",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400632,
+  "lat": 50.7253135,
+  "lon": 1.6068508,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "30",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400638,
+  "lat": 50.7252709,
+  "lon": 1.6066488,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "54",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Monsigny"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400639,
+  "lat": 50.7252394,
+  "lon": 1.6065737,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "52",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Monsigny"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400643,
+  "lat": 50.7252369,
+  "lon": 1.6067465,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "25",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400644,
+  "lat": 50.7251987,
+  "lon": 1.6067971,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "23",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400645,
+  "lat": 50.7251502,
+  "lon": 1.6068489,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "21",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400646,
+  "lat": 50.7250995,
+  "lon": 1.6069057,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "19",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400647,
+  "lat": 50.7251234,
+  "lon": 1.6070598,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "26",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400648,
+  "lat": 50.7250194,
+  "lon": 1.6069964,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "13",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400649,
+  "lat": 50.7250630,
+  "lon": 1.6071264,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "24",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400650,
+  "lat": 50.7250251,
+  "lon": 1.6071583,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "22",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400651,
+  "lat": 50.7249957,
+  "lon": 1.6071964,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "20",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400652,
+  "lat": 50.7249659,
+  "lon": 1.6072268,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "16",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400653,
+  "lat": 50.7249558,
+  "lon": 1.6070688,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "9",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400654,
+  "lat": 50.7249034,
+  "lon": 1.6071322,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "7",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400655,
+  "lat": 50.7248492,
+  "lon": 1.6071898,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "5",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400656,
+  "lat": 50.7248019,
+  "lon": 1.6072404,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "3",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400657,
+  "lat": 50.7247615,
+  "lon": 1.6072890,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "1",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400658,
+  "lat": 50.7248455,
+  "lon": 1.6073614,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "4",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400659,
+  "lat": 50.7248834,
+  "lon": 1.6073190,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "6",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400660,
+  "lat": 50.7249115,
+  "lon": 1.6072918,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "8",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13037400661,
+  "lat": 50.7249415,
+  "lon": 1.6072567,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "12",
+    "addr:postcode": "62200",
+    "addr:street": "Rue Ernest Hamy"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938209,
+  "lat": 50.7252678,
+  "lon": 1.6070356,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "3",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938210,
+  "lat": 50.7252831,
+  "lon": 1.6071098,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "5",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938211,
+  "lat": 50.7252208,
+  "lon": 1.6071661,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "4",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938212,
+  "lat": 50.7252401,
+  "lon": 1.6072291,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "6",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938213,
+  "lat": 50.7252607,
+  "lon": 1.6072944,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "8",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938214,
+  "lat": 50.7252752,
+  "lon": 1.6073548,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "10",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938215,
+  "lat": 50.7252950,
+  "lon": 1.6074285,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "12",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938216,
+  "lat": 50.7253052,
+  "lon": 1.6071679,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "7",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938217,
+  "lat": 50.7253550,
+  "lon": 1.6073396,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "15",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938218,
+  "lat": 50.7253753,
+  "lon": 1.6074155,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "17",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938219,
+  "lat": 50.7253960,
+  "lon": 1.6074777,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "19",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938220,
+  "lat": 50.7254138,
+  "lon": 1.6075389,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "21",
+    "addr:postcode": "62200",
+    "addr:street": "Rue du Renard"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938223,
+  "lat": 50.7254158,
+  "lon": 1.6068089,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "17",
+    "addr:postcode": "62200",
+    "addr:street": "Cour des Potiers"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938224,
+  "lat": 50.7253872,
+  "lon": 1.6068921,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "15",
+    "addr:postcode": "62200",
+    "addr:street": "Cour des Potiers"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938225,
+  "lat": 50.7253521,
+  "lon": 1.6069332,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "13",
+    "addr:postcode": "62200",
+    "addr:street": "Cour des Potiers"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938226,
+  "lat": 50.7253139,
+  "lon": 1.6069658,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "11",
+    "addr:postcode": "62200",
+    "addr:street": "Cour des Potiers"
+  }
+},
+{
+  "type": "node",
+  "id": 13038938227,
+  "lat": 50.7254512,
+  "lon": 1.6074549,
+  "tags": {
+    "addr:city": "Boulogne-sur-Mer",
+    "addr:housenumber": "9",
+    "addr:postcode": "62200",
+    "addr:street": "Cour des Potiers"
+  }
+},
+{
+  "type": "way",
+  "id": 96082449,
+  "bounds": {
+    "minlat": 50.7252460,
+    "minlon": 1.6069650,
+    "maxlat": 50.7253360,
+    "maxlon": 1.6070790
+  },
+  "geometry": [
+    { "lat": 50.7252460, "lon": 1.6070010 },
+    { "lat": 50.7252680, "lon": 1.6070790 },
+    { "lat": 50.7253360, "lon": 1.6070270 },
+    { "lat": 50.7253230, "lon": 1.6069910 },
+    { "lat": 50.7252950, "lon": 1.6070110 },
+    { "lat": 50.7252810, "lon": 1.6069650 },
+    { "lat": 50.7252460, "lon": 1.6070010 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96082548,
+  "bounds": {
+    "minlat": 50.7251370,
+    "minlon": 1.6072130,
+    "maxlat": 50.7251750,
+    "maxlon": 1.6073350
+  },
+  "geometry": [
+    { "lat": 50.7251370, "lon": 1.6072160 },
+    { "lat": 50.7251570, "lon": 1.6072810 },
+    { "lat": 50.7251730, "lon": 1.6073350 },
+    { "lat": 50.7251750, "lon": 1.6073330 },
+    { "lat": 50.7251610, "lon": 1.6072830 },
+    { "lat": 50.7251640, "lon": 1.6072800 },
+    { "lat": 50.7251410, "lon": 1.6072130 },
+    { "lat": 50.7251370, "lon": 1.6072160 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96083010,
+  "bounds": {
+    "minlat": 50.7247480,
+    "minlon": 1.6073710,
+    "maxlat": 50.7248750,
+    "maxlon": 1.6075350
+  },
+  "geometry": [
+    { "lat": 50.7247730, "lon": 1.6075350 },
+    { "lat": 50.7248220, "lon": 1.6074880 },
+    { "lat": 50.7248370, "lon": 1.6075250 },
+    { "lat": 50.7248750, "lon": 1.6074890 },
+    { "lat": 50.7248700, "lon": 1.6074780 },
+    { "lat": 50.7248190, "lon": 1.6073710 },
+    { "lat": 50.7247520, "lon": 1.6074420 },
+    { "lat": 50.7247480, "lon": 1.6074710 },
+    { "lat": 50.7247730, "lon": 1.6075350 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96083570,
+  "bounds": {
+    "minlat": 50.7253320,
+    "minlon": 1.6067630,
+    "maxlat": 50.7254140,
+    "maxlon": 1.6069160
+  },
+  "geometry": [
+    { "lat": 50.7253760, "lon": 1.6067630 },
+    { "lat": 50.7253320, "lon": 1.6068130 },
+    { "lat": 50.7253560, "lon": 1.6068900 },
+    { "lat": 50.7253630, "lon": 1.6068840 },
+    { "lat": 50.7253710, "lon": 1.6069160 },
+    { "lat": 50.7254140, "lon": 1.6068820 },
+    { "lat": 50.7254020, "lon": 1.6068350 },
+    { "lat": 50.7253930, "lon": 1.6068070 },
+    { "lat": 50.7253760, "lon": 1.6067630 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96083916,
+  "bounds": {
+    "minlat": 50.7252870,
+    "minlon": 1.6070940,
+    "maxlat": 50.7253850,
+    "maxlon": 1.6072090
+  },
+  "geometry": [
+    { "lat": 50.7252870, "lon": 1.6071490 },
+    { "lat": 50.7253050, "lon": 1.6072090 },
+    { "lat": 50.7253490, "lon": 1.6071760 },
+    { "lat": 50.7253850, "lon": 1.6071470 },
+    { "lat": 50.7253690, "lon": 1.6070940 },
+    { "lat": 50.7252870, "lon": 1.6071490 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96083934,
+  "bounds": {
+    "minlat": 50.7253970,
+    "minlon": 1.6074030,
+    "maxlat": 50.7255500,
+    "maxlon": 1.6076130
+  },
+  "geometry": [
+    { "lat": 50.7254660, "lon": 1.6074810 },
+    { "lat": 50.7254490, "lon": 1.6074920 },
+    { "lat": 50.7254500, "lon": 1.6074960 },
+    { "lat": 50.7253970, "lon": 1.6075310 },
+    { "lat": 50.7254200, "lon": 1.6076130 },
+    { "lat": 50.7255110, "lon": 1.6075530 },
+    { "lat": 50.7255320, "lon": 1.6075400 },
+    { "lat": 50.7255430, "lon": 1.6075320 },
+    { "lat": 50.7255500, "lon": 1.6075270 },
+    { "lat": 50.7255170, "lon": 1.6074030 },
+    { "lat": 50.7254810, "lon": 1.6074280 },
+    { "lat": 50.7254910, "lon": 1.6074640 },
+    { "lat": 50.7254660, "lon": 1.6074810 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96084246,
+  "bounds": {
+    "minlat": 50.7249610,
+    "minlon": 1.6076670,
+    "maxlat": 50.7250080,
+    "maxlon": 1.6077350
+  },
+  "geometry": [
+    { "lat": 50.7249610, "lon": 1.6076890 },
+    { "lat": 50.7249840, "lon": 1.6076670 },
+    { "lat": 50.7249880, "lon": 1.6076750 },
+    { "lat": 50.7249930, "lon": 1.6076700 },
+    { "lat": 50.7250080, "lon": 1.6077080 },
+    { "lat": 50.7249790, "lon": 1.6077350 },
+    { "lat": 50.7249610, "lon": 1.6076890 }
+  ],
+  "tags": {
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96085168,
+  "bounds": {
+    "minlat": 50.7248620,
+    "minlon": 1.6075760,
+    "maxlat": 50.7251050,
+    "maxlon": 1.6079060
+  },
+  "geometry": [
+    { "lat": 50.7248620, "lon": 1.6077700 },
+    { "lat": 50.7249130, "lon": 1.6079060 },
+    { "lat": 50.7249660, "lon": 1.6078610 },
+    { "lat": 50.7249640, "lon": 1.6078540 },
+    { "lat": 50.7250320, "lon": 1.6077920 },
+    { "lat": 50.7250110, "lon": 1.6077330 },
+    { "lat": 50.7250300, "lon": 1.6077150 },
+    { "lat": 50.7250550, "lon": 1.6076920 },
+    { "lat": 50.7250770, "lon": 1.6077500 },
+    { "lat": 50.7251050, "lon": 1.6077240 },
+    { "lat": 50.7250840, "lon": 1.6076650 },
+    { "lat": 50.7250940, "lon": 1.6076570 },
+    { "lat": 50.7250630, "lon": 1.6075760 },
+    { "lat": 50.7249580, "lon": 1.6076780 },
+    { "lat": 50.7248620, "lon": 1.6077700 }
+  ],
+  "tags": {
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96085342,
+  "bounds": {
+    "minlat": 50.7244620,
+    "minlon": 1.6064870,
+    "maxlat": 50.7247640,
+    "maxlon": 1.6069780
+  },
+  "geometry": [
+    { "lat": 50.7244620, "lon": 1.6067420 },
+    { "lat": 50.7245590, "lon": 1.6069780 },
+    { "lat": 50.7246050, "lon": 1.6069250 },
+    { "lat": 50.7245990, "lon": 1.6069120 },
+    { "lat": 50.7246770, "lon": 1.6068310 },
+    { "lat": 50.7246610, "lon": 1.6067960 },
+    { "lat": 50.7247500, "lon": 1.6066940 },
+    { "lat": 50.7247350, "lon": 1.6066680 },
+    { "lat": 50.7247640, "lon": 1.6066320 },
+    { "lat": 50.7246840, "lon": 1.6065090 },
+    { "lat": 50.7246600, "lon": 1.6065510 },
+    { "lat": 50.7246450, "lon": 1.6064870 },
+    { "lat": 50.7246060, "lon": 1.6065420 },
+    { "lat": 50.7245650, "lon": 1.6065990 },
+    { "lat": 50.7245550, "lon": 1.6066140 },
+    { "lat": 50.7244620, "lon": 1.6067420 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96085565,
+  "bounds": {
+    "minlat": 50.7251610,
+    "minlon": 1.6071900,
+    "maxlat": 50.7252590,
+    "maxlon": 1.6073330
+  },
+  "geometry": [
+    { "lat": 50.7251750, "lon": 1.6073330 },
+    { "lat": 50.7252590, "lon": 1.6072630 },
+    { "lat": 50.7252380, "lon": 1.6071900 },
+    { "lat": 50.7251880, "lon": 1.6072330 },
+    { "lat": 50.7251940, "lon": 1.6072550 },
+    { "lat": 50.7251640, "lon": 1.6072800 },
+    { "lat": 50.7251610, "lon": 1.6072830 },
+    { "lat": 50.7251750, "lon": 1.6073330 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96085675,
+  "bounds": {
+    "minlat": 50.7251760,
+    "minlon": 1.6065140,
+    "maxlat": 50.7252650,
+    "maxlon": 1.6066560
+  },
+  "geometry": [
+    { "lat": 50.7252230, "lon": 1.6065140 },
+    { "lat": 50.7251760, "lon": 1.6065720 },
+    { "lat": 50.7251930, "lon": 1.6066060 },
+    { "lat": 50.7252190, "lon": 1.6066560 },
+    { "lat": 50.7252650, "lon": 1.6066000 },
+    { "lat": 50.7252230, "lon": 1.6065140 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96086211,
+  "bounds": {
+    "minlat": 50.7248010,
+    "minlon": 1.6073510,
+    "maxlat": 50.7250380,
+    "maxlon": 1.6077700
+  },
+  "geometry": [
+    { "lat": 50.7248010, "lon": 1.6076100 },
+    { "lat": 50.7248620, "lon": 1.6077700 },
+    { "lat": 50.7249580, "lon": 1.6076780 },
+    { "lat": 50.7249290, "lon": 1.6076060 },
+    { "lat": 50.7249330, "lon": 1.6075950 },
+    { "lat": 50.7249250, "lon": 1.6075770 },
+    { "lat": 50.7249170, "lon": 1.6075760 },
+    { "lat": 50.7249110, "lon": 1.6075600 },
+    { "lat": 50.7249130, "lon": 1.6075580 },
+    { "lat": 50.7249220, "lon": 1.6075630 },
+    { "lat": 50.7249450, "lon": 1.6075410 },
+    { "lat": 50.7249410, "lon": 1.6075310 },
+    { "lat": 50.7249440, "lon": 1.6075280 },
+    { "lat": 50.7249530, "lon": 1.6075330 },
+    { "lat": 50.7249700, "lon": 1.6075160 },
+    { "lat": 50.7249660, "lon": 1.6075050 },
+    { "lat": 50.7249800, "lon": 1.6074930 },
+    { "lat": 50.7249880, "lon": 1.6074990 },
+    { "lat": 50.7250070, "lon": 1.6074800 },
+    { "lat": 50.7250070, "lon": 1.6074670 },
+    { "lat": 50.7250380, "lon": 1.6074380 },
+    { "lat": 50.7250040, "lon": 1.6073510 },
+    { "lat": 50.7249710, "lon": 1.6073860 },
+    { "lat": 50.7249900, "lon": 1.6074260 },
+    { "lat": 50.7248910, "lon": 1.6075230 },
+    { "lat": 50.7248010, "lon": 1.6076100 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96086398,
+  "bounds": {
+    "minlat": 50.7250730,
+    "minlon": 1.6067290,
+    "maxlat": 50.7251860,
+    "maxlon": 1.6068920
+  },
+  "geometry": [
+    { "lat": 50.7251860, "lon": 1.6068310 },
+    { "lat": 50.7251330, "lon": 1.6067290 },
+    { "lat": 50.7251240, "lon": 1.6067310 },
+    { "lat": 50.7251160, "lon": 1.6067350 },
+    { "lat": 50.7251130, "lon": 1.6067290 },
+    { "lat": 50.7250730, "lon": 1.6067730 },
+    { "lat": 50.7251310, "lon": 1.6068920 },
+    { "lat": 50.7251860, "lon": 1.6068310 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96086415,
+  "bounds": {
+    "minlat": 50.7251590,
+    "minlon": 1.6066060,
+    "maxlat": 50.7252630,
+    "maxlon": 1.6067840
+  },
+  "geometry": [
+    { "lat": 50.7251930, "lon": 1.6066060 },
+    { "lat": 50.7251590, "lon": 1.6066460 },
+    { "lat": 50.7251720, "lon": 1.6066730 },
+    { "lat": 50.7252260, "lon": 1.6067840 },
+    { "lat": 50.7252630, "lon": 1.6067420 },
+    { "lat": 50.7252190, "lon": 1.6066560 },
+    { "lat": 50.7251930, "lon": 1.6066060 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96086609,
+  "bounds": {
+    "minlat": 50.7250970,
+    "minlon": 1.6074330,
+    "maxlat": 50.7251630,
+    "maxlon": 1.6075270
+  },
+  "geometry": [
+    { "lat": 50.7251500, "lon": 1.6074330 },
+    { "lat": 50.7250970, "lon": 1.6074800 },
+    { "lat": 50.7251150, "lon": 1.6075270 },
+    { "lat": 50.7251630, "lon": 1.6074790 },
+    { "lat": 50.7251500, "lon": 1.6074330 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96086821,
+  "bounds": {
+    "minlat": 50.7249790,
+    "minlon": 1.6071680,
+    "maxlat": 50.7250670,
+    "maxlon": 1.6073180
+  },
+  "geometry": [
+    { "lat": 50.7249790, "lon": 1.6071990 },
+    { "lat": 50.7250150, "lon": 1.6072730 },
+    { "lat": 50.7250360, "lon": 1.6073180 },
+    { "lat": 50.7250670, "lon": 1.6072850 },
+    { "lat": 50.7250080, "lon": 1.6071680 },
+    { "lat": 50.7249790, "lon": 1.6071990 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96087583,
+  "bounds": {
+    "minlat": 50.7249020,
+    "minlon": 1.6068000,
+    "maxlat": 50.7250840,
+    "maxlon": 1.6070700
+  },
+  "geometry": [
+    { "lat": 50.7249740, "lon": 1.6070700 },
+    { "lat": 50.7250840, "lon": 1.6069460 },
+    { "lat": 50.7250010, "lon": 1.6068000 },
+    { "lat": 50.7249020, "lon": 1.6069140 },
+    { "lat": 50.7249740, "lon": 1.6070700 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96087683,
+  "bounds": {
+    "minlat": 50.7250110,
+    "minlon": 1.6077150,
+    "maxlat": 50.7250530,
+    "maxlon": 1.6077920
+  },
+  "geometry": [
+    { "lat": 50.7250300, "lon": 1.6077150 },
+    { "lat": 50.7250110, "lon": 1.6077330 },
+    { "lat": 50.7250320, "lon": 1.6077920 },
+    { "lat": 50.7250530, "lon": 1.6077720 },
+    { "lat": 50.7250300, "lon": 1.6077150 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 96087822,
+  "bounds": {
+    "minlat": 50.7254560,
+    "minlon": 1.6067910,
+    "maxlat": 50.7256010,
+    "maxlon": 1.6069340
+  },
+  "geometry": [
+    { "lat": 50.7256010, "lon": 1.6068540 },
+    { "lat": 50.7255840, "lon": 1.6067910 },
+    { "lat": 50.7255340, "lon": 1.6068220 },
+    { "lat": 50.7255330, "lon": 1.6068190 },
+    { "lat": 50.7254940, "lon": 1.6068440 },
+    { "lat": 50.7254560, "lon": 1.6068790 },
+    { "lat": 50.7254730, "lon": 1.6069340 },
+    { "lat": 50.7255170, "lon": 1.6069060 },
+    { "lat": 50.7256010, "lon": 1.6068540 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96088496,
+  "bounds": {
+    "minlat": 50.7250600,
+    "minlon": 1.6077240,
+    "maxlat": 50.7251350,
+    "maxlon": 1.6078490
+  },
+  "geometry": [
+    { "lat": 50.7251050, "lon": 1.6077240 },
+    { "lat": 50.7250770, "lon": 1.6077500 },
+    { "lat": 50.7250600, "lon": 1.6077660 },
+    { "lat": 50.7250660, "lon": 1.6077840 },
+    { "lat": 50.7250910, "lon": 1.6078490 },
+    { "lat": 50.7251350, "lon": 1.6078090 },
+    { "lat": 50.7251050, "lon": 1.6077240 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96088840,
+  "bounds": {
+    "minlat": 50.7254820,
+    "minlon": 1.6068540,
+    "maxlat": 50.7256210,
+    "maxlon": 1.6070160
+  },
+  "geometry": [
+    { "lat": 50.7256210, "lon": 1.6069290 },
+    { "lat": 50.7256010, "lon": 1.6068540 },
+    { "lat": 50.7255170, "lon": 1.6069060 },
+    { "lat": 50.7255270, "lon": 1.6069520 },
+    { "lat": 50.7255000, "lon": 1.6069680 },
+    { "lat": 50.7254970, "lon": 1.6069770 },
+    { "lat": 50.7254990, "lon": 1.6069880 },
+    { "lat": 50.7254820, "lon": 1.6069970 },
+    { "lat": 50.7254860, "lon": 1.6070160 },
+    { "lat": 50.7255150, "lon": 1.6069960 },
+    { "lat": 50.7256210, "lon": 1.6069290 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96088915,
+  "bounds": {
+    "minlat": 50.7247350,
+    "minlon": 1.6065180,
+    "maxlat": 50.7248910,
+    "maxlon": 1.6067530
+  },
+  "geometry": [
+    { "lat": 50.7247640, "lon": 1.6066320 },
+    { "lat": 50.7247350, "lon": 1.6066680 },
+    { "lat": 50.7247500, "lon": 1.6066940 },
+    { "lat": 50.7247860, "lon": 1.6067530 },
+    { "lat": 50.7247880, "lon": 1.6067510 },
+    { "lat": 50.7248910, "lon": 1.6066030 },
+    { "lat": 50.7248420, "lon": 1.6065180 },
+    { "lat": 50.7247640, "lon": 1.6066320 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96089155,
+  "bounds": {
+    "minlat": 50.7253760,
+    "minlon": 1.6074120,
+    "maxlat": 50.7254660,
+    "maxlon": 1.6075310
+  },
+  "geometry": [
+    { "lat": 50.7254460, "lon": 1.6074120 },
+    { "lat": 50.7253760, "lon": 1.6074590 },
+    { "lat": 50.7253970, "lon": 1.6075310 },
+    { "lat": 50.7254500, "lon": 1.6074960 },
+    { "lat": 50.7254490, "lon": 1.6074920 },
+    { "lat": 50.7254660, "lon": 1.6074810 },
+    { "lat": 50.7254460, "lon": 1.6074120 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96089425,
+  "bounds": {
+    "minlat": 50.7248560,
+    "minlon": 1.6072900,
+    "maxlat": 50.7249410,
+    "maxlon": 1.6074480
+  },
+  "geometry": [
+    { "lat": 50.7248560, "lon": 1.6073310 },
+    { "lat": 50.7249060, "lon": 1.6074400 },
+    { "lat": 50.7249100, "lon": 1.6074480 },
+    { "lat": 50.7249410, "lon": 1.6074170 },
+    { "lat": 50.7248940, "lon": 1.6072900 },
+    { "lat": 50.7248560, "lon": 1.6073310 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96089429,
+  "bounds": {
+    "minlat": 50.7251730,
+    "minlon": 1.6072630,
+    "maxlat": 50.7252770,
+    "maxlon": 1.6073940
+  },
+  "geometry": [
+    { "lat": 50.7251900, "lon": 1.6073940 },
+    { "lat": 50.7252330, "lon": 1.6073590 },
+    { "lat": 50.7252770, "lon": 1.6073280 },
+    { "lat": 50.7252590, "lon": 1.6072630 },
+    { "lat": 50.7251750, "lon": 1.6073330 },
+    { "lat": 50.7251730, "lon": 1.6073350 },
+    { "lat": 50.7251900, "lon": 1.6073940 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96089819,
+  "bounds": {
+    "minlat": 50.7251700,
+    "minlon": 1.6073840,
+    "maxlat": 50.7253130,
+    "maxlon": 1.6075510
+  },
+  "geometry": [
+    { "lat": 50.7252930, "lon": 1.6073840 },
+    { "lat": 50.7252060, "lon": 1.6074470 },
+    { "lat": 50.7251700, "lon": 1.6074740 },
+    { "lat": 50.7251960, "lon": 1.6075510 },
+    { "lat": 50.7251990, "lon": 1.6075500 },
+    { "lat": 50.7253130, "lon": 1.6074540 },
+    { "lat": 50.7252930, "lon": 1.6073840 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96090201,
+  "bounds": {
+    "minlat": 50.7252800,
+    "minlon": 1.6068130,
+    "maxlat": 50.7253730,
+    "maxlon": 1.6069490
+  },
+  "geometry": [
+    { "lat": 50.7253320, "lon": 1.6068130 },
+    { "lat": 50.7252800, "lon": 1.6068710 },
+    { "lat": 50.7253050, "lon": 1.6069340 },
+    { "lat": 50.7253070, "lon": 1.6069320 },
+    { "lat": 50.7253320, "lon": 1.6069080 },
+    { "lat": 50.7253450, "lon": 1.6069490 },
+    { "lat": 50.7253730, "lon": 1.6069250 },
+    { "lat": 50.7253710, "lon": 1.6069160 },
+    { "lat": 50.7253630, "lon": 1.6068840 },
+    { "lat": 50.7253560, "lon": 1.6068900 },
+    { "lat": 50.7253320, "lon": 1.6068130 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96092062,
+  "bounds": {
+    "minlat": 50.7252680,
+    "minlon": 1.6070270,
+    "maxlat": 50.7253690,
+    "maxlon": 1.6071490
+  },
+  "geometry": [
+    { "lat": 50.7252680, "lon": 1.6070790 },
+    { "lat": 50.7252870, "lon": 1.6071490 },
+    { "lat": 50.7253690, "lon": 1.6070940 },
+    { "lat": 50.7253540, "lon": 1.6070430 },
+    { "lat": 50.7253440, "lon": 1.6070490 },
+    { "lat": 50.7253360, "lon": 1.6070270 },
+    { "lat": 50.7252680, "lon": 1.6070790 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96092230,
+  "bounds": {
+    "minlat": 50.7250730,
+    "minlon": 1.6069990,
+    "maxlat": 50.7252220,
+    "maxlon": 1.6072370
+  },
+  "geometry": [
+    { "lat": 50.7251120, "lon": 1.6072370 },
+    { "lat": 50.7251370, "lon": 1.6072160 },
+    { "lat": 50.7251410, "lon": 1.6072130 },
+    { "lat": 50.7252220, "lon": 1.6071330 },
+    { "lat": 50.7251860, "lon": 1.6070090 },
+    { "lat": 50.7251650, "lon": 1.6069990 },
+    { "lat": 50.7250730, "lon": 1.6070960 },
+    { "lat": 50.7251020, "lon": 1.6072070 },
+    { "lat": 50.7251120, "lon": 1.6072370 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96092316,
+  "bounds": {
+    "minlat": 50.7251240,
+    "minlon": 1.6066730,
+    "maxlat": 50.7252260,
+    "maxlon": 1.6068310
+  },
+  "geometry": [
+    { "lat": 50.7251720, "lon": 1.6066730 },
+    { "lat": 50.7251240, "lon": 1.6067310 },
+    { "lat": 50.7251330, "lon": 1.6067290 },
+    { "lat": 50.7251860, "lon": 1.6068310 },
+    { "lat": 50.7252260, "lon": 1.6067840 },
+    { "lat": 50.7251720, "lon": 1.6066730 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96092656,
+  "bounds": {
+    "minlat": 50.7254860,
+    "minlon": 1.6069960,
+    "maxlat": 50.7255430,
+    "maxlon": 1.6071230
+  },
+  "geometry": [
+    { "lat": 50.7254860, "lon": 1.6070160 },
+    { "lat": 50.7255130, "lon": 1.6071220 },
+    { "lat": 50.7255140, "lon": 1.6071230 },
+    { "lat": 50.7255430, "lon": 1.6071030 },
+    { "lat": 50.7255150, "lon": 1.6069960 },
+    { "lat": 50.7254860, "lon": 1.6070160 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96145304,
+  "bounds": {
+    "minlat": 50.7249990,
+    "minlon": 1.6067650,
+    "maxlat": 50.7251310,
+    "maxlon": 1.6069460
+  },
+  "geometry": [
+    { "lat": 50.7250840, "lon": 1.6069460 },
+    { "lat": 50.7251310, "lon": 1.6068920 },
+    { "lat": 50.7250730, "lon": 1.6067730 },
+    { "lat": 50.7250470, "lon": 1.6068030 },
+    { "lat": 50.7250260, "lon": 1.6067650 },
+    { "lat": 50.7249990, "lon": 1.6067970 },
+    { "lat": 50.7250010, "lon": 1.6068000 },
+    { "lat": 50.7250840, "lon": 1.6069460 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96145430,
+  "bounds": {
+    "minlat": 50.7248190,
+    "minlon": 1.6073310,
+    "maxlat": 50.7249060,
+    "maxlon": 1.6074780
+  },
+  "geometry": [
+    { "lat": 50.7248190, "lon": 1.6073710 },
+    { "lat": 50.7248700, "lon": 1.6074780 },
+    { "lat": 50.7249060, "lon": 1.6074400 },
+    { "lat": 50.7248560, "lon": 1.6073310 },
+    { "lat": 50.7248190, "lon": 1.6073710 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96145854,
+  "bounds": {
+    "minlat": 50.7253050,
+    "minlon": 1.6071760,
+    "maxlat": 50.7253510,
+    "maxlon": 1.6072120
+  },
+  "geometry": [
+    { "lat": 50.7253050, "lon": 1.6072090 },
+    { "lat": 50.7253050, "lon": 1.6072120 },
+    { "lat": 50.7253510, "lon": 1.6071840 },
+    { "lat": 50.7253490, "lon": 1.6071760 },
+    { "lat": 50.7253050, "lon": 1.6072090 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96146208,
+  "bounds": {
+    "minlat": 50.7249180,
+    "minlon": 1.6072320,
+    "maxlat": 50.7249930,
+    "maxlon": 1.6073590
+  },
+  "geometry": [
+    { "lat": 50.7249180, "lon": 1.6072630 },
+    { "lat": 50.7249600, "lon": 1.6073590 },
+    { "lat": 50.7249930, "lon": 1.6073250 },
+    { "lat": 50.7249840, "lon": 1.6073070 },
+    { "lat": 50.7249480, "lon": 1.6072320 },
+    { "lat": 50.7249180, "lon": 1.6072630 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96174396,
+  "bounds": {
+    "minlat": 50.7245770,
+    "minlon": 1.6069070,
+    "maxlat": 50.7247090,
+    "maxlon": 1.6070940
+  },
+  "geometry": [
+    { "lat": 50.7247090, "lon": 1.6069760 },
+    { "lat": 50.7246800, "lon": 1.6069070 },
+    { "lat": 50.7245770, "lon": 1.6070250 },
+    { "lat": 50.7246040, "lon": 1.6070940 },
+    { "lat": 50.7247090, "lon": 1.6069760 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96175548,
+  "bounds": {
+    "minlat": 50.7247730,
+    "minlon": 1.6074880,
+    "maxlat": 50.7248910,
+    "maxlon": 1.6076100
+  },
+  "geometry": [
+    { "lat": 50.7247730, "lon": 1.6075350 },
+    { "lat": 50.7248010, "lon": 1.6076100 },
+    { "lat": 50.7248910, "lon": 1.6075230 },
+    { "lat": 50.7248750, "lon": 1.6074890 },
+    { "lat": 50.7248370, "lon": 1.6075250 },
+    { "lat": 50.7248220, "lon": 1.6074880 },
+    { "lat": 50.7247730, "lon": 1.6075350 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96175596,
+  "bounds": {
+    "minlat": 50.7251990,
+    "minlon": 1.6074540,
+    "maxlat": 50.7254290,
+    "maxlon": 1.6079410
+  },
+  "geometry": [
+    { "lat": 50.7253130, "lon": 1.6074540 },
+    { "lat": 50.7251990, "lon": 1.6075500 },
+    { "lat": 50.7252430, "lon": 1.6076770 },
+    { "lat": 50.7252290, "lon": 1.6076880 },
+    { "lat": 50.7252580, "lon": 1.6077910 },
+    { "lat": 50.7252960, "lon": 1.6077670 },
+    { "lat": 50.7253170, "lon": 1.6078430 },
+    { "lat": 50.7253490, "lon": 1.6079410 },
+    { "lat": 50.7254130, "lon": 1.6079010 },
+    { "lat": 50.7254290, "lon": 1.6078670 },
+    { "lat": 50.7253130, "lon": 1.6074540 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96176279,
+  "bounds": {
+    "minlat": 50.7245590,
+    "minlon": 1.6066940,
+    "maxlat": 50.7247860,
+    "maxlon": 1.6070250
+  },
+  "geometry": [
+    { "lat": 50.7245590, "lon": 1.6069780 },
+    { "lat": 50.7245770, "lon": 1.6070250 },
+    { "lat": 50.7246800, "lon": 1.6069070 },
+    { "lat": 50.7246690, "lon": 1.6068830 },
+    { "lat": 50.7247860, "lon": 1.6067530 },
+    { "lat": 50.7247500, "lon": 1.6066940 },
+    { "lat": 50.7246610, "lon": 1.6067960 },
+    { "lat": 50.7246770, "lon": 1.6068310 },
+    { "lat": 50.7245990, "lon": 1.6069120 },
+    { "lat": 50.7246050, "lon": 1.6069250 },
+    { "lat": 50.7245590, "lon": 1.6069780 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96176603,
+  "bounds": {
+    "minlat": 50.7250370,
+    "minlon": 1.6070960,
+    "maxlat": 50.7251020,
+    "maxlon": 1.6072250
+  },
+  "geometry": [
+    { "lat": 50.7250370, "lon": 1.6071360 },
+    { "lat": 50.7250830, "lon": 1.6072250 },
+    { "lat": 50.7251020, "lon": 1.6072070 },
+    { "lat": 50.7250730, "lon": 1.6070960 },
+    { "lat": 50.7250370, "lon": 1.6071360 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96176666,
+  "bounds": {
+    "minlat": 50.7248420,
+    "minlon": 1.6061980,
+    "maxlat": 50.7252230,
+    "maxlon": 1.6066120
+  },
+  "geometry": [
+    { "lat": 50.7249020, "lon": 1.6064330 },
+    { "lat": 50.7248420, "lon": 1.6065180 },
+    { "lat": 50.7248910, "lon": 1.6066030 },
+    { "lat": 50.7249960, "lon": 1.6064490 },
+    { "lat": 50.7250150, "lon": 1.6064800 },
+    { "lat": 50.7250530, "lon": 1.6064350 },
+    { "lat": 50.7251410, "lon": 1.6066120 },
+    { "lat": 50.7251760, "lon": 1.6065720 },
+    { "lat": 50.7252230, "lon": 1.6065140 },
+    { "lat": 50.7250690, "lon": 1.6061980 },
+    { "lat": 50.7249590, "lon": 1.6063240 },
+    { "lat": 50.7249600, "lon": 1.6063270 },
+    { "lat": 50.7249340, "lon": 1.6063630 },
+    { "lat": 50.7249410, "lon": 1.6063760 },
+    { "lat": 50.7249020, "lon": 1.6064330 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96176758,
+  "bounds": {
+    "minlat": 50.7246040,
+    "minlon": 1.6069140,
+    "maxlat": 50.7249740,
+    "maxlon": 1.6073080
+  },
+  "geometry": [
+    { "lat": 50.7249740, "lon": 1.6070700 },
+    { "lat": 50.7249020, "lon": 1.6069140 },
+    { "lat": 50.7247880, "lon": 1.6070420 },
+    { "lat": 50.7247940, "lon": 1.6070560 },
+    { "lat": 50.7247740, "lon": 1.6070760 },
+    { "lat": 50.7247690, "lon": 1.6070770 },
+    { "lat": 50.7247340, "lon": 1.6070680 },
+    { "lat": 50.7247280, "lon": 1.6070570 },
+    { "lat": 50.7247380, "lon": 1.6070470 },
+    { "lat": 50.7247090, "lon": 1.6069760 },
+    { "lat": 50.7246040, "lon": 1.6070940 },
+    { "lat": 50.7246760, "lon": 1.6072820 },
+    { "lat": 50.7247640, "lon": 1.6073080 },
+    { "lat": 50.7249740, "lon": 1.6070700 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96176859,
+  "bounds": {
+    "minlat": 50.7251900,
+    "minlon": 1.6073280,
+    "maxlat": 50.7252930,
+    "maxlon": 1.6074470
+  },
+  "geometry": [
+    { "lat": 50.7252060, "lon": 1.6074470 },
+    { "lat": 50.7252930, "lon": 1.6073840 },
+    { "lat": 50.7252770, "lon": 1.6073280 },
+    { "lat": 50.7252330, "lon": 1.6073590 },
+    { "lat": 50.7251900, "lon": 1.6073940 },
+    { "lat": 50.7252060, "lon": 1.6074470 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96177728,
+  "bounds": {
+    "minlat": 50.7250080,
+    "minlon": 1.6071360,
+    "maxlat": 50.7250970,
+    "maxlon": 1.6072850
+  },
+  "geometry": [
+    { "lat": 50.7250670, "lon": 1.6072850 },
+    { "lat": 50.7250970, "lon": 1.6072530 },
+    { "lat": 50.7250830, "lon": 1.6072250 },
+    { "lat": 50.7250370, "lon": 1.6071360 },
+    { "lat": 50.7250080, "lon": 1.6071680 },
+    { "lat": 50.7250670, "lon": 1.6072850 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96178238,
+  "bounds": {
+    "minlat": 50.7251410,
+    "minlon": 1.6071330,
+    "maxlat": 50.7252380,
+    "maxlon": 1.6072800
+  },
+  "geometry": [
+    { "lat": 50.7252220, "lon": 1.6071330 },
+    { "lat": 50.7251410, "lon": 1.6072130 },
+    { "lat": 50.7251640, "lon": 1.6072800 },
+    { "lat": 50.7251940, "lon": 1.6072550 },
+    { "lat": 50.7251880, "lon": 1.6072330 },
+    { "lat": 50.7252380, "lon": 1.6071900 },
+    { "lat": 50.7252220, "lon": 1.6071330 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96178659,
+  "bounds": {
+    "minlat": 50.7250320,
+    "minlon": 1.6077660,
+    "maxlat": 50.7250660,
+    "maxlon": 1.6078080
+  },
+  "geometry": [
+    { "lat": 50.7250600, "lon": 1.6077660 },
+    { "lat": 50.7250530, "lon": 1.6077720 },
+    { "lat": 50.7250320, "lon": 1.6077920 },
+    { "lat": 50.7250390, "lon": 1.6078080 },
+    { "lat": 50.7250660, "lon": 1.6077840 },
+    { "lat": 50.7250600, "lon": 1.6077660 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011",
+    "wall": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 96178808,
+  "bounds": {
+    "minlat": 50.7253380,
+    "minlon": 1.6072790,
+    "maxlat": 50.7254200,
+    "maxlon": 1.6073720
+  },
+  "geometry": [
+    { "lat": 50.7254200, "lon": 1.6073240 },
+    { "lat": 50.7254080, "lon": 1.6072790 },
+    { "lat": 50.7253380, "lon": 1.6073250 },
+    { "lat": 50.7253510, "lon": 1.6073720 },
+    { "lat": 50.7254200, "lon": 1.6073240 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96179722,
+  "bounds": {
+    "minlat": 50.7249480,
+    "minlon": 1.6071990,
+    "maxlat": 50.7250150,
+    "maxlon": 1.6073070
+  },
+  "geometry": [
+    { "lat": 50.7249480, "lon": 1.6072320 },
+    { "lat": 50.7249840, "lon": 1.6073070 },
+    { "lat": 50.7250150, "lon": 1.6072730 },
+    { "lat": 50.7249790, "lon": 1.6071990 },
+    { "lat": 50.7249480, "lon": 1.6072320 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96180216,
+  "bounds": {
+    "minlat": 50.7246840,
+    "minlon": 1.6062090,
+    "maxlat": 50.7249020,
+    "maxlon": 1.6066320
+  },
+  "geometry": [
+    { "lat": 50.7249020, "lon": 1.6064330 },
+    { "lat": 50.7248230, "lon": 1.6062690 },
+    { "lat": 50.7248500, "lon": 1.6062360 },
+    { "lat": 50.7248330, "lon": 1.6062090 },
+    { "lat": 50.7248130, "lon": 1.6062500 },
+    { "lat": 50.7247590, "lon": 1.6063600 },
+    { "lat": 50.7246840, "lon": 1.6065090 },
+    { "lat": 50.7247640, "lon": 1.6066320 },
+    { "lat": 50.7248420, "lon": 1.6065180 },
+    { "lat": 50.7249020, "lon": 1.6064330 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96180272,
+  "bounds": {
+    "minlat": 50.7253510,
+    "minlon": 1.6073240,
+    "maxlat": 50.7254460,
+    "maxlon": 1.6074590
+  },
+  "geometry": [
+    { "lat": 50.7254460, "lon": 1.6074120 },
+    { "lat": 50.7254200, "lon": 1.6073240 },
+    { "lat": 50.7253510, "lon": 1.6073720 },
+    { "lat": 50.7253760, "lon": 1.6074590 },
+    { "lat": 50.7254460, "lon": 1.6074120 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96180506,
+  "bounds": {
+    "minlat": 50.7248940,
+    "minlon": 1.6072630,
+    "maxlat": 50.7249710,
+    "maxlon": 1.6074170
+  },
+  "geometry": [
+    { "lat": 50.7249180, "lon": 1.6072630 },
+    { "lat": 50.7248940, "lon": 1.6072900 },
+    { "lat": 50.7249410, "lon": 1.6074170 },
+    { "lat": 50.7249710, "lon": 1.6073860 },
+    { "lat": 50.7249600, "lon": 1.6073590 },
+    { "lat": 50.7249180, "lon": 1.6072630 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96180591,
+  "bounds": {
+    "minlat": 50.7249130,
+    "minlon": 1.6077920,
+    "maxlat": 50.7250610,
+    "maxlon": 1.6079780
+  },
+  "geometry": [
+    { "lat": 50.7249130, "lon": 1.6079060 },
+    { "lat": 50.7249410, "lon": 1.6079780 },
+    { "lat": 50.7250550, "lon": 1.6078790 },
+    { "lat": 50.7250610, "lon": 1.6078730 },
+    { "lat": 50.7250390, "lon": 1.6078080 },
+    { "lat": 50.7250320, "lon": 1.6077920 },
+    { "lat": 50.7249640, "lon": 1.6078540 },
+    { "lat": 50.7249660, "lon": 1.6078610 },
+    { "lat": 50.7249130, "lon": 1.6079060 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96180913,
+  "bounds": {
+    "minlat": 50.7252190,
+    "minlon": 1.6066000,
+    "maxlat": 50.7253010,
+    "maxlon": 1.6067420
+  },
+  "geometry": [
+    { "lat": 50.7252190, "lon": 1.6066560 },
+    { "lat": 50.7252630, "lon": 1.6067420 },
+    { "lat": 50.7252980, "lon": 1.6067030 },
+    { "lat": 50.7253010, "lon": 1.6066710 },
+    { "lat": 50.7252650, "lon": 1.6066000 },
+    { "lat": 50.7252190, "lon": 1.6066560 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96181355,
+  "bounds": {
+    "minlat": 50.7252270,
+    "minlon": 1.6068710,
+    "maxlat": 50.7253050,
+    "maxlon": 1.6070010
+  },
+  "geometry": [
+    { "lat": 50.7252460, "lon": 1.6070010 },
+    { "lat": 50.7252810, "lon": 1.6069650 },
+    { "lat": 50.7252830, "lon": 1.6069690 },
+    { "lat": 50.7252930, "lon": 1.6069580 },
+    { "lat": 50.7252910, "lon": 1.6069490 },
+    { "lat": 50.7253050, "lon": 1.6069340 },
+    { "lat": 50.7252800, "lon": 1.6068710 },
+    { "lat": 50.7252280, "lon": 1.6069300 },
+    { "lat": 50.7252270, "lon": 1.6069350 },
+    { "lat": 50.7252460, "lon": 1.6070010 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+},
+{
+  "type": "way",
+  "id": 96181590,
+  "bounds": {
+    "minlat": 50.7253760,
+    "minlon": 1.6067160,
+    "maxlat": 50.7254490,
+    "maxlon": 1.6068350
+  },
+  "geometry": [
+    { "lat": 50.7253760, "lon": 1.6067630 },
+    { "lat": 50.7253930, "lon": 1.6068070 },
+    { "lat": 50.7254020, "lon": 1.6068350 },
+    { "lat": 50.7254350, "lon": 1.6068050 },
+    { "lat": 50.7254490, "lon": 1.6067910 },
+    { "lat": 50.7254180, "lon": 1.6067160 },
+    { "lat": 50.7253760, "lon": 1.6067630 }
+  ],
+  "tags": {
+    "building": "yes",
+    "source": "cadastre-dgi-fr source : Direction Générale des Impôts - Cadastre. Mise à jour : 2011"
+  }
+}
+
+  ]
+}

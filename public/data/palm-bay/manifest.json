@@ -1,0 +1,60 @@
+{
+  "name": "Palm Bay pilot district",
+  "source": "OpenStreetMap contributors",
+  "license": "Open Database License (ODbL)",
+  "base": "2026-12-05T21:22:02Z",
+  "attributionUrl": "https://www.openstreetmap.org/copyright",
+  "origin": {
+    "lat": 27.9947,
+    "lon": -80.6375
+  },
+  "scale": 0.78,
+  "bounds": {
+    "minX": -200,
+    "maxX": 200,
+    "minZ": -180,
+    "maxZ": 180
+  },
+  "tiles": [
+    {
+      "id": "west-south",
+      "minX": -200,
+      "maxX": 0,
+      "minZ": -180,
+      "maxZ": 0,
+      "url": "/data/palm-bay/west-south.json",
+      "roads": 21,
+      "buildings": 43
+    },
+    {
+      "id": "east-south",
+      "minX": 0,
+      "maxX": 200,
+      "minZ": -180,
+      "maxZ": 0,
+      "url": "/data/palm-bay/east-south.json",
+      "roads": 0,
+      "buildings": 0
+    },
+    {
+      "id": "west-north",
+      "minX": -200,
+      "maxX": 0,
+      "minZ": 0,
+      "maxZ": 180,
+      "url": "/data/palm-bay/west-north.json",
+      "roads": 20,
+      "buildings": 4
+    },
+    {
+      "id": "east-north",
+      "minX": 0,
+      "maxX": 200,
+      "minZ": 0,
+      "maxZ": 180,
+      "url": "/data/palm-bay/east-north.json",
+      "roads": 33,
+      "buildings": 2
+    }
+  ]
+}

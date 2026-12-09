@@ -1,0 +1,255 @@
+{
+ "virages": [],
+ "ponts": [
+  {
+   "lieu": "1204_14141",
+   "x": 917,
+   "z": 16,
+   "longueur": 22,
+   "possible": false,
+   "cap": -1.5,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "1201_14139",
+   "x": -516,
+   "z": 825,
+   "longueur": 36,
+   "possible": true,
+   "cap": 2.45,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1201_14139",
+   "x": -508,
+   "z": 770,
+   "longueur": 89,
+   "possible": true,
+   "cap": 2.9,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1201_14139",
+   "x": -563,
+   "z": 884,
+   "longueur": 206,
+   "possible": true,
+   "cap": -0.66,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1200_14140",
+   "x": -1050,
+   "z": 489,
+   "longueur": 25,
+   "possible": true,
+   "cap": 0.79,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1200_14141",
+   "x": -1011,
+   "z": 80,
+   "longueur": 13,
+   "possible": true,
+   "cap": -0.77,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1200_14141",
+   "x": -1007,
+   "z": 78,
+   "longueur": 12,
+   "possible": true,
+   "cap": 1.55,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1200_14141",
+   "x": -986,
+   "z": 150,
+   "longueur": 28,
+   "possible": true,
+   "cap": 0.06,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1200_14141",
+   "x": -962,
+   "z": 180,
+   "longueur": 70,
+   "possible": true,
+   "cap": 0.3,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1200_14141",
+   "x": -994,
+   "z": 156,
+   "longueur": 13,
+   "possible": false,
+   "cap": 2,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "1202_14138",
+   "x": 111,
+   "z": 1280,
+   "longueur": 213,
+   "possible": true,
+   "cap": -1.29,
+   "obstacle": "aucun obstacle devant (pilote)",
+   "recule": true
+  },
+  {
+   "lieu": "1202_14138",
+   "x": -85,
+   "z": 1336,
+   "longueur": 143,
+   "possible": true,
+   "cap": -1.29,
+   "obstacle": "aucun obstacle devant (pilote)",
+   "recule": true
+  },
+  {
+   "lieu": "1205_14140",
+   "x": 1715,
+   "z": 344,
+   "longueur": 24,
+   "possible": false,
+   "cap": 1.6,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "1207_14144",
+   "x": 2294,
+   "z": -1749,
+   "longueur": 10,
+   "possible": false,
+   "cap": -2.14,
+   "obstacle": "bâtiment",
+   "recule": false
+  },
+  {
+   "lieu": "1207_14145",
+   "x": 2399,
+   "z": -1820,
+   "longueur": 14,
+   "possible": false,
+   "cap": 2.25,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1210_14142",
+   "x": 4075,
+   "z": -497,
+   "longueur": 120,
+   "possible": true,
+   "cap": 1.41,
+   "obstacle": "aucun obstacle devant (pilote)",
+   "recule": true
+  },
+  {
+   "lieu": "1210_14142",
+   "x": 4185,
+   "z": -466,
+   "longueur": 114,
+   "possible": true,
+   "cap": -1.73,
+   "obstacle": "aucun obstacle devant (pilote)",
+   "recule": true
+  },
+  {
+   "lieu": "1211_14140",
+   "x": 4717,
+   "z": 258,
+   "longueur": 12,
+   "possible": true,
+   "cap": -2.88,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1202_14136",
+   "x": 0,
+   "z": 2424,
+   "longueur": 195,
+   "possible": true,
+   "cap": -2.56,
+   "obstacle": "aucun obstacle devant (pilote)",
+   "recule": true
+  },
+  {
+   "lieu": "1202_14136",
+   "x": -12,
+   "z": 2382,
+   "longueur": 188,
+   "possible": true,
+   "cap": 0.45,
+   "obstacle": "aucun obstacle devant (pilote)",
+   "recule": true
+  },
+  {
+   "lieu": "1206_14146",
+   "x": 2204,
+   "z": -2321,
+   "longueur": 10,
+   "possible": true,
+   "cap": 0.17,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1206_14150",
+   "x": 1899,
+   "z": -4272,
+   "longueur": 14,
+   "possible": false,
+   "cap": 1.72,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1210_14154",
+   "x": 4091,
+   "z": -6566,
+   "longueur": 36,
+   "possible": true,
+   "cap": -2.28,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1211_14148",
+   "x": 4726,
+   "z": -3380,
+   "longueur": 11,
+   "possible": false,
+   "cap": 0,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "1211_14148",
+   "x": 4726,
+   "z": -3385,
+   "longueur": 9,
+   "possible": false,
+   "cap": -0.24,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  }
+ ]
+}

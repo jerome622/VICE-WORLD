@@ -1,0 +1,51 @@
+[
+ {
+  "n": "photo22",
+  "fps": 240,
+  "calls": 337,
+  "triangles": 629895,
+  "textures": 88
+ },
+ {
+  "n": "generale",
+  "fps": 240,
+  "calls": 355,
+  "triangles": 635323,
+  "textures": 88
+ },
+ {
+  "n": "face196",
+  "fps": 240,
+  "calls": 411,
+  "triangles": 707590,
+  "textures": 91
+ },
+ {
+  "n": "face194",
+  "fps": 240,
+  "calls": 419,
+  "triangles": 701230,
+  "textures": 94
+ },
+ {
+  "n": "devanture",
+  "fps": 240,
+  "calls": 454,
+  "triangles": 681486,
+  "textures": 88
+ },
+ {
+  "n": "detail-facade",
+  "fps": 240,
+  "calls": 156,
+  "triangles": 672722,
+  "textures": 89
+ },
+ {
+  "n": "droite",
+  "fps": 240,
+  "calls": 424,
+  "triangles": 628158,
+  "textures": 86
+ }
+]

@@ -1,0 +1,43 @@
+{
+ "nord vers sud": {
+  "monté en voiture": true,
+  "points atteints": "11/11",
+  "bloqué": false,
+  "écart max au tracé (m)": 3.5,
+  "relevés sur une surface en relief": "0/235"
+ },
+ "sud vers nord": {
+  "monté en voiture": true,
+  "points atteints": "11/11",
+  "bloqué": false,
+  "écart max au tracé (m)": 3.5,
+  "relevés sur une surface en relief": "15/246"
+ },
+ "nord-est, tour complet": {
+  "monté en voiture": true,
+  "points atteints": "4/14",
+  "bloqué": true,
+  "écart max au tracé (m)": 3.5,
+  "relevés sur une surface en relief": "16/125"
+ },
+ "à pied": {
+  "départ": [
+   -173.75,
+   7,
+   92.69
+  ],
+  "arrivée": [
+   -173.75,
+   6.92,
+   126.54
+  ],
+  "hauteurs": [
+   7,
+   7,
+   7.31,
+   7.54,
+   7.28,
+   7
+  ]
+ }
+}

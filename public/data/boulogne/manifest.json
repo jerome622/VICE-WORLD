@@ -1,0 +1,3154 @@
+{
+  "name": "Boulogne-sur-Mer et communes voisines",
+  "source": "IGN BD TOPO® et RGE ALTI® (service Géoplateforme)",
+  "license": "Licence Ouverte 2.0 (Etalab)",
+  "fetched": "2026-12-06",
+  "crs": "EPSG:2154",
+  "origin": {
+    "e": 601250,
+    "n": 7070750
+  },
+  "size": 500,
+  "tiles": [
+    {
+      "id": "1201_14140",
+      "x": -750,
+      "z": 250,
+      "bytes": 62355,
+      "buildings": 118,
+      "withHeight": 116,
+      "roads": 123,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1201_14141",
+      "x": -750,
+      "z": -250,
+      "bytes": 42590,
+      "buildings": 40,
+      "withHeight": 39,
+      "roads": 17,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1201_14142",
+      "x": -750,
+      "z": -750,
+      "bytes": 93110,
+      "buildings": 336,
+      "withHeight": 335,
+      "roads": 108,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1202_14140",
+      "x": -250,
+      "z": 250,
+      "bytes": 102093,
+      "buildings": 447,
+      "withHeight": 446,
+      "roads": 142,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1202_14141",
+      "x": -250,
+      "z": -250,
+      "bytes": 153175,
+      "buildings": 879,
+      "withHeight": 878,
+      "roads": 159,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1202_14142",
+      "x": -250,
+      "z": -750,
+      "bytes": 157530,
+      "buildings": 1067,
+      "withHeight": 1065,
+      "roads": 107,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1203_14140",
+      "x": 250,
+      "z": 250,
+      "bytes": 154287,
+      "buildings": 1005,
+      "withHeight": 1005,
+      "roads": 81,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1203_14141",
+      "x": 250,
+      "z": -250,
+      "bytes": 191626,
+      "buildings": 955,
+      "withHeight": 954,
+      "roads": 123,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1203_14142",
+      "x": 250,
+      "z": -750,
+      "bytes": 162045,
+      "buildings": 1060,
+      "withHeight": 1059,
+      "roads": 80,
+      "zone": "port (prototype)"
+    },
+    {
+      "id": "1204_14140",
+      "x": 750,
+      "z": 250,
+      "bytes": 131555,
+      "buildings": 824,
+      "withHeight": 824,
+      "roads": 69,
+      "zone": "est : vieille ville et Saint-Martin"
+    },
+    {
+      "id": "1204_14141",
+      "x": 750,
+      "z": -250,
+      "bytes": 136939,
+      "buildings": 715,
+      "withHeight": 714,
+      "roads": 126,
+      "zone": "est : vieille ville et Saint-Martin"
+    },
+    {
+      "id": "1204_14142",
+      "x": 750,
+      "z": -750,
+      "bytes": 110613,
+      "buildings": 593,
+      "withHeight": 593,
+      "roads": 37,
+      "zone": "est : vieille ville et Saint-Martin"
+    },
+    {
+      "id": "1201_14139",
+      "x": -750,
+      "z": 750,
+      "bytes": 69509,
+      "buildings": 133,
+      "withHeight": 131,
+      "roads": 123,
+      "zone": "sud : Capécure et Outreau"
+    },
+    {
+      "id": "1202_14139",
+      "x": -250,
+      "z": 750,
+      "bytes": 52654,
+      "buildings": 134,
+      "withHeight": 134,
+      "roads": 68,
+      "zone": "sud : Capécure et Outreau"
+    },
+    {
+      "id": "1203_14139",
+      "x": 250,
+      "z": 750,
+      "bytes": 82587,
+      "buildings": 289,
+      "withHeight": 289,
+      "roads": 109,
+      "zone": "sud : Capécure et Outreau"
+    },
+    {
+      "id": "1198_14137",
+      "x": -2250,
+      "z": 1750,
+      "bytes": 168723,
+      "buildings": 927,
+      "withHeight": 925,
+      "roads": 100,
+      "zone": "Le Portel, côte"
+    },
+    {
+      "id": "1199_14137",
+      "x": -1750,
+      "z": 1750,
+      "bytes": 94934,
+      "buildings": 292,
+      "withHeight": 292,
+      "roads": 96,
+      "zone": "Le Portel, côte"
+    },
+    {
+      "id": "1203_14151",
+      "x": 250,
+      "z": -5250,
+      "bytes": 120492,
+      "buildings": 571,
+      "withHeight": 570,
+      "roads": 113,
+      "zone": "Wimereux, front de mer"
+    },
+    {
+      "id": "1204_14151",
+      "x": 750,
+      "z": -5250,
+      "bytes": 53494,
+      "buildings": 102,
+      "withHeight": 101,
+      "roads": 23,
+      "zone": "Wimereux, front de mer"
+    },
+    {
+      "id": "1203_14152",
+      "x": 250,
+      "z": -5750,
+      "bytes": 85338,
+      "buildings": 337,
+      "withHeight": 335,
+      "roads": 52,
+      "zone": "Wimereux, front de mer"
+    },
+    {
+      "id": "1204_14152",
+      "x": 750,
+      "z": -5750,
+      "bytes": 77396,
+      "buildings": 314,
+      "withHeight": 314,
+      "roads": 14,
+      "zone": "Wimereux, front de mer"
+    },
+    {
+      "id": "1206_14149",
+      "x": 1750,
+      "z": -4250,
+      "bytes": 73667,
+      "buildings": 246,
+      "withHeight": 245,
+      "roads": 44,
+      "zone": "Wimille, village et campagne"
+    },
+    {
+      "id": "1207_14149",
+      "x": 2250,
+      "z": -4250,
+      "bytes": 44910,
+      "buildings": 23,
+      "withHeight": 22,
+      "roads": 15,
+      "zone": "Wimille, village et campagne"
+    },
+    {
+      "id": "1198_14142",
+      "x": -2250,
+      "z": -750,
+      "bytes": 40628,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 3,
+      "zone": "Boulogne-sur-Mer, Le Portel"
+    },
+    {
+      "id": "1199_14141",
+      "x": -1750,
+      "z": -250,
+      "bytes": 48290,
+      "buildings": 22,
+      "withHeight": 22,
+      "roads": 42,
+      "zone": "Boulogne-sur-Mer, Le Portel"
+    },
+    {
+      "id": "1199_14142",
+      "x": -1750,
+      "z": -750,
+      "bytes": 44787,
+      "buildings": 14,
+      "withHeight": 14,
+      "roads": 55,
+      "zone": "Boulogne-sur-Mer, Le Portel"
+    },
+    {
+      "id": "1200_14138",
+      "x": -1250,
+      "z": 1250,
+      "bytes": 172907,
+      "buildings": 1107,
+      "withHeight": 1106,
+      "roads": 71,
+      "zone": "Boulogne-sur-Mer, Outreau, Le Portel"
+    },
+    {
+      "id": "1200_14139",
+      "x": -1250,
+      "z": 750,
+      "bytes": 122112,
+      "buildings": 588,
+      "withHeight": 587,
+      "roads": 124,
+      "zone": "Boulogne-sur-Mer, Outreau, Le Portel"
+    },
+    {
+      "id": "1200_14140",
+      "x": -1250,
+      "z": 250,
+      "bytes": 75533,
+      "buildings": 273,
+      "withHeight": 273,
+      "roads": 80,
+      "zone": "Boulogne-sur-Mer, Le Portel"
+    },
+    {
+      "id": "1200_14141",
+      "x": -1250,
+      "z": -250,
+      "bytes": 48069,
+      "buildings": 63,
+      "withHeight": 63,
+      "roads": 65,
+      "zone": "Boulogne-sur-Mer, Le Portel"
+    },
+    {
+      "id": "1200_14142",
+      "x": -1250,
+      "z": -750,
+      "bytes": 40584,
+      "buildings": 14,
+      "withHeight": 14,
+      "roads": 19,
+      "zone": "Boulogne-sur-Mer"
+    },
+    {
+      "id": "1200_14143",
+      "x": -1250,
+      "z": -1250,
+      "bytes": 31843,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Boulogne-sur-Mer"
+    },
+    {
+      "id": "1201_14138",
+      "x": -750,
+      "z": 1250,
+      "bytes": 127813,
+      "buildings": 657,
+      "withHeight": 657,
+      "roads": 126,
+      "zone": "Boulogne-sur-Mer, Outreau"
+    },
+    {
+      "id": "1201_14143",
+      "x": -750,
+      "z": -1250,
+      "bytes": 66502,
+      "buildings": 137,
+      "withHeight": 136,
+      "roads": 39,
+      "zone": "Boulogne-sur-Mer"
+    },
+    {
+      "id": "1201_14144",
+      "x": -750,
+      "z": -1750,
+      "bytes": 65326,
+      "buildings": 174,
+      "withHeight": 174,
+      "roads": 33,
+      "zone": "Boulogne-sur-Mer"
+    },
+    {
+      "id": "1201_14145",
+      "x": -750,
+      "z": -2250,
+      "bytes": 51378,
+      "buildings": 27,
+      "withHeight": 26,
+      "roads": 89,
+      "zone": "Boulogne-sur-Mer, Wimereux"
+    },
+    {
+      "id": "1201_14146",
+      "x": -750,
+      "z": -2750,
+      "bytes": 43019,
+      "buildings": 7,
+      "withHeight": 7,
+      "roads": 44,
+      "zone": "Boulogne-sur-Mer, Wimereux"
+    },
+    {
+      "id": "1201_14147",
+      "x": -750,
+      "z": -3250,
+      "bytes": 33314,
+      "buildings": 7,
+      "withHeight": 6,
+      "roads": 8,
+      "zone": "Boulogne-sur-Mer, Wimereux"
+    },
+    {
+      "id": "1202_14138",
+      "x": -250,
+      "z": 1250,
+      "bytes": 48630,
+      "buildings": 43,
+      "withHeight": 43,
+      "roads": 72,
+      "zone": "Boulogne-sur-Mer, Outreau"
+    },
+    {
+      "id": "1202_14143",
+      "x": -250,
+      "z": -1250,
+      "bytes": 126087,
+      "buildings": 585,
+      "withHeight": 584,
+      "roads": 141,
+      "zone": "Boulogne-sur-Mer"
+    },
+    {
+      "id": "1202_14144",
+      "x": -250,
+      "z": -1750,
+      "bytes": 57743,
+      "buildings": 95,
+      "withHeight": 95,
+      "roads": 28,
+      "zone": "Boulogne-sur-Mer"
+    },
+    {
+      "id": "1202_14145",
+      "x": -250,
+      "z": -2250,
+      "bytes": 42169,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 5,
+      "zone": "Boulogne-sur-Mer, Wimereux"
+    },
+    {
+      "id": "1203_14138",
+      "x": 250,
+      "z": 1250,
+      "bytes": 107906,
+      "buildings": 619,
+      "withHeight": 619,
+      "roads": 56,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne, Outreau"
+    },
+    {
+      "id": "1203_14143",
+      "x": 250,
+      "z": -1250,
+      "bytes": 115236,
+      "buildings": 599,
+      "withHeight": 599,
+      "roads": 94,
+      "zone": "Boulogne-sur-Mer"
+    },
+    {
+      "id": "1203_14144",
+      "x": 250,
+      "z": -1750,
+      "bytes": 89694,
+      "buildings": 383,
+      "withHeight": 383,
+      "roads": 59,
+      "zone": "Boulogne-sur-Mer, Wimille"
+    },
+    {
+      "id": "1203_14145",
+      "x": 250,
+      "z": -2250,
+      "bytes": 46025,
+      "buildings": 26,
+      "withHeight": 26,
+      "roads": 12,
+      "zone": "Boulogne-sur-Mer, Wimille, Wimereux"
+    },
+    {
+      "id": "1203_14146",
+      "x": 250,
+      "z": -2750,
+      "bytes": 44818,
+      "buildings": 14,
+      "withHeight": 14,
+      "roads": 14,
+      "zone": "Boulogne-sur-Mer, Wimille, Wimereux"
+    },
+    {
+      "id": "1204_14138",
+      "x": 750,
+      "z": 1250,
+      "bytes": 106535,
+      "buildings": 593,
+      "withHeight": 592,
+      "roads": 53,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1204_14139",
+      "x": 750,
+      "z": 750,
+      "bytes": 205563,
+      "buildings": 1593,
+      "withHeight": 1593,
+      "roads": 60,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1204_14143",
+      "x": 750,
+      "z": -1250,
+      "bytes": 89370,
+      "buildings": 329,
+      "withHeight": 329,
+      "roads": 78,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1204_14144",
+      "x": 750,
+      "z": -1750,
+      "bytes": 113853,
+      "buildings": 512,
+      "withHeight": 510,
+      "roads": 106,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1205_14139",
+      "x": 1250,
+      "z": 750,
+      "bytes": 79594,
+      "buildings": 285,
+      "withHeight": 285,
+      "roads": 45,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1205_14140",
+      "x": 1250,
+      "z": 250,
+      "bytes": 81613,
+      "buildings": 299,
+      "withHeight": 298,
+      "roads": 76,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1205_14141",
+      "x": 1250,
+      "z": -250,
+      "bytes": 117044,
+      "buildings": 628,
+      "withHeight": 628,
+      "roads": 80,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1205_14142",
+      "x": 1250,
+      "z": -750,
+      "bytes": 123058,
+      "buildings": 616,
+      "withHeight": 616,
+      "roads": 58,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1205_14143",
+      "x": 1250,
+      "z": -1250,
+      "bytes": 98682,
+      "buildings": 411,
+      "withHeight": 409,
+      "roads": 92,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1205_14144",
+      "x": 1250,
+      "z": -1750,
+      "bytes": 85285,
+      "buildings": 254,
+      "withHeight": 254,
+      "roads": 81,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1206_14140",
+      "x": 1750,
+      "z": 250,
+      "bytes": 63417,
+      "buildings": 51,
+      "withHeight": 51,
+      "roads": 85,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1206_14141",
+      "x": 1750,
+      "z": -250,
+      "bytes": 123449,
+      "buildings": 593,
+      "withHeight": 593,
+      "roads": 62,
+      "zone": "Boulogne-sur-Mer, Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1203_14136",
+      "x": 250,
+      "z": 2250,
+      "bytes": 48911,
+      "buildings": 38,
+      "withHeight": 38,
+      "roads": 81,
+      "zone": "Saint-Martin-Boulogne, Outreau"
+    },
+    {
+      "id": "1203_14137",
+      "x": 250,
+      "z": 1750,
+      "bytes": 61069,
+      "buildings": 212,
+      "withHeight": 211,
+      "roads": 35,
+      "zone": "Saint-Martin-Boulogne, Outreau"
+    },
+    {
+      "id": "1204_14136",
+      "x": 750,
+      "z": 2250,
+      "bytes": 47038,
+      "buildings": 36,
+      "withHeight": 36,
+      "roads": 6,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1204_14137",
+      "x": 750,
+      "z": 1750,
+      "bytes": 83314,
+      "buildings": 318,
+      "withHeight": 318,
+      "roads": 43,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1205_14136",
+      "x": 1250,
+      "z": 2250,
+      "bytes": 44517,
+      "buildings": 6,
+      "withHeight": 6,
+      "roads": 12,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1205_14137",
+      "x": 1250,
+      "z": 1750,
+      "bytes": 52830,
+      "buildings": 78,
+      "withHeight": 78,
+      "roads": 16,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1205_14138",
+      "x": 1250,
+      "z": 1250,
+      "bytes": 61213,
+      "buildings": 170,
+      "withHeight": 170,
+      "roads": 19,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1206_14136",
+      "x": 1750,
+      "z": 2250,
+      "bytes": 49119,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 20,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1206_14137",
+      "x": 1750,
+      "z": 1750,
+      "bytes": 51476,
+      "buildings": 5,
+      "withHeight": 5,
+      "roads": 16,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1206_14138",
+      "x": 1750,
+      "z": 1250,
+      "bytes": 56555,
+      "buildings": 93,
+      "withHeight": 93,
+      "roads": 17,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1206_14139",
+      "x": 1750,
+      "z": 750,
+      "bytes": 49632,
+      "buildings": 39,
+      "withHeight": 39,
+      "roads": 24,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1206_14142",
+      "x": 1750,
+      "z": -750,
+      "bytes": 129554,
+      "buildings": 661,
+      "withHeight": 660,
+      "roads": 56,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1206_14143",
+      "x": 1750,
+      "z": -1250,
+      "bytes": 55467,
+      "buildings": 96,
+      "withHeight": 94,
+      "roads": 24,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1206_14144",
+      "x": 1750,
+      "z": -1750,
+      "bytes": 43979,
+      "buildings": 6,
+      "withHeight": 6,
+      "roads": 15,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1207_14137",
+      "x": 2250,
+      "z": 1750,
+      "bytes": 55525,
+      "buildings": 13,
+      "withHeight": 13,
+      "roads": 20,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1207_14138",
+      "x": 2250,
+      "z": 1250,
+      "bytes": 51195,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 7,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1207_14139",
+      "x": 2250,
+      "z": 750,
+      "bytes": 61768,
+      "buildings": 110,
+      "withHeight": 110,
+      "roads": 6,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1207_14140",
+      "x": 2250,
+      "z": 250,
+      "bytes": 63386,
+      "buildings": 105,
+      "withHeight": 105,
+      "roads": 24,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1207_14141",
+      "x": 2250,
+      "z": -250,
+      "bytes": 120891,
+      "buildings": 637,
+      "withHeight": 637,
+      "roads": 45,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1207_14142",
+      "x": 2250,
+      "z": -750,
+      "bytes": 62711,
+      "buildings": 65,
+      "withHeight": 65,
+      "roads": 33,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1207_14143",
+      "x": 2250,
+      "z": -1250,
+      "bytes": 44734,
+      "buildings": 9,
+      "withHeight": 9,
+      "roads": 9,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1207_14144",
+      "x": 2250,
+      "z": -1750,
+      "bytes": 44038,
+      "buildings": 9,
+      "withHeight": 8,
+      "roads": 10,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1207_14145",
+      "x": 2250,
+      "z": -2250,
+      "bytes": 47740,
+      "buildings": 38,
+      "withHeight": 37,
+      "roads": 5,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1208_14138",
+      "x": 2750,
+      "z": 1250,
+      "bytes": 51329,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 1,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1208_14139",
+      "x": 2750,
+      "z": 750,
+      "bytes": 54717,
+      "buildings": 8,
+      "withHeight": 8,
+      "roads": 8,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1208_14140",
+      "x": 2750,
+      "z": 250,
+      "bytes": 61505,
+      "buildings": 7,
+      "withHeight": 7,
+      "roads": 49,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1208_14141",
+      "x": 2750,
+      "z": -250,
+      "bytes": 64816,
+      "buildings": 18,
+      "withHeight": 18,
+      "roads": 72,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1208_14142",
+      "x": 2750,
+      "z": -750,
+      "bytes": 60324,
+      "buildings": 13,
+      "withHeight": 13,
+      "roads": 52,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1208_14143",
+      "x": 2750,
+      "z": -1250,
+      "bytes": 46093,
+      "buildings": 16,
+      "withHeight": 16,
+      "roads": 23,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1208_14144",
+      "x": 2750,
+      "z": -1750,
+      "bytes": 41188,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 1,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1209_14138",
+      "x": 3250,
+      "z": 1250,
+      "bytes": 47236,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 0,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1209_14139",
+      "x": 3250,
+      "z": 750,
+      "bytes": 58693,
+      "buildings": 53,
+      "withHeight": 53,
+      "roads": 7,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1209_14140",
+      "x": 3250,
+      "z": 250,
+      "bytes": 55841,
+      "buildings": 36,
+      "withHeight": 36,
+      "roads": 4,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1209_14141",
+      "x": 3250,
+      "z": -250,
+      "bytes": 53512,
+      "buildings": 17,
+      "withHeight": 17,
+      "roads": 24,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1209_14142",
+      "x": 3250,
+      "z": -750,
+      "bytes": 46459,
+      "buildings": 5,
+      "withHeight": 5,
+      "roads": 20,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1209_14143",
+      "x": 3250,
+      "z": -1250,
+      "bytes": 43487,
+      "buildings": 6,
+      "withHeight": 6,
+      "roads": 10,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1210_14138",
+      "x": 3750,
+      "z": 1250,
+      "bytes": 50167,
+      "buildings": 13,
+      "withHeight": 13,
+      "roads": 2,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1210_14139",
+      "x": 3750,
+      "z": 750,
+      "bytes": 84294,
+      "buildings": 226,
+      "withHeight": 226,
+      "roads": 48,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1210_14140",
+      "x": 3750,
+      "z": 250,
+      "bytes": 51422,
+      "buildings": 8,
+      "withHeight": 8,
+      "roads": 1,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1210_14141",
+      "x": 3750,
+      "z": -250,
+      "bytes": 47149,
+      "buildings": 3,
+      "withHeight": 3,
+      "roads": 2,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1210_14142",
+      "x": 3750,
+      "z": -750,
+      "bytes": 52351,
+      "buildings": 13,
+      "withHeight": 13,
+      "roads": 42,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1210_14143",
+      "x": 3750,
+      "z": -1250,
+      "bytes": 44234,
+      "buildings": 6,
+      "withHeight": 6,
+      "roads": 4,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1211_14138",
+      "x": 4250,
+      "z": 1250,
+      "bytes": 45728,
+      "buildings": 24,
+      "withHeight": 24,
+      "roads": 3,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1211_14139",
+      "x": 4250,
+      "z": 750,
+      "bytes": 59026,
+      "buildings": 64,
+      "withHeight": 64,
+      "roads": 17,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1211_14140",
+      "x": 4250,
+      "z": 250,
+      "bytes": 43824,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 6,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1211_14141",
+      "x": 4250,
+      "z": -250,
+      "bytes": 44470,
+      "buildings": 6,
+      "withHeight": 6,
+      "roads": 5,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1211_14142",
+      "x": 4250,
+      "z": -750,
+      "bytes": 54386,
+      "buildings": 41,
+      "withHeight": 41,
+      "roads": 45,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1211_14143",
+      "x": 4250,
+      "z": -1250,
+      "bytes": 53000,
+      "buildings": 30,
+      "withHeight": 30,
+      "roads": 12,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1211_14144",
+      "x": 4250,
+      "z": -1750,
+      "bytes": 59588,
+      "buildings": 68,
+      "withHeight": 67,
+      "roads": 13,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1212_14138",
+      "x": 4750,
+      "z": 1250,
+      "bytes": 61253,
+      "buildings": 123,
+      "withHeight": 123,
+      "roads": 43,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1212_14139",
+      "x": 4750,
+      "z": 750,
+      "bytes": 45036,
+      "buildings": 12,
+      "withHeight": 12,
+      "roads": 10,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1212_14140",
+      "x": 4750,
+      "z": 250,
+      "bytes": 45447,
+      "buildings": 32,
+      "withHeight": 32,
+      "roads": 3,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1212_14141",
+      "x": 4750,
+      "z": -250,
+      "bytes": 43686,
+      "buildings": 12,
+      "withHeight": 12,
+      "roads": 6,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1212_14142",
+      "x": 4750,
+      "z": -750,
+      "bytes": 51617,
+      "buildings": 70,
+      "withHeight": 70,
+      "roads": 11,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1212_14143",
+      "x": 4750,
+      "z": -1250,
+      "bytes": 59199,
+      "buildings": 86,
+      "withHeight": 86,
+      "roads": 34,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1212_14144",
+      "x": 4750,
+      "z": -1750,
+      "bytes": 60190,
+      "buildings": 72,
+      "withHeight": 72,
+      "roads": 10,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1213_14139",
+      "x": 5250,
+      "z": 750,
+      "bytes": 42146,
+      "buildings": 2,
+      "withHeight": 0,
+      "roads": 4,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1213_14140",
+      "x": 5250,
+      "z": 250,
+      "bytes": 41810,
+      "buildings": 4,
+      "withHeight": 4,
+      "roads": 1,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1213_14141",
+      "x": 5250,
+      "z": -250,
+      "bytes": 45198,
+      "buildings": 17,
+      "withHeight": 17,
+      "roads": 8,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1213_14142",
+      "x": 5250,
+      "z": -750,
+      "bytes": 57901,
+      "buildings": 43,
+      "withHeight": 41,
+      "roads": 33,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1213_14143",
+      "x": 5250,
+      "z": -1250,
+      "bytes": 63119,
+      "buildings": 52,
+      "withHeight": 51,
+      "roads": 60,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1213_14144",
+      "x": 5250,
+      "z": -1750,
+      "bytes": 50347,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 13,
+      "zone": "Saint-Martin-Boulogne, Wimille"
+    },
+    {
+      "id": "1214_14142",
+      "x": 5750,
+      "z": -750,
+      "bytes": 56211,
+      "buildings": 65,
+      "withHeight": 65,
+      "roads": 8,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1214_14143",
+      "x": 5750,
+      "z": -1250,
+      "bytes": 67670,
+      "buildings": 177,
+      "withHeight": 175,
+      "roads": 17,
+      "zone": "Saint-Martin-Boulogne"
+    },
+    {
+      "id": "1197_14134",
+      "x": -2750,
+      "z": 3250,
+      "bytes": 41861,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 4,
+      "zone": "Outreau, Le Portel"
+    },
+    {
+      "id": "1197_14135",
+      "x": -2750,
+      "z": 2750,
+      "bytes": 46481,
+      "buildings": 37,
+      "withHeight": 37,
+      "roads": 10,
+      "zone": "Outreau, Le Portel"
+    },
+    {
+      "id": "1197_14136",
+      "x": -2750,
+      "z": 2250,
+      "bytes": 105433,
+      "buildings": 487,
+      "withHeight": 485,
+      "roads": 60,
+      "zone": "Outreau, Le Portel"
+    },
+    {
+      "id": "1198_14132",
+      "x": -2250,
+      "z": 4250,
+      "bytes": 45349,
+      "buildings": 21,
+      "withHeight": 21,
+      "roads": 5,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1198_14133",
+      "x": -2250,
+      "z": 3750,
+      "bytes": 45839,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 25,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1198_14134",
+      "x": -2250,
+      "z": 3250,
+      "bytes": 54236,
+      "buildings": 35,
+      "withHeight": 34,
+      "roads": 52,
+      "zone": "Outreau, Le Portel"
+    },
+    {
+      "id": "1198_14135",
+      "x": -2250,
+      "z": 2750,
+      "bytes": 70602,
+      "buildings": 184,
+      "withHeight": 183,
+      "roads": 44,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1198_14136",
+      "x": -2250,
+      "z": 2250,
+      "bytes": 134084,
+      "buildings": 744,
+      "withHeight": 744,
+      "roads": 80,
+      "zone": "Outreau, Le Portel"
+    },
+    {
+      "id": "1199_14131",
+      "x": -1750,
+      "z": 4750,
+      "bytes": 43662,
+      "buildings": 4,
+      "withHeight": 4,
+      "roads": 7,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1199_14132",
+      "x": -1750,
+      "z": 4250,
+      "bytes": 41235,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1199_14133",
+      "x": -1750,
+      "z": 3750,
+      "bytes": 41646,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1199_14134",
+      "x": -1750,
+      "z": 3250,
+      "bytes": 41021,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 0,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1199_14135",
+      "x": -1750,
+      "z": 2750,
+      "bytes": 87869,
+      "buildings": 227,
+      "withHeight": 227,
+      "roads": 103,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1199_14136",
+      "x": -1750,
+      "z": 2250,
+      "bytes": 61488,
+      "buildings": 76,
+      "withHeight": 76,
+      "roads": 59,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1199_14138",
+      "x": -1750,
+      "z": 1250,
+      "bytes": 124649,
+      "buildings": 508,
+      "withHeight": 503,
+      "roads": 99,
+      "zone": "Outreau, Le Portel"
+    },
+    {
+      "id": "1200_14131",
+      "x": -1250,
+      "z": 4750,
+      "bytes": 44672,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 20,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1200_14132",
+      "x": -1250,
+      "z": 4250,
+      "bytes": 43982,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 10,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1200_14133",
+      "x": -1250,
+      "z": 3750,
+      "bytes": 41570,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1200_14134",
+      "x": -1250,
+      "z": 3250,
+      "bytes": 41755,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 2,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1200_14135",
+      "x": -1250,
+      "z": 2750,
+      "bytes": 93498,
+      "buildings": 451,
+      "withHeight": 451,
+      "roads": 49,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1200_14136",
+      "x": -1250,
+      "z": 2250,
+      "bytes": 99171,
+      "buildings": 366,
+      "withHeight": 365,
+      "roads": 82,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1200_14137",
+      "x": -1250,
+      "z": 1750,
+      "bytes": 137596,
+      "buildings": 713,
+      "withHeight": 712,
+      "roads": 95,
+      "zone": "Outreau, Le Portel"
+    },
+    {
+      "id": "1201_14131",
+      "x": -750,
+      "z": 4750,
+      "bytes": 45190,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 14,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1201_14132",
+      "x": -750,
+      "z": 4250,
+      "bytes": 44881,
+      "buildings": 23,
+      "withHeight": 22,
+      "roads": 7,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1201_14133",
+      "x": -750,
+      "z": 3750,
+      "bytes": 70655,
+      "buildings": 255,
+      "withHeight": 255,
+      "roads": 15,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1201_14134",
+      "x": -750,
+      "z": 3250,
+      "bytes": 64271,
+      "buildings": 168,
+      "withHeight": 168,
+      "roads": 15,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1201_14135",
+      "x": -750,
+      "z": 2750,
+      "bytes": 72614,
+      "buildings": 265,
+      "withHeight": 265,
+      "roads": 24,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1201_14136",
+      "x": -750,
+      "z": 2250,
+      "bytes": 91917,
+      "buildings": 375,
+      "withHeight": 375,
+      "roads": 57,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1201_14137",
+      "x": -750,
+      "z": 1750,
+      "bytes": 118689,
+      "buildings": 671,
+      "withHeight": 670,
+      "roads": 61,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1202_14132",
+      "x": -250,
+      "z": 4250,
+      "bytes": 46400,
+      "buildings": 28,
+      "withHeight": 28,
+      "roads": 10,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1202_14133",
+      "x": -250,
+      "z": 3750,
+      "bytes": 63889,
+      "buildings": 214,
+      "withHeight": 214,
+      "roads": 23,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1202_14134",
+      "x": -250,
+      "z": 3250,
+      "bytes": 46173,
+      "buildings": 94,
+      "withHeight": 94,
+      "roads": 14,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1202_14135",
+      "x": -250,
+      "z": 2750,
+      "bytes": 47033,
+      "buildings": 63,
+      "withHeight": 63,
+      "roads": 23,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1202_14136",
+      "x": -250,
+      "z": 2250,
+      "bytes": 54184,
+      "buildings": 152,
+      "withHeight": 152,
+      "roads": 15,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1202_14137",
+      "x": -250,
+      "z": 1750,
+      "bytes": 41475,
+      "buildings": 67,
+      "withHeight": 67,
+      "roads": 9,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1203_14135",
+      "x": 250,
+      "z": 2750,
+      "bytes": 53123,
+      "buildings": 53,
+      "withHeight": 53,
+      "roads": 51,
+      "zone": "Outreau"
+    },
+    {
+      "id": "1196_14137",
+      "x": -3250,
+      "z": 1750,
+      "bytes": 28490,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 0,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1196_14134",
+      "x": -3250,
+      "z": 3250,
+      "bytes": 37906,
+      "buildings": 10,
+      "withHeight": 10,
+      "roads": 5,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1196_14135",
+      "x": -3250,
+      "z": 2750,
+      "bytes": 42231,
+      "buildings": 19,
+      "withHeight": 19,
+      "roads": 16,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1196_14136",
+      "x": -3250,
+      "z": 2250,
+      "bytes": 35402,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 27,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1196_14140",
+      "x": -3250,
+      "z": 250,
+      "bytes": 20725,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1196_14141",
+      "x": -3250,
+      "z": -250,
+      "bytes": 24913,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1196_14142",
+      "x": -3250,
+      "z": -750,
+      "bytes": 21888,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14133",
+      "x": -2750,
+      "z": 3750,
+      "bytes": 42060,
+      "buildings": 3,
+      "withHeight": 3,
+      "roads": 4,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14137",
+      "x": -2750,
+      "z": 1750,
+      "bytes": 129046,
+      "buildings": 744,
+      "withHeight": 742,
+      "roads": 82,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14138",
+      "x": -2750,
+      "z": 1250,
+      "bytes": 34991,
+      "buildings": 8,
+      "withHeight": 8,
+      "roads": 14,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14139",
+      "x": -2750,
+      "z": 750,
+      "bytes": 32109,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14140",
+      "x": -2750,
+      "z": 250,
+      "bytes": 35302,
+      "buildings": 7,
+      "withHeight": 7,
+      "roads": 13,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14141",
+      "x": -2750,
+      "z": -250,
+      "bytes": 37207,
+      "buildings": 8,
+      "withHeight": 8,
+      "roads": 7,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14142",
+      "x": -2750,
+      "z": -750,
+      "bytes": 40154,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14143",
+      "x": -2750,
+      "z": -1250,
+      "bytes": 36148,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1197_14144",
+      "x": -2750,
+      "z": -1750,
+      "bytes": 34101,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 0,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1198_14138",
+      "x": -2250,
+      "z": 1250,
+      "bytes": 71451,
+      "buildings": 178,
+      "withHeight": 177,
+      "roads": 49,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1198_14139",
+      "x": -2250,
+      "z": 750,
+      "bytes": 43835,
+      "buildings": 15,
+      "withHeight": 13,
+      "roads": 40,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1198_14140",
+      "x": -2250,
+      "z": 250,
+      "bytes": 38473,
+      "buildings": 13,
+      "withHeight": 13,
+      "roads": 10,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1198_14141",
+      "x": -2250,
+      "z": -250,
+      "bytes": 37670,
+      "buildings": 4,
+      "withHeight": 4,
+      "roads": 5,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1199_14139",
+      "x": -1750,
+      "z": 750,
+      "bytes": 79695,
+      "buildings": 209,
+      "withHeight": 209,
+      "roads": 87,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1199_14140",
+      "x": -1750,
+      "z": 250,
+      "bytes": 49542,
+      "buildings": 79,
+      "withHeight": 79,
+      "roads": 43,
+      "zone": "Le Portel"
+    },
+    {
+      "id": "1203_14147",
+      "x": 250,
+      "z": -3250,
+      "bytes": 49468,
+      "buildings": 24,
+      "withHeight": 23,
+      "roads": 27,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1203_14148",
+      "x": 250,
+      "z": -3750,
+      "bytes": 43234,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 10,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1203_14149",
+      "x": 250,
+      "z": -4250,
+      "bytes": 80860,
+      "buildings": 285,
+      "withHeight": 284,
+      "roads": 73,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1204_14145",
+      "x": 750,
+      "z": -2250,
+      "bytes": 42670,
+      "buildings": 9,
+      "withHeight": 9,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1204_14146",
+      "x": 750,
+      "z": -2750,
+      "bytes": 48138,
+      "buildings": 40,
+      "withHeight": 40,
+      "roads": 9,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1204_14147",
+      "x": 750,
+      "z": -3250,
+      "bytes": 41854,
+      "buildings": 5,
+      "withHeight": 5,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1204_14148",
+      "x": 750,
+      "z": -3750,
+      "bytes": 41549,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1204_14149",
+      "x": 750,
+      "z": -4250,
+      "bytes": 61634,
+      "buildings": 135,
+      "withHeight": 134,
+      "roads": 42,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1204_14150",
+      "x": 750,
+      "z": -4750,
+      "bytes": 90671,
+      "buildings": 430,
+      "withHeight": 428,
+      "roads": 46,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1205_14145",
+      "x": 1250,
+      "z": -2250,
+      "bytes": 90481,
+      "buildings": 436,
+      "withHeight": 436,
+      "roads": 52,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1205_14146",
+      "x": 1250,
+      "z": -2750,
+      "bytes": 48123,
+      "buildings": 14,
+      "withHeight": 14,
+      "roads": 24,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1205_14147",
+      "x": 1250,
+      "z": -3250,
+      "bytes": 41202,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1205_14148",
+      "x": 1250,
+      "z": -3750,
+      "bytes": 41609,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1205_14149",
+      "x": 1250,
+      "z": -4250,
+      "bytes": 74073,
+      "buildings": 209,
+      "withHeight": 207,
+      "roads": 68,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1205_14150",
+      "x": 1250,
+      "z": -4750,
+      "bytes": 84994,
+      "buildings": 329,
+      "withHeight": 328,
+      "roads": 65,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1205_14151",
+      "x": 1250,
+      "z": -5250,
+      "bytes": 42039,
+      "buildings": 11,
+      "withHeight": 11,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1205_14152",
+      "x": 1250,
+      "z": -5750,
+      "bytes": 50734,
+      "buildings": 80,
+      "withHeight": 80,
+      "roads": 10,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1205_14153",
+      "x": 1250,
+      "z": -6250,
+      "bytes": 78128,
+      "buildings": 188,
+      "withHeight": 188,
+      "roads": 53,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1206_14145",
+      "x": 1750,
+      "z": -2250,
+      "bytes": 44620,
+      "buildings": 9,
+      "withHeight": 9,
+      "roads": 7,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1206_14146",
+      "x": 1750,
+      "z": -2750,
+      "bytes": 47142,
+      "buildings": 5,
+      "withHeight": 5,
+      "roads": 28,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1206_14147",
+      "x": 1750,
+      "z": -3250,
+      "bytes": 45479,
+      "buildings": 20,
+      "withHeight": 20,
+      "roads": 10,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1206_14148",
+      "x": 1750,
+      "z": -3750,
+      "bytes": 54944,
+      "buildings": 58,
+      "withHeight": 58,
+      "roads": 29,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1206_14150",
+      "x": 1750,
+      "z": -4750,
+      "bytes": 73205,
+      "buildings": 231,
+      "withHeight": 228,
+      "roads": 41,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1206_14151",
+      "x": 1750,
+      "z": -5250,
+      "bytes": 48104,
+      "buildings": 31,
+      "withHeight": 31,
+      "roads": 20,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1206_14152",
+      "x": 1750,
+      "z": -5750,
+      "bytes": 44468,
+      "buildings": 12,
+      "withHeight": 12,
+      "roads": 9,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1206_14153",
+      "x": 1750,
+      "z": -6250,
+      "bytes": 50860,
+      "buildings": 41,
+      "withHeight": 40,
+      "roads": 32,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1206_14154",
+      "x": 1750,
+      "z": -6750,
+      "bytes": 81374,
+      "buildings": 277,
+      "withHeight": 276,
+      "roads": 42,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1206_14155",
+      "x": 1750,
+      "z": -7250,
+      "bytes": 44196,
+      "buildings": 7,
+      "withHeight": 7,
+      "roads": 5,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1206_14156",
+      "x": 1750,
+      "z": -7750,
+      "bytes": 42177,
+      "buildings": 18,
+      "withHeight": 18,
+      "roads": 3,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1206_14157",
+      "x": 1750,
+      "z": -8250,
+      "bytes": 37066,
+      "buildings": 7,
+      "withHeight": 7,
+      "roads": 5,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1206_14158",
+      "x": 1750,
+      "z": -8750,
+      "bytes": 43263,
+      "buildings": 66,
+      "withHeight": 65,
+      "roads": 7,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1207_14146",
+      "x": 2250,
+      "z": -2750,
+      "bytes": 40997,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14147",
+      "x": 2250,
+      "z": -3250,
+      "bytes": 41833,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 5,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14148",
+      "x": 2250,
+      "z": -3750,
+      "bytes": 42085,
+      "buildings": 6,
+      "withHeight": 6,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14150",
+      "x": 2250,
+      "z": -4750,
+      "bytes": 47526,
+      "buildings": 24,
+      "withHeight": 24,
+      "roads": 22,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14151",
+      "x": 2250,
+      "z": -5250,
+      "bytes": 46633,
+      "buildings": 34,
+      "withHeight": 33,
+      "roads": 4,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14152",
+      "x": 2250,
+      "z": -5750,
+      "bytes": 41899,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14153",
+      "x": 2250,
+      "z": -6250,
+      "bytes": 40915,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14154",
+      "x": 2250,
+      "z": -6750,
+      "bytes": 41666,
+      "buildings": 3,
+      "withHeight": 3,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14155",
+      "x": 2250,
+      "z": -7250,
+      "bytes": 43203,
+      "buildings": 13,
+      "withHeight": 13,
+      "roads": 2,
+      "zone": "Wimille, Wimereux"
+    },
+    {
+      "id": "1207_14156",
+      "x": 2250,
+      "z": -7750,
+      "bytes": 41773,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14157",
+      "x": 2250,
+      "z": -8250,
+      "bytes": 40458,
+      "buildings": 6,
+      "withHeight": 6,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14158",
+      "x": 2250,
+      "z": -8750,
+      "bytes": 34284,
+      "buildings": 8,
+      "withHeight": 8,
+      "roads": 7,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1207_14159",
+      "x": 2250,
+      "z": -9250,
+      "bytes": 34652,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14145",
+      "x": 2750,
+      "z": -2250,
+      "bytes": 50353,
+      "buildings": 67,
+      "withHeight": 67,
+      "roads": 7,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14146",
+      "x": 2750,
+      "z": -2750,
+      "bytes": 43881,
+      "buildings": 18,
+      "withHeight": 16,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14147",
+      "x": 2750,
+      "z": -3250,
+      "bytes": 41543,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14148",
+      "x": 2750,
+      "z": -3750,
+      "bytes": 40995,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14149",
+      "x": 2750,
+      "z": -4250,
+      "bytes": 41694,
+      "buildings": 3,
+      "withHeight": 3,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14150",
+      "x": 2750,
+      "z": -4750,
+      "bytes": 42444,
+      "buildings": 4,
+      "withHeight": 4,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14151",
+      "x": 2750,
+      "z": -5250,
+      "bytes": 54043,
+      "buildings": 35,
+      "withHeight": 35,
+      "roads": 43,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14152",
+      "x": 2750,
+      "z": -5750,
+      "bytes": 43687,
+      "buildings": 9,
+      "withHeight": 9,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14153",
+      "x": 2750,
+      "z": -6250,
+      "bytes": 44864,
+      "buildings": 21,
+      "withHeight": 21,
+      "roads": 5,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14154",
+      "x": 2750,
+      "z": -6750,
+      "bytes": 41698,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14155",
+      "x": 2750,
+      "z": -7250,
+      "bytes": 41453,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14156",
+      "x": 2750,
+      "z": -7750,
+      "bytes": 40915,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14157",
+      "x": 2750,
+      "z": -8250,
+      "bytes": 41952,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 4,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14158",
+      "x": 2750,
+      "z": -8750,
+      "bytes": 37720,
+      "buildings": 18,
+      "withHeight": 18,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1208_14159",
+      "x": 2750,
+      "z": -9250,
+      "bytes": 31575,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14144",
+      "x": 3250,
+      "z": -1750,
+      "bytes": 46356,
+      "buildings": 36,
+      "withHeight": 36,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14145",
+      "x": 3250,
+      "z": -2250,
+      "bytes": 49958,
+      "buildings": 59,
+      "withHeight": 56,
+      "roads": 8,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14146",
+      "x": 3250,
+      "z": -2750,
+      "bytes": 43035,
+      "buildings": 15,
+      "withHeight": 15,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14147",
+      "x": 3250,
+      "z": -3250,
+      "bytes": 42694,
+      "buildings": 10,
+      "withHeight": 10,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14148",
+      "x": 3250,
+      "z": -3750,
+      "bytes": 44514,
+      "buildings": 28,
+      "withHeight": 28,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14149",
+      "x": 3250,
+      "z": -4250,
+      "bytes": 41995,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 5,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14150",
+      "x": 3250,
+      "z": -4750,
+      "bytes": 40915,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14151",
+      "x": 3250,
+      "z": -5250,
+      "bytes": 46419,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 27,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14152",
+      "x": 3250,
+      "z": -5750,
+      "bytes": 42316,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 5,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14153",
+      "x": 3250,
+      "z": -6250,
+      "bytes": 41619,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14154",
+      "x": 3250,
+      "z": -6750,
+      "bytes": 42002,
+      "buildings": 2,
+      "withHeight": 1,
+      "roads": 4,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14155",
+      "x": 3250,
+      "z": -7250,
+      "bytes": 41273,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14156",
+      "x": 3250,
+      "z": -7750,
+      "bytes": 41096,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14157",
+      "x": 3250,
+      "z": -8250,
+      "bytes": 41926,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 4,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14158",
+      "x": 3250,
+      "z": -8750,
+      "bytes": 40912,
+      "buildings": 15,
+      "withHeight": 15,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1209_14159",
+      "x": 3250,
+      "z": -9250,
+      "bytes": 32314,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14144",
+      "x": 3750,
+      "z": -1750,
+      "bytes": 44558,
+      "buildings": 9,
+      "withHeight": 9,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14145",
+      "x": 3750,
+      "z": -2250,
+      "bytes": 42102,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 5,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14146",
+      "x": 3750,
+      "z": -2750,
+      "bytes": 43147,
+      "buildings": 7,
+      "withHeight": 7,
+      "roads": 7,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14147",
+      "x": 3750,
+      "z": -3250,
+      "bytes": 43379,
+      "buildings": 15,
+      "withHeight": 14,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14148",
+      "x": 3750,
+      "z": -3750,
+      "bytes": 42262,
+      "buildings": 5,
+      "withHeight": 5,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14149",
+      "x": 3750,
+      "z": -4250,
+      "bytes": 45072,
+      "buildings": 23,
+      "withHeight": 23,
+      "roads": 6,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14152",
+      "x": 3750,
+      "z": -5750,
+      "bytes": 40915,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14153",
+      "x": 3750,
+      "z": -6250,
+      "bytes": 43748,
+      "buildings": 11,
+      "withHeight": 11,
+      "roads": 4,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14154",
+      "x": 3750,
+      "z": -6750,
+      "bytes": 47099,
+      "buildings": 20,
+      "withHeight": 19,
+      "roads": 19,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14155",
+      "x": 3750,
+      "z": -7250,
+      "bytes": 40915,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14156",
+      "x": 3750,
+      "z": -7750,
+      "bytes": 43446,
+      "buildings": 9,
+      "withHeight": 9,
+      "roads": 6,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14157",
+      "x": 3750,
+      "z": -8250,
+      "bytes": 41909,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14158",
+      "x": 3750,
+      "z": -8750,
+      "bytes": 37944,
+      "buildings": 8,
+      "withHeight": 8,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1210_14159",
+      "x": 3750,
+      "z": -9250,
+      "bytes": 31514,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1211_14145",
+      "x": 4250,
+      "z": -2250,
+      "bytes": 46903,
+      "buildings": 27,
+      "withHeight": 27,
+      "roads": 6,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1211_14146",
+      "x": 4250,
+      "z": -2750,
+      "bytes": 42378,
+      "buildings": 4,
+      "withHeight": 4,
+      "roads": 4,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1211_14147",
+      "x": 4250,
+      "z": -3250,
+      "bytes": 42453,
+      "buildings": 6,
+      "withHeight": 6,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1211_14148",
+      "x": 4250,
+      "z": -3750,
+      "bytes": 45329,
+      "buildings": 7,
+      "withHeight": 7,
+      "roads": 7,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1211_14154",
+      "x": 4250,
+      "z": -6750,
+      "bytes": 56146,
+      "buildings": 98,
+      "withHeight": 98,
+      "roads": 11,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1211_14155",
+      "x": 4250,
+      "z": -7250,
+      "bytes": 42076,
+      "buildings": 1,
+      "withHeight": 0,
+      "roads": 3,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1211_14156",
+      "x": 4250,
+      "z": -7750,
+      "bytes": 51920,
+      "buildings": 77,
+      "withHeight": 77,
+      "roads": 5,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1212_14145",
+      "x": 4750,
+      "z": -2250,
+      "bytes": 44158,
+      "buildings": 8,
+      "withHeight": 7,
+      "roads": 4,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1212_14146",
+      "x": 4750,
+      "z": -2750,
+      "bytes": 42118,
+      "buildings": 10,
+      "withHeight": 10,
+      "roads": 0,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1212_14147",
+      "x": 4750,
+      "z": -3250,
+      "bytes": 41450,
+      "buildings": 3,
+      "withHeight": 3,
+      "roads": 1,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1212_14148",
+      "x": 4750,
+      "z": -3750,
+      "bytes": 44551,
+      "buildings": 13,
+      "withHeight": 13,
+      "roads": 6,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1213_14145",
+      "x": 5250,
+      "z": -2250,
+      "bytes": 49902,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 15,
+      "zone": "Wimille"
+    },
+    {
+      "id": "1202_14146",
+      "x": -250,
+      "z": -2750,
+      "bytes": 46606,
+      "buildings": 40,
+      "withHeight": 39,
+      "roads": 3,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14147",
+      "x": -250,
+      "z": -3250,
+      "bytes": 43388,
+      "buildings": 12,
+      "withHeight": 12,
+      "roads": 7,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14148",
+      "x": -250,
+      "z": -3750,
+      "bytes": 39462,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 13,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14149",
+      "x": -250,
+      "z": -4250,
+      "bytes": 39609,
+      "buildings": 25,
+      "withHeight": 24,
+      "roads": 20,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14150",
+      "x": -250,
+      "z": -4750,
+      "bytes": 30057,
+      "buildings": 9,
+      "withHeight": 9,
+      "roads": 12,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14151",
+      "x": -250,
+      "z": -5250,
+      "bytes": 26730,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14152",
+      "x": -250,
+      "z": -5750,
+      "bytes": 26483,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14153",
+      "x": -250,
+      "z": -6250,
+      "bytes": 27007,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 0,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14154",
+      "x": -250,
+      "z": -6750,
+      "bytes": 31092,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14155",
+      "x": -250,
+      "z": -7250,
+      "bytes": 28682,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 5,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14157",
+      "x": -250,
+      "z": -8250,
+      "bytes": 26313,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 0,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14158",
+      "x": -250,
+      "z": -8750,
+      "bytes": 29991,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1202_14159",
+      "x": -250,
+      "z": -9250,
+      "bytes": 56124,
+      "buildings": 163,
+      "withHeight": 163,
+      "roads": 39,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14150",
+      "x": 250,
+      "z": -4750,
+      "bytes": 151005,
+      "buildings": 835,
+      "withHeight": 835,
+      "roads": 123,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14153",
+      "x": 250,
+      "z": -6250,
+      "bytes": 79019,
+      "buildings": 247,
+      "withHeight": 247,
+      "roads": 65,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14154",
+      "x": 250,
+      "z": -6750,
+      "bytes": 62294,
+      "buildings": 94,
+      "withHeight": 93,
+      "roads": 33,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14155",
+      "x": 250,
+      "z": -7250,
+      "bytes": 45253,
+      "buildings": 4,
+      "withHeight": 4,
+      "roads": 18,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14156",
+      "x": 250,
+      "z": -7750,
+      "bytes": 40158,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 8,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14157",
+      "x": 250,
+      "z": -8250,
+      "bytes": 38744,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 1,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14158",
+      "x": 250,
+      "z": -8750,
+      "bytes": 37302,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 0,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14159",
+      "x": 250,
+      "z": -9250,
+      "bytes": 53755,
+      "buildings": 85,
+      "withHeight": 85,
+      "roads": 26,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1204_14153",
+      "x": 750,
+      "z": -6250,
+      "bytes": 109648,
+      "buildings": 492,
+      "withHeight": 492,
+      "roads": 86,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1204_14154",
+      "x": 750,
+      "z": -6750,
+      "bytes": 81125,
+      "buildings": 173,
+      "withHeight": 172,
+      "roads": 66,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1204_14155",
+      "x": 750,
+      "z": -7250,
+      "bytes": 46721,
+      "buildings": 42,
+      "withHeight": 41,
+      "roads": 5,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1204_14156",
+      "x": 750,
+      "z": -7750,
+      "bytes": 45656,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 3,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1204_14157",
+      "x": 750,
+      "z": -8250,
+      "bytes": 39185,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 2,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1204_14158",
+      "x": 750,
+      "z": -8750,
+      "bytes": 53471,
+      "buildings": 24,
+      "withHeight": 23,
+      "roads": 31,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1205_14154",
+      "x": 1250,
+      "z": -6750,
+      "bytes": 107002,
+      "buildings": 414,
+      "withHeight": 413,
+      "roads": 80,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1205_14155",
+      "x": 1250,
+      "z": -7250,
+      "bytes": 46803,
+      "buildings": 34,
+      "withHeight": 34,
+      "roads": 5,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1205_14156",
+      "x": 1250,
+      "z": -7750,
+      "bytes": 41375,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 1,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1205_14157",
+      "x": 1250,
+      "z": -8250,
+      "bytes": 42641,
+      "buildings": 1,
+      "withHeight": 1,
+      "roads": 2,
+      "zone": "Wimereux"
+    },
+    {
+      "id": "1205_14158",
+      "x": 1250,
+      "z": -8750,
+      "bytes": 55111,
+      "buildings": 116,
+      "withHeight": 116,
+      "roads": 12,
+      "zone": "Wimereux"
+    }
+  ]
+}

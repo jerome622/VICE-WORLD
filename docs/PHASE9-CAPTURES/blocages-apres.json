@@ -1,0 +1,425 @@
+{
+ "virages": [
+  {
+   "lieu": "centre",
+   "voiture": "sport",
+   "virage": 93,
+   "x": 585,
+   "z": 54,
+   "cap": -0.74,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": -82,
+   "x": 731,
+   "z": -56,
+   "cap": -0.9,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": 84,
+   "x": 664,
+   "z": -21,
+   "cap": -0.31,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "berline",
+   "virage": 91,
+   "x": 509,
+   "z": -158,
+   "cap": 1.78,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": 40,
+   "x": 367,
+   "z": -164,
+   "cap": -3.84,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "SUV",
+   "virage": 101,
+   "x": 740,
+   "z": 209,
+   "cap": -1.36,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "centre",
+   "voiture": "citadine",
+   "virage": 89,
+   "x": 541,
+   "z": 235,
+   "cap": -0.07,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": 93,
+   "x": 585,
+   "z": 54,
+   "cap": -0.74,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": -82,
+   "x": 731,
+   "z": -56,
+   "cap": -0.9,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": 84,
+   "x": 664,
+   "z": -21,
+   "cap": -0.31,
+   "obstacle": "bâtiment",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "berline",
+   "virage": 91,
+   "x": 509,
+   "z": -158,
+   "cap": 1.78,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": 40,
+   "x": 367,
+   "z": -164,
+   "cap": -3.84,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "sport",
+   "virage": 56,
+   "x": 791,
+   "z": -92,
+   "cap": 2.1,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "SUV",
+   "virage": 101,
+   "x": 740,
+   "z": 209,
+   "cap": -1.36,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "haute-ville",
+   "voiture": "citadine",
+   "virage": 89,
+   "x": 541,
+   "z": 235,
+   "cap": -0.07,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": 91,
+   "x": 1846,
+   "z": 61,
+   "cap": -2.25,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "sport",
+   "virage": 88,
+   "x": 1993,
+   "z": 34,
+   "cap": -0.24,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "SUV",
+   "virage": -88,
+   "x": 1874,
+   "z": 61,
+   "cap": 3.24,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "saint-martin",
+   "voiture": "citadine",
+   "virage": 95,
+   "x": 1794,
+   "z": -159,
+   "cap": -1.15,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": 91,
+   "x": -852,
+   "z": 2004,
+   "cap": 0.98,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": -89,
+   "x": -1159,
+   "z": 2045,
+   "cap": 0.22,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": -88,
+   "x": -964,
+   "z": 2237,
+   "cap": 2.95,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "citadine",
+   "virage": -91,
+   "x": -1125,
+   "z": 1999,
+   "cap": 1.62,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "sport",
+   "virage": -97,
+   "x": -862,
+   "z": 1819,
+   "cap": 0.32,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "outreau",
+   "voiture": "berline",
+   "virage": 106,
+   "x": -878,
+   "z": 1875,
+   "cap": -0.16,
+   "obstacle": "aucun obstacle devant (pilote)",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "sport",
+   "virage": -94,
+   "x": -2226,
+   "z": 1964,
+   "cap": -2.13,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 87,
+   "x": -2186,
+   "z": 2177,
+   "cap": 2.22,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": 103,
+   "x": -2083,
+   "z": 2155,
+   "cap": -0.24,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "SUV",
+   "virage": -100,
+   "x": -2114,
+   "z": 1902,
+   "cap": 1.94,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 81,
+   "x": -1871,
+   "z": 1891,
+   "cap": 0.23,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "berline",
+   "virage": -86,
+   "x": -2096,
+   "z": 2012,
+   "cap": -0.41,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "le-portel",
+   "voiture": "citadine",
+   "virage": 88,
+   "x": -2114,
+   "z": 2031,
+   "cap": -0.48,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": 94,
+   "x": 635,
+   "z": -4994,
+   "cap": 0.65,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": 95,
+   "x": 661,
+   "z": -5173,
+   "cap": -3.46,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "citadine",
+   "virage": -91,
+   "x": 321,
+   "z": -4903,
+   "cap": 1.22,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "SUV",
+   "virage": -90,
+   "x": 462,
+   "z": -5001,
+   "cap": 0.21,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimereux",
+   "voiture": "berline",
+   "virage": -88,
+   "x": 313,
+   "z": -4820,
+   "cap": 0.3,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "citadine",
+   "virage": -90,
+   "x": 1095,
+   "z": -1552,
+   "cap": 1.84,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "SUV",
+   "virage": 94,
+   "x": 830,
+   "z": -1610,
+   "cap": -1.48,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "sport",
+   "virage": -155,
+   "x": 741,
+   "z": -1644,
+   "cap": 4.37,
+   "obstacle": "aucun obstacle devant (pilote)",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": 96,
+   "x": 1109,
+   "z": -1390,
+   "cap": -1.81,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  },
+  {
+   "lieu": "wimille",
+   "voiture": "berline",
+   "virage": -88,
+   "x": 873,
+   "z": -1432,
+   "cap": -0.77,
+   "obstacle": "poteau, arbre, haie ou voiture garée",
+   "recule": true
+  }
+ ],
+ "ponts": []
+}
