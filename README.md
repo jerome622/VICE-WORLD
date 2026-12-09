@@ -12,6 +12,8 @@ Attention : `npm run build` vide le dossier `dist`. Pour vérifier sans construi
 
 # Tout ce qui reste à faire (au 09/12/2026)
 
+- Place de la Résistance (09/12) : pavés, places en épi, pots, terrasse faits (docs/place-resistance/RAPPORT.md, `&place=non`), non validé ; reste : raccord nord dentelé, horodateurs/lampadaires non observés, Street View non vu.
+
 ## 1. Rue de Lille, pilote « photo 22 » : NON VALIDÉ
 
 Comparaisons : `docs/rue-photo22/fidelite/`. Référence : état de 2013 (photo 22), complétée par la photo 4 (2008).

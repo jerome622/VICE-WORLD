@@ -7,6 +7,7 @@ import { createNature } from './nature.ts'
 import { dayGlow, glow, litWindows, night, weather } from './graphismes.ts'
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
+import { inPlace, placeDetails, placeMesh, placeOn } from './place.ts'
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
 import { commerceObstacles, commerceSigns } from './commerces.ts'
 import { espaces, espacesObstacles } from './espaces.ts'
@@ -455,6 +456,22 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     city.obstacles.push(...added.obstacles)
     const shape = emptyMesh()
     gambetta(shape, sector, ROAD)
+    root.add(toGroup(shape, materials, 'near'))
+  }
+  if (placeOn(sector.id)) {
+    // place de la Résistance tracée à la main : plus rien d'automatique à l'intérieur (voitures, arbres, mobilier, passants)
+    const free = (x: number, z: number) => !inPlace(sector.id, x, z)
+    const added = placeDetails(sector)
+    items.cars = items.cars.filter((c) => free(c.x, c.z))
+    items.trees = items.trees.filter((c) => free(c.x, c.z))
+    items.props = items.props.filter((c) => free(c.x, c.z))
+    city.boxes.splice(0, city.boxes.length, ...city.boxes.filter((b) => free(b[0], b[2])))
+    city.obstacles.splice(0, city.obstacles.length, ...city.obstacles.filter((o) => free(o[0], o[1])))
+    city.lamps.splice(0, city.lamps.length, ...city.lamps.filter((l) => free(l.x, l.z)))
+    items.cars.push(...added.cars)
+    city.obstacles.push(...added.obstacles)
+    const shape = emptyMesh()
+    placeMesh(shape, sector, ROAD)
     root.add(toGroup(shape, materials, 'near'))
   }
   // places laissées aux voitures conduisibles : retirées du décor fixe

@@ -6,6 +6,7 @@ import { drapeAt, lilleAt, lilleBands, pave22, pilotAt, step2, streetDistance, w
 import { drape, soilAt, terrainOf } from './sol.ts'
 import { seeded, surfaceOf, type Context, type Mesh } from './batiments.ts'
 import { rondeRoads } from './ronde.ts'
+import { inPlace, placeRaised } from './place.ts'
 
 export const ROAD = 0.05, KERB = 0.12 // hauteur de la chaussée au-dessus du relief, hauteur de bordure
 const STEP = 1.25, WALK = 2.2, FILL = 4 // pas d'échantillon, trottoir courant, largeur maximale jusqu'à la façade
@@ -114,6 +115,7 @@ export function streetNetwork(sector: Sector, context: Context) {
   // hauteur du trottoir sous un point (0 hors trottoir)
   function onWalk(x: number, z: number): number {
     if (lilleAt(sector.id, x, z) || pave22(sector.id, x, z)) return 0 // sol plat
+    if (inPlace(sector.id, x, z)) { const h = placeRaised(x, z); return h ? h + ROAD : 0 } // place de la Résistance tracée à la main
     if (inZone(sector.id, x, z)) { const h = raisedAt(x, z); return h ? h + ROAD : 0 }
     for (const [road, i] of cells.get(`${Math.floor(x / 20)},${Math.floor(z / 20)}`) ?? []) {
       const a = road.pts[i - 1]!, b = road.pts[i]!, dx = b[0] - a[0], dz = b[2] - a[2], l = dx * dx + dz * dz
@@ -198,7 +200,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   }
   // les pavés suivent le sens de la rue : coordonnées (travers, longueur) au lieu de celles du monde
   // rond-point tracé à la main : rien d'automatique à l'intérieur
-  const manual = (s: number, offset: number) => { const f = frame(road, s); return inZone(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
+  const manual = (s: number, offset: number) => { const f = frame(road, s); return inZone(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) || inPlace(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
   const paved = (s: number, offset: number) => { const f = frame(road, s); return pave22(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
   const strip = (name: string, a: number, b: number, o1: number, o2: number, lift: number) => manual((a + b) / 2, (o1 + o2) / 2) || (paved((a + b) / 2, (o1 + o2) / 2) && (name === 'peinture' || name === 'caniveau' || !(name = 'pave_lille'))) || quad(mesh, name, point(a, o1, lift), point(a, o2, lift), point(b, o2, lift), point(b, o1, lift), 1, false, name === 'pave_gres' ? [[o1, a], [o2, a], [o2, b], [o1, b]] : undefined)
   const half = road.w / 2, path = road.kind === 'Sentier', stony = road.kind === 'Route empierrée'
@@ -366,7 +368,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   }
   for (let s = Math.ceil(from / 31) * 31; s < to; s += 31) {
     const p = point(s, (random() - 0.5) * road.w * 0.5, ROAD + 0.008)
-    if (inZone(sector.id, p[0], p[2])) continue
+    if (inZone(sector.id, p[0], p[2]) || inPlace(sector.id, p[0], p[2])) continue
     mesh.discs.push([p[0], p[1], p[2], 0.75, 0.012, 0.75, random() * 3, '#ffffff'])
   }
   // mobilier tous les 14 m, un côté puis l'autre ; il reste toujours au moins 0,9 m de passage
