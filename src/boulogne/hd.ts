@@ -7,7 +7,7 @@ import { createNature } from './nature.ts'
 import { dayGlow, glow, litWindows, night, weather } from './graphismes.ts'
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
-import { inPlace, placeDetails, placeMesh, placeNear, placeOn } from './place.ts'
+import { inPlace, placeDetails, placeMesh, placeNear, placeOn, saintJeanDetails } from './place.ts'
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
 import { commerceObstacles, commerceSigns } from './commerces.ts'
 import { espaces, espacesObstacles } from './espaces.ts'
@@ -463,7 +463,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     gambetta(shape, sector, ROAD)
     root.add(toGroup(shape, materials, 'near'))
   }
-  const placeCars = new Set<unknown>()
+  const placeCars = new Set<unknown>(), rueCars = new Set<unknown>() // rueCars : voitures fixes de la rue Saint-Jean, jamais rendues conduisibles
   if (placeOn(sector.id)) {
     // place de la Résistance tracée à la main : plus rien d'automatique à l'intérieur (voitures, arbres, mobilier, passants)
     const free = (x: number, z: number) => !inPlace(sector.id, x, z)
@@ -480,12 +480,17 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     city.obstacles.push(...added.obstacles)
     const shape = emptyMesh()
     placeMesh(shape, sector, ROAD)
+    const rue = saintJeanDetails(sector)
+    items.cars.push(...rue.cars)
+    rue.cars.forEach((c) => rueCars.add(c))
+    city.obstacles.push(...rue.obstacles)
+    shape.boxes.push(...rue.boxes)
     root.add(toGroup(shape, materials, 'near'))
   }
   // places laissées aux voitures conduisibles : retirées du décor fixe
   const reserved: typeof items.cars = []
   // près de la place seules les voitures rangées dans une place tracée sont retenues (pas de voiture de rue posée au milieu des pavés)
-  if (reserve) for (const car of [...items.cars].filter((c) => placeCars.has(c) || !placeNear(sector.id, c.x, c.z)).sort((a, b) => Math.hypot(a.x - reserve.x, a.z - reserve.z) - Math.hypot(b.x - reserve.x, b.z - reserve.z))) {
+  if (reserve) for (const car of [...items.cars].filter((c) => !rueCars.has(c) && (placeCars.has(c) || !placeNear(sector.id, c.x, c.z))).sort((a, b) => Math.hypot(a.x - reserve.x, a.z - reserve.z) - Math.hypot(b.x - reserve.x, b.z - reserve.z))) {
     if (reserved.length < reserve.count && reserved.every((other) => Math.hypot(other.x - car.x, other.z - car.z) > 11)) reserved.push(car)
   }
   // et de la place pour sortir : pas de voiture fixe devant, derrière ni à côté

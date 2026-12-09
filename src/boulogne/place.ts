@@ -21,7 +21,7 @@ export const inPlace = (id: string, x: number, z: number) => placeOn(id) && (inR
 // rue Saint-Jean (axe relevé dans les données, 3 m de chaussée) : trottoirs en dalles rose-brun
 const SJ: P[] = [[647, -41], [615, 1], [612, 6], [603, 30]]
 export function saintJean(id: string, x: number, z: number) {
-  if (!placeOn(id) || z > 32) return false
+  if (!placeOn(id) || z > 40) return false
   for (let i = 0; i + 1 < SJ.length; i++) {
     const [ax, az] = SJ[i]!, [bx, bz] = SJ[i + 1]!, dx = bx - ax, dz = bz - az
     const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz)))
@@ -139,6 +139,8 @@ export function placeMesh(mesh: Mesh, sector: Sector, road: number) {
   fill('pave_lille', grow(PLACE, 1.4), -0.012) // comble les triangles nus aux bouts des trottoirs automatiques ; reste sous les tronçons de rue existants
   // trottoir de l'est : dalles surélevées, bordure en pierre sur le côté chaussée
   fill('trottoir_chaud', WALK, WALK_H)
+  // premier tronçon, au débouché de la rue Saint-Jean : même dalles rose-brun que la rue (Street View, coin du 2 rue Saint-Jean)
+  fill('trottoir_brique', [WALK[0]!, WALK[1]!, WALK[WALK.length - 2]!, WALK[WALK.length - 1]!], WALK_H + 0.003)
   fill('trottoir_chaud', SIDE, WALK_H)
   for (let i = 0; i < WALK.length; i++) {
     const a = WALK[i]!, b = WALK[(i + 1) % WALK.length]!
@@ -228,4 +230,35 @@ export function placeMesh(mesh: Mesh, sector: Sector, road: number) {
       box(x, z, 0.38, 0.6, 0.04, 0.6, '#6b4a2f'); box(x, z, 0.2, 0.05, 0.4, 0.05, '#2b2f33')
     }
   }
+}
+
+// Détails de la rue Saint-Jean : voitures le long du bord est (Street View juin 2025, trois points de vue), potelets devant le coin crème
+// du 2 rue Saint-Jean et lanternes à bras sur les façades de pierre de l'ouest. Présence CONFIRMÉE, positions exactes ESTIMÉES.
+export function saintJeanDetails(sector: Sector) {
+  const cars: Array<{ x: number; y: number; z: number; angle: number; color: string }> = []
+  const obstacles: Array<[number, number, number]> = []
+  const boxes: Array<[number, number, number, number, number, number, number, string]> = []
+  const [ax, az] = SJ[1]!, [bx, bz] = SJ[0]!, len = Math.hypot(bx - ax, bz - az), dx = (bx - ax) / len, dz = (bz - az) / len
+  const nx = -dz, nz = dx // vers l'est (côté des voitures sur les photos)
+  const sgn = nx > 0 ? 1 : -1
+  const on = (t: number, off: number): P => [ax + dx * t + nx * sgn * off, az + dz * t + nz * sgn * off]
+  const palette = ['#2c2f33', '#b9bcc0', '#2f5d9c', '#e8e9ea', '#8a1f2b', '#5b6168']
+  ;[6, 13.5, 21, 30, 38.5, 46].forEach((t, k) => {
+    let [x, z] = on(t, 1.2)
+    for (let u = 0; u < 30 && Math.abs(Math.round(x * 7 + z * 3)) % 12 === 4; u++) { x += dx * 0.1; z += dz * 0.1 } // le modèle 4 est un utilitaire : trop large pour le bord de la rue
+    cars.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.atan2(dz, dx) + Math.PI / 2, color: palette[k % palette.length]! })
+    obstacles.push([x, z, 1.2])
+  })
+  // potelets (hauteur 0,9 m) au bord du trottoir devant le coin crème
+  for (const [x, z] of [[607.2, 24.6], [606.4, 27.1], [608.0, 22.0]] as P[]) {
+    boxes.push([x, surfaceAt(sector, x, z) + 0.5, z, 0.14, 0.9, 0.14, 0, '#1d1f22'])
+    obstacles.push([x, z, 0.12])
+  }
+  // lanternes à bras : bras de fer et lanterne sombre, à 4,6 m, perpendiculaires à la façade ouest
+  for (const t of [18, 36]) {
+    const [x, z] = on(t, -2.9), y0 = surfaceAt(sector, x, z) + 4.6, turn = Math.atan2(dx, dz)
+    boxes.push([x - nx * sgn * 0.3, y0, z - nz * sgn * 0.3, 0.05, 0.05, 0.7, turn + Math.PI / 2, '#222426'])
+    boxes.push([x + nx * sgn * 0.05, y0 - 0.2, z + nz * sgn * 0.05, 0.3, 0.45, 0.3, turn, '#26282b'])
+  }
+  return { cars, obstacles, boxes }
 }
