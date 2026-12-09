@@ -704,8 +704,14 @@ function palaisJustice(l: Lot, shape: Shape, obstacles: Obstacle[]) {
     const [x, z] = P(s, 3.4)
     l.box('metal', x, y + 3.2, z, 1.0, 0.9, 1.0, a, true)
     l.cyl('bois', x, y + 4.1, z, 0.14, 0.1, 2.4, 6, true)
-    l.cyl('palme', x, y + 6.3, z, 0.12, 1.15, 0.55, 8, true) // palmes retombantes
-    l.cyl('palme', x, y + 6.0, z, 0.9, 0.12, 0.35, 8, true)
+    // palmes : dix feuilles larges qui rayonnent et retombent (le cône plein ressemblait à une ombrelle verte)
+    for (let k = 0; k < 10; k++) {
+      const th = k * Math.PI / 5 + 0.2, len = k % 2 ? 1.2 : 1.5, up = k % 2 ? 0.0 : 0.12
+      l.box('palme', x + Math.cos(th) * len / 2, y + 6.42 + up, z + Math.sin(th) * len / 2, len, 0.05, 0.42, -th, true)
+      l.box('palme', x + Math.cos(th) * (len + 0.3), y + 6.1 + up, z + Math.sin(th) * (len + 0.3), 0.7, 0.05, 0.34, -th, true)
+      l.box('palme', x + Math.cos(th) * (len + 0.65), y + 5.7 + up, z + Math.sin(th) * (len + 0.65), 0.45, 0.05, 0.22, -th, true)
+    }
+    l.cyl('palme', x, y + 6.3, z, 0.18, 0.28, 0.3, 8, true)
     obstacles.push([x, z, 0.55])
   }
   // collisions : terrasse, parapet et marches ne se traversent pas

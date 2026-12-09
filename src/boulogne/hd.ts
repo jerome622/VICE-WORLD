@@ -461,13 +461,14 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   if (placeOn(sector.id)) {
     // place de la Résistance tracée à la main : plus rien d'automatique à l'intérieur (voitures, arbres, mobilier, passants)
     const free = (x: number, z: number) => !inPlace(sector.id, x, z)
+    const keep = (x: number, z: number) => free(x, z) || z < 30 // panneaux et lampadaires réels du couloir nord (Street View) : gardés
     const added = placeDetails(sector)
     items.cars = items.cars.filter((c) => free(c.x, c.z))
     items.trees = items.trees.filter((c) => free(c.x, c.z))
-    items.props = items.props.filter((c) => free(c.x, c.z))
-    city.boxes.splice(0, city.boxes.length, ...city.boxes.filter((b) => free(b[0], b[2])))
-    city.obstacles.splice(0, city.obstacles.length, ...city.obstacles.filter((o) => free(o[0], o[1])))
-    city.lamps.splice(0, city.lamps.length, ...city.lamps.filter((l) => free(l.x, l.z)))
+    items.props = items.props.filter((c) => keep(c.x, c.z))
+    city.boxes.splice(0, city.boxes.length, ...city.boxes.filter((b) => keep(b[0], b[2])))
+    city.obstacles.splice(0, city.obstacles.length, ...city.obstacles.filter((o) => keep(o[0], o[1])))
+    city.lamps.splice(0, city.lamps.length, ...city.lamps.filter((l) => keep(l.x, l.z)))
     items.cars.push(...added.cars)
     city.obstacles.push(...added.obstacles)
     const shape = emptyMesh()
