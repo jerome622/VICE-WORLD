@@ -39,6 +39,9 @@ const RESISTANCE: [number, number] = [596, 62], GODEFROY: [number, number] = [67
 
 export const FICHES: Record<string, Record<number, Fiche>> = {
   '1203_14141': {
+    // rue de Lille (Street View juin 2025)
+    867: { photo: 'Street View juin 2025 (La Poivrière)', fiabilite: 'P', vues: [[716.4, 56.8]], mur: ['enduit_vieux', '#d6d0c0'], toit: ['ardoise', '#858b98'], niveaux: 3, cadre: '#ece8dc', bois: '#4b4f55', arc: false, vitrine: '#4b4f55', cheminees: true },
+    889: { photo: 'Street View juin 2025 (Froggy Blues)', fiabilite: 'P', vues: [[721.7, 41.5]], mur: ['moellon', '#dcd7c8'], toit: ['ardoise', '#858b98'], niveaux: 2, cadre: '#ece8dc', bois: '#3a3d42', arc: false, porte: 0 },
     // place de la Résistance, du coin de la rue Saint-Jean vers le palais de justice voisin de la mairie (photos 16, 19, 22)
     460: { photo: 'Street View juin 2025, vue face au bâtiment', fiabilite: 'C', vues: [[605.6, 23]], mur: ['enduit_vieux', '#c8cdd0'], toit: ['ardoise', '#858b98'], niveaux: 2, travees: 4, cadre: '#e6e4dc', bois: '#3a3d42', arc: false, lucarnes: 2, cheminees: true, bandeaux: '#d9d6cc' },
     461: { photo: '19, 22', fiabilite: 'C', vues: [RESISTANCE], mur: ['enduit_vieux', '#aaa391'], toit: ['tuile', '#d8b4a4'], niveaux: 3, travees: 3, cadre: '#ddd5bd', bois: '#24483a', porte: 1, porche: 2, bandeaux: '#cfc7b0', gardeCorps: true, lucarnes: 1, cheminees: true },
@@ -100,9 +103,18 @@ export const FICHES: Record<string, Record<number, Fiche>> = {
     65: { photo: '28', fiabilite: 'P', vues: [[630, 158]], mur: ['moellon', '#9a8d74'], toit: ['ardoise', '#868c9a'], niveaux: 2, cadre: '#d2c9b2', arc: true },
   },
   '1204_14141': {
+    517: { photo: 'Street View juin 2025 (portail cintré, Maison du Croissant probable)', fiabilite: 'P', vues: [[779.2, 9.3]], mur: ['moellon', '#ddd6c4'], toit: ['tuile', '#a8887c'], niveaux: 2, travees: 2, cadre: '#d8cfb4', bois: '#a7aaab', arc: false, porche: 0, portail: true },
+    527: { photo: 'Street View juin 2025 (64 rue de Lille, laverie)', fiabilite: 'P', vues: [[798.4, 3]], mur: ['enduit_vieux', '#e4dcc4'], toit: ['ardoise', '#858b98'], niveaux: 2, cadre: '#efe8d4', bois: '#b57a3c', arc: false, porche: 0, vitrine: '#2f4a3c' },
+    541: { photo: 'Street View juin 2025 (68 rue de Lille)', fiabilite: 'P', vues: [[798.9, -24.1]], mur: ['moellon', '#ddd6c4'], toit: ['ardoise', '#858b98'], niveaux: 2, cadre: '#e8e2d0', bois: '#cfcfcb', arc: false, travees: 3 },
+    575: { photo: 'Street View juin 2025 (66 rue de Lille)', fiabilite: 'P', vues: [[813, -35.3]], mur: ['enduit_vieux', '#cfcdc6'], toit: ['ardoise', '#858b98'], niveaux: 2, cadre: '#f1eee6', bois: '#6b6e72', arc: false, travees: 3, socle: '#b9b7b0' },
+    187: { photo: 'Street View juin 2025 (70 rue de Lille)', fiabilite: 'P', vues: [[817.6, -48.9]], mur: ['moellon', '#d8d1bf'], toit: ['ardoise', '#858b98'], niveaux: 2, cadre: '#efe9d6', bois: '#4a2a22', arc: false, porte: 0 },
+    189: { photo: 'Street View juin 2025 (70 rue de Lille)', fiabilite: 'P', vues: [[810.4, -47.4]], mur: ['moellon', '#d8d1bf'], toit: ['ardoise', '#858b98'], niveaux: 2, cadre: '#efe9d6', bois: '#4a2a22', arc: false, porte: 0 },
+    612: { photo: 'Street View juin 2025 (74 rue de Lille)', fiabilite: 'P', vues: [[848.6, -58.4]], mur: ['moellon', '#d6cfba'], toit: ['ardoise', '#858b98'], niveaux: 3, cadre: '#ece7d8', bois: '#4a2e22', arc: false, porte: 0, balcons: false, socle: '#b7b0a2' },
+    610: { photo: 'Street View juin 2025 (78 rue de Lille)', fiabilite: 'P', vues: [[852.8, -57.8]], mur: ['moellon', '#d6cfba'], toit: ['ardoise', '#858b98'], niveaux: 3, cadre: '#d6cfbd', bois: '#4a2e22', arc: false, voletsBas: '#9a7a6a', socle: '#b7b0a2' },
+    611: { photo: 'Street View juin 2025 (78 rue de Lille)', fiabilite: 'P', vues: [[859.4, -56.7]], mur: ['moellon', '#d6cfba'], toit: ['ardoise', '#858b98'], niveaux: 3, cadre: '#d6cfbd', bois: '#4a2e22', arc: false, porte: 0, voletsBas: '#9a6a4a', socle: '#b7b0a2' },
     // rue de Lille, haut (Street View juin 2025)
     516: { photo: 'Street View juin 2025 (54 rue de Lille)', fiabilite: 'P', vues: [[780.8, 6.4]], mur: ['enduit_vieux', '#e4dfcf'], toit: ['ardoise', '#868c9a'], niveaux: 1, travees: 3, cadre: '#f0ece0', bois: '#9a9ea0', arc: false, porte: 1, socle: '#2b2d30' },
-    518: { photo: 'Street View juin 2025 (The Vole Hole)', fiabilite: 'P', vues: [[776.3, 8.2]], mur: ['moellon', '#d2cab6'], toit: ['ardoise', '#8f95a0'], niveaux: 1, travees: 2, cadre: '#cfc7b2', bois: '#1d1f21', arc: false, porte: 1 },
+    518: { photo: 'Street View juin 2025 (The Vole Hole)', fiabilite: 'P', vues: [[776.3, 8.2]], mur: ['moellon', '#ddd6c6'], toit: ['ardoise', '#8f95a0'], niveaux: 1, travees: 2, cadre: '#cfc7b2', bois: '#1d1f21', arc: false, porte: 1 },
     // rue de la Balance (photo 26)
     548: { photo: '26 (n° 17)', fiabilite: 'C', vues: [[800, 60]], mur: ['moellon', '#bdae8a'], toit: ['ardoise', '#70747c'], niveaux: 2, travees: 3, cadre: '#e0d6ba', bois: '#3a2a24', porte: 0, gardeCorps: true, voletsBas: '#4a2e26' },
     551: { photo: '26', fiabilite: 'P', vues: [[804, 66]], mur: ['moellon', '#a89a7e'], toit: ['tuile', '#a8887c'], niveaux: 1, cadre: '#d6ccb2', arc: true, voletsBas: '#2f4436' },

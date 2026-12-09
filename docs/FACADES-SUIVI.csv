@@ -252,7 +252,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,864,710.4,42.8,3,Rue de la Providence,sans-fiche,
 1203_14141,865,707.9,47.1,7.6,Rue de la Providence,sans-fiche,
 1203_14141,866,718.2,53.8,12.9,Rue de Lille,reconstitue,
-1203_14141,867,715.3,56.0,13.9,Rue de Lille,reconstitue,
+1203_14141,867,715.3,56.0,13.9,Rue de Lille,photo,
 1203_14141,868,712.9,40.1,3.1,Rue de la Providence,sans-fiche,
 1203_14141,869,702.3,46.7,4.6,Rue de la Providence,sans-fiche,
 1203_14141,870,702.6,56.6,11.1,Rue de la Providence,sans-fiche,
@@ -274,7 +274,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,886,713.8,65.1,8.6,Rue de Lille,reconstitue,
 1203_14141,887,727.8,-10.2,3.7,(sans nom),sans-fiche,
 1203_14141,888,728.6,41.8,9.1,Rue de Lille,reconstitue,
-1203_14141,889,723.9,42.2,8.5,Rue de Lille,reconstitue,
+1203_14141,889,723.9,42.2,8.5,Rue de Lille,photo,
 1203_14141,890,673.6,-16.6,9.3,Rue du Cloître,sans-fiche,
 1203_14141,891,688.3,-19.4,8,Rue du Cloître,sans-fiche,
 1203_14141,892,692.6,-25.6,8.8,Rue du Cloître,sans-fiche,
@@ -385,9 +385,9 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,184,773.5,-19.4,15.4,Rue de Lille,sans-fiche,
 1204_14141,185,810.9,-39.5,3.2,Rue de Lille,reconstitue,
 1204_14141,186,812.2,-54.9,21.9,Rue de Lille,reconstitue,
-1204_14141,187,816.9,-52.4,9.7,Rue de Lille,reconstitue,
+1204_14141,187,816.9,-52.4,9.7,Rue de Lille,verifie-sv,rue de Lille, Street View juin 2025 + capture après
 1204_14141,188,798.3,-81.9,16.5,(sans nom),reconstitue,
-1204_14141,189,810.8,-45.6,10,Rue de Lille,reconstitue,
+1204_14141,189,810.8,-45.6,10,Rue de Lille,verifie-sv,rue de Lille, Street View juin 2025 + capture après
 1204_14141,190,810.0,-42.5,5.7,Rue de Lille,reconstitue,
 1204_14141,191,764.0,-85.6,9,(sans nom),sans-fiche,
 1204_14141,192,771.3,-89.0,8.3,(sans nom),sans-fiche,
@@ -401,7 +401,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,213,877.4,86.8,10.9,Rue Saint-Martin,sans-fiche,
 1204_14141,214,894.2,78.1,9.3,Rue Saint-Martin,sans-fiche,
 1204_14141,516,778.3,2.5,8.6,Rue de Lille,verifie-sv,rue de Lille, comparée à Street View juin 2025
-1204_14141,517,780.5,11.1,3.5,Rue de la Balance,reconstitue,
+1204_14141,517,780.5,11.1,3.5,Rue de la Balance,photo,
 1204_14141,518,775.4,6.3,6.4,Rue de Lille,verifie-sv,rue de Lille (The Vole Hole), comparée à Street View juin 2025
 1204_14141,519,818.3,19.0,8.5,Rue du Château,sans-fiche,
 1204_14141,520,788.4,0.5,7.8,Rue de Lille,reconstitue,
@@ -411,7 +411,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,524,788.9,29.8,11.7,Rue de la Balance,sans-fiche,
 1204_14141,525,793.3,26.2,11.1,Rue de la Balance,sans-fiche,
 1204_14141,526,797.6,3.4,3,Rue de Lille,reconstitue,
-1204_14141,527,797.5,-8.9,13.2,Rue de Lille,reconstitue,
+1204_14141,527,797.5,-8.9,13.2,Rue de Lille,photo,
 1204_14141,528,800.5,25.4,11.4,Rue de la Balance,sans-fiche,
 1204_14141,529,800.4,35.5,6.9,Rue de la Balance,sans-fiche,
 1204_14141,530,802.0,29.1,5.9,Rue de la Balance,sans-fiche,
@@ -425,7 +425,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,538,812.6,-6.1,13.2,Rue du Château,sans-fiche,
 1204_14141,539,826.8,34.8,5.8,Rue de l'Oratoire,sans-fiche,
 1204_14141,540,810.0,-13.3,9,Rue du Château,sans-fiche,
-1204_14141,541,805.1,-13.5,9.5,Rue du Château,sans-fiche,
+1204_14141,541,805.1,-13.5,9.5,Rue du Château,photo,
 1204_14141,542,808.4,-2.6,5.9,Rue du Château,sans-fiche,
 1204_14141,543,808.1,-5.1,7.1,Rue du Château,sans-fiche,
 1204_14141,544,790.5,34.6,9.7,Rue de la Balance,sans-fiche,
@@ -459,11 +459,11 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,572,832.6,-31.4,8.7,Impasse de la Rue de Lille,sans-fiche,
 1204_14141,573,856.5,-33.4,3,Impasse de la Rue de Lille,sans-fiche,
 1204_14141,574,854.9,-36.3,3.2,Impasse de la Rue de Lille,sans-fiche,
-1204_14141,575,820.1,-27.0,12.9,Rue du Château,sans-fiche,
+1204_14141,575,820.1,-27.0,12.9,Rue du Château,verifie-sv,rue de Lille, Street View juin 2025 + capture après
 1204_14141,576,833.6,-41.3,11.2,Impasse de la Rue de Lille,sans-fiche,
-1204_14141,610,852.8,-57.9,15.6,Rue de Lille,reconstitue,
-1204_14141,611,861.3,-68.6,15.5,Rue de Lille,reconstitue,
-1204_14141,612,847.7,-53.0,15.5,Rue de Lille,reconstitue,
+1204_14141,610,852.8,-57.9,15.6,Rue de Lille,verifie-sv,rue de Lille, Street View juin 2025 + capture après
+1204_14141,611,861.3,-68.6,15.5,Rue de Lille,verifie-sv,rue de Lille, Street View juin 2025 + capture après
+1204_14141,612,847.7,-53.0,15.5,Rue de Lille,verifie-sv,rue de Lille, Street View juin 2025 + capture après
 1204_14141,613,844.3,-47.3,12.7,Impasse de la Rue de Lille,sans-fiche,
 1204_14141,614,883.4,43.5,13.3,Rue du Château,sans-fiche,
 1204_14141,615,874.5,32.7,9.3,Rue du Château,sans-fiche,
