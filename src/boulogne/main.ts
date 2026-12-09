@@ -1,7 +1,11 @@
 // Prototype technique Boulogne-sur-Mer : page séparée, désactivée sans ?boulogne=1. Ne touche pas au jeu.
 import * as THREE from 'three'
-import { buildGraph, heightAt, largestComponent, route, type Ground, type Manifest, type Sector } from './data'
+import { createGrass } from './herbe'
+import * as carModel from '../car-model'
+const { loadCarModels } = carModel
+import { buildGraph, heightAt, surfaceAt, largestComponent, route, type Ground, type Manifest, type Sector } from './data'
 import { createDistrict, createMaterials, warmUp, MID_FAR } from './hd'
+import { createWeather } from './meteo'
 import type { Attributes } from './batiments'
 import type { Decor } from './amenagements'
 import { createGame, SPAWN } from './jeu'
@@ -9,7 +13,7 @@ import { createWorld } from './monde'
 import { createMonuments, type Monuments } from './monuments'
 import { createHorizon, quayEdges, type Horizon } from './bords'
 import type { Osm } from './urbain'
-import { createGraphics, night, water, soilDetail, QUALITIES, type QualityName } from './graphismes'
+import { createGraphics, night, water, ground, soilDetail, QUALITIES, type QualityName } from './graphismes'
 
 const PILOT = ['1203_14141'] // secteur pilote du centre-ville ; les autres gardent le rendu simple
 
@@ -53,6 +57,7 @@ async function start() {
   let shadowVersion = -1
   renderer.debug.checkShaderErrors = false // la lecture du journal de compilation bloquait 110 ms
   step('matériaux')
+  await loadCarModels(renderer)
   const materials = await createMaterials(renderer)
   step('envoi des textures')
   // textures envoyées à la carte graphique une par image, au lieu de toutes à la première apparition
@@ -93,6 +98,18 @@ async function start() {
     const c = canvas.getContext('2d')!
     c.fillStyle = '#7d8f5a'
     c.fillRect(0, 0, size, size)
+    // taches d'herbe, de terre et de foin : le vert uniforme disparaît (graine propre au secteur)
+    let grain = ((s.x * 31 + s.z * 17) % 2147483646 + 2147483646) % 2147483646 + 1 // toujours > 0 : les secteurs à l'ouest et au nord ont des coordonnées négatives
+    const rand = () => (grain = (grain * 16807) % 2147483647) / 2147483647
+    const patches = ['#9aab5a', '#5f7745', '#a69b62', '#7d6f4f', '#8fa65f', '#b3a874', '#4f6a3e', '#8a7a58']
+    for (let i = 0; i < (urban ? 320 : 90); i++) {
+      c.fillStyle = patches[i % patches.length]!
+      c.globalAlpha = 0.45 + rand() * 0.4
+      c.beginPath()
+      c.ellipse(rand() * size, rand() * size, size * (0.02 + rand() * 0.07), size * (0.015 + rand() * 0.05), rand() * 3.14, 0, 6.29)
+      c.fill()
+    }
+    c.globalAlpha = 1
     c.scale(size / s.size, size / s.size)
     c.translate(-s.x, -s.z)
     const path = (points: number[]) => { points.forEach((v, i) => { if (i % 2 === 0) c[i ? 'lineTo' : 'moveTo'](v, points[i + 1]!) }) }
@@ -134,9 +151,18 @@ async function start() {
     for (const quay of sol ? [] : g.quays) { c.beginPath(); path(quay); c.stroke() }
     fill(g.water, WATER)
     if (urban && !sol) {
-      c.strokeStyle = '#55565a'
       c.lineCap = 'round'
       c.lineJoin = 'round'
+      // chemins et sentiers : gravier clair, comme les allées des jardins
+      c.strokeStyle = '#cfc19b'
+      for (const r of s.roads) {
+        if (r.level > 0 || (r.kind !== 'Sentier' && r.kind !== 'Chemin')) continue
+        c.lineWidth = Math.max(r.w, 2.2) * 10
+        c.beginPath()
+        for (let i = 0; i < r.pts.length; i += 3) c[i ? 'lineTo' : 'moveTo'](r.pts[i]!, r.pts[i + 2]!)
+        c.stroke()
+      }
+      c.strokeStyle = '#55565a'
       for (const r of s.roads) {
         if (r.level > 0 || r.kind === 'Sentier' || r.kind === 'Escalier') continue
         c.lineWidth = r.w * 10
@@ -162,7 +188,7 @@ async function start() {
       for (const rings of g.water) { k.beginPath(); for (const ring of rings) { ring.forEach((v, i) => { if (i % 2 === 0) k[i ? 'lineTo' : 'moveTo'](v, ring[i + 1]!) }); k.closePath() } k.fill('evenodd') }
       material.roughnessMap = new THREE.CanvasTexture(gloss)
     }
-    water(material)
+    ground(material)
     return material
   }
 
@@ -250,6 +276,12 @@ async function start() {
   // &sols=ancien : revoir le sol d'avant
   const sols = new URLSearchParams(location.search).get('sols') === 'ancien' ? {} : await optional<Record<string, { paves: number[] } & NonNullable<Sector['releves']>>>('/data/boulogne/sols4.json', {})
   const groundImage = async (id: string) => createImageBitmap(await (await fetch(`/data/boulogne/${id}.sol4.jpg`)).blob())
+  // photo aérienne IGN du secteur (tools/boulogne/ortho.mjs) : le sol tel qu'on le voit ; absente → sol peint d'après les contours
+  const orthoImage = async (id: string) => {
+    if (new URLSearchParams(location.search).get('ortho') === 'non') return null
+    const r = await fetch(`/data/boulogne/ortho/${id}.jpg`)
+    return r.ok && r.headers.get('content-type')?.startsWith('image/') ? createImageBitmap(await r.blob()) : null
+  }
   const materialMap = async (id: string) => {
     const bitmap = await createImageBitmap(await (await fetch(`/data/boulogne/${id}.mat4.png`)).blob(), { colorSpaceConversion: 'none' })
     const t = new THREE.Texture(bitmap)
@@ -270,6 +302,8 @@ async function start() {
       const shapes = await (await fetch(`/data/boulogne/${tile.id}.eau.json`)).json() as Ground
       const paves = sols[tile.id]
       let sol: ImageBitmap | null = null
+      const photo = !paves ? await orthoImage(tile.id) : null
+      sol = photo
       if (paves) {
         sol = await groundImage(tile.id)
         data.sol = true
@@ -325,6 +359,16 @@ async function start() {
   }
   const pause = () => new Promise((done) => requestAnimationFrame(done))
 
+  // herbe en volume : lue sur le sol du secteur sous chaque touffe (verte seulement)
+  const grass = createGrass(scene, (x, z) => {
+    for (const { data, soil } of loaded.values()) {
+      if (x * 10 < data.x || x * 10 >= data.x + data.size || z * 10 < data.z || z * 10 >= data.z + data.size) continue
+      const image = (soil.material as THREE.MeshStandardMaterial).map?.image as HTMLCanvasElement | undefined
+      return image ? { x: data.x / 10, z: data.z / 10, size: data.size / 10, image, surface: (px: number, pz: number) => surfaceAt(data, px, pz) } : null
+    }
+    return null
+  })
+
   async function stream() {
     for (const tile of manifest.tiles) {
       const d = distanceTo(tile), entry = loaded.get(tile.id)
@@ -364,7 +408,7 @@ async function start() {
           const start = performance.now()
           const full = new THREE.Group()
           // secteur pilote : même sol au loin que de près, sinon l'ancien vert réapparaît
-          const far = sols[tile.id] ? await groundImage(tile.id) : null
+          const far = sols[tile.id] ? await groundImage(tile.id) : await orthoImage(tile.id)
           const ground = paint(data, shapes, false, [], far)
           far?.close()
           await pause()
@@ -431,7 +475,7 @@ async function start() {
   })
   addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); graphics.resize() })
   // lecture seule, pour les mesures
-  Object.assign(window, { __monde: world, __pos: () => [camera.position.x, camera.position.y, camera.position.z], __world: () => [...loaded.values()].find((l) => l.district)?.district?.world })
+  Object.assign(window, { __carModel: carModel, __herbe: () => grass, __monde: world, __pos: () => [camera.position.x, camera.position.y, camera.position.z], __world: () => [...loaded.values()].find((l) => l.district)?.district?.world })
   Object.assign(window, { __boulogne: () => ({ info: { calls: renderer.info.render.calls, triangles: renderer.info.render.triangles, textures: renderer.info.memory.textures }, hd: [...loaded.values()].flatMap((l) => l.district ? [{ ...l.district.stats, built: l.district.built, obstacles: l.district.obstacles().length }] : []), built, loaded: loaded.size, geometries: renderer.info.memory.geometries, gpuBytes: [...loaded.values()].flatMap((l) => [l.low, ...l.full.children as THREE.Mesh[]]).reduce((sum, m) => sum + Object.values(m.geometry.attributes).reduce((s, a) => s + a.array.byteLength, 0), 0) }) })
   // contrôle visuel (visite libre) : placer la caméra, puis savoir si les secteurs proches sont dessinés
   Object.assign(window, {
@@ -443,6 +487,7 @@ async function start() {
 
   step('programmes graphiques')
   await warmUp(renderer, scene, camera, materials, [material, sea.material])
+  const weather = createWeather(scene, camera, renderer, [materials.near, materials.far], (level) => graphics.setRain(level))
   step('premiers secteurs')
   const game = playing ? createGame(scene, camera, renderer.domElement, () => graphics.quality.live, world, [Math.min(...manifest.tiles.map((t) => t.x)) + 2, Math.max(...manifest.tiles.map((t) => t.x)) + 498, Math.min(...manifest.tiles.map((t) => t.z)) + 2, Math.max(...manifest.tiles.map((t) => t.z)) + 498]) : null
   if (game) {
@@ -497,7 +542,8 @@ async function start() {
     } else camera.rotation.set(pitch, yaw, 0, 'YXZ')
     speedNow = dt ? Math.hypot(camera.position.x - previous.x, camera.position.z - previous.z) / dt : 0
     previous.copy(camera.position)
-    if (query.get('cycle') === '1' && now - ticked > 2000) { ticked = now; graphics.setHour(hour = (hour + 0.1) % 24) }
+    weather.update(Math.min(dt, 0.1))
+    if ((query.get('cycle') ?? (playing && !query.has('heure') ? '1' : '0')) === '1' && now - ticked > 2000) { ticked = now; graphics.setHour(hour = (hour + 0.1) % 24) }
     if (!ready && (playing ? game?.player.root.visible && loaded.get(PILOT[0]!)?.district?.ready() : loaded.size > 0)) {
       step('jeu prêt')
       // &jeu=1&x=…&z=… : le personnage est déposé à cet endroit
@@ -521,13 +567,14 @@ async function start() {
     sea.position.x = camera.position.x
     sea.position.z = camera.position.z
     void stream().catch((error: unknown) => console.error(error))
+    grass.update(camera, now / 1000, level !== 'faible')
     graphics.render(now / 1000)
     frames++
     if (now - since >= 500 && ready) {
       fps = frames * 1000 / (now - since)
       frames = 0
       since = now
-      hud.innerHTML = `<b>BOULOGNE-SUR-MER · ${playing ? 'EN JEU' : 'PROTOTYPE'}</b><br>Secteurs ${loaded.size}/${manifest.tiles.length} · ${fps.toFixed(0)} i/s · ${renderer.info.render.calls} appels · ${(renderer.info.render.triangles / 1000).toFixed(0)} k triangles<br>${playing ? 'ZQSD marcher ou conduire · Maj courir · Espace sauter · E voiture · N heure · cliquer puis bouger la souris · Échap libère' : 'ZQSD voler · Maj vite · R/F monter, descendre · glisser la souris · V à pied · G GPS · H détails'}<br>${gps}<br><small>© IGN — BD TOPO® (2026), RGE ALTI® (2021) — Licence Ouverte 2.0 · © contributeurs OpenStreetMap (ODbL)</small>`
+      hud.innerHTML = `<b>BOULOGNE-SUR-MER · ${playing ? 'EN JEU' : 'PROTOTYPE'}</b><br>Secteurs ${loaded.size}/${manifest.tiles.length} · ${fps.toFixed(0)} i/s · ${renderer.info.render.calls} appels · ${(renderer.info.render.triangles / 1000).toFixed(0)} k triangles<br>${playing ? 'ZQSD marcher ou conduire · Maj courir · Espace sauter · E voiture · N heure · cliquer puis bouger la souris · Échap libère' : 'ZQSD voler · Maj vite · R/F monter, descendre · glisser la souris · V à pied · G GPS · H détails'}<br>${gps}<br><small>© IGN — BD TOPO® (2026), RGE ALTI® (2021) — Licence Ouverte 2.0 · © IGN — BD ORTHO® (photo aérienne du sol) · © contributeurs OpenStreetMap (ODbL)</small>`
     }
   })
 }

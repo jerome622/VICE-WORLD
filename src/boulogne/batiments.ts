@@ -48,17 +48,20 @@ export function materials(f: Family, a: Attributes, random: () => number): { wal
     : walls.includes('4') || f === 'brique' ? 'brique'
     : walls.startsWith('3') || walls.startsWith('5') || f === 'contemporain' ? (random() < 0.5 ? 'beton' : 'enduit')
     : walls.startsWith('1') || walls.startsWith('2') || f === 'public' ? (f === 'public' || random() < 0.45 ? 'pierre' : 'enduit')
-    : pick(random, ['brique', 'brique', 'enduit'] as const)
+    // matière inconnue (35 % des bâtiments) : le centre ancien est en pierre claire, les commerces en enduit, le reste mêle brique et enduit
+    : f === 'ancien' ? pick(random, ['pierre', 'pierre', 'enduit'] as const)
+    : f === 'commerce' ? pick(random, ['pierre', 'enduit', 'enduit'] as const)
+    : pick(random, ['brique', 'enduit', 'brique', 'enduit'] as const)
   const flat = f === 'contemporain' || ((f === 'commerce' || f === 'industriel' || f === 'portuaire') && (a?.faitage ?? 0) < 1.2)
   const roof: RoofMaterial = flat || roofs.startsWith('4') ? 'plat'
     : roofs.startsWith('2') ? 'ardoise' : roofs.startsWith('1') ? 'tuile' : roofs.startsWith('3') ? 'zinc'
-    : f === 'industriel' || f === 'portuaire' || f === 'annexe' ? 'zinc' : random() < 0.55 ? 'tuile' : 'ardoise'
+    : f === 'industriel' || f === 'portuaire' || f === 'annexe' ? 'zinc' : f === 'ancien' || f === 'commerce' ? 'ardoise' : random() < 0.55 ? 'tuile' : 'ardoise'
   return { wall, roof }
 }
 
 const TINTS: Record<WallMaterial, readonly string[]> = {
   brique: ['#ffffff', '#e8d4cc', '#d9b8a8', '#f4e2d2', '#c9a597'],
-  pierre: ['#ffffff', '#f1e8d6', '#dedad0', '#e9dcc2'],
+  pierre: ['#fff6e0', '#f4e9cf', '#ece0c6', '#f7efdc'], // calcaire crème des immeubles de Boulogne
   enduit: ['#f3efe6', '#e8ddc6', '#d8d6cf', '#e9d3bd', '#cfd8da', '#f1e3b8', '#dfc4b4'],
   beton: ['#ffffff', '#e6e2d8', '#d5dade', '#eee7da'],
   metal: ['#c9ccd0', '#9fb0bd', '#b9b4a4', '#a7bcae'],

@@ -1,9 +1,15 @@
 import * as THREE from 'three'
 import { mergeGeometries, toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 // Voiture procédurale partagée : l'avant regarde -Z, le sol est à y = 0.
-export type CarStyle = 'sport' | 'sedan' | 'compact' | 'suv'
-export type Part = 'paint' | 'glass' | 'dark' | 'chrome' | 'tire' | 'head' | 'tail'
+export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van'
+// variantes : autres modèles (autre couleur d'origine) de la même carrosserie ; mêmes cotes, même physique, même son
+export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv' } as const satisfies Record<string, BaseStyle>
+export type CarStyle = BaseStyle | keyof typeof VARIANTS
+export const baseStyle = (style: CarStyle): BaseStyle => (VARIANTS as Record<string, BaseStyle>)[style] ?? (style as BaseStyle)
+export type Part = 'paint' | 'glass' | 'dark' | 'chrome' | 'tire' | 'head' | 'tail' | `model:${CarStyle}`
 
 type Spec = {
   width: number; length: number; wheel: number; axle: number
@@ -12,12 +18,17 @@ type Spec = {
   cabin: [number, number, number, number]
 }
 
-export const CAR_SPECS: Record<CarStyle, Spec> = {
-  sport: { width: 2.14, length: 4.6, wheel: 0.43, axle: 1.43, nose: 0.68, hood: 0.96, belt: 1.02, roof: 1.46, deck: 1.02, cabin: [-0.8, 0.1, 0.8, 1.75] },
-  sedan: { width: 1.9, length: 4.35, wheel: 0.38, axle: 1.36, nose: 0.72, hood: 0.92, belt: 1.02, roof: 1.56, deck: 1.0, cabin: [-0.95, -0.25, 0.8, 1.5] },
-  compact: { width: 1.78, length: 3.55, wheel: 0.35, axle: 1.12, nose: 0.74, hood: 0.94, belt: 1.02, roof: 1.6, deck: 1.02, cabin: [-0.9, -0.25, 1.05, 1.55] },
-  suv: { width: 2.02, length: 4.65, wheel: 0.43, axle: 1.45, nose: 0.92, hood: 1.14, belt: 1.22, roof: 1.94, deck: 1.22, cabin: [-1.05, -0.45, 1.75, 2.16] },
+// Cotes de véhicules courants d'aujourd'hui (longueur, largeur sans rétros, empattement = 2 × axle), carrosseries génériques sans marque :
+// citadine 4,05 m · berline 4,70 m · break 4,65 m · SUV compact 4,50 m · coupé 4,50 m · fourgon 5,40 m
+const BASE_SPECS: Record<BaseStyle, Spec> = {
+  sport: { width: 1.88, length: 4.5, wheel: 0.35, axle: 1.35, nose: 0.66, hood: 0.88, belt: 0.98, roof: 1.28, deck: 0.98, cabin: [-0.7, 0.1, 0.7, 1.6] },
+  sedan: { width: 1.84, length: 4.7, wheel: 0.35, axle: 1.4, nose: 0.74, hood: 0.92, belt: 1.02, roof: 1.46, deck: 1.0, cabin: [-0.95, -0.3, 0.9, 1.6] },
+  compact: { width: 1.76, length: 4.05, wheel: 0.32, axle: 1.28, nose: 0.72, hood: 0.88, belt: 0.98, roof: 1.46, deck: 1.0, cabin: [-0.85, -0.1, 0.95, 1.7] },
+  wagon: { width: 1.84, length: 4.65, wheel: 0.35, axle: 1.4, nose: 0.74, hood: 0.92, belt: 1.02, roof: 1.5, deck: 1.3, cabin: [-0.95, -0.25, 1.55, 2.2] },
+  suv: { width: 1.86, length: 4.5, wheel: 0.37, axle: 1.35, nose: 0.9, hood: 1.08, belt: 1.12, roof: 1.65, deck: 1.15, cabin: [-0.9, -0.35, 1.4, 2.1] },
+  van: { width: 2.05, length: 5.4, wheel: 0.36, axle: 1.7, nose: 0.9, hood: 1.05, belt: 1.3, roof: 2.3, deck: 2.25, cabin: [-1.6, -1.1, -0.2, 0.0] },
 }
+export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])) } as Record<CarStyle, Spec>
 
 export const carMaterials = {
   glass: new THREE.MeshPhysicalMaterial({ color: '#0b151b', roughness: 0.03, metalness: 0.55, clearcoat: 1, transparent: true, opacity: 0.9, envMapIntensity: 1.6, side: THREE.DoubleSide }),
@@ -100,7 +111,9 @@ function beam(bucket: Bucket, part: Part, from: THREE.Vector3, to: THREE.Vector3
 
 const bodies = new Map<CarStyle, ReturnType<typeof merge>>()
 
-export function carBody(style: CarStyle) {
+export function carBody(style: CarStyle, withoutWheels = false) {
+  const real = models.get(style)
+  if (real) return [[`model:${style}` as Part, withoutWheels && real.wheels.length ? real.body : real.geometry]] as ReturnType<typeof merge>
   const cached = bodies.get(style)
   if (cached) return cached
   const s = CAR_SPECS[style]
@@ -218,7 +231,8 @@ export function carWheel(radius: number, width = 0.3) {
 
 export function partMeshes(parts: ReturnType<typeof merge>, paint: THREE.Material) {
   return parts.map(([part, geometry]) => {
-    const mesh = new THREE.Mesh(geometry, part === 'paint' ? paint : carMaterials[part])
+    const model = part.startsWith('model:')
+    const mesh = new THREE.Mesh(geometry, model ? modelMaterial(part.slice(6) as CarStyle, paint) : part === 'paint' ? paint : carMaterials[part as keyof typeof carMaterials])
     mesh.castShadow = part !== 'glass' && part !== 'head' && part !== 'tail'
     mesh.receiveShadow = true
     return mesh
@@ -228,6 +242,7 @@ export function partMeshes(parts: ReturnType<typeof merge>, paint: THREE.Materia
 // Voiture complète à roues fixes (trafic) : une géométrie par matériau.
 const parked = new Map<CarStyle, ReturnType<typeof merge>>()
 export function staticCar(style: CarStyle) {
+  if (models.has(style)) return carBody(style) // les roues sont dans le modèle
   const cached = parked.get(style)
   if (cached) return cached
   const s = CAR_SPECS[style]
@@ -243,3 +258,104 @@ export function staticCar(style: CarStyle) {
 
 tameSpecular(carMaterials.glass, 0.08)
 tameSpecular(carMaterials.chrome, 0.3)
+
+// Vrais modèles de véhicules (CC0, voir public/models/cars/LICENCES.md) : carrosserie et roues dans un seul maillage.
+// Les styles sans modèle gardent la carrosserie générée plus haut. yaw : le modèle regarde +Z, la voiture du jeu -Z.
+const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', sport: 'white-compact-coupe', sedan2: 'red-sedan-car', sedan3: 'navy-blue-sedan-car', compact2: 'burgundy-hatchback-car', compact3: 'beige-hatchback-car', suv2: 'red-crossover-suv', suv3: 'blue-crossover-suv', suv4: 'silver-crossover-suv' }
+type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number }
+const models = new Map<CarStyle, { geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; material: THREE.MeshStandardMaterial }>()
+export const carModelWheels = (style: CarStyle) => models.get(style)?.wheels ?? []
+
+// le modèle est un seul maillage : on en détache les roues pour qu'elles tournent et braquent.
+// Centre de chaque roue : milieu des points qui touchent le sol ; un triangle est une roue s'il est dans le disque de la roue, côté flanc
+function splitWheels(source: THREE.BufferGeometry, radius: number) {
+  const g = source.index ? source.toNonIndexed() : source.clone()
+  const pos = g.attributes.position!, count = pos.count / 3
+  const centres = new Map<number, { x: number; z: number; n: number }>()
+  for (let i = 0; i < pos.count; i++) {
+    if (pos.getY(i) > 0.07) continue
+    const side = pos.getX(i) > 0 ? 1 : 0, end = pos.getZ(i) < 0 ? 0 : 1, c = centres.get(side * 2 + end) ?? { x: 0, z: 0, n: 0 }
+    c.x += pos.getX(i); c.z += pos.getZ(i); c.n++
+    centres.set(side * 2 + end, c)
+  }
+  if (centres.size !== 4) return null
+  const wheels = [...centres.entries()].map(([key, c]) => ({ key, x: c.x / c.n, y: radius, z: c.z / c.n }))
+  const reach = radius * 1.1, owner = new Int8Array(count).fill(-1)
+  for (let t = 0; t < count; t++) {
+    let cx = 0, cy = 0, cz = 0
+    for (let k = 0; k < 3; k++) { cx += pos.getX(t * 3 + k) / 3; cy += pos.getY(t * 3 + k) / 3; cz += pos.getZ(t * 3 + k) / 3 }
+    wheels.forEach((w, i) => { if (Math.sign(cx) === Math.sign(w.x) && Math.abs(cx) > Math.abs(w.x) - 0.32 && Math.hypot(cy - w.y, cz - w.z) < reach) owner[t] = i })
+  }
+  const names = Object.keys(g.attributes)
+  const build = (pick: (t: number) => boolean, shift?: { x: number; y: number; z: number }) => {
+    const out = new THREE.BufferGeometry()
+    for (const name of names) {
+      const a = g.attributes[name]! as THREE.BufferAttribute, size = a.itemSize, list: number[] = []
+      for (let t = 0; t < count; t++) if (pick(t)) for (let k = 0; k < 3; k++) for (let c = 0; c < size; c++) list.push(a.array[(t * 3 + k) * size + c]!)
+      out.setAttribute(name, new THREE.BufferAttribute(new Float32Array(list), size))
+    }
+    if (shift) out.translate(-shift.x, -shift.y, -shift.z)
+    out.computeBoundingSphere()
+    return out
+  }
+  return { body: build((t) => owner[t] === -1), wheels: wheels.map((w, i) => ({ geometry: build((t) => owner[t] === i, w), x: w.x, y: w.y, z: w.z })) }
+}
+
+export const hasCarModel = (style: CarStyle) => models.has(style)
+
+export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/models/cars/') {
+  const loader = new GLTFLoader()
+  // les modèles sont en rendu physique (métal + cartes de rugosité) : sans environnement à refléter, la carrosserie reste terne
+  const pmrem = new THREE.PMREMGenerator(renderer)
+  const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
+  pmrem.dispose()
+  await Promise.all(Object.entries(FILES).map(async ([style, file]) => {
+    try {
+      const gltf = await loader.loadAsync(`${base}${file}.glb`)
+      let mesh: THREE.Mesh | undefined
+      gltf.scene.traverse((o) => { if (!mesh && o instanceof THREE.Mesh) mesh = o })
+      if (!mesh) return
+      const geometry = mesh.geometry.clone()
+      geometry.applyMatrix4(mesh.matrixWorld)
+      geometry.computeBoundingBox()
+      const box = geometry.boundingBox!, spec = CAR_SPECS[style as CarStyle]
+      const sz = spec.length / (box.max.z - box.min.z), sx = spec.width / (box.max.x - box.min.x)
+      // pieds au sol, centré, mis à l'échelle des cotes de la fiche ; l'avant du modèle (+Z) tourne vers -Z
+      geometry.translate(-(box.max.x + box.min.x) / 2, -box.min.y, -(box.max.z + box.min.z) / 2)
+      geometry.scale(sx, sz * 0.97, sz)
+      geometry.rotateY(Math.PI)
+      geometry.computeBoundingSphere()
+      const material = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.MeshStandardMaterial
+      material.side = THREE.FrontSide
+      material.envMap = environment
+      material.envMapIntensity = 1
+      const split = splitWheels(geometry, spec.wheel)
+      models.set(style as CarStyle, { geometry, body: split?.body ?? geometry, wheels: split?.wheels ?? [], material })
+    } catch (error) { console.warn('modèle de véhicule indisponible, carrosserie générée conservée :', file, error) }
+  }))
+}
+
+// couleurs d'origine du modèle : aucune teinte (une teinte par-dessus la texture donnait des bruns boueux)
+// exception : une peinture presque noire donne un noir mat (texture assombrie, sans les cartes de brillance du modèle)
+const mattes = new Map<CarStyle, THREE.MeshStandardMaterial>()
+function modelMaterial(style: CarStyle, paint: THREE.Material) {
+  const base = models.get(style)!.material, color = (paint as THREE.MeshStandardMaterial).color
+  if (!color || color.r + color.g + color.b > 0.18) return base
+  let matte = mattes.get(style)
+  if (!matte) {
+    matte = base.clone()
+    matte.color.setScalar(0.07)
+    matte.roughnessMap = null
+    matte.metalnessMap = null
+    matte.roughness = 0.82
+    matte.metalness = 0.05
+    matte.envMapIntensity = 0.35
+    mattes.set(style, matte)
+  }
+  return matte
+}
+
+export const isCarModelPart = (part: string) => part.startsWith('model:')
+// matière du modèle pour les voitures instanciées (la teinte par instance passe par softTint)
+export const carModelMaterial = (style: CarStyle) => models.get(style)!.material
+export const softTint = (_hex: string) => '#ffffff'

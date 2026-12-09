@@ -366,6 +366,11 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
       box(s, o, top + 0.47, 1.7, 0.07, 0.48, '#8a5a33')
       box(s, side * (half + width - 0.22), top + 0.8, 1.7, 0.32, 0.06, '#8a5a33')
       for (const k of [-0.55, 0, 0.55]) obstacle(s + k, o, 0.32)
+    } else if (index % 8 === 6 && width >= 1.8) { // potelet et panneau de stationnement
+      box(s, side * (half + 0.3), top + 1.2, 0.07, 2.4, 0.07, '#4a4f55')
+      box(s, side * (half + 0.3), top + 2.2, 0.04, 0.5, 0.5, '#1f4c9a')
+      box(s, side * (half + 0.3), top + 2.2, 0.05, 0.3, 0.3, '#f2f2f2')
+      obstacle(s, side * (half + 0.3), 0.1)
     } else if (index % 4 === 3) { // poubelle
       box(s, side * (half + 0.42), top + 0.5, 0.45, 0.95, 0.45, '#2f4a3a')
       box(s, side * (half + 0.42), top + 1.01, 0.52, 0.08, 0.52, '#1f2d25')

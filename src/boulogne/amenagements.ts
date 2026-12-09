@@ -79,12 +79,12 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
     }
   })
   for (const road of net.roads) {
-    const lane = road.oneway ? 3.5 : 5.5
+    const lane = road.oneway ? 4 : 6
     if (road.kind !== 'Route à 1 chaussée' || road.w - 2 < lane || road.level) continue
     const side = road.oneway < 0 ? -1 : 1, random = seeded(road.id, 17)
     const busy = [...(net.junctions.get(road.id) ?? []), ...(net.crossings.get(road.id) ?? []).map((c) => c.at)]
     for (let s = 2.6; s < road.length - 2.6; s += 5.2) {
-      if (busy.some((b) => Math.abs(b - s) < 8) || random() < 0.35) continue
+      if (busy.some((b) => Math.abs(b - s) < 11) || random() < 0.35) continue
       const f = frame(road, s), o = side * (road.w / 2 - 1.05), x = f.x + f.nx * o, z = f.z + f.nz * o
       if (!net.onRoad(x, z, road.id)) park(x, z, f.angle + (road.oneway < 0 ? Math.PI : 0), random)
     }

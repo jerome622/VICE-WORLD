@@ -3,14 +3,14 @@ import * as THREE from 'three'
 import { carHitsCar, carHitsSolid, type CarBox } from '../collision'
 import { Vehicle } from '../vehicle'
 import { createDrive, SPECS } from '../physique'
-import type { CarStyle } from '../car-model'
+import { baseStyle, type CarStyle } from '../car-model'
 import type { createDistrict } from './hd'
 import type { World } from './monde'
 import { frame } from './rues'
 
 type District = Awaited<ReturnType<typeof createDistrict>>
-const STYLES: CarStyle[] = ['sport', 'sedan', 'compact', 'suv']
-const PAINTS = ['#0d8f96', '#8f1d22', '#1f4f8f', '#d9dcde', '#25282c', '#c8a13a', '#3f5a45', '#7a7f86']
+const STYLES: CarStyle[] = ['sport', 'sedan', 'compact', 'suv', 'wagon', 'van', 'sedan2', 'compact2', 'suv2', 'sedan3', 'compact3', 'suv3', 'suv4']
+const PAINTS = ['#0a0a0a', '#8f1d22', '#1f4f8f', '#d9dcde', '#25282c', '#c8a13a', '#3f5a45', '#7a7f86']
 
 export function createCars(scene: THREE.Scene, district: District, ground: World, spawn: { x: number; z: number; heading: number }, bounds: [number, number, number, number]) {
   const cars: Vehicle[] = []
@@ -42,7 +42,7 @@ export function createCars(scene: THREE.Scene, district: District, ground: World
     car.ground = ground.height
     car.surface = (px, pz) => ground.drivable(px, pz) ? 1 : 0.72
     // &conduite=ancienne dans l'adresse pour comparer avec l'ancienne conduite
-    if (!(globalThis.location?.search ?? '').includes('conduite=ancienne')) car.sim = createDrive(SPECS[STYLES[cars.length % STYLES.length]!])
+    if (!(globalThis.location?.search ?? '').includes('conduite=ancienne')) car.sim = createDrive(SPECS[baseStyle(STYLES[cars.length % STYLES.length]!)])
     car.place(x, z, heading)
     cars.push(car)
     return car

@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { OsmRoadNetwork } from './osm-network'
-import { CAR_SPECS, carBody, carPaint, carWheel, partMeshes, type CarStyle } from './car-model'
+import { CAR_SPECS, carBody, carModelWheels, carPaint, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
 import type { CarBox, CollisionWorld } from './collision'
 import { spring, type Drive } from './physique'
 
@@ -51,7 +51,7 @@ export class Vehicle {
 
   private buildCar() {
     const spec = CAR_SPECS[this.style]
-    this.body.add(...partMeshes(carBody(this.style), this.paint))
+    this.body.add(...partMeshes(carBody(this.style, true), this.paint))
     const seat = new THREE.MeshStandardMaterial({ color: '#6e4a34', roughness: 0.7 })
     if (this.style === 'sport') for (const side of [-1, 1]) {
       const back = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.5, 0.16), seat)
@@ -60,7 +60,25 @@ export class Vehicle {
       this.body.add(back)
     }
 
-    for (const z of [-spec.axle, spec.axle]) for (const side of [-1, 1]) {
+    // roues détachées du modèle : même chaîne direction → axe → rotation que les roues générées
+    for (const w of carModelWheels(this.style)) {
+      const mount = new THREE.Group()
+      mount.position.set(w.x, w.y, w.z)
+      this.root.add(mount)
+      const steeringPivot = new THREE.Group()
+      mount.add(steeringPivot)
+      if (w.z < 0) this.frontWheels.push(steeringPivot)
+      const axle = new THREE.Group()
+      axle.rotation.z = Math.PI / 2
+      steeringPivot.add(axle)
+      const spin = new THREE.Group()
+      axle.add(spin)
+      this.spinningWheels.push(spin)
+      const mesh = partMeshes([[`model:${this.style}`, w.geometry]], this.paint)[0]!
+      mesh.rotation.z = -Math.PI / 2 // remet le maillage (défini dans le repère de la voiture) dans le repère de l'axe
+      spin.add(mesh)
+    }
+    if (!hasCarModel(this.style)) for (const z of [-spec.axle, spec.axle]) for (const side of [-1, 1]) { // un vrai modèle a ses roues
       const mount = new THREE.Group()
       mount.position.set(side * (spec.width / 2 - 0.15), spec.wheel, z)
       this.root.add(mount)
