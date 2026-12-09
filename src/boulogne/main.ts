@@ -46,7 +46,7 @@ async function start() {
   const scene = new THREE.Scene()
   const query = new URLSearchParams(location.search)
   let hd = query.get('hd') !== '0' // &hd=0 ou touche H : ancien rendu, pour comparer
-  const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.5, 2500)
+  const camera = new THREE.PerspectiveCamera(Number(new URLSearchParams(location.search).get('fov')) || 60, innerWidth / innerHeight, 0.5, 2500)
   step('ciel et rendu')
   const graphics = createGraphics(renderer, scene, camera, quality)
   const shadowAt = new THREE.Vector3(1e9, 0, 0)
