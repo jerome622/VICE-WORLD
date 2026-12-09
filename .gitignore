@@ -25,3 +25,6 @@ dist-ssr
 
 graphify-out/
 __pycache__/
+
+# sons Sonniss : licence, ne pas publier (docs/SONS-SPORT.md)
+public/sons/sport/
