@@ -475,7 +475,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1204_14141,634,844.1,95.9,5.2,Rue Saint-Martin,verifie-sv,VERIFIE,"Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)"
 1204_14141,635,870.3,73.7,9.3,Rue Saint-Martin,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"
 1204_14141,636,867.7,75.6,9.4,Rue Saint-Martin,photo,DOCUMENTE,
-1204_14141,637,873.2,70.2,9.2,Rue Saint-Martin,photo,A_CORRIGER,garage blanc non rendu par le moteur (porte 9 = aucune porte)
+1204_14141,637,873.2,70.2,9.2,Rue Saint-Martin,photo,A_CORRIGER,garages blancs rendus par l'option rideau (agent 11) mais 5 portes à lames au lieu de 2-3 portes pleines ; à affiner
 1204_14141,638,862.6,71.5,7.4,Rue Saint-Martin,photo,DOCUMENTE,
 1204_14141,639,865.9,78.3,9.4,Rue Saint-Martin,verifie-sv,VERIFIE,"rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)"
 1204_14141,640,867.5,59.7,3.9,Rue du Château,sans-fiche,RECONSTITUE,
