@@ -64,11 +64,11 @@ const ancien = () => typeof location !== 'undefined' && location.search.includes
 const shade_ = (hex: string, k: number) => '#' + new THREE.Color(hex).multiplyScalar(k).getHexString()
 
 // arc surbaissé de pierre (claveaux) autour d'une ouverture ; `fill` = ce qu'on voit dans l'ouverture (surface « plat »)
-function arche(mesh: Mesh, e: Edge, u: number, top: number, R: number, rise: number, ring: number, stone: string, fill: string, fillName = 'plat') {
+function arche(mesh: Mesh, e: Edge, u: number, top: number, R: number, rise: number, ring: number, stone: string, fill: string, fillName = 'plat', fillDepth = 0.03) {
   const arc = (r: number, k: number): [number, number] => { const a = Math.PI * (1 - k / 10); return [u + Math.cos(a) * r, top + Math.sin(a) * rise * r / R] }
   for (let k = 0; k < 10; k++) {
     panel(mesh, e, 'enduit_vieux', [arc(R + ring, k), arc(R + ring, k + 1), arc(R, k + 1), arc(R, k)], 0.07, stone)
-    panel(mesh, e, fillName, [[u, top], arc(R, k), arc(R, k + 1), [u, top]], 0.03, fill)
+    panel(mesh, e, fillName, [[u, top], arc(R, k), arc(R, k + 1), [u, top]], fillDepth, fill)
   }
 }
 
@@ -246,8 +246,10 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
           for (let x = -width / 2 + 0.55; x < width / 2 - 0.2; x += 0.55) add(mesh.boxes, u + x, g + h / 2, 0.085, 0.025, h - 0.06, 0.03, line)
         }
         for (const t of [-1, 1]) add(mesh.boxes, u + t * (width / 2 + 0.12), g + h / 2, 0.08, 0.24, h, 0.14, f.cadre)
-        if (f.rideauArc) arche(mesh, e, u, g + h, width / 2, 0.45, 0.3, f.cadre, shade_(f.rideau, 1.5), 'enduit_vieux') // arc surbaissé de pierre autour du garage (photo 394)
-        else add(mesh.boxes, u, g + h + 0.15, 0.1, width + 0.5, 0.3, 0.16, f.cadre)
+        if (f.rideauArc) { // arc surbaissé de pierre : le vantail monte dans l'arc, mêmes planches (photo 394)
+          arche(mesh, e, u, g + h, width / 2, 0.45, 0.3, f.cadre, shade_(f.rideau, 1.5), 'enduit_vieux', 0.075)
+          if (style === 'vertical') for (let x = -width / 2 + 0.2; x < width / 2 - 0.05; x += 0.2) { const top = 0.45 * Math.sqrt(Math.max(0, 1 - (2 * x / width) ** 2)) - 0.03; if (top > 0.05) add(mesh.boxes, u + x, g + h + top / 2, 0.085, 0.022, top, 0.03, line) }
+        } else add(mesh.boxes, u, g + h + 0.15, 0.1, width + 0.5, 0.3, 0.16, f.cadre)
         if (style === 'lames') add(mesh.boxes, u, g + h + 0.4, 0.12, width, 0.4, 0.1, '#1d1f21') // caisson du rideau
       } else if (principal && f.devanture) devanture(mesh, e, u, g, step, h, f.devanture, bay === f.devanture.porte)
       else if (principal && f.vitrine) {

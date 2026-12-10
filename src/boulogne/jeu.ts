@@ -151,6 +151,6 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
     }
     return null
   }
-  return { update, sounds, player, look(value: number) { yaw = value }, get arm() { return driven ? carRig.arm : rig.arm }, bras(v: number) { rig.length = v; rig.arm = v }, // essais : caméra à hauteur d'yeux, avatar caché
+  return { update, sounds, player, look(value: number) { yaw = value }, get arm() { return driven ? carRig.arm : rig.arm },
    get driven() { return driven }, get cars() { return cars } }
 }
