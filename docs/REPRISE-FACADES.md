@@ -112,3 +112,4 @@ Dernier bâtiment traité : 289 (haut de la rue de Lille, côté sud-est). Proch
 - Oratoire : 23, 38 (1203), 170, 641, 648 (1204) vérifiés. Aumont/Campaigno : 55, 57, 78, 58, 99 vérifiés ; 34, 53, Ursulines 47, Campaigno 67 posés.
 - Guyale : 104, 107, 335, 332 vérifiés ; 228, 333 posés.
 - Château/Balance : 523 vérifié ; 538, 555, 614, 617, 616 (Promenade), 522 posés (comparaison peu lisible).
+- Pressy 388, Puits d Amour 108 vérifiés ; Pressy 394 posé (garage blanc non rendu).

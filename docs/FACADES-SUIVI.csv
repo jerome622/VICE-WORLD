@@ -87,7 +87,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,105,599.3,176.9,3.5,Rue du Puits d'Amour,sans-fiche,
 1203_14141,106,595.8,180.9,8,Rue du Puits d'Amour,sans-fiche,
 1203_14141,107,609.6,172.2,13,Rue Guyale,verifie-sv,Street View + capture comparée (10/12, agent 6)
-1203_14141,108,603.9,180.5,10.6,Rue du Puits d'Amour,reconstitue,
+1203_14141,108,603.9,180.5,10.6,Rue du Puits d'Amour,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,109,586.9,188.6,7.8,Promenade des Remparts,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
 1203_14141,110,589.3,194.8,5,Promenade des Remparts,reconstitue,
 1203_14141,111,593.7,196.0,8.6,Rue du Puits d'Amour,reconstitue,
@@ -157,13 +157,13 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,385,712.2,-64.6,13.4,Rue de Pressy,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, rues Pressy, Henry, Hautefeuille)
 1203_14141,386,708.4,-51.1,8.9,Rue du Cloître,verifie-sv,rue du Cloître, Street View 2018-2025 + capture du jeu après modification (10/12)
 1203_14141,387,703.1,-55.1,6.6,Rue du Cloître,sans-fiche,
-1203_14141,388,705.2,-84.2,10,Rue de Pressy,reconstitue,
+1203_14141,388,705.2,-84.2,10,Rue de Pressy,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,389,667.4,-28.9,7.6,Rue du Cloître,verifie-sv,rue du Cloître, Street View 2018-2025 + capture du jeu après modification (10/12)
 1203_14141,390,673.4,-35.7,10.4,Rue du Cloître,verifie-sv,rue du Cloître, Street View 2018-2025 + capture du jeu après modification (10/12)
 1203_14141,391,674.8,-39.6,7.2,Rue du Cloître,sans-fiche,
 1203_14141,392,672.6,-39.4,7.4,Rue du Cloître,sans-fiche,
 1203_14141,393,745.0,-61.7,8.8,Rue de Pressy,reconstitue,
-1203_14141,394,741.3,-70.0,9.4,Rue de Pressy,reconstitue,
+1203_14141,394,741.3,-70.0,9.4,Rue de Pressy,photo,
 1203_14141,395,735.2,-88.1,8.6,Enclos Évéché,photo,
 1203_14141,421,663.9,5.8,10.4,Rue de la Providence,reconstitue,
 1203_14141,422,666.3,16.8,10.6,Rue de la Providence,verifie-sv,rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)
