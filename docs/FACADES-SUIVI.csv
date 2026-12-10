@@ -173,12 +173,12 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,426,633.1,44.5,12.3,(sans nom),photo,
 1203_14141,427,678.0,59.2,9.5,Rue de la Providence,verifie-sv,rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)
 1203_14141,428,640.9,32.2,10.9,(sans nom),sans-fiche,
-1203_14141,429,656.3,-8.5,7.9,Rue de la Providence,reconstitue,
+1203_14141,429,656.3,-8.5,7.9,Rue de la Providence,verifie-sv,Street View + capture (10/12, agent 6)
 1203_14141,430,626.2,42.4,13.7,Rue Saint-Jean,photo,
 1203_14141,431,627.9,52.4,13,(sans nom),photo,
 1203_14141,432,635.1,51.1,9.9,(sans nom),photo,
 1203_14141,433,677.3,49.4,9.2,Rue de la Providence,reconstitue,
-1203_14141,434,684.5,57.4,8.7,Rue de la Providence,reconstitue,
+1203_14141,434,684.5,57.4,8.7,Rue de la Providence,photo,
 1203_14141,435,631.1,37.8,8.8,(sans nom),sans-fiche,
 1203_14141,436,647.9,-7.2,9,Rue de la Providence,sans-fiche,
 1203_14141,437,656.6,-15.5,9.6,Rue de la Providence,verifie-sv,rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)
@@ -236,7 +236,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,848,682.1,-18.0,9,Rue du Cloître,reconstitue,
 1203_14141,849,715.1,21.4,8.5,(sans nom),sans-fiche,
 1203_14141,850,709.7,11.8,9.3,(sans nom),sans-fiche,
-1203_14141,851,705.8,35.2,9.5,Rue de la Providence,reconstitue,
+1203_14141,851,705.8,35.2,9.5,Rue de la Providence,photo,
 1203_14141,852,726.0,14.6,9.4,(sans nom),reconstitue,
 1203_14141,853,737.8,16.5,8.8,Rue de Lille,photo,
 1203_14141,854,735.2,25.5,7.8,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
@@ -255,11 +255,11 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,867,715.3,56.0,13.9,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1203_14141,868,712.9,40.1,3.1,Rue de la Providence,sans-fiche,
 1203_14141,869,702.3,46.7,4.6,Rue de la Providence,photo,
-1203_14141,870,702.6,56.6,11.1,Rue de la Providence,reconstitue,
+1203_14141,870,702.6,56.6,11.1,Rue de la Providence,verifie-sv,Street View + capture (10/12, agent 6)
 1203_14141,871,701.0,73.5,7.4,Rue de Lille,verifie-sv,bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue
 1203_14141,872,700.7,82.2,11.9,Rue de Lille,verifie-sv,bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue
 1203_14141,873,693.3,79.7,11.9,Place Godefroy de Bouillon,photo,
-1203_14141,874,693.8,66.7,12,Rue de la Providence,reconstitue,
+1203_14141,874,693.8,66.7,12,Rue de la Providence,verifie-sv,Street View + capture (10/12, agent 6)
 1203_14141,875,692.9,72.3,11.7,Rue de la Providence,verifie-sv,rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)
 1203_14141,876,727.0,21.7,2.7,Rue de Lille,reconstitue,
 1203_14141,877,707.4,40.9,7.9,Rue de la Providence,sans-fiche,
