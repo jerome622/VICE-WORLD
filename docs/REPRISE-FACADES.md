@@ -120,3 +120,6 @@ Dernier bâtiment traité : 289 (haut de la rue de Lille, côté sud-est). Proch
 - Dernier bâtiment traité : 568 (impasse de la rue de Lille). Environ 38 façades vérifiées en plus et 20 posées (voir FACADES-SUIVI.csv).
 - Limites connues : seule la façade principale reçoit travées/volets (845, 869 : captures illisibles, caméra dans le mur, non vérifiés) ; étages en enduit sur rez de moellon non rendus (55, 57) ; garages blancs et grande baie noire non rendus (394, 165) ; l'index `porte` compte depuis la droite ou la gauche selon l'orientation de la façade (à contrôler par capture à chaque fois).
 - Prochain : 433, 440, 851, 421 (aucune photo rattachable) ; 56, 61, 92, 570, 914, 847, 848 ; Saint-Martin 122, 124, 127, 131, 136, 214, 635, 637, 643 ; (sans nom) et Promenade (pas de panorama) ; puis, seulement après validation de toutes les façades, les routes.
+
+10/12 (agent de continuité 7) :
+- Groupe 1 : 56, 61 (clichés tombent sur Puits d'Amour/Godefroy déjà traités, attribution ambiguë), 92 (mur de jardin + portail blanc devant, bâtiment non visible), 914/847/848 (portes de garage, ou recoupe 890/891 déjà traités) : NON traités, aucune photo rattachable. 570 : fiche posée (moellon beige, porte brune cintrée) mais capture de comparaison depuis le panorama (852.8,-26.5 cap 255) montre une façade à 4 niveaux sans porte : NON vérifié.
