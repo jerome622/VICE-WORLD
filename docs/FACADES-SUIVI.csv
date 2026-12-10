@@ -60,7 +60,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,78,692.2,130.0,13.4,Rue d'Aumont,reconstitue,
 1203_14141,79,692.0,121.3,15,Rue Henry,photo,
 1203_14141,80,700.7,132.8,9.7,Rue Henry,photo,
-1203_14141,81,695.3,137.0,11,Rue d'Aumont,photo,
+1203_14141,81,695.3,137.0,11,Rue d'Aumont,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1203_14141,82,697.5,133.7,11.1,Rue Henry,reconstitue,
 1203_14141,83,698.8,131.3,12.8,Rue Henry,sans-fiche,
 1203_14141,84,695.4,124.7,12.9,Rue Henry,photo,
@@ -322,7 +322,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,34,765.7,194.1,13,Rue Saint-Martin,sans-fiche,
 1204_14141,35,779.6,177.8,13,Rue Saint-Martin,sans-fiche,
 1204_14141,36,787.1,157.4,6.5,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
-1204_14141,37,793.6,143.4,10,Rue Saint-Martin,photo,
+1204_14141,37,793.6,143.4,10,Rue Saint-Martin,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1204_14141,38,784.1,144.6,5,(sans nom),sans-fiche,
 1204_14141,39,766.6,160.3,12.9,(sans nom),sans-fiche,
 1204_14141,40,758.9,174.9,4.2,(sans nom),sans-fiche,
@@ -369,7 +369,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,157,761.9,31.7,12.7,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1204_14141,158,775.1,57.7,8.8,Rue de la Balance,sans-fiche,
 1204_14141,159,783.8,53.2,5.3,Rue de la Balance,sans-fiche,
-1204_14141,160,773.3,35.3,12.9,Rue de la Balance,photo,
+1204_14141,160,773.3,35.3,12.9,Rue de la Balance,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1204_14141,161,767.1,23.1,11.9,Rue de la Balance,reconstitue,
 1204_14141,162,799.2,63.0,11,Rue de la Balance,photo,
 1204_14141,163,785.9,48.4,8.1,Rue de la Balance,verifie-sv,rue de la Balance, Street View juin 2025 + capture du jeu après modification (10/12)
@@ -470,9 +470,9 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,616,892.9,43.7,13.1,Promenade des Remparts,reconstitue,
 1204_14141,617,888.3,54.1,7.4,Rue du Château,reconstitue,
 1204_14141,618,890.3,40.0,12.5,Promenade des Remparts,sans-fiche,
-1204_14141,632,848.5,92.4,5.3,Rue Saint-Martin,photo,
-1204_14141,633,853.8,87.0,5.3,Rue Saint-Martin,photo,
-1204_14141,634,844.1,95.9,5.2,Rue Saint-Martin,photo,
+1204_14141,632,848.5,92.4,5.3,Rue Saint-Martin,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
+1204_14141,633,853.8,87.0,5.3,Rue Saint-Martin,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
+1204_14141,634,844.1,95.9,5.2,Rue Saint-Martin,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1204_14141,635,870.3,73.7,9.3,Rue Saint-Martin,reconstitue,
 1204_14141,636,867.7,75.6,9.4,Rue Saint-Martin,reconstitue,
 1204_14141,637,873.2,70.2,9.2,Rue Saint-Martin,reconstitue,
@@ -483,7 +483,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,642,866.7,48.6,3.7,Rue du Château,sans-fiche,
 1204_14141,643,873.3,64.9,4.7,Rue Saint-Martin,reconstitue,
 1204_14141,644,880.4,65.8,6.6,Rue Saint-Martin,reconstitue,
-1204_14141,645,859.3,49.2,9.8,Rue de l'Oratoire,photo,
+1204_14141,645,859.3,49.2,9.8,Rue de l'Oratoire,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1204_14141,646,870.8,61.6,3.4,Rue du Château,sans-fiche,
 1204_14141,647,873.5,52.0,2.7,Rue du Château,sans-fiche,
 1204_14141,648,853.6,60.9,7.2,Rue de l'Oratoire,reconstitue,
