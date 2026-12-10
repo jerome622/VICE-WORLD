@@ -195,3 +195,9 @@ Dernier bâtiment traité : 289 (haut de la rue de Lille, côté sud-est). Proch
 - Bâtiments visés (secteur 1204_14141 sauf 845/869/394 = 1203_14141) : 845 (cour, façade + angle), 869 (petite maison à garages), 570 (mur de pierre à 2 m, rayons ±0,75 rad tous sur 570 ; l'emprise IGN reste douteuse, la fenêtre du bas passe derrière le joueur), 394 (façade à porte de garage blanche), 637 (garages + porte brune), 165 (bloc bleu au centre, rayon central à 8 m = 165 ; le bâtiment beige à gauche = 166, PAS 172 ; on voit le pignon est, pas la façade rue d'Hautefeuille, inaccessible car enclavée), 644 (maison de pierre en pignon, toit visible), 214 (long mur beige, 3 étages, le toit est hors cadre).
 - Parties hautes : 644 visible en entier ; 214 coupé en haut (rue/talus trop étroits pour reculer).
 - Liens finaux : inchangés (voir agent 15).
+
+10/12 (agent 17, ROUTES, commit local 42ee6a8, RIEN poussé, aucune façade touchée) :
+- L'utilisateur autorise les routes. Suivi complet dans docs/ROUTES-SUIVI.md (inventaire, défauts, causes, lot 1, reste). Sauvegarde : F:\VICE-WORLD-sauvegarde-avant-routes. `&routes=non` = ancien rendu.
+- Lot 1 = couleurs seulement (trottoirs/bordures/caniveaux/asphalte/sols pilotes neutralisés, teinte des pavés des remparts adoucie). Causes : seul l'asphalte avait la compensation du ciel bleu ; soilDetail écrase le patch ground() ; matières absentes paves/pave_gres/trottoir_enrobe (blanc hors remparts).
+- Prochain : matières absentes, secteurs non pilotes (Outreau...), confirmer pavés/enrobé en Haute-Ville avec Street View. Outils : F:\VICE-WORLD-tests\zr (vues.mjs avec hauteur et pente, points.mjs, inv.mjs, planche.py, vue-non.mjs). tsc : node node_modules/typescript/bin/tsc --noEmit (PATH avec C:\Program Files\nodejs).
+- Lien de contrôle : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=661.5&z=-20.9&cap=-2.87
