@@ -155,3 +155,10 @@ Dernier bâtiment traité : 289 (haut de la rue de Lille, côté sud-est). Proch
 - Trace complète dans docs/FACADES-SOURCES.md. Nouvelle source : Commons « the Rue Auguste d'Hautefeuille » (2017-09-03, GPS = jeu 797,8 ; 93,9) : attribution 165/172 incertaine, rien modifié. Recherche géographique Commons (377 fichiers autour de la Haute-Ville) : rien à moins de 70 m sur Pressy, Providence, Saint-Martin, impasse 570. PDF de l'Inventaire toujours bloqués par anti-robot.
 - Totaux inchangés : 164 / 74 / 246 / 27 / 8.
 - Reste à faire : anciens panoramas Street View datés (2008-2019) pour les 8 cibles, recherche par adresse (commerces, annonces), puis moteur (un point de vue par arête pour 845/869).
+
+10/12 (agent 11, commit local 38528ef, RIEN poussé, aucune route touchée) :
+- Anciens panoramas Street View datés ouverts pour les 8 cibles (script place2/zqh2.mjs : « Voir plus de dates » puis clic sur chaque date) : confirment les fiches, pas de nouvelle information décisive ; détail dans docs/FACADES-SOURCES.md. Les 74 documentées n'ont PAS été reprises.
+- Recherche web par rue : seulement des PDF de l'Inventaire (bloqués anti-robot) et l'Enclos de l'Évêché (6 rue de Pressy) ; aucun commerce/annonce exploitable.
+- 165/172 (photo Commons) : NON tranché (captures du jeu trop proches du mur). Le rideau brun de 2013-2014 est à l'adresse « 2 » (plutôt 172).
+- 637 : option `rideau` ajoutée (garages blancs au lieu de fenêtres), partiel (5 portes à lames). Totaux inchangés : 164 / 74 / 246 / 27 / 8.
+- Reste : dents de scie 845/869, garage 394, baie noire 165, anciens panoramas des 74 documentées.
