@@ -1,0 +1,6 @@
+{
+ "Rue Saint-Martin": { "note": "rue Saint-Martin, moellon brun-gris, encadrements de pierre claire, volets blancs ou gris, quelques villas crème (Street View 2018-2025)", "bois": ["#5a3a28", "#6b4a30", "#2f3a36", "#1f2f2a"], "volets": ["#e6e4dd", "#b9bcc4", "#8f95a0"],
+   "archetypes": [ {"mur":"moellon","teintes":["#a39478","#9c8e72","#a89a7e"],"cadres":["#e4ddc9","#d9d2bc"],"volets":0.6,"chaines":"#d6cfb8"}, {"mur":"moellon","teintes":["#8f887b","#98917f"],"cadres":["#ddd6c2","#e8e2d0"],"gris":true,"volets":0.5}, {"mur":"enduit_vieux","teintes":["#e0d9c6","#d9d2bc","#e6e0cf"],"cadres":["#f1ede2","#e6e0cf"],"volets":0.7} ] },
+ "defaut": { "note": "rue de la Haute-Ville sans photo exploitable : matériaux courants du quartier (moellon, enduit, brique)", "bois": ["#4e342a", "#3f4a44", "#5a3322", "#2c3a34", "#4a4038"], "volets": ["#e6e4dd", "#8f95a0", "#4f6a58"],
+   "archetypes": [ {"mur":"enduit_vieux","teintes":["#d9d2bc","#c9c1ab","#e2dcc8","#d3c8ae"],"cadres":["#e4dcc6","#d6cfba"],"volets":0.3}, {"mur":"moellon","teintes":["#a39478","#8f887b"],"cadres":["#ddd6c2","#cfc8b4"],"gris":true,"volets":0.3}, {"mur":"brique","teintes":["#9a5a46","#8c5240","#a4664e"],"cadres":["#d6cfb8","#cfc8b4"],"chaines":"#d3ccb6"}, {"mur":"enduit_vieux","teintes":["#b9b4aa","#c4beb0"],"cadres":["#e6e0cf"],"volets":0.4} ] }
+}

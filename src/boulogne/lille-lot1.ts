@@ -221,6 +221,7 @@ export function lantern(mesh: Mesh, e: Edge, u: number, y: number) {
   add(mesh.boxes, u, y, 0.3, 0.05, 0.05, 0.6, '#1d2022')
   add(mesh.boxes, u, y - 0.18, 0.18, 0.04, 0.04, 0.34, '#1d2022')
   add(mesh.boxes, u, y + 0.2, 0.62, 0.26, 0.34, 0.26, '#d9cda4')
+  panel(mesh, e, 'interieur', [[u - 0.12, y + 0.05], [u + 0.12, y + 0.05], [u + 0.12, y + 0.35], [u - 0.12, y + 0.35]], 0.757, '#ffe2a0') // verre : s'allume la nuit comme les devantures
   for (const s of [-0.13, 0.13]) add(mesh.boxes, u + s, y + 0.2, 0.75, 0.035, 0.36, 0.035, '#1d2022')
   add(mesh.boxes, u, y + 0.4, 0.62, 0.36, 0.07, 0.36, '#1d2022')
   add(mesh.boxes, u, y + 0.49, 0.62, 0.16, 0.12, 0.16, '#1d2022')
@@ -323,8 +324,8 @@ function enclosure(mesh: Mesh, context: Context, near: boolean) {
   const e = edge(ENCLOS[0], ENCLOS[1]), ground = (u: number) => { const q = e.at(u, 0); return heightAt(context.sector, q.x, q.y) }
   for (let u = 0; u < e.length - 0.1; u += 2) {
     const w = Math.min(2, e.length - u), g = ground(u + w / 2), add = putter(e)
-    for (const out of [0.23, -0.23]) panel(mesh, e, 'moellon', [[u, g - 0.2], [u + w, g - 0.2], [u + w, g + 3], [u, g + 3]], out, '#9a9484', 1.2)
-    add(mesh.boxes, u + w / 2, g + 3.05, 0, w + 0.04, 0.16, 0.6, '#a39c8a')
+    for (const out of [0.23, -0.23]) panel(mesh, e, 'enduit_vieux', [[u, g - 0.2], [u + w, g - 0.2], [u + w, g + 3], [u, g + 3]], out, '#9fa3a6', 1.2)
+    add(mesh.boxes, u + w / 2, g + 3.05, 0, w + 0.04, 0.16, 0.6, '#c3bca8')
   }
   const gt = heightAt(context.sector, 789.8, -26)
   mesh.boxes.push([789.8, gt + 3, -26, 0.5, 6, 0.5, 0, '#4a3a2a'])

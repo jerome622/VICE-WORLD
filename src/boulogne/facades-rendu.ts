@@ -4,10 +4,11 @@ import { emptyMesh, plan, roof, surfaceOf, walls, type Context, type Mesh } from
 import { heightAt } from './data.ts'
 import { FICHES, type Fiche } from './facades-donnees.ts'
 import { FICHES_RECONSTITUEES } from './facades-reconstituees.ts'
+import { FICHES_RUES } from './facades-reconstituees-rues.ts'
 import { chimney, dormer, edge, lantern, panel, putter, window_ } from './lille-lot1.ts'
 import { rempartsOff } from './remparts.ts'
 
-export const fiche = (sector: string, index: number): Fiche | undefined => rempartsOff() ? undefined : (FICHES[sector]?.[index] ?? ((typeof location !== 'undefined' && /reconstitue=non/.test(location.search)) ? undefined : FICHES_RECONSTITUEES[sector]?.[index]))
+export const fiche = (sector: string, index: number): Fiche | undefined => rempartsOff() ? undefined : (FICHES[sector]?.[index] ?? ((typeof location !== 'undefined' && /reconstitue=non/.test(location.search)) ? undefined : (FICHES_RECONSTITUEES[sector]?.[index] ?? FICHES_RUES[sector]?.[index])))
 
 type P = { x: number; y: number }
 type Edge = ReturnType<typeof edge>
