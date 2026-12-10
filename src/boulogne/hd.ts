@@ -274,7 +274,9 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   for (const set of [near, far]) (set.get('asphalte') as THREE.MeshStandardMaterial).color.multiply(new THREE.Color('#ffefdc')) // compense le bleu du ciel reflété
   // routes : trottoirs, bordures, caniveaux et pavés recevaient le même bleu du ciel reflété, sans la compensation de l'asphalte (trottoirs et pavés bleutés) ; &routes=non : sans
   if (!(typeof location !== 'undefined' && location.search.includes('routes=non'))) {
-    for (const [name, amount] of Object.entries({ asphalte: 0.55, trottoir: 0.3, trottoir_chaud: 0.3, bordure: 0.3, caniveau: 0.3, pave_gres: 0.3, paves: 0.3, trottoir_enrobe: 0.4, trottoir_brique: 0.35 })) for (const m of new Set([near.get(name)!, far.get(name)!])) neutralRoad(m, amount)
+    for (const [name, amount] of Object.entries({ asphalte: 0.7, trottoir: 0.3, trottoir_chaud: 0.3, bordure: 0.3, caniveau: 0.3, pave_gres: 0.3, paves: 0.3, trottoir_enrobe: 0.7, trottoir_brique: 0.35 })) for (const m of new Set([near.get(name)!, far.get(name)!])) neutralRoad(m, amount)
+    // lot 5 : Street View (Outreau, Le Portel, Saint-Martin, Wimille, Wimereux, Boulogne, juin 2025) montre un enrobé gris moyen (~115-135 sur 255) ; le jeu était à ~70 (brun, R>G>B), même au soleil : éclairci ~×2 après éclairage, teinte rendue neutre
+    for (const m of new Set([near.get('asphalte')!, far.get('asphalte')!])) (m as THREE.MeshStandardMaterial).color.multiply(new THREE.Color(1.85, 1.98, 2.08))
     for (const [name, tint] of Object.entries({ trottoir: '#ffeedb', trottoir_chaud: '#fff0de', bordure: '#fff1df', caniveau: '#ffefdc' })) for (const m of new Set([near.get(name)!, far.get(name)!])) (m as THREE.MeshStandardMaterial).color.multiply(new THREE.Color(tint))
   }
   // verre de devanture : transparent, reflet discret (le verre opaque des fenêtres cacherait l'intérieur des commerces)

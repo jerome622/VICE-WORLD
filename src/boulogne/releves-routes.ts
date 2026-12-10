@@ -20,6 +20,12 @@ export const RELEVES: Record<string, Record<number, Releve>> = {
     77: { sol: 'enrobe', trottoir: 'enrobe' }, // rue Saint-Martin : enrobé gris, trottoir étroit en enrobé (SV juin 2025)
   },
 }
+// Communes hors Haute-Ville (lot 5, agent 21) : l'asphalte est le défaut (Street View : enrobé gris partout dans l'échantillon) ; seules les exceptions observées sont listées ici.
+Object.assign(RELEVES, {
+  '1206_14150': {
+    4: { trottoir: 'paves' }, // Wimille, rue de Ledinghen devant l'église : trottoir en pavés de grès, chaussée enrobée, passage piéton (SV juin 2025) ; côté du trottoir ESTIMÉ
+  },
+})
 export const ROUTES_OFF = typeof location !== 'undefined' && location.search.includes('routes=non')
 
 // Sols : segments [ax, az, bx, bz, rayon, trottoirs] où le sol (texture sol4/mat4, classes estimées) est rendu en pavés ; trottoirs = 1 : trottoirs et dalles aussi.

@@ -1,0 +1,1315 @@
+# Inventaire des rues hors Haute-Ville (lot 5, agent 21, 10/12/2026)
+
+Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.json) hors secteurs 1203_14141 et 1204_14141 (Haute-Ville : voir ROUTES-SUIVI.md section 4). Commune = plus proche centre-ville (approximatif, aux limites une rue peut être dans la commune voisine). Longueur = somme des segments dans les secteurs chargés. Une rue absente de ce tableau n'a pas de nom OSM. Statut par rue : À rechercher / Documentée / Reconstituée / Vérifiée visuellement / À corriger / Non comparable (voir ROUTES-SUIVI.md section 10 pour les sources et les constats).
+
+## Le Portel : 126 rues nommées, 8 comparées à Street View
+
+| Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
+|---|---|---|---|---|---|
+| Chemin de Gravois | secondaire | 1741 | 1198_14133 | À corriger | enrobé rosé, ligne de rive blanche, accotements herbeux ; le jeu trace des bandes claires et pas de ligne |
+| Boulevard Raymond Splingard | secondaire | 1641 | 1198_14134 | À rechercher |  |
+| Rue Saint-Michel | résidentielle | 1338 | 1198_14136 | À rechercher |  |
+| Chemin d'Ecault | locale | 1192 | 1200_14132 | À rechercher |  |
+| Rue du Cap | locale | 1166 | 1197_14135 | À rechercher |  |
+| Rue du Cimetière | locale | 1106 | 1199_14132 | À rechercher |  |
+| Chemin Rural de Ningles | service | 1018 | 1197_14134 | À rechercher |  |
+| Rue Jules Massenet | tertiaire | 897 | 1198_14135 | À rechercher |  |
+| Boulevard de la Liberté | secondaire | 880 | 1198_14136 | À rechercher |  |
+| Rue Georges Bizet | résidentielle | 582 | 1198_14136 | Reconstituée | enrobé gris, caniveau en pavés, trottoir enrobé |
+| Boulevard du Général de Gaulle | tertiaire | 569 | 1198_14136 | À rechercher |  |
+| Chemin du Nocquet | locale | 501 | 1197_14133 | À rechercher |  |
+| Rue Carnot | résidentielle | 451 | 1198_14137 | À rechercher |  |
+| Rue de Tihen | résidentielle | 398 | 1198_14136 | À rechercher |  |
+| Boulevard du Maréchal Lyautey | tertiaire | 396 | 1198_14137 | À rechercher |  |
+| Rue Maurice Ravel | résidentielle | 387 | 1198_14135 | À rechercher |  |
+| Rue d'Outreau | tertiaire | 387 | 1198_14137 | À rechercher |  |
+| Rue des Peupliers | résidentielle | 374 | 1199_14135 | Documentée | le panorama tombe sur le carrefour voisin : passage piéton, bande cyclable verte, trottoir en enrobé rouge-brun (non rendu) |
+| Rue Hector Berlioz | résidentielle | 345 | 1198_14136 | À rechercher |  |
+| Rue Claude Debussy | résidentielle | 337 | 1198_14136 | À rechercher |  |
+| Boulevard du Fort de Couppes | résidentielle | 326 | 1198_14138 | À rechercher |  |
+| Rue du Fort de Couppes | résidentielle | 317 | 1198_14138 | À rechercher |  |
+| Résidence Dumont d'Urville | service | 312 | 1197_14136 | À rechercher |  |
+| Rue de l'Aigle | résidentielle | 311 | 1197_14137 | À rechercher |  |
+| Descente de la Plage | zone de rencontre | 298 | 1197_14137 | À rechercher |  |
+| Chemin du Centre Radio Maritime | résidentielle | 295 | 1197_14135 | Reconstituée | enrobé clair gravillonné, pas de trottoir |
+| Quai de la Vierge | résidentielle | 289 | 1197_14137 | À rechercher |  |
+| Avenue de Béthune | tertiaire | 275 | 1198_14138 | À rechercher |  |
+| Rue Jean Sébastien Bach | résidentielle | 268 | 1198_14135 | À rechercher |  |
+| Rue Gournay Hédouin | résidentielle | 265 | 1198_14137 | À rechercher |  |
+| Rue Notre-Dame | résidentielle | 264 | 1198_14137 | À rechercher |  |
+| Boulevard d'Alprech | résidentielle | 263 | 1197_14136 | À rechercher |  |
+| Boulevard Pasteur | tertiaire | 251 | 1197_14137 | À rechercher |  |
+| Rue des Champs | résidentielle | 251 | 1198_14138 | Reconstituée | enrobé gris, bordure, haie |
+| Quai de l'Europe | service | 234 | 1197_14140 | À rechercher |  |
+| Boulevard du Rieu de Cat | résidentielle | 233 | 1197_14136 | À rechercher |  |
+| Rue des Hayettes | résidentielle | 233 | 1198_14136 | À rechercher |  |
+| Rue Chateaubriand | résidentielle | 232 | 1198_14137 | À rechercher |  |
+| Rue du Maréchal Leclerc | résidentielle | 221 | 1197_14136 | À rechercher |  |
+| Quai Duguay Trouin | résidentielle | 220 | 1197_14137 | À rechercher |  |
+| Rue du Maréchal Foch | résidentielle | 217 | 1197_14137 | À rechercher |  |
+| Rue du Monaclin | résidentielle | 213 | 1197_14137 | Reconstituée | enrobé gris, enrochement et promenade (non rendus) |
+| Résidence de la Salle | résidentielle | 209 | 1198_14136 | À rechercher |  |
+| Rue Coquel | résidentielle | 204 | 1198_14137 | À rechercher |  |
+| Rue du Révérend Père Coppin | résidentielle | 199 | 1197_14136 | À rechercher |  |
+| Rue de l'Abbé Boidin | résidentielle | 199 | 1198_14138 | À rechercher |  |
+| Rue Mozart | résidentielle | 195 | 1198_14136 | À rechercher |  |
+| Rue Branly | résidentielle | 189 | 1197_14136 | À rechercher |  |
+| Avenue des 4, 8 et 9 Septembre | résidentielle | 186 | 1198_14137 | À rechercher |  |
+| Allée Léo Delibes | résidentielle | 181 | 1198_14136 | Reconstituée | enrobé usé gris-beige, caniveau, trottoirs enrobé |
+| Rue Libert | résidentielle | 180 | 1198_14137 | À rechercher |  |
+| Rue du Moulin à Vent | résidentielle | 176 | 1198_14137 | À rechercher |  |
+| Rue de l'Amiral Courbet | résidentielle | 171 | 1197_14137 | À rechercher |  |
+| Rue Jeanne d'Arc | résidentielle | 171 | 1197_14137 | À rechercher |  |
+| Rue du Lieutenant Herbez | résidentielle | 168 | 1197_14137 | À rechercher |  |
+| Rue de la Neuville | résidentielle | 166 | 1197_14137 | À rechercher |  |
+| Rue de la Station | service | 164 | 1197_14136 | À rechercher |  |
+| Rue de la Mer | résidentielle | 158 | 1197_14136 | Reconstituée | enrobé, ligne blanche de rive (non rendue), trottoir enrobé |
+| Rue du Bocage | résidentielle | 157 | 1198_14136 | À rechercher |  |
+| Rue de la Marine | résidentielle | 156 | 1198_14137 | À rechercher |  |
+| Allée Maurice Chevalier | résidentielle | 156 | 1198_14135 | À rechercher |  |
+| Allée Paul Dukas | résidentielle | 156 | 1198_14136 | À rechercher |  |
+| Rue Monseigneur Haffreingue | résidentielle | 154 | 1198_14137 | À rechercher |  |
+| Rue Paul Justin | résidentielle | 153 | 1197_14136 | À rechercher |  |
+| Rue Louis Chochoi | résidentielle | 151 | 1198_14137 | À rechercher |  |
+| Rue Victor Hugo | résidentielle | 148 | 1197_14137 | À rechercher |  |
+| Rue Auguste Justin | résidentielle | 142 | 1197_14137 | À rechercher |  |
+| Rue Frédéric Chopin | résidentielle | 142 | 1198_14136 | À rechercher |  |
+| Impasse Stein | service | 142 | 1198_14137 | À rechercher |  |
+| Rue du Brigadier Rockingham | résidentielle | 140 | 1197_14135 | À rechercher |  |
+| Rue Jacques Cartier | résidentielle | 136 | 1197_14136 | À rechercher |  |
+| Rue Faidherbe | résidentielle | 134 | 1198_14137 | À rechercher |  |
+| Rue Jean Pourre | résidentielle | 133 | 1197_14137 | À rechercher |  |
+| Place Poincaré | tertiaire | 129 | 1198_14137 | À rechercher |  |
+| Allée des Fleurs | service | 128 | 1199_14135 | À rechercher |  |
+| Rue Césaire Gournay | résidentielle | 125 | 1197_14137 | À rechercher |  |
+| Rue du Mont Robin | résidentielle | 124 | 1198_14132 | À rechercher |  |
+| Quai de la Violette | résidentielle | 122 | 1197_14136 | À rechercher |  |
+| Rue des Castors | résidentielle | 114 | 1198_14136 | À rechercher |  |
+| Place de l'Église | tertiaire | 111 | 1198_14137 | À rechercher |  |
+| Rue du Commandant Charcot | résidentielle | 108 | 1197_14136 | À rechercher |  |
+| Rue Amiral Ronarch | résidentielle | 107 | 1197_14137 | À rechercher |  |
+| Rue Frédéric Sauvage | résidentielle | 107 | 1198_14136 | À rechercher |  |
+| Rue Gilles | résidentielle | 104 | 1198_14137 | À rechercher |  |
+| Rue Jean Bart | résidentielle | 102 | 1197_14137 | À rechercher |  |
+| Rue Meunier | résidentielle | 96 | 1197_14136 | À rechercher |  |
+| Rue Surcouf | résidentielle | 96 | 1197_14136 | À rechercher |  |
+| Rue Jean Philippe Rameau | résidentielle | 96 | 1198_14136 | À rechercher |  |
+| Impasse Tihen | résidentielle | 89 | 1198_14136 | À rechercher |  |
+| Rue Champlain | résidentielle | 88 | 1197_14136 | À rechercher |  |
+| Rue Fourcroy | résidentielle | 88 | 1198_14137 | À rechercher |  |
+| Rue Battez | résidentielle | 85 | 1198_14137 | À rechercher |  |
+| Place de la République | zone de rencontre | 83 | 1197_14137 | À rechercher |  |
+| Impasse Dupleix | résidentielle | 80 | 1198_14136 | À rechercher |  |
+| Rue Marie Laurent | résidentielle | 78 | 1197_14137 | À rechercher |  |
+| Rue Lieutenant Robert | résidentielle | 78 | 1197_14137 | À rechercher |  |
+| Rue Charles Gounod | résidentielle | 77 | 1198_14135 | À rechercher |  |
+| Rue Brazin | résidentielle | 75 | 1198_14137 | À rechercher |  |
+| Rue de l'Amiral Rosamel | résidentielle | 71 | 1198_14137 | À rechercher |  |
+| Rue Monseigneur Leprêtre | résidentielle | 71 | 1198_14137 | À rechercher |  |
+| Rue Augustin Lobez | résidentielle | 69 | 1197_14136 | À rechercher |  |
+| Quai du Calvaire | résidentielle | 68 | 1197_14137 | À rechercher |  |
+| Allée Offenbach | résidentielle | 66 | 1197_14136 | À rechercher |  |
+| Rue Mac Mahon | résidentielle | 63 | 1198_14137 | À rechercher |  |
+| Avenue du Maréchal Joffre | tertiaire | 62 | 1198_14137 | À rechercher |  |
+| Rue de la Source | résidentielle | 61 | 1197_14136 | À rechercher |  |
+| Passage de la Poste | service | 61 | 1198_14137 | À rechercher |  |
+| Square Charles Gounod | service | 57 | 1198_14135 | À rechercher |  |
+| Rue Gustave Charpentier | résidentielle | 57 | 1198_14136 | À rechercher |  |
+| Promenade du Petit Golf | service | 56 | 1198_14137 | À rechercher |  |
+| Rue Coppin | résidentielle | 53 | 1197_14137 | À rechercher |  |
+| Impasse Lamirand | service | 53 | 1198_14137 | À rechercher |  |
+| Rue du Lieutenant Bernard | service | 50 | 1198_14137 | À rechercher |  |
+| Rue Sœur Renée Tack | résidentielle | 40 | 1198_14137 | À rechercher |  |
+| Rue du Fort de l'Heurt | résidentielle | 34 | 1197_14137 | À rechercher |  |
+| Rue de l'Epi | résidentielle | 33 | 1197_14137 | À rechercher |  |
+| Résidence Pierre Loti | résidentielle | 33 | 1198_14137 | À rechercher |  |
+| Sentier du Littoral | locale | 30 | 1196_14135 | À rechercher |  |
+| Rue de la Falaise | résidentielle | 28 | 1197_14136 | À rechercher |  |
+| Pont Saint-André | résidentielle | 28 | 1197_14137 | À rechercher |  |
+| Résidence Fauré | service | 28 | 1198_14136 | À rechercher |  |
+| Place des Anciens Combattants | résidentielle | 25 | 1197_14137 | À rechercher |  |
+| Résidence Beethoven | service | 23 | 1198_14136 | À rechercher |  |
+| Résidence Verdi | service | 23 | 1198_14136 | À rechercher |  |
+| Chemin Rural de la Warenne | secondaire | 21 | 1198_14133 | À rechercher |  |
+| Rue Henri Prudhomme | résidentielle | 12 | 1198_14132 | À rechercher |  |
+
+## Outreau : 303 rues nommées, 8 comparées à Street View
+
+| Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
+|---|---|---|---|---|---|
+| Boulevard Industriel | tertiaire | 2859 | 1203_14136 | Reconstituée | enrobé gris, caniveau en pavés (non rendu), trottoir enrobé, séparateur central |
+| Rue Édouard Vaillant | tertiaire | 1896 | 1202_14134 | À rechercher |  |
+| Boulevard de la Liberté | secondaire | 1811 | 1199_14137 | À rechercher |  |
+| Rocade Sud de Boulogne | voie rapide | 1787 | 1204_14136 | À rechercher |  |
+| Boulevard Diderot | tertiaire | 1433 | 1202_14139 | À rechercher |  |
+| Rue du Vauxhall | locale | 1392 | 1202_14138 | À rechercher |  |
+| Chemin d'Ecault | locale | 1352 | 1200_14133 | À rechercher |  |
+| Boulevard de l'Europe | primaire | 1291 | 1202_14139 | À rechercher |  |
+| Rue des Hauts Fourneaux | tertiaire | 1280 | 1201_14134 | À rechercher |  |
+| Rue Roger Salengro | tertiaire | 1277 | 1202_14136 | À rechercher |  |
+| Rue Danton | locale | 1241 | 1201_14132 | À rechercher |  |
+| Rue Carnot | résidentielle | 1213 | 1199_14138 | À rechercher |  |
+| Boulevard du 8 Mai | secondaire | 1093 | 1201_14137 | À rechercher |  |
+| Rue René Cassin | résidentielle | 1061 | 1202_14134 | À rechercher |  |
+| Rue du Petit Port | locale | 1041 | 1199_14141 | À rechercher |  |
+| Boulevard Jean Jaurès | secondaire | 1026 | 1200_14139 | À rechercher |  |
+| Rue Auguste Comte | résidentielle | 1001 | 1200_14137 | À rechercher |  |
+| Rue Alexandre Adam | locale | 934 | 1200_14140 | À rechercher |  |
+| Boulevard Sarraz Bournet | tertiaire | 920 | 1199_14140 | À rechercher |  |
+| Chemin Rural de Berquin | résidentielle | 898 | 1200_14134 | À rechercher |  |
+| Rue de Constantine | primaire | 838 | 1200_14140 | À rechercher |  |
+| Avenue Jean-Baptiste Gournay | résidentielle | 833 | 1198_14138 | À rechercher |  |
+| Pont Jean-Jacques Rousseau | tertiaire | 819 | 1202_14138 | Non comparable | giratoire et viaduc : la vue du jeu tombe dans le talus |
+| Rue des Masurettes | tertiaire | 796 | 1201_14136 | À rechercher |  |
+| Rue du Mont Neuf | résidentielle | 780 | 1201_14137 | À rechercher |  |
+| Rue Jean Jaurès | résidentielle | 774 | 1201_14137 | À rechercher |  |
+| Route du Portel | tertiaire | 768 | 1199_14137 | À rechercher |  |
+| Rue des Canadiens | résidentielle | 753 | 1204_14137 | À rechercher |  |
+| Rue du Biez | résidentielle | 708 | 1200_14137 | À rechercher |  |
+| Route de Paris | secondaire | 700 | 1203_14137 | À rechercher |  |
+| Rue Antoine de Saint-Exupéry | résidentielle | 690 | 1201_14139 | À rechercher |  |
+| Rue Auguste Huguet | secondaire | 672 | 1200_14140 | À rechercher |  |
+| Rue Hippolyte Adam | résidentielle | 671 | 1200_14138 | À rechercher |  |
+| Boulevard Montesquieu | secondaire | 665 | 1201_14139 | À rechercher |  |
+| Boulevard d'Alembert | tertiaire | 664 | 1203_14137 | À rechercher |  |
+| Rue Louis Blériot | locale | 658 | 1202_14134 | À rechercher |  |
+| Rue de Verdun | service | 650 | 1201_14140 | À rechercher |  |
+| Rue Paul Bert | résidentielle | 645 | 1201_14136 | À rechercher |  |
+| Rue Camille Desmoulins | tertiaire | 640 | 1202_14135 | À rechercher |  |
+| Rue de la Résistance | résidentielle | 630 | 1201_14138 | À rechercher |  |
+| Boulevard Auguste Huguet | tertiaire | 611 | 1200_14139 | À rechercher |  |
+| Rue Maryse Bastié | résidentielle | 604 | 1200_14139 | À rechercher |  |
+| Rue Georges Clemenceau | résidentielle | 596 | 1200_14139 | À rechercher |  |
+| Rue Pierre Brossolette | résidentielle | 592 | 1199_14138 | À rechercher |  |
+| Rue Auguste et Pierre Vanheeckhoet | locale | 590 | 1199_14140 | À corriger | enrobé usé, bord en herbe et pavés, pas de trottoir réel ; le jeu trace une bande claire |
+| Rue Apolline | résidentielle | 589 | 1204_14137 | À rechercher |  |
+| Rue des Margats | locale | 588 | 1199_14140 | À rechercher |  |
+| Rue Georges Guynemer | résidentielle | 588 | 1201_14138 | À rechercher |  |
+| Rue Alfred Letailleur | résidentielle | 579 | 1200_14135 | À rechercher |  |
+| Rue du Havet | résidentielle | 575 | 1201_14133 | À rechercher |  |
+| Rue des Aciéries | locale | 567 | 1199_14140 | À rechercher |  |
+| Rue Pasteur | résidentielle | 554 | 1200_14137 | À rechercher |  |
+| Rue des Tilleuls | résidentielle | 546 | 1200_14135 | À rechercher |  |
+| Boulevard Jean-Jacques Rousseau | secondaire | 543 | 1201_14138 | À rechercher |  |
+| Allée Salvador Dali | résidentielle | 536 | 1201_14134 | À rechercher |  |
+| Rue des Platanes | résidentielle | 528 | 1199_14135 | À rechercher |  |
+| Rue de la Paix | résidentielle | 518 | 1200_14137 | À rechercher |  |
+| Rue Georges Honoré | résidentielle | 504 | 1199_14139 | À rechercher |  |
+| Rue Marcel Sembat | résidentielle | 504 | 1201_14138 | À rechercher |  |
+| Rue du Professeur Clerc | résidentielle | 501 | 1200_14135 | À rechercher |  |
+| Rue Lamartine | résidentielle | 500 | 1199_14136 | À rechercher |  |
+| Place Léon Blum | piétonne | 495 | 1202_14139 | À rechercher |  |
+| Rue Henriville | résidentielle | 480 | 1200_14140 | À rechercher |  |
+| Rue Charles Lamarre | résidentielle | 464 | 1200_14139 | À rechercher |  |
+| Rue Albert Lavocat | service | 449 | 1200_14140 | À rechercher |  |
+| Rue du Commandant Charcot | locale | 439 | 1201_14139 | À rechercher |  |
+| Rue de la Libération | résidentielle | 434 | 1201_14138 | Reconstituée | enrobé, trottoir enrobé, bordure béton |
+| Chateauneuf | service | 434 | 1203_14136 | À rechercher |  |
+| Rue Roland Dorgelès | résidentielle | 432 | 1199_14138 | À rechercher |  |
+| Rue Georges Braque | résidentielle | 421 | 1199_14137 | À rechercher |  |
+| Rue du Président Kennedy | secondaire | 412 | 1200_14136 | À rechercher |  |
+| Rue Roger Farjon | résidentielle | 407 | 1201_14138 | À rechercher |  |
+| Quai de l'Europe | service | 398 | 1198_14141 | À rechercher |  |
+| Rue André Pantigny | résidentielle | 395 | 1200_14136 | À rechercher |  |
+| Rue d'Outreau | résidentielle | 392 | 1201_14138 | À rechercher |  |
+| Allée des Étoiles | locale | 392 | 1202_14135 | À rechercher |  |
+| Rue d'Isly | locale | 385 | 1201_14139 | À rechercher |  |
+| Rue de l'Aubépine | résidentielle | 384 | 1199_14135 | À rechercher |  |
+| Allée Ronsard | résidentielle | 382 | 1201_14137 | À rechercher |  |
+| Rue Jules Michelet | résidentielle | 381 | 1200_14137 | À rechercher |  |
+| Rue Anatole France | résidentielle | 379 | 1201_14137 | À rechercher |  |
+| Allée Diego Velasquez | résidentielle | 366 | 1201_14134 | À rechercher |  |
+| Rue du Colonel de l'Espérance | résidentielle | 359 | 1202_14139 | À rechercher |  |
+| Allée du Petit Caporal | service | 357 | 1203_14135 | À rechercher |  |
+| Boulevard de la Liane | primaire | 348 | 1203_14135 | À rechercher |  |
+| Boulevard d'Arras | tertiaire | 342 | 1199_14138 | À rechercher |  |
+| Boulevard Chanzy | tertiaire | 341 | 1202_14138 | À rechercher |  |
+| Résidence Albert Gambart | résidentielle | 337 | 1201_14133 | À rechercher |  |
+| Rue Saint-Vincent de Paul | service | 336 | 1201_14139 | À rechercher |  |
+| Rue des Dunes | locale | 333 | 1199_14140 | À rechercher |  |
+| Avenue du Général San Martin | résidentielle | 330 | 1199_14137 | À rechercher |  |
+| Rue Jean Mermoz | résidentielle | 324 | 1199_14139 | Reconstituée | enrobé gris, trottoir enrobé |
+| Boulevard Raymond Splingard | secondaire | 321 | 1200_14136 | À rechercher |  |
+| Rive de la Liane | résidentielle | 319 | 1203_14137 | À rechercher |  |
+| Rue du Régiment de la Chaudière | résidentielle | 317 | 1200_14137 | À rechercher |  |
+| Rue Rosa Luxembourg | résidentielle | 316 | 1200_14138 | À rechercher |  |
+| Rue Pierre Curie | tertiaire | 316 | 1202_14133 | À rechercher |  |
+| Rue Ampère | résidentielle | 313 | 1203_14138 | À rechercher |  |
+| Rue de la Tour du Renard | résidentielle | 306 | 1201_14135 | À rechercher |  |
+| Rue Sœur Renée Tack | résidentielle | 303 | 1199_14137 | À rechercher |  |
+| Quai Amiral Huguet | locale | 291 | 1199_14141 | À rechercher |  |
+| Rue Jules Ferry | résidentielle | 290 | 1200_14138 | À rechercher |  |
+| Rue Étienne Dolet | résidentielle | 286 | 1201_14133 | À rechercher |  |
+| Allée du Petit Bois | résidentielle | 284 | 1201_14138 | À rechercher |  |
+| Rue Auguste Angellier | résidentielle | 281 | 1203_14138 | À rechercher |  |
+| Rue de Vimy | résidentielle | 280 | 1200_14135 | À rechercher |  |
+| Rue du Mont Soleil | résidentielle | 279 | 1199_14136 | À rechercher |  |
+| Rue Condorcet | résidentielle | 276 | 1201_14136 | À rechercher |  |
+| Rue de la Chaudière | résidentielle | 274 | 1204_14137 | À rechercher |  |
+| Allée des Érables | résidentielle | 273 | 1204_14137 | À rechercher |  |
+| Viaduc Jean Jaurès | secondaire | 273 | 1201_14139 | À rechercher |  |
+| Place Bérégovoy | service | 271 | 1200_14137 | À rechercher |  |
+| Rue Raymond Petit | résidentielle | 265 | 1200_14135 | Reconstituée | enrobé gris, trottoir enrobé étroit |
+| Rue de la Marne | résidentielle | 262 | 1200_14135 | À rechercher |  |
+| Rue Hénon | résidentielle | 262 | 1200_14136 | À rechercher |  |
+| Allée Francisco Goya | résidentielle | 262 | 1201_14134 | À rechercher |  |
+| Rue de l'Égalité | tertiaire | 260 | 1200_14136 | À rechercher |  |
+| Rue Voltaire | résidentielle | 258 | 1203_14137 | À rechercher |  |
+| Rue Paul Fort | résidentielle | 255 | 1199_14137 | À rechercher |  |
+| Rue Victor Hugo | résidentielle | 255 | 1200_14137 | À rechercher |  |
+| Rue Jules Guesde | résidentielle | 252 | 1200_14138 | À rechercher |  |
+| Rue Albert Einstein | résidentielle | 252 | 1200_14138 | À rechercher |  |
+| Rue Henri Fabre | résidentielle | 248 | 1203_14138 | À rechercher |  |
+| Rue Jules Lonquety | résidentielle | 247 | 1200_14136 | À rechercher |  |
+| Rue de l'Aisne | résidentielle | 246 | 1200_14135 | À rechercher |  |
+| Rue des Flobarts | locale | 245 | 1199_14140 | À rechercher |  |
+| Rue d'Alsace | service | 238 | 1201_14140 | À rechercher |  |
+| Rue Jean-Jacques Rousseau | résidentielle | 237 | 1200_14137 | À rechercher |  |
+| Rue Haffreingue | tertiaire | 231 | 1202_14132 | À rechercher |  |
+| Rue Ernest Descleve | résidentielle | 230 | 1201_14138 | À rechercher |  |
+| Rue Karl Marx | résidentielle | 226 | 1201_14137 | À rechercher |  |
+| Allée Alfred Siabas | résidentielle | 224 | 1201_14136 | À rechercher |  |
+| Rue Louis David | résidentielle | 222 | 1204_14136 | À rechercher |  |
+| Rue René Livenais | résidentielle | 219 | 1199_14138 | À rechercher |  |
+| Rue Jean Coquelin | résidentielle | 219 | 1201_14135 | À rechercher |  |
+| Rue Salvador Allende | résidentielle | 218 | 1199_14137 | Reconstituée | enrobé gris, trottoir enrobé, bordure |
+| Rue Magenta | service | 217 | 1201_14140 | À rechercher |  |
+| Allée Le Greco | résidentielle | 216 | 1201_14134 | À rechercher |  |
+| Chemin des 20 Mesures | service | 215 | 1202_14137 | À rechercher |  |
+| Place Léo Lagrange | résidentielle | 213 | 1202_14133 | À rechercher |  |
+| Rue Galilée | résidentielle | 211 | 1200_14140 | À rechercher |  |
+| Rue Loucheur | résidentielle | 207 | 1200_14139 | À rechercher |  |
+| Rue Georges Cuvier | résidentielle | 206 | 1203_14137 | À rechercher |  |
+| Rue Laennec | résidentielle | 204 | 1201_14135 | À rechercher |  |
+| Rue Roger Thierry | résidentielle | 202 | 1200_14139 | À rechercher |  |
+| Rue Montebello Domaine Portuaire Privatisé | locale | 194 | 1201_14139 | À rechercher |  |
+| Impasse Voltaire | service | 191 | 1200_14139 | À rechercher |  |
+| Rue Arthur Gosselet | résidentielle | 191 | 1201_14136 | À rechercher |  |
+| Allée des Lilas | service | 187 | 1200_14140 | À rechercher |  |
+| Impasse du Professeur Clerc | résidentielle | 185 | 1200_14135 | À rechercher |  |
+| Rue Émile Deligny | résidentielle | 184 | 1204_14136 | À rechercher |  |
+| Rue des Prévoyants | résidentielle | 183 | 1200_14139 | À rechercher |  |
+| Passage du Parc | résidentielle | 181 | 1200_14139 | À rechercher |  |
+| Rue Clément Ader | résidentielle | 180 | 1199_14139 | À rechercher |  |
+| Allée Albert Theisz | résidentielle | 179 | 1202_14139 | À rechercher |  |
+| Rue Jean-Baptiste Lebas | résidentielle | 178 | 1201_14133 | À rechercher |  |
+| Rue Ernest Renan | résidentielle | 176 | 1201_14138 | À rechercher |  |
+| Rue Émile Carpentier | résidentielle | 175 | 1201_14138 | À rechercher |  |
+| Place de Capécure | locale | 174 | 1201_14140 | À rechercher |  |
+| Rue Paul Barbarin | résidentielle | 173 | 1200_14139 | À rechercher |  |
+| Rue Antoine Minet | résidentielle | 173 | 1201_14135 | Reconstituée | enrobé gris, trottoir enrobé, gravier à gauche non rendu |
+| Rue Louis Fontaine | service | 172 | 1200_14140 | À rechercher |  |
+| Square Musset | résidentielle | 171 | 1199_14136 | À rechercher |  |
+| Square de la Fraternité | service | 171 | 1200_14138 | À rechercher |  |
+| Rue Charles Péguy | résidentielle | 170 | 1199_14138 | À rechercher |  |
+| Rue du 24 Septembre | résidentielle | 169 | 1200_14137 | À rechercher |  |
+| Square de la Verte Voie | résidentielle | 169 | 1201_14136 | À rechercher |  |
+| Résidence Pierre Loti | résidentielle | 168 | 1199_14137 | À rechercher |  |
+| Impasse Pont Pitendal | résidentielle | 168 | 1203_14136 | À rechercher |  |
+| Square Arthur Rimbaud | résidentielle | 166 | 1199_14137 | À rechercher |  |
+| Rue de l'Orme | résidentielle | 165 | 1199_14135 | À rechercher |  |
+| Rue Pierre Closterman | résidentielle | 165 | 1199_14139 | À rechercher |  |
+| Rue Clarté | résidentielle | 165 | 1203_14137 | À rechercher |  |
+| Rue du Domaine des Maraichers | résidentielle | 164 | 1201_14136 | À rechercher |  |
+| Rue de la République d'Argentine | résidentielle | 163 | 1199_14137 | À rechercher |  |
+| Rue du Fort Montplaisir | résidentielle | 162 | 1200_14138 | À rechercher |  |
+| Rue du Chat Noir | locale | 160 | 1202_14137 | À rechercher |  |
+| Résidence Marcel Pagnol | service | 159 | 1199_14137 | À rechercher |  |
+| Rue de l'Abbé Boidin | résidentielle | 158 | 1199_14138 | À rechercher |  |
+| Rue Lucie Aubrac | résidentielle | 157 | 1199_14138 | À rechercher |  |
+| Rue du Chemin des Dames 14-18 | résidentielle | 154 | 1201_14138 | À rechercher |  |
+| Square Paul Verlaine | résidentielle | 153 | 1200_14136 | À rechercher |  |
+| Rue des Castors | résidentielle | 151 | 1200_14139 | À rechercher |  |
+| Allée du Bellay | résidentielle | 151 | 1201_14137 | À rechercher |  |
+| Place de la Sarre | service | 149 | 1200_14136 | À rechercher |  |
+| Résidence Alphonse Daudet | résidentielle | 148 | 1199_14137 | À rechercher |  |
+| Rue Copernic | résidentielle | 148 | 1200_14140 | À rechercher |  |
+| Rue Nobel | service | 148 | 1202_14134 | À rechercher |  |
+| Allée Levillain | résidentielle | 147 | 1202_14139 | À rechercher |  |
+| Rue Roger Bourgeois | locale | 145 | 1199_14141 | À rechercher |  |
+| Rue d'Epernay | résidentielle | 143 | 1198_14138 | À rechercher |  |
+| Rue Fourrier | résidentielle | 143 | 1200_14137 | À rechercher |  |
+| Square Comtesse de Noailles | résidentielle | 142 | 1201_14137 | À rechercher |  |
+| Place Mendes France | résidentielle | 141 | 1200_14137 | À rechercher |  |
+| Rue de la Concorde | résidentielle | 139 | 1200_14137 | À rechercher |  |
+| Résidence Lamartine | service | 139 | 1199_14137 | À rechercher |  |
+| Impasse du Nord | résidentielle | 138 | 1200_14139 | À rechercher |  |
+| Rue Rolland | résidentielle | 137 | 1199_14137 | À rechercher |  |
+| Rue Pierre Loti | service | 136 | 1201_14139 | À rechercher |  |
+| Rue de Reims | résidentielle | 133 | 1198_14138 | À rechercher |  |
+| Allée des Ormeaux | service | 133 | 1199_14135 | À rechercher |  |
+| Square Baudelaire | résidentielle | 131 | 1199_14137 | À rechercher |  |
+| Rue Firmin Blondeel | résidentielle | 131 | 1200_14136 | À rechercher |  |
+| Rue Albert Thomas | résidentielle | 131 | 1201_14138 | À rechercher |  |
+| Rue Robert Delattre | résidentielle | 130 | 1201_14136 | À rechercher |  |
+| Rue Joseph Gournay | résidentielle | 129 | 1199_14138 | À rechercher |  |
+| Jardin des Poètes | résidentielle | 129 | 1200_14136 | À rechercher |  |
+| Rue Archimède | résidentielle | 129 | 1200_14140 | À rechercher |  |
+| Chemin dit la Grimpette | locale | 128 | 1202_14134 | À rechercher |  |
+| Rue Marx Dormoy | résidentielle | 127 | 1201_14138 | À rechercher |  |
+| Square Pablo Picasso | résidentielle | 126 | 1201_14135 | À rechercher |  |
+| Rue des Anciens Combattants | résidentielle | 125 | 1200_14137 | À rechercher |  |
+| Rue Montebello | locale | 125 | 1201_14140 | À rechercher |  |
+| Rue Émile Zola | résidentielle | 124 | 1200_14138 | À rechercher |  |
+| Rue Gaston Demailly | résidentielle | 124 | 1201_14138 | À rechercher |  |
+| Rue Hélène Boucher | résidentielle | 124 | 1201_14138 | À rechercher |  |
+| Rue Jules Renard | résidentielle | 122 | 1200_14138 | À rechercher |  |
+| Rue Verte | résidentielle | 122 | 1202_14135 | À rechercher |  |
+| Rue Séraphin Leseux | service | 121 | 1200_14135 | À rechercher |  |
+| Impasse Capet | service | 121 | 1201_14135 | À rechercher |  |
+| Allée François Arago | résidentielle | 121 | 1201_14136 | À rechercher |  |
+| Rue Marcel Gournay | résidentielle | 120 | 1199_14138 | À rechercher |  |
+| Rue Pierre Joseph Proudhon | résidentielle | 119 | 1201_14138 | À rechercher |  |
+| Rue du 8° de Ligne | service | 116 | 1200_14139 | À rechercher |  |
+| Allée Branly | résidentielle | 114 | 1201_14136 | À rechercher |  |
+| Pont Pitendal | résidentielle | 114 | 1203_14136 | À rechercher |  |
+| Rue Louis Bouclet | résidentielle | 113 | 1202_14139 | À rechercher |  |
+| Allée d'Argonne | résidentielle | 110 | 1201_14138 | À rechercher |  |
+| Place de Chatillon | locale | 109 | 1200_14141 | À rechercher |  |
+| Résidence des Capucines | service | 108 | 1199_14136 | À rechercher |  |
+| Résidence Artois | service | 105 | 1201_14137 | À rechercher |  |
+| Square Blaise Pascal | résidentielle | 105 | 1201_14136 | À rechercher |  |
+| Rue Robespierre | résidentielle | 103 | 1200_14138 | À rechercher |  |
+| Rue François Mauriac | résidentielle | 102 | 1200_14138 | À rechercher |  |
+| Square Louis Auguste Blanqui | résidentielle | 102 | 1201_14137 | À rechercher |  |
+| Allée Lavoisier | résidentielle | 97 | 1201_14136 | À rechercher |  |
+| Rue Lucien Hénon | résidentielle | 94 | 1201_14136 | À rechercher |  |
+| Rue Haigneré | service | 94 | 1201_14139 | À rechercher |  |
+| Avenue de Béthune | tertiaire | 92 | 1199_14138 | À rechercher |  |
+| Rue Nelson Mandela | résidentielle | 92 | 1201_14137 | À rechercher |  |
+| Rue des Bouleaux | résidentielle | 89 | 1199_14135 | À rechercher |  |
+| Rue d'Estienne d'Orves | résidentielle | 89 | 1199_14138 | À rechercher |  |
+| Rue Éric Tabarly | résidentielle | 89 | 1199_14139 | À rechercher |  |
+| Rue de l'Europe | résidentielle | 89 | 1200_14136 | À rechercher |  |
+| Résidence Touraine | service | 88 | 1200_14137 | À rechercher |  |
+| Residence de Savoie | service | 88 | 1200_14137 | À rechercher |  |
+| Rue du Sentier Militaire | résidentielle | 87 | 1200_14137 | À rechercher |  |
+| Résidence Provence | service | 87 | 1200_14137 | À rechercher |  |
+| Résidence Flandre | service | 85 | 1200_14137 | À rechercher |  |
+| Allée des Sorbiers | résidentielle | 83 | 1199_14135 | À rechercher |  |
+| Passage Jules Guesde | résidentielle | 83 | 1200_14138 | À rechercher |  |
+| Rue Gabriel Péri | résidentielle | 83 | 1201_14138 | À rechercher |  |
+| Allée Clément Ader | service | 83 | 1201_14139 | À rechercher |  |
+| Rue de L'Asile | résidentielle | 79 | 1200_14136 | À rechercher |  |
+| Résidence Bretagne | service | 79 | 1200_14137 | À rechercher |  |
+| Impasse Verte Voie | résidentielle | 77 | 1201_14137 | À rechercher |  |
+| Place Carnot | service | 76 | 1200_14138 | À rechercher |  |
+| Rue de Solférino | locale | 76 | 1201_14139 | À rechercher |  |
+| Rue du Souterrain | résidentielle | 74 | 1200_14139 | À rechercher |  |
+| Rue Sézanne | résidentielle | 73 | 1199_14138 | À rechercher |  |
+| Rue du Docteur Roux | résidentielle | 73 | 1200_14138 | À rechercher |  |
+| Impasse Montplaisir | résidentielle | 73 | 1201_14138 | À rechercher |  |
+| Rue des Mineurs | résidentielle | 72 | 1199_14138 | À rechercher |  |
+| Rue des Peupliers | résidentielle | 71 | 1199_14136 | À rechercher |  |
+| Rue du Charme | résidentielle | 71 | 1200_14135 | À rechercher |  |
+| Square Jean Moulin | résidentielle | 71 | 1200_14137 | À rechercher |  |
+| Allée Demarle | résidentielle | 70 | 1202_14139 | À rechercher |  |
+| Rue de la Liane | résidentielle | 70 | 1203_14138 | À rechercher |  |
+| Rue des Prunus | résidentielle | 68 | 1200_14135 | À rechercher |  |
+| Square George Sand | service | 65 | 1199_14136 | À rechercher |  |
+| Rue Jean Macé | résidentielle | 65 | 1201_14138 | À rechercher |  |
+| Rue Pierre Héliot | service | 64 | 1201_14138 | À rechercher |  |
+| Impasse Carnot | service | 63 | 1198_14138 | À rechercher |  |
+| Rue Judith Renaudin | résidentielle | 61 | 1198_14137 | À rechercher |  |
+| Rue du Docteur M Vanheeckhoet | résidentielle | 61 | 1200_14139 | À rechercher |  |
+| Rue Jean-Paul Gachère | résidentielle | 60 | 1199_14139 | À rechercher |  |
+| Résidence Jean Gabin | service | 60 | 1201_14136 | À rechercher |  |
+| Boulevard Voltaire | tertiaire | 60 | 1202_14139 | À rechercher |  |
+| Rue Jean Moulin | résidentielle | 58 | 1200_14139 | À rechercher |  |
+| Impasse Roger Thierry | résidentielle | 58 | 1201_14139 | À rechercher |  |
+| Rue de l'Yser | résidentielle | 56 | 1200_14135 | À rechercher |  |
+| Square Jean-Baptiste Clément | résidentielle | 56 | 1201_14133 | À rechercher |  |
+| Rue Pablo Neruda | résidentielle | 55 | 1199_14137 | À rechercher |  |
+| Rue du Cimetière | locale | 52 | 1200_14133 | À rechercher |  |
+| Rue Victor Jules Vaillant | service | 52 | 1201_14138 | À rechercher |  |
+| Place des Chênes | service | 51 | 1199_14135 | À rechercher |  |
+| Allée Louis Bouclet | résidentielle | 50 | 1202_14139 | À rechercher |  |
+| Allée Denise Réolon | résidentielle | 48 | 1199_14139 | À rechercher |  |
+| Allée Robert Feucher | résidentielle | 45 | 1199_14139 | À rechercher |  |
+| Allée Blaise Pascal | résidentielle | 45 | 1200_14138 | À rechercher |  |
+| Place d’Estienne d’Orves | résidentielle | 44 | 1201_14138 | À rechercher |  |
+| Chemin des Anglais | locale | 44 | 1202_14133 | À rechercher |  |
+| Rue Édouard Legrand | service | 43 | 1200_14139 | À rechercher |  |
+| Impasse des Masurettes | résidentielle | 43 | 1201_14136 | À rechercher |  |
+| Square Charles de Gaulle | résidentielle | 42 | 1200_14137 | À rechercher |  |
+| Passage Albert Einstein | résidentielle | 39 | 1200_14138 | À rechercher |  |
+| Allée des Genêts | résidentielle | 39 | 1200_14140 | À rechercher |  |
+| Résidence des Acacias | résidentielle | 37 | 1199_14135 | À rechercher |  |
+| Passage Henriville | résidentielle | 33 | 1200_14140 | À rechercher |  |
+| Résidence Fontaine Grises Pierres | résidentielle | 26 | 1203_14135 | À rechercher |  |
+| Rue Roger Lejosne | résidentielle | 25 | 1201_14139 | À rechercher |  |
+| Residence des Flandres | service | 22 | 1200_14137 | À rechercher |  |
+| Route Nationale | secondaire | 4 | 1203_14135 | À rechercher |  |
+
+## Boulogne : 483 rues nommées, 8 comparées à Street View
+
+| Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
+|---|---|---|---|---|---|
+| L'Européenne | autoroute | 3306 | 1206_14144 | À rechercher |  |
+| Boulevard Sainte-Beuve | primaire | 1797 | 1201_14143 | Reconstituée | D940 : enrobé gris, tirets, stationnement longitudinal |
+| Route de Saint-Omer | secondaire | 1407 | 1206_14141 | À rechercher |  |
+| Route de Calais | secondaire | 1387 | 1205_14144 | À rechercher |  |
+| Rue du Chemin Vert | tertiaire | 1359 | 1202_14143 | À rechercher |  |
+| Boulevard Daunou | service | 1210 | 1202_14140 | À rechercher |  |
+| Avenue Percier et Fontaine | résidentielle | 1057 | 1203_14144 | À rechercher |  |
+| Boulevard Chanzy | tertiaire | 1034 | 1202_14139 | À rechercher |  |
+| Boulevard Voltaire | tertiaire | 1028 | 1203_14139 | À rechercher |  |
+| Rue de la Colonne | secondaire | 1026 | 1206_14142 | À rechercher |  |
+| Rue de la Tour d'Odre | résidentielle | 996 | 1201_14142 | À rechercher |  |
+| Rue d'Ambleteuse | tertiaire | 986 | 1201_14144 | À rechercher |  |
+| Rue Nationale | résidentielle | 942 | 1203_14140 | À rechercher |  |
+| Rue au Bois | secondaire | 916 | 1206_14142 | À rechercher |  |
+| Rue du Denacre | locale | 909 | 1206_14143 | À rechercher |  |
+| Rue de Marlborough | secondaire | 902 | 1205_14143 | À rechercher |  |
+| Rue de Wicardenne | résidentielle | 862 | 1205_14142 | À rechercher |  |
+| Boulevard du Bassin Napoléon | primaire | 857 | 1201_14140 | À rechercher |  |
+| Avenue Charles de Gaulle | secondaire | 828 | 1204_14142 | À rechercher |  |
+| Rue François Boulanger | tertiaire | 824 | 1206_14140 | À rechercher |  |
+| Boulevard Gambetta | primaire | 770 | 1202_14141 | À rechercher |  |
+| Rue du Camp de Droite | tertiaire | 760 | 1202_14142 | À rechercher |  |
+| Rue Pierre et Marie Curie | résidentielle | 739 | 1203_14143 | À rechercher |  |
+| Rue de l'Hôpital | tertiaire | 736 | 1205_14140 | À rechercher |  |
+| Rue de Bomarsund | résidentielle | 733 | 1202_14142 | À rechercher |  |
+| Rue Jules Ferry | résidentielle | 708 | 1205_14141 | À rechercher |  |
+| Cité Bressloff | service | 688 | 1205_14143 | À rechercher |  |
+| Rue de la Cluse | résidentielle | 688 | 1206_14142 | À rechercher |  |
+| Rue Alfred de Musset | résidentielle | 687 | 1205_14144 | À rechercher |  |
+| Rue Ferdinand Buisson | résidentielle | 666 | 1202_14139 | À rechercher |  |
+| Chemin de Saint-Martin | locale | 648 | 1207_14142 | À rechercher |  |
+| Rue de la Paix | résidentielle | 647 | 1204_14142 | Reconstituée | enrobé gris, tirets centraux, trottoir enrobé, mur |
+| Rue du Vieil Atre | résidentielle | 625 | 1204_14140 | À rechercher |  |
+| Avenue de Normandie | résidentielle | 619 | 1204_14144 | À rechercher |  |
+| Rue du Chanoine Pillons | résidentielle | 608 | 1204_14139 | À rechercher |  |
+| Rue Beaurepaire | résidentielle | 604 | 1203_14142 | À rechercher |  |
+| Rue de Brequerecque | secondaire | 596 | 1203_14139 | À rechercher |  |
+| Rue des Moulins | résidentielle | 592 | 1205_14143 | À rechercher |  |
+| Rue Gerhard Hansen | résidentielle | 588 | 1203_14138 | À rechercher |  |
+| Rue Jules Baudelocque | résidentielle | 576 | 1203_14142 | À rechercher |  |
+| Rue Pasteur | résidentielle | 575 | 1206_14142 | À rechercher |  |
+| Rue Albert Calmette | résidentielle | 556 | 1203_14143 | À rechercher |  |
+| Rue Hénot | résidentielle | 556 | 1206_14141 | À rechercher |  |
+| Boulevard Auguste Comte | résidentielle | 552 | 1203_14140 | À rechercher |  |
+| Rue Camille Enlart | résidentielle | 544 | 1204_14140 | À rechercher |  |
+| Rue Faidherbe | secondaire | 542 | 1202_14141 | À rechercher |  |
+| Rue de Folkestone | résidentielle | 529 | 1201_14142 | À rechercher |  |
+| Rue Jules Verne | résidentielle | 525 | 1202_14139 | À rechercher |  |
+| Place Dalton | piétonne | 516 | 1202_14140 | À rechercher |  |
+| Boulevard de Clocheville | résidentielle | 506 | 1203_14142 | À rechercher |  |
+| Rue Henri Malo | résidentielle | 485 | 1204_14138 | À rechercher |  |
+| Boulevard Diderot | tertiaire | 478 | 1202_14140 | À rechercher |  |
+| Rue de Sandettie | résidentielle | 471 | 1202_14143 | À rechercher |  |
+| Rue Maquetra | résidentielle | 459 | 1205_14141 | À rechercher |  |
+| Avenue John Kennedy | secondaire | 457 | 1203_14138 | À rechercher |  |
+| Route de la Vallée | tertiaire | 457 | 1206_14144 | À rechercher |  |
+| Rue Léonce Tobo | résidentielle | 449 | 1201_14143 | À rechercher |  |
+| Rue André Leduc | locale | 445 | 1199_14142 | À rechercher |  |
+| Rue du Tir à l'Arc | résidentielle | 445 | 1204_14138 | À rechercher |  |
+| Quai Gambetta | service | 435 | 1201_14141 | À rechercher |  |
+| Rue de la Porte Gayole | secondaire | 435 | 1204_14140 | À rechercher |  |
+| Rue Louis Duflos | résidentielle | 433 | 1203_14142 | Reconstituée | enrobé gris, passage piéton rendu, trottoir enrobé |
+| Rue Léon Calon | locale | 425 | 1200_14142 | À rechercher |  |
+| Boulevard Beaucerf | tertiaire | 418 | 1203_14139 | À rechercher |  |
+| Rue Aristide Briand | résidentielle | 418 | 1204_14143 | À rechercher |  |
+| Rue Huret Lagache | locale | 417 | 1200_14141 | À rechercher |  |
+| Rue de Solférino | secondaire | 413 | 1201_14140 | À rechercher |  |
+| Rue Claude Chappe | résidentielle | 413 | 1203_14144 | À rechercher |  |
+| Rue Édouard Branly | tertiaire | 413 | 1204_14140 | À rechercher |  |
+| Rue Victor Hugo | résidentielle | 409 | 1202_14141 | À rechercher |  |
+| Rue Georges Honoré | service | 408 | 1200_14141 | À rechercher |  |
+| Place Jean Moulin | résidentielle | 407 | 1206_14141 | À rechercher |  |
+| Rue Jules César | résidentielle | 405 | 1204_14140 | À rechercher |  |
+| Chemin du Blanc Pignon | locale | 405 | 1207_14142 | À rechercher |  |
+| Rue Ansart Rault | résidentielle | 398 | 1204_14140 | À rechercher |  |
+| Allée Louis David | résidentielle | 394 | 1203_14144 | À rechercher |  |
+| Rue des Sources | résidentielle | 393 | 1204_14138 | À rechercher |  |
+| Rue Adolphe Thiers | piétonne | 383 | 1202_14141 | À rechercher |  |
+| Rue de Wissant | résidentielle | 379 | 1202_14143 | À rechercher |  |
+| Rue Jules Lecomte | résidentielle | 368 | 1201_14142 | À rechercher |  |
+| Rue Cazin | résidentielle | 365 | 1203_14140 | À rechercher |  |
+| Rue Condorcet | résidentielle | 363 | 1203_14144 | À rechercher |  |
+| Rue Jacques Monod | service | 363 | 1206_14140 | À rechercher |  |
+| Boulevard du Prince Albert | résidentielle | 362 | 1203_14140 | À rechercher |  |
+| Rue de Tivoli | résidentielle | 360 | 1203_14142 | À rechercher |  |
+| Résidence Les Tintelleries | résidentielle | 358 | 1203_14142 | À rechercher |  |
+| Rue Nicolas Appert | service | 349 | 1200_14141 | À rechercher |  |
+| Rue Panetié | résidentielle | 344 | 1204_14139 | À rechercher |  |
+| Rue de Dringhen | résidentielle | 344 | 1205_14141 | À rechercher |  |
+| Square Isabelle Nacry | résidentielle | 341 | 1206_14141 | À rechercher |  |
+| Rue des Signaux | résidentielle | 338 | 1201_14142 | À rechercher |  |
+| Boulevard du Chatillon | primaire | 336 | 1200_14141 | À rechercher |  |
+| Rue du Val Saint-Martin | résidentielle | 333 | 1204_14139 | À rechercher |  |
+| Rue Molière | résidentielle | 332 | 1205_14142 | Reconstituée | enrobé gris, ligne jaune de bordure non rendue, trottoir enrobé |
+| Rue Salvador Allende | résidentielle | 326 | 1202_14140 | À rechercher |  |
+| Rue Laennec | résidentielle | 326 | 1203_14143 | À rechercher |  |
+| Rue Bernard Gros | résidentielle | 325 | 1202_14143 | À rechercher |  |
+| Rue Alexandre Guilmant | résidentielle | 325 | 1203_14138 | À rechercher |  |
+| Rue Auguste Delacroix | résidentielle | 323 | 1202_14144 | À rechercher |  |
+| Rue Marcourt | résidentielle | 323 | 1204_14139 | À rechercher |  |
+| Boulevard de l'Europe | primaire | 320 | 1201_14140 | À rechercher |  |
+| Rue des Prairies | service | 318 | 1206_14143 | À rechercher |  |
+| Rue des Deux Ponts | résidentielle | 317 | 1203_14139 | À rechercher |  |
+| Rue des Sorbiers | résidentielle | 316 | 1204_14138 | À rechercher |  |
+| Boulevard de la Liane | résidentielle | 311 | 1202_14140 | À rechercher |  |
+| Résidence des Églantines | résidentielle | 311 | 1205_14142 | À rechercher |  |
+| Rue Émile Lemaître | résidentielle | 310 | 1204_14142 | À rechercher |  |
+| Place Henri Henneguelle | résidentielle | 306 | 1203_14139 | À rechercher |  |
+| Place Femeland | résidentielle | 304 | 1204_14139 | À rechercher |  |
+| Rue Boucher de Perthes | résidentielle | 302 | 1204_14140 | À rechercher |  |
+| Rue Charles Gounod | résidentielle | 299 | 1203_14144 | À rechercher |  |
+| Rue de la République | résidentielle | 293 | 1205_14143 | À rechercher |  |
+| Rue Roger Bourgeois | locale | 289 | 1199_14142 | À rechercher |  |
+| Rue Henri Martin | résidentielle | 289 | 1203_14140 | À rechercher |  |
+| Rue George Sand | résidentielle | 284 | 1205_14144 | À rechercher |  |
+| Boulevard François Mitterrand | primaire | 281 | 1202_14140 | À rechercher |  |
+| Rue Edmond Hedouin | résidentielle | 279 | 1203_14140 | À rechercher |  |
+| Rue Florian | résidentielle | 278 | 1205_14142 | À rechercher |  |
+| Rue Jean-Jacques Rousseau | résidentielle | 278 | 1206_14142 | À rechercher |  |
+| Rue Marteau | résidentielle | 270 | 1206_14141 | À rechercher |  |
+| Allée de Bourgogne | résidentielle | 269 | 1204_14144 | À rechercher |  |
+| Rue Saint-Louis | résidentielle | 268 | 1202_14141 | À rechercher |  |
+| Rue du Maréchal Ney | résidentielle | 266 | 1205_14144 | À rechercher |  |
+| Rue Aspirant Leuregans | résidentielle | 266 | 1203_14142 | Reconstituée | enrobé gris, trottoir enrobé, stationnement |
+| Sentier de Belle Isle | service | 264 | 1205_14139 | À rechercher |  |
+| Rue Émile Roux | résidentielle | 263 | 1203_14143 | À rechercher |  |
+| Allée Chateaubriand | service | 263 | 1204_14144 | À rechercher |  |
+| Rue Monsigny | résidentielle | 261 | 1202_14141 | À rechercher |  |
+| Allée Alexandre Line | résidentielle | 261 | 1204_14143 | À rechercher |  |
+| Rue Claude Bernard | résidentielle | 259 | 1203_14143 | À rechercher |  |
+| Allée des Jardins de la Cluse | résidentielle | 259 | 1207_14142 | À rechercher |  |
+| Promenade Jean Muselet | service | 258 | 1202_14141 | À rechercher |  |
+| Rue Paul Bert | résidentielle | 258 | 1205_14143 | À rechercher |  |
+| Rue de la Flotille | résidentielle | 256 | 1202_14142 | À rechercher |  |
+| Rue André Milhamont | résidentielle | 254 | 1204_14144 | À rechercher |  |
+| Quai Amiral Huguet | locale | 253 | 1200_14142 | À rechercher |  |
+| Place Navarin | résidentielle | 253 | 1202_14141 | À rechercher |  |
+| Rue Georges Docquois | résidentielle | 252 | 1204_14139 | À rechercher |  |
+| Rue du Capitaine Maire | résidentielle | 252 | 1206_14142 | À rechercher |  |
+| Rue la Fontaine | résidentielle | 251 | 1205_14143 | À rechercher |  |
+| Rue Jules Huret | résidentielle | 249 | 1204_14140 | À rechercher |  |
+| Rue Alexandre Dumas | résidentielle | 247 | 1203_14139 | À rechercher |  |
+| Rue Léo Lagrange | résidentielle | 247 | 1204_14140 | À rechercher |  |
+| Square Louis Braille | service | 247 | 1204_14143 | À rechercher |  |
+| Impasse des Abeilles | service | 246 | 1203_14144 | À rechercher |  |
+| Rue Belle Isle | résidentielle | 246 | 1204_14139 | À rechercher |  |
+| Rue Paul André Coppin | résidentielle | 245 | 1205_14144 | À rechercher |  |
+| Rue du Vivier | résidentielle | 244 | 1202_14141 | À rechercher |  |
+| Rue Anne Frank | résidentielle | 244 | 1205_14143 | À rechercher |  |
+| Rue du Colonel de l'Espérance | résidentielle | 243 | 1201_14140 | À rechercher |  |
+| Rue des Sirènes | résidentielle | 241 | 1201_14144 | À rechercher |  |
+| Rue de la Redoute | résidentielle | 241 | 1202_14142 | À rechercher |  |
+| Rue du Mont d'Ostrohove | résidentielle | 241 | 1204_14138 | À rechercher |  |
+| Rue de Joinville | résidentielle | 241 | 1203_14140 | À rechercher |  |
+| Rue Marengo | résidentielle | 239 | 1201_14140 | À rechercher |  |
+| Place de Bretagne | résidentielle | 238 | 1204_14143 | À rechercher |  |
+| Rue de Bertinghen | résidentielle | 237 | 1204_14138 | À rechercher |  |
+| Rue Bertulphe Gosselin | résidentielle | 236 | 1203_14142 | Reconstituée | enrobé gris, passages et plateau surélevé, trottoir enrobé |
+| Avenue Bressloff | résidentielle | 236 | 1205_14143 | À rechercher |  |
+| Rue Charles de Montesquieu | résidentielle | 236 | 1206_14142 | À rechercher |  |
+| Rue d'Alprech | résidentielle | 235 | 1202_14143 | À rechercher |  |
+| Rue du Docteur Duchenne | service | 234 | 1201_14140 | À rechercher |  |
+| Rue de la Lampe | secondaire | 232 | 1202_14140 | À rechercher |  |
+| Rue Charles Dickens | résidentielle | 230 | 1203_14142 | À rechercher |  |
+| Rue Marignan | résidentielle | 230 | 1204_14142 | À rechercher |  |
+| Square Jeannil Dumortier | résidentielle | 230 | 1206_14142 | À rechercher |  |
+| Pont de l'Entente Cordiale | primaire | 229 | 1202_14140 | À rechercher |  |
+| Rue Chaptal | résidentielle | 229 | 1203_14144 | À rechercher |  |
+| Rue de Boston | résidentielle | 228 | 1202_14141 | À rechercher |  |
+| Rue Louis Benard | résidentielle | 228 | 1204_14139 | À rechercher |  |
+| Place Rouget de Lisle | piétonne | 228 | 1203_14139 | À rechercher |  |
+| Rue Charles Butor | résidentielle | 225 | 1202_14140 | À rechercher |  |
+| Rue de l'Amiral Bruix | résidentielle | 225 | 1202_14140 | À rechercher |  |
+| Rue Leuillieux | résidentielle | 225 | 1204_14139 | À rechercher |  |
+| Rue du Baron Bucaille | résidentielle | 224 | 1201_14142 | À rechercher |  |
+| Rue Edouard Herriot | résidentielle | 222 | 1204_14142 | À rechercher |  |
+| Parc des Quatre Moulins | résidentielle | 220 | 1204_14142 | À rechercher |  |
+| Desserte locale provisoire | service | 219 | 1201_14140 | À rechercher |  |
+| Rue de la Frégate | résidentielle | 219 | 1202_14142 | À rechercher |  |
+| Allée du Wimereux | service | 215 | 1201_14143 | À rechercher |  |
+| Rue de Rosny | résidentielle | 214 | 1204_14138 | À rechercher |  |
+| Rue Jean Jaurès | résidentielle | 214 | 1206_14142 | À rechercher |  |
+| Rue des Pipots | résidentielle | 213 | 1203_14140 | À rechercher |  |
+| Allée Boieldieu | service | 213 | 1203_14143 | À rechercher |  |
+| Avenue de Lattre de Tassigny | secondaire | 213 | 1205_14141 | À rechercher |  |
+| Rue de l'Ancien Rivage | résidentielle | 212 | 1203_14140 | À rechercher |  |
+| Rue du Révérend Père Halluin | résidentielle | 211 | 1204_14144 | À rechercher |  |
+| Rue Corneille | résidentielle | 210 | 1205_14143 | À rechercher |  |
+| Allée Denis Thueux | résidentielle | 209 | 1201_14142 | À rechercher |  |
+| Rue des Corsaires | résidentielle | 209 | 1202_14142 | À rechercher |  |
+| Allée des Peupliers | résidentielle | 209 | 1205_14140 | Documentée | le panorama tombe sur la rue de l'Hôpital : enrobé gris, ligne de rive, talus herbeux |
+| Résidence Auguste Comte | résidentielle | 209 | 1205_14143 | À rechercher |  |
+| Rue Roger Salengro | résidentielle | 209 | 1206_14141 | À rechercher |  |
+| Rue Alexander Fleming | résidentielle | 206 | 1202_14143 | À rechercher |  |
+| Rue du Pot d'Etain | résidentielle | 205 | 1202_14140 | À rechercher |  |
+| Route de Desvres | tertiaire | 204 | 1206_14141 | À rechercher |  |
+| Rue de Béthune | résidentielle | 203 | 1202_14142 | À rechercher |  |
+| Square Molière | résidentielle | 201 | 1202_14141 | À rechercher |  |
+| Rue Blanzy Pourre | résidentielle | 199 | 1204_14139 | À rechercher |  |
+| Rue Charles Dunant | résidentielle | 198 | 1201_14142 | À rechercher |  |
+| Rue Henri Barbusse | résidentielle | 198 | 1202_14142 | À rechercher |  |
+| Allée d'Auvergne | service | 197 | 1204_14144 | À rechercher |  |
+| Allée Salvador Allende | résidentielle | 196 | 1205_14141 | À rechercher |  |
+| Rue des Lutins | résidentielle | 195 | 1201_14144 | À rechercher |  |
+| Rue Edmond et Jules Goncourt | résidentielle | 194 | 1204_14139 | À rechercher |  |
+| Allée d'Austerlitz | résidentielle | 193 | 1202_14139 | À rechercher |  |
+| Rue du Mont Joie | locale | 193 | 1207_14142 | À rechercher |  |
+| Rue de la Baraque de l'Empereur | résidentielle | 192 | 1201_14142 | À rechercher |  |
+| Rue Saint-Marc | résidentielle | 192 | 1203_14140 | À rechercher |  |
+| Square Hyppolite Renaut | service | 192 | 1204_14144 | À rechercher |  |
+| Rue Napoléon | résidentielle | 192 | 1204_14144 | À rechercher |  |
+| Allée Théodore Monod | résidentielle | 192 | 1207_14142 | À rechercher |  |
+| Rue Pierre Remoleux | locale | 191 | 1199_14142 | À rechercher |  |
+| Rue du Bras d'Or | résidentielle | 190 | 1202_14140 | À rechercher |  |
+| Rue Jean Yvart | service | 190 | 1203_14143 | À rechercher |  |
+| Résidence René Descartes | résidentielle | 187 | 1205_14143 | À rechercher |  |
+| Rue Fabre d'Églantine | résidentielle | 186 | 1202_14144 | À rechercher |  |
+| Rue Tour Françoise | résidentielle | 185 | 1203_14140 | À rechercher |  |
+| Rue Vincente Gil Franco | service | 182 | 1203_14139 | À rechercher |  |
+| Grande Rue | secondaire | 182 | 1202_14140 | À rechercher |  |
+| Rue Denis Papin | résidentielle | 182 | 1202_14142 | À rechercher |  |
+| Rue Paul Langevin | résidentielle | 180 | 1204_14143 | À rechercher |  |
+| Rue du Régiment de la Chaudière | résidentielle | 179 | 1202_14143 | À rechercher |  |
+| Rue du Docteur Degand | résidentielle | 177 | 1202_14142 | À corriger | enrobé gris, trottoirs enrobé réels ; le jeu garde des trottoirs en dalles claires (texture de sol du secteur sols4, non modifiée) |
+| Allée Giraud Sannier | service | 176 | 1202_14142 | À rechercher |  |
+| Allée Stendhal | service | 176 | 1204_14144 | À rechercher |  |
+| Impasse Bellevue | résidentielle | 176 | 1205_14141 | À rechercher |  |
+| Rue Philippe Auguste Jeanron | service | 174 | 1203_14142 | À rechercher |  |
+| Rue de Nemours | service | 173 | 1201_14140 | À rechercher |  |
+| Rue du Parc Saint-Pierre | résidentielle | 173 | 1202_14142 | À rechercher |  |
+| Rue du Maréchal Berthier | résidentielle | 173 | 1202_14143 | À rechercher |  |
+| Rue du Colonel Dupuis | résidentielle | 172 | 1204_14140 | À rechercher |  |
+| Rue Léon Blum | résidentielle | 172 | 1205_14142 | À rechercher |  |
+| Rue de Strasbourg | résidentielle | 171 | 1202_14142 | À rechercher |  |
+| Résidence Beaurepaire | service | 171 | 1203_14143 | À rechercher |  |
+| Rue Auguste Renoir | résidentielle | 171 | 1205_14141 | À rechercher |  |
+| Rue du Mont Saint-Adrien | résidentielle | 170 | 1202_14141 | À rechercher |  |
+| Rue du Gris Nez | résidentielle | 169 | 1202_14143 | À rechercher |  |
+| Rue Évariste Galois | résidentielle | 169 | 1204_14138 | À rechercher |  |
+| Rue Nicolas Thierry | résidentielle | 168 | 1203_14138 | À rechercher |  |
+| Square Georges Brassens | résidentielle | 167 | 1205_14144 | À rechercher |  |
+| Rue de Sangatte | résidentielle | 165 | 1202_14143 | À rechercher |  |
+| Rue Monseigneur Haffreingue | résidentielle | 164 | 1203_14142 | À rechercher |  |
+| Impasse Quehen | service | 164 | 1204_14138 | À rechercher |  |
+| Rue Anatole France | résidentielle | 164 | 1204_14142 | À rechercher |  |
+| Rue Édouard Jenner | service | 163 | 1202_14142 | À rechercher |  |
+| Rue Félix Adam | résidentielle | 162 | 1202_14141 | À rechercher |  |
+| Rue du Sautoir | résidentielle | 161 | 1203_14140 | À rechercher |  |
+| Chemin des Sources | résidentielle | 161 | 1204_14143 | À rechercher |  |
+| Place Louise Michel | service | 160 | 1205_14144 | À rechercher |  |
+| Rue Jacques Brocquant | résidentielle | 158 | 1202_14142 | À rechercher |  |
+| Rue du Docteur Ovion | résidentielle | 157 | 1202_14142 | À rechercher |  |
+| Rue du Maréchal Lefebvre | résidentielle | 157 | 1204_14144 | À rechercher |  |
+| Square Andrée Leblond | service | 155 | 1201_14143 | À rechercher |  |
+| Rue Michel Ange | résidentielle | 155 | 1205_14141 | À rechercher |  |
+| Parvis Victor Planchon | piétonne | 154 | 1202_14140 | À rechercher |  |
+| Allée Estienne Méhul | service | 154 | 1203_14144 | À rechercher |  |
+| Allée de la Bédouâtre | résidentielle | 154 | 1207_14142 | À rechercher |  |
+| Rue de Saint-Pol | résidentielle | 153 | 1202_14141 | À rechercher |  |
+| Square Wicardenne | résidentielle | 153 | 1205_14142 | À rechercher |  |
+| Clos des Sarcelles | résidentielle | 153 | 1206_14141 | À rechercher |  |
+| Résidence Chopin | résidentielle | 152 | 1205_14139 | À rechercher |  |
+| Rue de la Madeleine | service | 149 | 1203_14138 | À rechercher |  |
+| Rue Louis Bègue | résidentielle | 149 | 1203_14142 | À rechercher |  |
+| Allée des Saules | résidentielle | 149 | 1205_14140 | À rechercher |  |
+| Rue Ernest Hamy | résidentielle | 147 | 1202_14141 | À rechercher |  |
+| Rue Eugène Canu | résidentielle | 146 | 1204_14139 | À rechercher |  |
+| Rue Belvalette | résidentielle | 145 | 1203_14140 | À rechercher |  |
+| Rue d'Audresselles | résidentielle | 145 | 1202_14143 | À rechercher |  |
+| Rue Jules Renard | résidentielle | 145 | 1204_14139 | À rechercher |  |
+| Rue Auguste Chochoy | résidentielle | 145 | 1204_14143 | À rechercher |  |
+| Rue Perrochel | résidentielle | 144 | 1202_14140 | À rechercher |  |
+| Allée Talma | service | 144 | 1202_14143 | À rechercher |  |
+| Rue Moras | service | 143 | 1200_14141 | À rechercher |  |
+| Place d'Argentine | piétonne | 143 | 1202_14143 | À rechercher |  |
+| Rue Pierre Bertrand | résidentielle | 143 | 1203_14142 | À rechercher |  |
+| Impasse Maquetra | résidentielle | 143 | 1205_14142 | À rechercher |  |
+| Rue Edmond Rostand | résidentielle | 142 | 1202_14141 | À rechercher |  |
+| Rue Paul Graf | résidentielle | 141 | 1202_14143 | À rechercher |  |
+| Rue Hippolyte Darré | résidentielle | 141 | 1203_14140 | À rechercher |  |
+| Rue Baheux | résidentielle | 141 | 1204_14139 | À rechercher |  |
+| Impasse Wallet | résidentielle | 141 | 1204_14139 | À rechercher |  |
+| Allée Abbé Pierre Boidin | service | 141 | 1204_14143 | À rechercher |  |
+| Sentier des Moulins | service | 141 | 1206_14143 | À rechercher |  |
+| Rue Ferdinand Farjon | primaire | 140 | 1201_14140 | À rechercher |  |
+| Rue du Docteur Noël | résidentielle | 140 | 1203_14142 | À rechercher |  |
+| Rue Hector Berlioz | résidentielle | 139 | 1204_14140 | À rechercher |  |
+| Rue Jean Bouin | résidentielle | 138 | 1204_14140 | À rechercher |  |
+| Rue Sabine Zaltin | résidentielle | 138 | 1205_14143 | À rechercher |  |
+| Rue Raymond Poincaré | résidentielle | 137 | 1206_14142 | À rechercher |  |
+| Allée de L'Alma | résidentielle | 135 | 1202_14140 | À rechercher |  |
+| Place Vignon | service | 135 | 1203_14143 | À rechercher |  |
+| Allée Houdon | résidentielle | 135 | 1203_14144 | À rechercher |  |
+| Rue Wallet | résidentielle | 134 | 1204_14139 | À rechercher |  |
+| Rue Jean Jarrett | résidentielle | 133 | 1202_14142 | À rechercher |  |
+| Rue du Calvaire | résidentielle | 133 | 1202_14141 | À rechercher |  |
+| Rue du Maréchal Lannes | résidentielle | 133 | 1202_14143 | À rechercher |  |
+| Place de France | service | 132 | 1202_14140 | À rechercher |  |
+| Rue du Jeu de Paume | résidentielle | 132 | 1203_14142 | À rechercher |  |
+| Rue Ambroise Paré | résidentielle | 131 | 1202_14143 | À rechercher |  |
+| Rue du Pont de Service | résidentielle | 129 | 1202_14140 | À rechercher |  |
+| Rue d'Inkermann | résidentielle | 129 | 1202_14141 | À rechercher |  |
+| Vallon Notre-Dame | résidentielle | 129 | 1204_14142 | À rechercher |  |
+| Parking Boulogne Maina - Plaisance | service | 128 | 1201_14141 | À rechercher |  |
+| Rue Charles Giraud | résidentielle | 128 | 1202_14142 | À rechercher |  |
+| Rue du Mont de Terre | résidentielle | 127 | 1203_14140 | À rechercher |  |
+| Rue Charles Gide | résidentielle | 127 | 1205_14140 | À rechercher |  |
+| Rue du Fort Rouge | résidentielle | 126 | 1202_14141 | À rechercher |  |
+| Square Claude Debussy | service | 126 | 1202_14141 | À rechercher |  |
+| Rue Jean Zay | résidentielle | 125 | 1205_14142 | À rechercher |  |
+| Allée Louis Labarre | résidentielle | 124 | 1202_14141 | À rechercher |  |
+| Allée d'Acadie | service | 124 | 1202_14143 | À rechercher |  |
+| Allée Philippe Pinel | service | 124 | 1206_14140 | À rechercher |  |
+| Rue Maréchal Soult | résidentielle | 123 | 1204_14144 | À rechercher |  |
+| Rue Jean Molinet | résidentielle | 122 | 1202_14144 | À rechercher |  |
+| Enclos Valentin Hauy | service | 122 | 1204_14143 | À rechercher |  |
+| Route du Chemin Vert | locale | 122 | 1204_14144 | À rechercher |  |
+| Allée Louise Michel | résidentielle | 121 | 1203_14138 | À rechercher |  |
+| Square Cherubini | service | 121 | 1203_14143 | À rechercher |  |
+| Rue Pierre Bourdan | résidentielle | 121 | 1205_14140 | À rechercher |  |
+| Allée Gustave Flaubert | résidentielle | 120 | 1202_14139 | À rechercher |  |
+| Rue de l'Aiglon | secondaire | 120 | 1205_14144 | À rechercher |  |
+| Rue du Stade | résidentielle | 120 | 1207_14141 | À rechercher |  |
+| Sentier du Vieil Atre | piétonne | 118 | 1204_14140 | À rechercher |  |
+| Square Anita Conti | service | 116 | 1201_14143 | À rechercher |  |
+| Place de Savoie | service | 116 | 1204_14144 | À rechercher |  |
+| Rue Traversière | résidentielle | 116 | 1205_14142 | À rechercher |  |
+| Rue d'Utsire | résidentielle | 114 | 1202_14143 | À rechercher |  |
+| Allée Beauséjour | service | 113 | 1203_14143 | À rechercher |  |
+| Résidence Ernest Renan | résidentielle | 113 | 1205_14143 | À rechercher |  |
+| Rue Anglaise | résidentielle | 112 | 1202_14141 | À rechercher |  |
+| Rue du Maréchal Davout | résidentielle | 112 | 1202_14143 | À rechercher |  |
+| Rue Farinette | résidentielle | 112 | 1203_14140 | À rechercher |  |
+| Résidence la Closeraie | résidentielle | 112 | 1206_14141 | À rechercher |  |
+| Rue du Vice-Amiral Latouche | résidentielle | 111 | 1202_14143 | À rechercher |  |
+| Place Louis Lumière | service | 111 | 1203_14140 | À rechercher |  |
+| Allée Jean-Pierre Vasseur | résidentielle | 109 | 1202_14142 | À rechercher |  |
+| Allée Thomas Nowell | service | 106 | 1205_14140 | À rechercher |  |
+| Rue de la Marine | résidentielle | 105 | 1202_14142 | À rechercher |  |
+| Rue Flour | résidentielle | 105 | 1203_14142 | À rechercher |  |
+| Rue Basse des Tintelleries | résidentielle | 105 | 1203_14142 | À rechercher |  |
+| Rue Alphonse Karr | résidentielle | 105 | 1204_14139 | À rechercher |  |
+| Place Frédéric Sauvage | service | 104 | 1202_14140 | À rechercher |  |
+| Rue du Maréchal Suchet | résidentielle | 104 | 1202_14143 | À rechercher |  |
+| Allée du Roussillon | service | 103 | 1204_14144 | À rechercher |  |
+| Allée Alphonse Daudet | résidentielle | 102 | 1202_14140 | À rechercher |  |
+| Parking A. Herry | service | 101 | 1202_14141 | À rechercher |  |
+| Rue du Maréchal Soult | résidentielle | 101 | 1202_14143 | À rechercher |  |
+| Allée Ingres | service | 101 | 1203_14144 | À rechercher |  |
+| Résidence Pierre de Ronsard | résidentielle | 101 | 1205_14139 | À rechercher |  |
+| Rue Louis Le Nain | résidentielle | 101 | 1205_14141 | À rechercher |  |
+| Rue Charles Tellier | service | 100 | 1200_14141 | À rechercher |  |
+| Rue des Prêtres | résidentielle | 100 | 1203_14140 | À rechercher |  |
+| Rue de la Porte Royale | résidentielle | 99 | 1203_14140 | À rechercher |  |
+| Rue Coquelin | résidentielle | 98 | 1202_14141 | À rechercher |  |
+| Place Saint-Pierre | service | 98 | 1202_14142 | À rechercher |  |
+| Clos des Marronniers | résidentielle | 97 | 1206_14142 | À rechercher |  |
+| Rue Jacques Dumont | résidentielle | 96 | 1202_14141 | À rechercher |  |
+| Passage Hippolyte Adam | service | 95 | 1203_14143 | À rechercher |  |
+| Rue Jehan Rictus | résidentielle | 95 | 1204_14142 | À rechercher |  |
+| Rue Auguste Rodin | résidentielle | 95 | 1205_14143 | À rechercher |  |
+| Impasse Lorel | résidentielle | 94 | 1206_14142 | À rechercher |  |
+| Rue Leuliette | résidentielle | 93 | 1202_14141 | À rechercher |  |
+| Rue de Wimille | résidentielle | 93 | 1203_14142 | À rechercher |  |
+| Impasse Defachel | résidentielle | 93 | 1207_14141 | À rechercher |  |
+| Allée Damrémont | résidentielle | 92 | 1202_14139 | À rechercher |  |
+| Allée Lesueur | service | 92 | 1203_14143 | À rechercher |  |
+| Rue du Détroit | résidentielle | 91 | 1201_14143 | À rechercher |  |
+| Rue des Religieuses Anglaises | résidentielle | 91 | 1202_14141 | À rechercher |  |
+| Rue Georges Méliès | service | 91 | 1203_14140 | À rechercher |  |
+| Square Michelet | service | 89 | 1202_14140 | À rechercher |  |
+| Rue du Havre | résidentielle | 88 | 1202_14141 | À rechercher |  |
+| Allée Kodiak | service | 87 | 1202_14143 | À rechercher |  |
+| Rue Émile Zola | résidentielle | 86 | 1204_14139 | À rechercher |  |
+| Rue des Courtilles | résidentielle | 86 | 1205_14143 | À rechercher |  |
+| Rue Eugène Livois | résidentielle | 85 | 1203_14142 | À rechercher |  |
+| Pont Marguet | primaire | 84 | 1202_14140 | À rechercher |  |
+| Rue Surcouf | résidentielle | 84 | 1202_14142 | À rechercher |  |
+| Allée Marcel Legrand | service | 84 | 1203_14139 | À rechercher |  |
+| Place de la République | service | 83 | 1201_14140 | À rechercher |  |
+| Place Auguste Blanqui | résidentielle | 83 | 1205_14144 | À rechercher |  |
+| Passage de Strasbourg | résidentielle | 82 | 1201_14142 | À rechercher |  |
+| Rue de l'Ancienne Comédie | résidentielle | 82 | 1202_14140 | À rechercher |  |
+| Allée des Quatre Moulins | résidentielle | 82 | 1204_14142 | À rechercher |  |
+| Clos des Cerisiers | résidentielle | 82 | 1206_14142 | À rechercher |  |
+| Square Blanche Paugan | service | 81 | 1201_14143 | À rechercher |  |
+| Allée du Périgord | résidentielle | 81 | 1204_14144 | À rechercher |  |
+| Allée de Touraine | résidentielle | 81 | 1204_14144 | À rechercher |  |
+| Allée du Poitou | résidentielle | 81 | 1204_14144 | À rechercher |  |
+| Allée des Lucioles | service | 78 | 1201_14144 | À rechercher |  |
+| Rue des Victoires | résidentielle | 78 | 1202_14141 | À rechercher |  |
+| Résidence Ferdinand Sarraz Bournet | service | 78 | 1203_14138 | À rechercher |  |
+| Allée Edouard Manet | service | 77 | 1202_14143 | À rechercher |  |
+| Rue Léon Théry | résidentielle | 75 | 1206_14141 | À rechercher |  |
+| Place Damrémont | service | 74 | 1202_14139 | À rechercher |  |
+| Impasse Bonvoisin | service | 74 | 1202_14142 | À rechercher |  |
+| Place Jean-Baptiste Clément | résidentielle | 74 | 1205_14143 | À rechercher |  |
+| Allée Prud'Hon | service | 73 | 1203_14144 | À rechercher |  |
+| Allée Pablo Neruda | résidentielle | 73 | 1205_14141 | À rechercher |  |
+| Passage du Camp de Droite | résidentielle | 72 | 1202_14142 | À rechercher |  |
+| Rue François Soulès | résidentielle | 72 | 1203_14140 | À rechercher |  |
+| Accès Parking Centre Liane | service | 71 | 1202_14140 | À rechercher |  |
+| Place d'Anjou | service | 71 | 1204_14143 | À rechercher |  |
+| Rue René Cassin | résidentielle | 71 | 1205_14143 | À rechercher |  |
+| Rue Duhautoy | résidentielle | 71 | 1206_14141 | À rechercher |  |
+| Cour Baret | service | 68 | 1203_14140 | À rechercher |  |
+| Allée Chalgrin | service | 68 | 1203_14144 | À rechercher |  |
+| Impasse Volant | résidentielle | 68 | 1205_14142 | À rechercher |  |
+| Impasse Racine | résidentielle | 67 | 1205_14142 | À rechercher |  |
+| Impasse Daunou | service | 66 | 1202_14140 | À rechercher |  |
+| Rue du Moulin à Vapeur | service | 65 | 1201_14140 | À rechercher |  |
+| Rue de Saint-Nicolas | résidentielle | 65 | 1203_14140 | À rechercher |  |
+| Rue du Doyen | piétonne | 65 | 1202_14140 | À rechercher |  |
+| Place d'Angleterre | service | 65 | 1202_14140 | À rechercher |  |
+| Rue Mutinot | résidentielle | 65 | 1203_14142 | À rechercher |  |
+| Rue Alain Lesage | résidentielle | 64 | 1204_14138 | À rechercher |  |
+| Allée des Naïades | résidentielle | 63 | 1201_14144 | À rechercher |  |
+| Rue Damboise | résidentielle | 63 | 1202_14140 | À rechercher |  |
+| Rue Buffon | résidentielle | 63 | 1206_14142 | À rechercher |  |
+| Rue de la Pompe | résidentielle | 62 | 1202_14141 | À rechercher |  |
+| Rue Douglas Aigre | résidentielle | 61 | 1202_14140 | À rechercher |  |
+| Allée Victor Jara | résidentielle | 61 | 1205_14141 | À rechercher |  |
+| Impasse Porte Royale | résidentielle | 59 | 1203_14140 | À rechercher |  |
+| Rue de la Pérouse | résidentielle | 58 | 1202_14142 | À rechercher |  |
+| Allée Isabey | service | 58 | 1203_14144 | À rechercher |  |
+| Allée Monge | service | 56 | 1203_14144 | À rechercher |  |
+| Impasse de Strasbourg | service | 55 | 1202_14142 | À rechercher |  |
+| Place Aristide Briand | résidentielle | 55 | 1206_14141 | À rechercher |  |
+| Allée de la Slack | service | 53 | 1201_14143 | À rechercher |  |
+| Impasse Brimeux | service | 53 | 1202_14142 | À rechercher |  |
+| Rue Pierre Battut | résidentielle | 53 | 1205_14141 | À rechercher |  |
+| Place Saint-Michel | résidentielle | 52 | 1203_14142 | À rechercher |  |
+| Rue d'Aumont | résidentielle | 51 | 1204_14140 | À rechercher |  |
+| Impasse Boucher de Perthes | service | 50 | 1204_14140 | À rechercher |  |
+| Rue Nicolay | résidentielle | 48 | 1202_14142 | À rechercher |  |
+| Passage Alexandre Dumas | résidentielle | 48 | 1203_14139 | À rechercher |  |
+| Place Honoré de Balzac | résidentielle | 48 | 1205_14143 | À rechercher |  |
+| Allée des Ondines | résidentielle | 47 | 1201_14144 | À rechercher |  |
+| Square Jules et André Leleu | service | 47 | 1202_14143 | À rechercher |  |
+| Cour de la Mutualité | service | 46 | 1202_14141 | À rechercher |  |
+| Rond-Point Albert 1er | résidentielle | 46 | 1203_14142 | À rechercher |  |
+| Cour Adamy | service | 45 | 1202_14141 | À rechercher |  |
+| Allée Mme de Stael | service | 45 | 1203_14144 | À rechercher |  |
+| Rue Émile Sénéchal | service | 43 | 1201_14140 | À rechercher |  |
+| Rue de L'Enseignement Mutuel | résidentielle | 43 | 1202_14141 | À rechercher |  |
+| Impasse du Tir à l'Arc | service | 43 | 1204_14138 | À rechercher |  |
+| Sentier de la Waroquerie | résidentielle | 43 | 1204_14139 | À rechercher |  |
+| Allée de Provence | service | 43 | 1204_14143 | À rechercher |  |
+| Impasse Broutin | résidentielle | 41 | 1202_14141 | À rechercher |  |
+| Square Claude Campagne | service | 40 | 1202_14143 | À rechercher |  |
+| Place de Lorraine | service | 39 | 1202_14141 | À rechercher |  |
+| Place Emile-Sénéchal | service | 38 | 1201_14140 | À rechercher |  |
+| Square Monsigny | service | 38 | 1202_14141 | À rechercher |  |
+| Impasse Constant | résidentielle | 38 | 1203_14138 | À rechercher |  |
+| Place Gustave Charpentier | service | 37 | 1202_14141 | À rechercher |  |
+| Allée Rosa Bonheur | résidentielle | 37 | 1204_14138 | À rechercher |  |
+| Rue du Chanoine Guillemin | résidentielle | 36 | 1202_14142 | À rechercher |  |
+| Rue Duguay Trouin | résidentielle | 36 | 1202_14142 | À rechercher |  |
+| Cour du Centre | service | 34 | 1202_14140 | À rechercher |  |
+| Bosquet des Botanistes | résidentielle | 34 | 1207_14142 | À rechercher |  |
+| Cour du Pot d'Étain | service | 33 | 1202_14141 | À rechercher |  |
+| Place des Victoires | résidentielle | 32 | 1202_14141 | À rechercher |  |
+| Rue du Renard | résidentielle | 31 | 1202_14141 | À rechercher |  |
+| Cour des Potiers | service | 31 | 1202_14141 | À rechercher |  |
+| Impasse de la Redoute | service | 30 | 1202_14142 | À rechercher |  |
+| Boulevard Eurvin | secondaire | 30 | 1204_14140 | À rechercher |  |
+| Place Jean Febvay | piétonne | 29 | 1202_14140 | À rechercher |  |
+| Rue du Mont Jean Bart | résidentielle | 29 | 1202_14141 | À rechercher |  |
+| Cour Vion | service | 29 | 1203_14140 | À rechercher |  |
+| Impasse Segard | service | 29 | 1205_14141 | À rechercher |  |
+| Impasse de l'Ancien Rivage | service | 28 | 1203_14140 | À rechercher |  |
+| Rue des Canadiens | résidentielle | 28 | 1204_14138 | À rechercher |  |
+| Place Victor Hugo | résidentielle | 25 | 1205_14144 | À rechercher |  |
+| Cour de Guise | service | 23 | 1202_14140 | À rechercher |  |
+| Place des Capucins | service | 23 | 1202_14140 | À rechercher |  |
+| Rue du Machicoulis | service | 20 | 1201_14142 | À rechercher |  |
+| Place Alphonse Lamartine | résidentielle | 20 | 1205_14144 | À rechercher |  |
+| Entrée A. Herry | service | 16 | 1202_14141 | À rechercher |  |
+| Sortie A. Herry | service | 15 | 1202_14141 | À rechercher |  |
+| Place Alexandre Colladant | service | 15 | 1202_14142 | À rechercher |  |
+| Rue de Belterre | résidentielle | 8 | 1202_14141 | À rechercher |  |
+| Rue de la Tour Françoise | service | 8 | 1203_14140 | À rechercher |  |
+| Rue Louis Fontaine | service | 7 | 1201_14140 | À rechercher |  |
+
+## Wimille : 77 rues nommées, 8 comparées à Street View
+
+| Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
+|---|---|---|---|---|---|
+| L'Européenne | autoroute | 5309 | 1206_14148 | À rechercher |  |
+| Route de Rupembert | tertiaire | 3701 | 1208_14146 | Reconstituée | enrobé gris, ligne de rive blanche, accotement herbeux |
+| Route de la Poterie | locale | 2842 | 1205_14147 | À rechercher |  |
+| Rue Léon Sergent | résidentielle | 2371 | 1206_14148 | À rechercher |  |
+| Route de Souverain Moulin | tertiaire | 2111 | 1208_14149 | À rechercher |  |
+| Chemin de Cuverville | locale | 1690 | 1211_14146 | À rechercher |  |
+| Route d'Auvringhen | résidentielle | 1581 | 1205_14149 | Non comparable | chemin encaissé sous feuillage, masqué dans le jeu |
+| Chemin de Grisendal | tertiaire | 1429 | 1210_14148 | À rechercher |  |
+| Rue de l'Aiglon | secondaire | 1301 | 1204_14144 | À rechercher |  |
+| Rue du Bon Secours | résidentielle | 1277 | 1205_14145 | À rechercher |  |
+| Chemin d'Honvault | tertiaire | 1217 | 1203_14146 | À rechercher |  |
+| Route de la Vallée | tertiaire | 1158 | 1208_14145 | Reconstituée | enrobé gris rapiécé, tirets centraux, accotement herbeux |
+| Route d'Olincthun au Pire Aller | locale | 1142 | 1210_14146 | À rechercher |  |
+| Boulevard Sainte-Beuve | primaire | 1133 | 1201_14145 | À rechercher |  |
+| Chemin des Fonds d'Olincthun | locale | 898 | 1209_14147 | À rechercher |  |
+| Route d'Olincthun | tertiaire | 893 | 1209_14146 | À rechercher |  |
+| Route du Chemin Vert | locale | 800 | 1204_14145 | À rechercher |  |
+| Route de Grisendal | tertiaire | 785 | 1210_14149 | À rechercher |  |
+| Chemin de l'Espagnerie | locale | 774 | 1206_14145 | À rechercher |  |
+| Sentier du Denacre | service | 649 | 1207_14145 | À rechercher |  |
+| Route du Petit Rupembert | résidentielle | 606 | 1209_14145 | À rechercher |  |
+| Rue Victor Clément | résidentielle | 538 | 1206_14148 | Reconstituée | enrobé gris, caniveau, trottoir enrobé à gauche, champ à droite |
+| Chemin de Terlincthun | locale | 532 | 1204_14146 | À rechercher |  |
+| Chemin de Biauville | service | 526 | 1206_14146 | À rechercher |  |
+| Route de Calais | tertiaire | 506 | 1207_14150 | À rechercher |  |
+| Rue du Lieutenant Dely | tertiaire | 496 | 1207_14150 | À rechercher |  |
+| Rue des Carrières | locale | 479 | 1206_14149 | Non comparable | sous feuillage, masqué dans le jeu |
+| Rue Jean-François Pilâtre de Rozier | résidentielle | 431 | 1205_14149 | À rechercher |  |
+| Rue du Général de Gaulle | tertiaire | 396 | 1206_14149 | À rechercher |  |
+| Avenue Victor Hugo | résidentielle | 376 | 1205_14145 | À rechercher |  |
+| Rue de Ledinghen | tertiaire | 372 | 1206_14150 | Vérifiée visuellement | devant l'église : chaussée enrobé, trottoir en pavés de grès, passage piéton (relevé ajouté, côté estimé) |
+| Parc Bon Secours | résidentielle | 370 | 1205_14145 | À rechercher |  |
+| Ferme du Héré | service | 347 | 1212_14148 | À rechercher |  |
+| Impasse du Petit Rupembert | résidentielle | 340 | 1209_14144 | À rechercher |  |
+| Voie de Cuverville | résidentielle | 334 | 1210_14145 | À rechercher |  |
+| Rue Henri Lassemblée | résidentielle | 279 | 1206_14148 | À rechercher |  |
+| Rue du Denacre | locale | 275 | 1207_14144 | À rechercher |  |
+| Ferme du Lucquet | locale | 274 | 1211_14148 | À rechercher |  |
+| Cité des Cheminots | résidentielle | 265 | 1203_14149 | Non comparable | panorama sur un talus, vue du jeu sous les arbres |
+| Rue du Transvaal | résidentielle | 260 | 1204_14149 | À rechercher |  |
+| Hameau de Terlincthum | primaire | 254 | 1202_14146 | À rechercher |  |
+| Rue Pierre-Ange Romain | résidentielle | 254 | 1205_14149 | À rechercher |  |
+| Rue de Lozembrune | tertiaire | 234 | 1206_14150 | Reconstituée | D238 : enrobé gris, tirets centraux, accotements herbeux |
+| Rue François d'Arlandes | résidentielle | 213 | 1205_14149 | À rechercher |  |
+| Rue Georges Clemenceau | résidentielle | 194 | 1203_14149 | À rechercher |  |
+| Rue du Presbytère | résidentielle | 165 | 1206_14150 | À rechercher |  |
+| Rond-Point du Fort de la Crèche | primaire | 154 | 1201_14146 | À rechercher |  |
+| Rue Napoléon 1er | résidentielle | 140 | 1202_14146 | À rechercher |  |
+| Rue Charles de Calonne | résidentielle | 139 | 1205_14149 | À rechercher |  |
+| Place Montaigne | résidentielle | 107 | 1205_14145 | À rechercher |  |
+| Rue de Schmallenberg | résidentielle | 98 | 1202_14149 | À rechercher |  |
+| Allée Claude Monet | service | 93 | 1205_14150 | À rechercher |  |
+| Rue Jean-Pierre Blanchard | résidentielle | 90 | 1205_14149 | À rechercher |  |
+| Rue Jean-Baptiste de Rosny | résidentielle | 88 | 1205_14149 | À rechercher |  |
+| Rue du Camping | résidentielle | 81 | 1203_14149 | À rechercher |  |
+| Rue des Frères Montgolfier | résidentielle | 76 | 1205_14149 | À rechercher |  |
+| Avenue Percier et Fontaine | résidentielle | 72 | 1204_14144 | À rechercher |  |
+| Rue Jean-Baptiste Réveillon | résidentielle | 72 | 1205_14149 | À rechercher |  |
+| Résidence des Fonds d'Olincthun | locale | 66 | 1209_14148 | À rechercher |  |
+| Allée des Anciens Combattants | résidentielle | 63 | 1206_14149 | À rechercher |  |
+| Place Molière | résidentielle | 54 | 1205_14145 | À rechercher |  |
+| Rue Maisonfort | résidentielle | 51 | 1205_14149 | À rechercher |  |
+| Square Marie Josèphe de Lattaignant de Ledinghen | locale | 48 | 1206_14149 | À rechercher |  |
+| Impasse des Bergeronnettes | résidentielle | 45 | 1204_14149 | À rechercher |  |
+| Place La Bruyère | résidentielle | 45 | 1205_14145 | À rechercher |  |
+| Place Musset | résidentielle | 41 | 1205_14145 | À rechercher |  |
+| Place Montesquieu | résidentielle | 41 | 1205_14145 | À rechercher |  |
+| Allée des Cornouillers | résidentielle | 39 | 1204_14149 | À rechercher |  |
+| Place Boileau | résidentielle | 39 | 1205_14145 | À rechercher |  |
+| Place Corneille | résidentielle | 39 | 1205_14145 | À rechercher |  |
+| Place Chateaubriand | résidentielle | 38 | 1205_14145 | À rechercher |  |
+| Allée des Salamandres | résidentielle | 37 | 1204_14149 | À rechercher |  |
+| Allée Auguste Renoir | service | 27 | 1205_14150 | À rechercher |  |
+| Rue Paul Cézanne | résidentielle | 23 | 1205_14149 | À rechercher |  |
+| Voie Communale de Grisendhal à Olincthun | tertiaire | 20 | 1210_14149 | À rechercher |  |
+| Place Lamartine | résidentielle | 16 | 1205_14145 | À rechercher |  |
+| Rue Raoul Lebeurre | tertiaire | 12 | 1206_14150 | À rechercher |  |
+
+## Wimereux : 207 rues nommées, 8 comparées à Street View
+
+| Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
+|---|---|---|---|---|---|
+| L'Européenne | autoroute | 7087 | 1209_14152 | À rechercher |  |
+| Route de Pissevert | tertiaire | 2827 | 1209_14157 | À rechercher |  |
+| Route de la Slack | tertiaire | 2735 | 1206_14157 | À rechercher |  |
+| Route de la Menandelle | locale | 2231 | 1208_14152 | Non comparable | chemin étroit sous couvert, vue du jeu sous un tronc |
+| Avenue François Mitterrand | primaire | 1687 | 1203_14153 | À rechercher |  |
+| Route de la Trésorerie | secondaire | 1485 | 1207_14151 | À rechercher |  |
+| Route Aubengue | résidentielle | 1382 | 1205_14153 | À rechercher |  |
+| Chemin des Oies | résidentielle | 1376 | 1205_14155 | À rechercher |  |
+| Rue Carnot | primaire | 1374 | 1203_14150 | À rechercher |  |
+| Rue Nationale | tertiaire | 1365 | 1210_14153 | À rechercher |  |
+| Rue d'Houlouve | résidentielle | 1284 | 1204_14151 | À rechercher |  |
+| Rue Raoul Lebeurre | résidentielle | 1167 | 1205_14150 | À rechercher |  |
+| Rue René Cassin | tertiaire | 1112 | 1204_14152 | À rechercher |  |
+| Chemin des Garennes | résidentielle | 1100 | 1206_14155 | À rechercher |  |
+| Rue André Messager | résidentielle | 943 | 1205_14154 | À rechercher |  |
+| Rue du Cimetière | tertiaire | 910 | 1206_14151 | À rechercher |  |
+| Rue du Bon Air | secondaire | 841 | 1204_14153 | À rechercher |  |
+| Rue Gutenberg | service | 809 | 1208_14152 | À rechercher |  |
+| Lotissement les Dunes du Golf | zone de rencontre | 803 | 1203_14154 | À rechercher |  |
+| Rue de la Gare | résidentielle | 785 | 1211_14154 | À rechercher |  |
+| Rue Georges Guynemer | résidentielle | 777 | 1203_14153 | Reconstituée | enrobé gris, trottoir enrobé étroit, mur béton |
+| Rue des Garennes | secondaire | 776 | 1205_14152 | À rechercher |  |
+| Avenue du Maréchal Foch | zone de rencontre | 753 | 1203_14150 | À rechercher |  |
+| Rue du Baston | résidentielle | 740 | 1204_14153 | À rechercher |  |
+| Route de Calais | tertiaire | 720 | 1208_14151 | À rechercher |  |
+| Chemin du Marais de Slack | service | 688 | 1209_14158 | À rechercher |  |
+| Avenue Léo Lagrange | résidentielle | 670 | 1204_14153 | À rechercher |  |
+| Rue Jean Mermoz | résidentielle | 646 | 1204_14154 | À rechercher |  |
+| Rue Louis Blériot | résidentielle | 617 | 1206_14150 | À rechercher |  |
+| Rue Maryse Bastié | résidentielle | 616 | 1204_14153 | À rechercher |  |
+| Rue Napoléon | primaire | 605 | 1203_14150 | À rechercher |  |
+| Rue Jean Moulin | tertiaire | 558 | 1204_14152 | À rechercher |  |
+| Rue Jean Marie Bourguignon | résidentielle | 511 | 1204_14153 | À rechercher |  |
+| Rue de Connincthun | tertiaire | 510 | 1211_14156 | À rechercher |  |
+| Rue Hector Berlioz | résidentielle | 470 | 1205_14153 | À rechercher |  |
+| Rue du Viaduc | résidentielle | 450 | 1204_14150 | Reconstituée | enrobé gris, trottoir enrobé, bordure |
+| Promenade Michel Harriot | piétonne | 436 | 1203_14151 | À rechercher |  |
+| Résidence La Naturelle | résidentielle | 420 | 1203_14153 | À rechercher |  |
+| Rue du Château | résidentielle | 418 | 1205_14153 | À rechercher |  |
+| Rue Georges Pompidou | tertiaire | 413 | 1203_14150 | À rechercher |  |
+| Rue du Stade | résidentielle | 405 | 1203_14152 | À rechercher |  |
+| Chemin d'Etiembrique | service | 393 | 1210_14156 | À rechercher |  |
+| Rue de Verdun | résidentielle | 388 | 1203_14149 | À rechercher |  |
+| Rue Saint-Maurice | résidentielle | 382 | 1203_14150 | À rechercher |  |
+| Rue du Charme | résidentielle | 381 | 1204_14153 | À rechercher |  |
+| Rue Victor Hugo | résidentielle | 378 | 1205_14153 | À rechercher |  |
+| Boulevard Alfred Thiriez | résidentielle | 371 | 1202_14150 | À rechercher |  |
+| Rue René Mouchotte | résidentielle | 365 | 1203_14154 | À rechercher |  |
+| Route de la Ronville | service | 357 | 1206_14154 | À rechercher |  |
+| Rue du Général de Gaulle | résidentielle | 351 | 1203_14150 | À rechercher |  |
+| Rue Jean Colombel | résidentielle | 350 | 1204_14149 | Documentée | le panorama tombe dans une allée voisine : enrobé gris clair, bordure, haie |
+| Rue du Capitaine Ferber | résidentielle | 349 | 1203_14151 | À rechercher |  |
+| Rue Pierre-André Wimet | résidentielle | 346 | 1203_14151 | À rechercher |  |
+| Rue de la Libération | résidentielle | 344 | 1203_14149 | À rechercher |  |
+| Rue Gilbert Regnault | résidentielle | 341 | 1204_14149 | À rechercher |  |
+| Rue des Anglais | résidentielle | 340 | 1203_14150 | À rechercher |  |
+| Quai Hazebrouck | résidentielle | 339 | 1203_14151 | À rechercher |  |
+| Rue Camille Saint-Saëns | tertiaire | 335 | 1206_14153 | À rechercher |  |
+| Rue de Froissy | résidentielle | 330 | 1203_14150 | À rechercher |  |
+| Rue Saint-Victor | résidentielle | 320 | 1203_14150 | À rechercher |  |
+| Quai Alfred Giard | zone de rencontre | 320 | 1203_14151 | À rechercher |  |
+| Rue Pierre-Ange Romain | résidentielle | 319 | 1205_14150 | À rechercher |  |
+| Rue des Lauriers | résidentielle | 317 | 1204_14154 | À rechercher |  |
+| Rue Arthur Rimbaud | résidentielle | 310 | 1205_14153 | À rechercher |  |
+| Rue du Maréchal de Lattre de Tassigny | résidentielle | 298 | 1203_14150 | Reconstituée | enrobé gris, caniveau pavé, trottoir enrobé étroit, murs de pierre |
+| Rue de Waterzelle | service | 298 | 1206_14152 | À rechercher |  |
+| Rue des Chardonnerets | résidentielle | 294 | 1205_14154 | À rechercher |  |
+| Rue du Tennis | résidentielle | 288 | 1203_14152 | À rechercher |  |
+| Rue Alfred de Musset | résidentielle | 288 | 1205_14154 | À rechercher |  |
+| Rue du Docteur Vautrin | résidentielle | 282 | 1203_14150 | À rechercher |  |
+| Rue Louis Ganne | résidentielle | 275 | 1206_14153 | À rechercher |  |
+| Digue Promenade | piétonne | 274 | 1202_14150 | À rechercher |  |
+| Quai Théophile Dobelle | tertiaire | 271 | 1204_14151 | À rechercher |  |
+| Rue Saint-Armand | résidentielle | 268 | 1203_14150 | À rechercher |  |
+| Allée Jean Bouin | résidentielle | 265 | 1204_14153 | À rechercher |  |
+| Rue de la Symphorine | résidentielle | 263 | 1204_14154 | À rechercher |  |
+| Impasse du Château de la Croix | locale | 257 | 1206_14150 | À rechercher |  |
+| Rue Jean de la Fontaine | résidentielle | 255 | 1204_14150 | À rechercher |  |
+| Rue Calmette | résidentielle | 248 | 1203_14151 | À corriger | enrobé gris, ligne jaune continue de bordure des deux côtés (non rendue), trottoir enrobé |
+| Rue Léo Delibes | résidentielle | 245 | 1205_14154 | À rechercher |  |
+| Rue Georges Bizet | résidentielle | 240 | 1206_14154 | À rechercher |  |
+| Rue Claude Debussy | résidentielle | 239 | 1206_14154 | À rechercher |  |
+| Rue Jean Bart | résidentielle | 236 | 1203_14152 | À rechercher |  |
+| Rue du Maréchal Juin | résidentielle | 233 | 1203_14151 | À rechercher |  |
+| Avenue Calain | résidentielle | 232 | 1203_14150 | À rechercher |  |
+| Rue Sainte-Aline | résidentielle | 229 | 1203_14150 | À rechercher |  |
+| Rue Surcouf | résidentielle | 222 | 1203_14153 | À rechercher |  |
+| Rue de l'Avancée | résidentielle | 222 | 1203_14152 | À rechercher |  |
+| Rue Soehnlin | résidentielle | 214 | 1203_14151 | À rechercher |  |
+| Rue Édouard Zier | résidentielle | 211 | 1203_14152 | À rechercher |  |
+| Square Nungesser et Coli | résidentielle | 209 | 1204_14153 | À rechercher |  |
+| Avenue de la Source | résidentielle | 205 | 1204_14151 | Documentée | le panorama tombe dans un hameau voisin : enrobé gris, trottoir enrobé |
+| Rue Sainte-Marguerite | résidentielle | 204 | 1203_14151 | À rechercher |  |
+| Rue Jeanne d'Arc | résidentielle | 202 | 1203_14151 | À rechercher |  |
+| Allée du Québec | service | 197 | 1205_14153 | À rechercher |  |
+| Rue Saint-Exupéry | résidentielle | 195 | 1203_14154 | À rechercher |  |
+| Impasse des Genêts | résidentielle | 195 | 1205_14152 | À rechercher |  |
+| Avenue de la Mer | résidentielle | 194 | 1203_14150 | À rechercher |  |
+| Rue Paul Cézanne | résidentielle | 194 | 1205_14150 | À rechercher |  |
+| Rue Léon Fayolle | zone de rencontre | 192 | 1203_14151 | À rechercher |  |
+| Rue Sainte-Adrienne | résidentielle | 192 | 1203_14151 | À rechercher |  |
+| Rue Winston Churchill | résidentielle | 192 | 1203_14153 | À rechercher |  |
+| Rue Louis Gallet | résidentielle | 190 | 1203_14150 | À rechercher |  |
+| Rue Lamartine | résidentielle | 188 | 1205_14154 | À rechercher |  |
+| Rue Alfred de Vigny | résidentielle | 187 | 1205_14154 | À rechercher |  |
+| Rue Georges Romain | résidentielle | 186 | 1203_14151 | À corriger | enrobé gris, ligne jaune continue au pied du mur (non rendue), passage piéton rendu |
+| Sentier de la Gare | service | 183 | 1204_14150 | À rechercher |  |
+| Rue Notre-Dame | résidentielle | 179 | 1203_14150 | À rechercher |  |
+| Rue Jean-François Pilâtre de Rozier | résidentielle | 179 | 1204_14150 | À rechercher |  |
+| Rue Fort de Croy | résidentielle | 172 | 1203_14150 | À rechercher |  |
+| Rue des Mauriciens | résidentielle | 171 | 1203_14150 | À rechercher |  |
+| Rue Charles Lecocq | résidentielle | 169 | 1205_14154 | À rechercher |  |
+| Allée des Bouvreuils | résidentielle | 169 | 1205_14154 | À rechercher |  |
+| Rue Hélène Boucher | résidentielle | 168 | 1204_14153 | À rechercher |  |
+| Quai de Wimille | résidentielle | 167 | 1203_14151 | À rechercher |  |
+| Rue Charles Baudelaire | résidentielle | 165 | 1205_14154 | À rechercher |  |
+| Rue Simone Veil | résidentielle | 163 | 1205_14153 | À rechercher |  |
+| Rue Mac Crae | résidentielle | 155 | 1204_14152 | À rechercher |  |
+| Rue du Général Marchand | résidentielle | 152 | 1203_14150 | À rechercher |  |
+| Rue de l'Abbé Cossart | résidentielle | 152 | 1204_14150 | À rechercher |  |
+| Allée André Malraux | résidentielle | 150 | 1204_14152 | À rechercher |  |
+| Rue Pilâtre de Rozier | primaire | 149 | 1203_14151 | À rechercher |  |
+| Allée des Tilleuls | résidentielle | 149 | 1205_14154 | À rechercher |  |
+| Rue Edmond Audran | résidentielle | 149 | 1205_14154 | À rechercher |  |
+| Rue Jules Massenet | résidentielle | 148 | 1206_14154 | À rechercher |  |
+| Allée Belle Vue | résidentielle | 146 | 1204_14152 | À rechercher |  |
+| Rue Duguay Trouin | résidentielle | 143 | 1203_14152 | À rechercher |  |
+| Rue Monsigny | résidentielle | 142 | 1205_14153 | À rechercher |  |
+| Square Georges de La Tour | résidentielle | 138 | 1204_14149 | À rechercher |  |
+| Allée Théodore Monod | résidentielle | 137 | 1204_14152 | À rechercher |  |
+| Place du Roi Albert 1er | service | 136 | 1203_14151 | À rechercher |  |
+| Rue Paul Verlaine | résidentielle | 134 | 1205_14154 | À rechercher |  |
+| Rue Ambroise Thomas | résidentielle | 134 | 1206_14154 | À rechercher |  |
+| Hameau de la Source | résidentielle | 126 | 1204_14151 | À rechercher |  |
+| Rue Charles Gounod | résidentielle | 126 | 1206_14154 | À rechercher |  |
+| Résidence Clair Vivre | résidentielle | 121 | 1205_14150 | À rechercher |  |
+| Rue de l'Amiral Gervais | résidentielle | 120 | 1203_14150 | À rechercher |  |
+| Rue du Courgain | résidentielle | 120 | 1205_14153 | À rechercher |  |
+| Rond-Point des Canadiènnes | secondaire | 119 | 1204_14153 | À rechercher |  |
+| Impasse du Golf | résidentielle | 119 | 1204_14155 | À rechercher |  |
+| Rue Édouard Lalo | résidentielle | 114 | 1206_14154 | À rechercher |  |
+| Avenue Agrippa | résidentielle | 109 | 1203_14149 | À rechercher |  |
+| Allée des Saules | service | 108 | 1204_14153 | À rechercher |  |
+| Rue Pasteur | résidentielle | 103 | 1203_14149 | À rechercher |  |
+| Rue Victor Massé | résidentielle | 103 | 1206_14154 | À rechercher |  |
+| Rue de l'Aurore | zone de rencontre | 99 | 1203_14151 | À rechercher |  |
+| Rue de Walkyrie | résidentielle | 98 | 1203_14150 | À rechercher |  |
+| Rue Branly | résidentielle | 96 | 1203_14149 | À rechercher |  |
+| Square Jacques Brel | résidentielle | 94 | 1205_14153 | À rechercher |  |
+| Rue de la Grangette | résidentielle | 94 | 1210_14153 | À rechercher |  |
+| Allée Alfred Capillier | service | 93 | 1203_14151 | À rechercher |  |
+| Rue Charles Péguy | résidentielle | 93 | 1204_14152 | À rechercher |  |
+| Rue Robert Planquette | résidentielle | 93 | 1205_14154 | À rechercher |  |
+| Allée Paul Éluard | résidentielle | 91 | 1203_14152 | À rechercher |  |
+| Rue de la Rochette | piétonne | 89 | 1203_14151 | À rechercher |  |
+| Rue d'Alsace | résidentielle | 88 | 1203_14150 | À rechercher |  |
+| Rue Jacques Offenbach | résidentielle | 88 | 1205_14154 | À rechercher |  |
+| Allée Charles Dickens | résidentielle | 86 | 1203_14153 | À rechercher |  |
+| Impasse du 5 Juin | résidentielle | 86 | 1204_14150 | À rechercher |  |
+| Rue Saint-Edouard | résidentielle | 85 | 1203_14151 | À rechercher |  |
+| Square Emmanuel Chabrier | résidentielle | 84 | 1205_14154 | À rechercher |  |
+| Place de la Gare | service | 81 | 1204_14150 | À rechercher |  |
+| Allée des Rosiers | résidentielle | 79 | 1204_14154 | À rechercher |  |
+| Rue Michel Cépède | résidentielle | 76 | 1203_14150 | À rechercher |  |
+| Rue Saint-Louis | résidentielle | 72 | 1203_14150 | À rechercher |  |
+| Rue du Commandant Ducuing | résidentielle | 72 | 1203_14153 | À rechercher |  |
+| Rue du Transvaal | résidentielle | 71 | 1203_14149 | À rechercher |  |
+| Rue Jacques Charles | résidentielle | 70 | 1205_14150 | À rechercher |  |
+| Avenue des Bains | résidentielle | 69 | 1203_14149 | À rechercher |  |
+| Rue des Tamaris | résidentielle | 69 | 1203_14150 | À rechercher |  |
+| Rue Jean Herlem | résidentielle | 68 | 1203_14150 | À rechercher |  |
+| Rue Albert | résidentielle | 67 | 1203_14150 | À rechercher |  |
+| Allée Edmond Larken | résidentielle | 67 | 1205_14153 | À rechercher |  |
+| Rue Dechesne | résidentielle | 65 | 1203_14150 | À rechercher |  |
+| Square Maurice Ravel | résidentielle | 64 | 1206_14154 | À rechercher |  |
+| Allée des Fauvettes | résidentielle | 63 | 1204_14149 | À rechercher |  |
+| Avenue de la Manche | résidentielle | 61 | 1203_14149 | À rechercher |  |
+| Impasse des Cinq Cheminées | service | 61 | 1205_14152 | À rechercher |  |
+| Square Bernard Shaw | service | 60 | 1203_14153 | À rechercher |  |
+| Square Marin la Meslée | résidentielle | 60 | 1204_14153 | À rechercher |  |
+| Allée Pierre de Coubertin | résidentielle | 55 | 1204_14153 | À rechercher |  |
+| Allée des Genêts | service | 53 | 1204_14153 | À rechercher |  |
+| Place Omer Dewavrin | résidentielle | 52 | 1203_14151 | À rechercher |  |
+| Allée Marie Curie | résidentielle | 50 | 1205_14153 | À rechercher |  |
+| Square Pelletier Doisy | résidentielle | 49 | 1204_14153 | À rechercher |  |
+| Rue des Vinguettes | tertiaire | 49 | 1211_14154 | À rechercher |  |
+| Allée des Bouleaux | résidentielle | 46 | 1204_14153 | À rechercher |  |
+| Allée du Maréchal French | résidentielle | 45 | 1203_14153 | À rechercher |  |
+| Allée du Buis | résidentielle | 44 | 1204_14153 | À rechercher |  |
+| Impasse d'Auvringhen | service | 43 | 1204_14150 | À rechercher |  |
+| Allée Troënes | résidentielle | 41 | 1204_14154 | À rechercher |  |
+| Pont Napoléon | locale | 40 | 1203_14151 | À rechercher |  |
+| Square du Commandant René Mouchotte | résidentielle | 39 | 1203_14154 | À rechercher |  |
+| Allée Walter Scott | résidentielle | 38 | 1203_14153 | À rechercher |  |
+| Square Hubert Latham | résidentielle | 38 | 1204_14153 | À rechercher |  |
+| Place du Contre-Torpilleur Chacal | piétonne | 36 | 1203_14151 | À rechercher |  |
+| Chemin des Ajoncs | résidentielle | 36 | 1204_14154 | À rechercher |  |
+| Allée Eglantier | résidentielle | 35 | 1204_14154 | À rechercher |  |
+| Rue Monseigneur Haffreingue | résidentielle | 34 | 1203_14150 | À rechercher |  |
+| Allée du Docteur Wright | résidentielle | 33 | 1203_14153 | À rechercher |  |
+| Allée du Bois Joli | résidentielle | 33 | 1204_14154 | À rechercher |  |
+| Clos du Chèvrefeuille | résidentielle | 32 | 1204_14153 | À rechercher |  |
+| Allée de la Spirée | résidentielle | 32 | 1204_14154 | À rechercher |  |
+| Impasse Saint-Maurice | résidentielle | 29 | 1203_14150 | À rechercher |  |
+| Allée des Bruants | résidentielle | 28 | 1204_14149 | À rechercher |  |
+| Rue du Vieux Port | résidentielle | 17 | 1203_14151 | À rechercher |  |
+| Le Courtil de l'Église | résidentielle | 15 | 1210_14158 | À rechercher |  |
+
+## Saint-Martin : 85 rues nommées, 8 comparées à Street View
+
+| Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
+|---|---|---|---|---|---|
+| L'Européenne | autoroute | 7270 | 1208_14142 | À rechercher |  |
+| Route de Desvres | primaire | 5200 | 1212_14138 | À corriger | D341 : enrobé gris, ligne de rive, tirets centraux, accotement herbeux ; le jeu trace une bande claire de gravier à gauche |
+| Rue Pierre Martin | résidentielle | 2251 | 1211_14142 | À rechercher |  |
+| Chemin du Lot | résidentielle | 2228 | 1212_14139 | À rechercher |  |
+| Route de Rupembert | tertiaire | 1924 | 1211_14144 | À rechercher |  |
+| Chemin de la Cluse | locale | 1670 | 1209_14143 | À rechercher |  |
+| Rue de la Croix Abot | locale | 1526 | 1207_14139 | À rechercher |  |
+| Route de Peulinghen | résidentielle | 1402 | 1210_14141 | À rechercher |  |
+| Rue Caucherie | locale | 1237 | 1209_14141 | Reconstituée | enrobé gris usé, bords herbeux, pas de trottoir |
+| Rue du Chemin Vert | locale | 1211 | 1206_14137 | À rechercher |  |
+| Rocade Sud de Boulogne | voie rapide | 1184 | 1205_14136 | À rechercher |  |
+| Rue de l'Orme | résidentielle | 1180 | 1205_14138 | À rechercher |  |
+| Route de Saint-Omer | secondaire | 1108 | 1207_14141 | À rechercher |  |
+| Rue du Mont Joie | résidentielle | 1081 | 1207_14141 | À rechercher |  |
+| Chemin de Pelinghen | primaire | 927 | 1208_14141 | Reconstituée | enrobé gris, ligne de rive absente du jeu |
+| Chemin du Bois de Souverain Moulin | résidentielle | 915 | 1212_14144 | À rechercher |  |
+| Bois du Mont Lambert | primaire | 840 | 1210_14139 | À rechercher |  |
+| Rue de la Capelle | résidentielle | 820 | 1213_14142 | À rechercher |  |
+| Rue de la Chapelle | résidentielle | 810 | 1214_14142 | À rechercher |  |
+| Rue de l'Hippodrome | résidentielle | 808 | 1213_14141 | À rechercher |  |
+| Rue du Four à Chaux | résidentielle | 789 | 1205_14139 | À rechercher |  |
+| Rue du Moulin l'Abbé | résidentielle | 747 | 1213_14142 | À rechercher |  |
+| Rue de la Plaine Saint-Martin | résidentielle | 729 | 1208_14141 | À rechercher |  |
+| Le Blanc Pignon | résidentielle | 714 | 1210_14142 | À rechercher |  |
+| Rue Charles Gide | résidentielle | 702 | 1205_14139 | À rechercher |  |
+| Rue de l'Epissotte | résidentielle | 603 | 1210_14139 | Reconstituée | enrobé gris clair, bordure, haie |
+| Rue Fontaine du Bourreau | locale | 598 | 1206_14138 | À rechercher |  |
+| Chemin de la Watine | résidentielle | 588 | 1211_14143 | À rechercher |  |
+| Rue de Patin | résidentielle | 580 | 1205_14137 | À rechercher |  |
+| Rue du Boudoir | résidentielle | 579 | 1212_14138 | À rechercher |  |
+| Résidence du Maréchal Leclerc | résidentielle | 550 | 1205_14137 | À rechercher |  |
+| Rue Giraux Sannier | tertiaire | 522 | 1207_14140 | Reconstituée | enrobé, lignes de rive blanches non rendues, barrière |
+| Rue Ballin | résidentielle | 504 | 1210_14139 | À rechercher |  |
+| Rue de Bertinghen | résidentielle | 501 | 1206_14139 | À rechercher |  |
+| Route Nationale | tertiaire | 474 | 1214_14143 | À rechercher |  |
+| Chemin Vert | locale | 430 | 1205_14136 | À rechercher |  |
+| Rue Gaugere | résidentielle | 403 | 1209_14142 | À rechercher |  |
+| Rue d'Echinghen | tertiaire | 381 | 1211_14138 | Reconstituée | enrobé fissuré, trottoir enrobé, bordure |
+| Allée des Fougères | résidentielle | 380 | 1212_14138 | À rechercher |  |
+| Chemin du Petit Lot | résidentielle | 376 | 1210_14139 | À rechercher |  |
+| Rue du Général Mangin | résidentielle | 340 | 1207_14141 | À rechercher |  |
+| Résidence des Hêtres | résidentielle | 336 | 1204_14137 | À rechercher |  |
+| Résidence Maréchal Leclerc | résidentielle | 331 | 1205_14138 | À rechercher |  |
+| Rue Georges Boillot | résidentielle | 289 | 1207_14141 | Reconstituée | enrobé gris, trottoir enrobé usé |
+| Rue Gaston Durieux | secondaire | 271 | 1207_14141 | À rechercher |  |
+| Rue du Mont d'Ostrohove | résidentielle | 269 | 1204_14137 | À rechercher |  |
+| L'Hermitage du Point du Jour | résidentielle | 261 | 1211_14144 | À rechercher |  |
+| Viaduc d'Echinghen (1301 M) | autoroute | 252 | 1206_14136 | À rechercher |  |
+| Viaduc d'Echinghen | autoroute | 246 | 1206_14136 | À rechercher |  |
+| Rue Louis Lumière | résidentielle | 245 | 1212_14142 | À rechercher |  |
+| Chemin de Bertinghen | service | 236 | 1205_14138 | À rechercher |  |
+| Résidence Bellay | résidentielle | 229 | 1205_14138 | À rechercher |  |
+| Rue des Bouleaux | résidentielle | 228 | 1205_14138 | À rechercher |  |
+| Allée des Jardins d'Anemone | zone de rencontre | 225 | 1206_14138 | Documentée | zone de rencontre devant des garages : enrobé gris, haie ; le jeu montre un grand aplat clair |
+| Rue Léon Théry | résidentielle | 213 | 1207_14141 | À rechercher |  |
+| Résidence les Campanules | résidentielle | 205 | 1205_14139 | À rechercher |  |
+| Cité des Ormes | résidentielle | 174 | 1205_14138 | À rechercher |  |
+| Rue de la Bouverie | tertiaire | 167 | 1212_14138 | À rechercher |  |
+| Rue de Macquinghen | tertiaire | 165 | 1213_14139 | À rechercher |  |
+| Place de l'Orme | résidentielle | 154 | 1204_14137 | À rechercher |  |
+| Chemin de la Waroquerie | service | 154 | 1206_14139 | À rechercher |  |
+| Rue de la Troquette | résidentielle | 144 | 1210_14139 | À rechercher |  |
+| Résidence le Ruisseau | résidentielle | 124 | 1214_14142 | À rechercher |  |
+| Rue du Bel Air | résidentielle | 122 | 1204_14137 | À rechercher |  |
+| Clos des Feuillantines | résidentielle | 121 | 1210_14139 | À rechercher |  |
+| Chemin de Villebois | locale | 120 | 1207_14140 | À rechercher |  |
+| Rue Duminy | locale | 115 | 1210_14139 | À rechercher |  |
+| Rue du Domaine des Maraichers | résidentielle | 111 | 1206_14138 | À rechercher |  |
+| Résidence Huplandre | résidentielle | 109 | 1214_14143 | À rechercher |  |
+| Rue Edmond Dumont | résidentielle | 99 | 1207_14141 | À rechercher |  |
+| Rue Griset | locale | 99 | 1210_14139 | À rechercher |  |
+| Impasse Sainte-Ide | résidentielle | 93 | 1204_14137 | À rechercher |  |
+| Rue du Château | tertiaire | 93 | 1212_14138 | À rechercher |  |
+| Impasse du Moulin l'Abbé | locale | 91 | 1213_14142 | À rechercher |  |
+| Clos des Perce-Neige | résidentielle | 88 | 1210_14139 | À rechercher |  |
+| Chemin du Paradis | service | 83 | 1214_14143 | À rechercher |  |
+| Clos de la Bergerie | résidentielle | 81 | 1205_14138 | À rechercher |  |
+| Avenue de la Forêt | service | 81 | 1214_14143 | À rechercher |  |
+| Chemin des Vingt Mesures | locale | 72 | 1207_14137 | À rechercher |  |
+| Impasse Georges Boillot | résidentielle | 70 | 1207_14141 | À rechercher |  |
+| Clos des Chanterelles | résidentielle | 55 | 1206_14138 | À rechercher |  |
+| Rue Guy Mollet | résidentielle | 55 | 1207_14141 | À rechercher |  |
+| Residence Joachim du Bellay | service | 52 | 1205_14138 | À rechercher |  |
+| Clos des Troënes | résidentielle | 51 | 1205_14137 | À rechercher |  |
+| Route de Baincthun | tertiaire | 14 | 1211_14138 | À rechercher |  |
+
