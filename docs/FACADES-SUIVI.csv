@@ -48,13 +48,13 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,66,640.2,174.8,11.2,Rue des Ursulines,reconstitue,
 1203_14141,67,662.3,182.3,7.5,Rue de Campaigno,reconstitue,
 1203_14141,68,668.6,176.2,7.9,Rue de Campaigno,reconstitue,
-1203_14141,69,659.4,187.5,9,Rue de Campaigno,reconstitue,
-1203_14141,70,673.5,171.2,8,Rue de Campaigno,reconstitue,
+1203_14141,69,659.4,187.5,9,Rue de Campaigno,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
+1203_14141,70,673.5,171.2,8,Rue de Campaigno,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1203_14141,71,675.3,164.2,4.2,Rue de Campaigno,sans-fiche,
 1203_14141,72,647.3,180.3,6.4,Rue des Ursulines,reconstitue,
 1203_14141,73,699.8,168.5,10.3,Rue de Campaigno,reconstitue,
 1203_14141,74,652.8,187.0,7.1,Rue des Ursulines,reconstitue,
-1203_14141,75,674.4,176.3,10,Rue de Campaigno,reconstitue,
+1203_14141,75,674.4,176.3,10,Rue de Campaigno,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1203_14141,76,656.2,188.4,6.5,Rue des Ursulines,sans-fiche,
 1203_14141,77,687.3,126.6,11.3,Rue d'Aumont,photo,
 1203_14141,78,692.2,130.0,13.4,Rue d'Aumont,reconstitue,
@@ -67,7 +67,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,85,684.6,202.8,9.5,Rue de Campaigno,sans-fiche,
 1203_14141,86,680.1,204.1,3.9,Rue des Ursulines,sans-fiche,
 1203_14141,87,683.6,194.5,7,Rue de Campaigno,reconstitue,
-1203_14141,88,674.5,193.9,9.4,Rue de Campaigno,reconstitue,
+1203_14141,88,674.5,193.9,9.4,Rue de Campaigno,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1203_14141,89,684.6,186.9,7.3,Rue de Campaigno,reconstitue,
 1203_14141,90,717.0,219.1,3.7,Rue des Echevins,sans-fiche,
 1203_14141,91,714.3,221.5,5.2,Rue des Echevins,reconstitue,
@@ -81,8 +81,8 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,99,692.8,173.9,10.9,Rue de Campaigno,reconstitue,
 1203_14141,100,623.3,226.0,5.5,(sans nom),sans-fiche,
 1203_14141,101,635.9,235.9,5.2,(sans nom),sans-fiche,
-1203_14141,102,586.9,144.4,8.4,Rue Guyale,reconstitue,
-1203_14141,103,596.1,156.9,9.6,Rue Guyale,reconstitue,
+1203_14141,102,586.9,144.4,8.4,Rue Guyale,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
+1203_14141,103,596.1,156.9,9.6,Rue Guyale,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1203_14141,104,602.2,167.1,11.9,Rue Guyale,reconstitue,
 1203_14141,105,599.3,176.9,3.5,Rue du Puits d'Amour,sans-fiche,
 1203_14141,106,595.8,180.9,8,Rue du Puits d'Amour,sans-fiche,
@@ -421,10 +421,10 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,534,813.7,6.7,4.2,Rue du Château,sans-fiche,
 1204_14141,535,808.3,37.5,7.1,Rue de la Balance,verifie-sv,rue de la Balance, Street View juin 2025 + capture du jeu après modification (10/12)
 1204_14141,536,816.8,43.2,7.3,Rue de la Balance,verifie-sv,rue de la Balance, Street View juin 2025 + capture du jeu après modification (10/12)
-1204_14141,537,823.5,3.8,8.9,Rue du Château,reconstitue,
+1204_14141,537,823.5,3.8,8.9,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1204_14141,538,812.6,-6.1,13.2,Rue du Château,reconstitue,
 1204_14141,539,826.8,34.8,5.8,Rue de l'Oratoire,sans-fiche,
-1204_14141,540,810.0,-13.3,9,Rue du Château,reconstitue,
+1204_14141,540,810.0,-13.3,9,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1204_14141,541,805.1,-13.5,9.5,Rue du Château,verifie-sv,capture jeu après modification (10/12)
 1204_14141,542,808.4,-2.6,5.9,Rue du Château,sans-fiche,
 1204_14141,543,808.1,-5.1,7.1,Rue du Château,sans-fiche,
@@ -450,10 +450,10 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,563,886.8,-18.2,8.8,Rue de Bernet,reconstitue,
 1204_14141,564,862.6,5.4,8.9,Rue de Bernet,sans-fiche,
 1204_14141,565,861.7,16.0,7.9,Rue de Bernet,photo,
-1204_14141,566,849.9,-5.5,8.1,Rue du Château,reconstitue,
+1204_14141,566,849.9,-5.5,8.1,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1204_14141,567,837.0,-8.1,8.9,Rue du Château,sans-fiche,
 1204_14141,568,859.2,-23.1,9.1,Impasse de la Rue de Lille,reconstitue,
-1204_14141,569,829.1,-13.3,8.7,Rue du Château,reconstitue,
+1204_14141,569,829.1,-13.3,8.7,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1204_14141,570,840.8,-15.5,8.7,Impasse de la Rue de Lille,reconstitue,
 1204_14141,571,859.0,-30.9,4.6,Impasse de la Rue de Lille,reconstitue,
 1204_14141,572,832.6,-31.4,8.7,Impasse de la Rue de Lille,verifie-sv,capture jeu après modification (10/12)
@@ -466,7 +466,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,612,847.7,-53.0,15.5,Rue de Lille,verifie-sv,rue de Lille, Street View juin 2025 + capture après
 1204_14141,613,844.3,-47.3,12.7,Impasse de la Rue de Lille,verifie-sv,capture jeu après modification (10/12)
 1204_14141,614,883.4,43.5,13.3,Rue du Château,reconstitue,
-1204_14141,615,874.5,32.7,9.3,Rue du Château,reconstitue,
+1204_14141,615,874.5,32.7,9.3,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1204_14141,616,892.9,43.7,13.1,Promenade des Remparts,reconstitue,
 1204_14141,617,888.3,54.1,7.4,Rue du Château,reconstitue,
 1204_14141,618,890.3,40.0,12.5,Promenade des Remparts,sans-fiche,
