@@ -327,8 +327,8 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,39,766.6,160.3,12.9,(sans nom),sans-fiche,
 1204_14141,40,758.9,174.9,4.2,(sans nom),sans-fiche,
 1204_14141,41,757.1,151.8,3.7,(sans nom),sans-fiche,
-1204_14141,42,765.6,138.1,8.2,Rue de l'Oratoire,reconstitue,
-1204_14141,43,770.2,127.9,8.3,Rue de l'Oratoire,reconstitue,
+1204_14141,42,765.6,138.1,8.2,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
+1204_14141,43,770.2,127.9,8.3,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,44,778.9,124.9,7.6,Rue de l'Oratoire,reconstitue,
 1204_14141,45,794.0,123.0,6.9,Rue Auguste d'Hautefeuille,sans-fiche,
 1204_14141,46,796.9,123.6,8.6,Rue Auguste d'Hautefeuille,sans-fiche,
@@ -378,7 +378,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,166,803.6,114.2,9.5,Rue Auguste d'Hautefeuille,reconstitue,
 1204_14141,167,797.0,110.6,6.4,Rue Auguste d'Hautefeuille,sans-fiche,
 1204_14141,168,786.3,120.3,6,Rue de l'Oratoire,sans-fiche,
-1204_14141,169,784.2,113.1,12,Rue de l'Oratoire,reconstitue,
+1204_14141,169,784.2,113.1,12,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,170,790.0,107.2,9.7,Rue de l'Oratoire,reconstitue,
 1204_14141,171,794.7,106.8,8.9,Rue Auguste d'Hautefeuille,sans-fiche,
 1204_14141,172,795.6,101.4,10.5,Rue Auguste d'Hautefeuille,reconstitue,
@@ -433,8 +433,8 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,546,814.8,48.9,6.3,Rue de la Balance,sans-fiche,
 1204_14141,547,818.3,51.8,8,Rue de la Balance,sans-fiche,
 1204_14141,548,812.7,55.3,11.7,Rue de la Balance,photo,
-1204_14141,549,835.8,41.7,7.5,Rue de l'Oratoire,reconstitue,
-1204_14141,550,828.7,50.4,12.8,Rue de l'Oratoire,reconstitue,
+1204_14141,549,835.8,41.7,7.5,Rue de l'Oratoire,photo,
+1204_14141,550,828.7,50.4,12.8,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,551,814.7,63.1,7,Rue de la Balance,photo,
 1204_14141,552,807.6,52.3,8,Rue de la Balance,photo,
 1204_14141,553,844.0,29.3,11.9,Rue du Château,photo,
@@ -442,7 +442,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,555,832.0,17.4,9,Rue du Château,reconstitue,
 1204_14141,556,824.3,11.3,4.9,Rue du Château,sans-fiche,
 1204_14141,557,823.8,60.1,8,Rue de l'Oratoire,reconstitue,
-1204_14141,558,822.0,61.7,4.7,Rue de l'Oratoire,reconstitue,
+1204_14141,558,822.0,61.7,4.7,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,559,816.6,66.8,4.6,Rue de la Balance,reconstitue,
 1204_14141,560,819.9,64.3,4.4,Rue de l'Oratoire,sans-fiche,
 1204_14141,561,881.6,-0.7,8.2,Rue de Bernet,photo,
@@ -483,19 +483,19 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,642,866.7,48.6,3.7,Rue du Château,sans-fiche,
 1204_14141,643,873.3,64.9,4.7,Rue Saint-Martin,reconstitue,
 1204_14141,644,880.4,65.8,6.6,Rue Saint-Martin,reconstitue,
-1204_14141,645,859.3,49.2,9.8,Rue de l'Oratoire,reconstitue,
+1204_14141,645,859.3,49.2,9.8,Rue de l'Oratoire,photo,
 1204_14141,646,870.8,61.6,3.4,Rue du Château,sans-fiche,
 1204_14141,647,873.5,52.0,2.7,Rue du Château,sans-fiche,
 1204_14141,648,853.6,60.9,7.2,Rue de l'Oratoire,reconstitue,
-1204_14141,649,849.3,64.4,8.5,Rue de l'Oratoire,reconstitue,
+1204_14141,649,849.3,64.4,8.5,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,650,840.8,62.4,11,Rue de l'Oratoire,sans-fiche,
-1204_14141,651,832.8,71.6,8.7,Rue de l'Oratoire,reconstitue,
+1204_14141,651,832.8,71.6,8.7,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,652,853.7,74.0,4.9,Rue Saint-Martin,sans-fiche,
 1204_14141,653,853.5,75.7,1.9,Rue Saint-Martin,sans-fiche,
 1204_14141,654,849.3,66.8,3.7,Rue de l'Oratoire,sans-fiche,
 1204_14141,655,847.4,73.5,5.2,Rue de l'Oratoire,reconstitue,
 1204_14141,656,865.9,56.2,5.8,Rue du Château,sans-fiche,
-1204_14141,657,809.4,88.4,11.5,Rue de l'Oratoire,reconstitue,
+1204_14141,657,809.4,88.4,11.5,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,658,846.3,80.2,3.5,Rue Saint-Martin,sans-fiche,
 1204_14141,659,805.3,96.5,3.4,Rue Auguste d'Hautefeuille,sans-fiche,
 1204_14141,661,932.2,15.9,17.6,(sans nom),reconstitue,
