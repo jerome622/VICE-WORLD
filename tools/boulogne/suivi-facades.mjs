@@ -9,7 +9,12 @@ import { FICHES_RECONSTITUEES } from '../../src/boulogne/facades-reconstituees.t
 import { FICHES_RUES } from '../../src/boulogne/facades-reconstituees-rues.ts'
 import { LOT1 } from '../../src/boulogne/lille-lot1.ts'
 const verified = existsSync('docs/FACADES-VERIFIEES.json') ? JSON.parse(await readFile('docs/FACADES-VERIFIEES.json', 'utf8')) : {}
-const out = ['secteur,indice,x,z,hauteur,rue_osm,statut,note']
+// statut_final : VERIFIE (référence réelle + comparaison après modification) | DOCUMENTE (référence trouvée, rendu non validé) | RECONSTITUE (aucune référence) | A_CORRIGER (défaut identifié) | NON_RATTACHABLE (références cherchées, aucune rattachable)
+// A_CORRIGER et NON_RATTACHABLE viennent de docs/FACADES-ETAT.json (verifie.mjs --etat) ; une façade « vérifiée » sans fiche est ramenée à A_CORRIGER (statut faux)
+const etat = existsSync('docs/FACADES-ETAT.json') ? JSON.parse(await readFile('docs/FACADES-ETAT.json', 'utf8')) : {}
+const q = (t) => /[",\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t
+const comptes = {}
+const out = ['secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note']
 const perRue = {}
 for (const id of REMPARTS_SECTORS) {
   const s = JSON.parse(await readFile(`public/data/boulogne/${id}.json`, 'utf8'))
@@ -26,9 +31,20 @@ for (const id of REMPARTS_SECTORS) {
     const key = `${id}:${i}`, v = verified[key]
     const statut = v ? 'verifie-sv' : f
     perRue[rue] = perRue[rue] ?? { n: 0, v: 0 }; perRue[rue].n++; if (v) perRue[rue].v++
-    out.push([id, i, cx.toFixed(1), cz.toFixed(1), b.h ?? '', JSON.stringify(rue).replace(/"/g, ''), statut, v ?? ''].join(','))
+    const e = etat[key]
+    let final = statut === 'verifie-sv' || statut === 'lot1' ? 'VERIFIE' : statut === 'photo' ? 'DOCUMENTE' : 'RECONSTITUE', note = v ?? ''
+    if (e) { final = e.statut === 'a-corriger' ? 'A_CORRIGER' : 'NON_RATTACHABLE'; note = [e.note, v ? `(ancienne note : ${v})` : ''].filter(Boolean).join(' ') }
+    else {
+      const ph = FICHES[id]?.[i]?.photo ?? ''
+      if (/^aucune/.test(ph) && final !== 'RECONSTITUE') { note = `${v ? 'vérification retirée : ' : ''}fiche sans photo ni référence réelle (${v ?? ph.slice(0, 60)})`; final = 'RECONSTITUE' }
+      else if (final === 'VERIFIE' && /de loin/.test(ph + (v ?? ''))) { final = 'DOCUMENTE'; note = `référence prise de loin, comparaison grossière (${v})` }
+      else if (final === 'VERIFIE' && /probable/i.test(ph)) note = `[attribution probable] ${v}`
+    }
+    if (!e && v && f === 'sans-fiche') { final = 'A_CORRIGER'; note = `statut faux : marquée vérifiée sans fiche (${v})` }
+    comptes[final] = (comptes[final] ?? 0) + 1
+    out.push([id, i, cx.toFixed(1), cz.toFixed(1), b.h ?? '', JSON.stringify(rue).replace(/"/g, ''), statut, final, q(note)].join(','))
   })
 }
 console.log(out.join('\n'))
 console.error(Object.entries(perRue).sort((a, b) => b[1].n - a[1].n).map(([r, v]) => `${r}: ${v.n} (${v.v} vérifiés)`).join('\n'))
-console.error('TOTAL', out.length - 1)
+console.error('TOTAL', out.length - 1, JSON.stringify(comptes))

@@ -5,6 +5,7 @@ import { heightAt, type Sector } from './data.ts'
 import { lilleFacade } from './lille.ts'
 import { lot1, lot1On, pignon518 } from './lille-lot1.ts'
 import { facade, fiche } from './facades-rendu.ts'
+import { inRemparts } from './remparts.ts'
 
 export type Attributes = { usage: string; nature: string; murs: string | null; toit: string | null; etages: number | null; logements: number | null; annee: number | null; leger: boolean; faitage: number | null } | null
 export type Family = 'boulonnaise' | 'brique' | 'ancien' | 'contemporain' | 'commerce' | 'industriel' | 'portuaire' | 'public' | 'annexe'
@@ -29,11 +30,12 @@ export function area(points: P[]) {
   return points.reduce((sum, a, i) => { const b = points[(i + 1) % points.length]!; return sum + a.x * b.y - b.x * a.y }, 0) / 2
 }
 
-export function family(a: Attributes, height: number, surface: number, nearWater: boolean, random: () => number): Family {
+export function family(a: Attributes, height: number, surface: number, nearWater: boolean, random: () => number, inside = false): Family {
   const nature = a?.nature ?? '', usage = a?.usage ?? ''
   if (/Eglise|Chapelle|Monument|Tour|Château|Fort|Arc/.test(nature) || usage === 'Religieux' || usage === 'Sportif') return 'public'
   // nature générique « Industriel, agricole ou commercial » : un petit volume bas est une remise, pas un hangar en tôle
-  const petit = height < 5.5 && surface < 60
+  // dans la Haute-Ville, cette nature générique sans usage industriel n'est jamais un hangar (tôle bleue des cours et îlots)
+  const petit = (height < 5.5 && surface < 60) || (inside && height < 9)
   if ((/Industriel|Silo|Serre/.test(nature) || usage === 'Industriel' || usage === 'Agricole') && !(petit && usage !== 'Industriel' && !/Silo|Serre/.test(nature))) return nearWater ? 'portuaire' : 'industriel'
   if (usage === 'Annexe' || a?.leger || height < 3.2 || surface < 22) return 'annexe'
   if (usage === 'Commercial et services') return surface > 700 && height < 9 ? (nearWater ? 'portuaire' : 'industriel') : 'commerce'
@@ -128,7 +130,7 @@ export function plan(context: Context, index: number) {
   const random = seeded(building.ring[0]!, building.ring[1]!)
   const ground = building.base ?? Math.min(...points.map((p) => heightAt(sector, p.x, p.y)))
   const height = building.h ?? 6, surface = Math.abs(area(points))
-  const f = family(a, height, surface, context.nearWater(points[0]!.x, points[0]!.y), random)
+  const f = family(a, height, surface, context.nearWater(points[0]!.x, points[0]!.y), random, inRemparts(points[0]!.x, points[0]!.y))
   const m = materials(f, a, random)
   // faîtage : hauteur IGN quand elle existe
   const rise = m.roof === 'plat' ? 0 : Math.min(6, a?.faitage ?? (f === 'annexe' ? 0.8 : 2.2))
