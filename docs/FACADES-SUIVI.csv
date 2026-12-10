@@ -238,9 +238,9 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,850,709.7,11.8,9.3,(sans nom),sans-fiche,
 1203_14141,851,705.8,35.2,9.5,Rue de la Providence,sans-fiche,
 1203_14141,852,726.0,14.6,9.4,(sans nom),reconstitue,
-1203_14141,853,737.8,16.5,8.8,Rue de Lille,reconstitue,
-1203_14141,854,735.2,25.5,7.8,Rue de Lille,reconstitue,
-1203_14141,855,742.1,29.0,9.4,Rue de Lille,reconstitue,
+1203_14141,853,737.8,16.5,8.8,Rue de Lille,photo,
+1203_14141,854,735.2,25.5,7.8,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
+1203_14141,855,742.1,29.0,9.4,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1203_14141,856,709.3,31.9,8.4,Rue de la Providence,sans-fiche,
 1203_14141,857,712.0,41.0,2.1,Rue de la Providence,sans-fiche,
 1203_14141,858,711.1,41.8,2.4,Rue de la Providence,sans-fiche,
@@ -252,7 +252,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,864,710.4,42.8,3,Rue de la Providence,sans-fiche,
 1203_14141,865,707.9,47.1,7.6,Rue de la Providence,sans-fiche,
 1203_14141,866,718.2,53.8,12.9,Rue de Lille,reconstitue,
-1203_14141,867,715.3,56.0,13.9,Rue de Lille,photo,
+1203_14141,867,715.3,56.0,13.9,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1203_14141,868,712.9,40.1,3.1,Rue de la Providence,sans-fiche,
 1203_14141,869,702.3,46.7,4.6,Rue de la Providence,sans-fiche,
 1203_14141,870,702.6,56.6,11.1,Rue de la Providence,sans-fiche,
@@ -264,16 +264,16 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,876,727.0,21.7,2.7,Rue de Lille,reconstitue,
 1203_14141,877,707.4,40.9,7.9,Rue de la Providence,sans-fiche,
 1203_14141,878,696.4,81.8,14,Rue de Lille,photo,
-1203_14141,879,744.6,19.7,9.6,Rue de Lille,reconstitue,
-1203_14141,880,746.4,14.7,10.2,Rue de Lille,reconstitue,
+1203_14141,879,744.6,19.7,9.6,Rue de Lille,photo,
+1203_14141,880,746.4,14.7,10.2,Rue de Lille,photo,
 1203_14141,881,738.5,-2.2,11.9,Parvis Notre-Dame,photo,
 1203_14141,882,744.7,12.8,10,Rue de Lille,reconstitue,
-1203_14141,883,728.0,34.6,7.9,Rue de Lille,reconstitue,
+1203_14141,883,728.0,34.6,7.9,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1203_14141,884,742.5,11.3,10,Rue de Lille,reconstitue,
 1203_14141,885,744.0,10.5,10.1,Rue de Lille,reconstitue,
 1203_14141,886,713.8,65.1,8.6,Rue de Lille,verifie-sv,Street View août 2016 : store vert et lanterne ajoutés, capture relue
 1203_14141,887,727.8,-10.2,3.7,(sans nom),sans-fiche,
-1203_14141,888,728.6,41.8,9.1,Rue de Lille,verifie-sv,Street View avril 2025 (de loin), comparaison grossière, capture relue (store de 289 retiré : apparaissait aussi du mauvais côté, non expliqué)
+1203_14141,888,728.6,41.8,9.1,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1203_14141,889,723.9,42.2,8.5,Rue de Lille,photo,
 1203_14141,890,673.6,-16.6,9.3,Rue du Cloître,sans-fiche,
 1203_14141,891,688.3,-19.4,8,Rue du Cloître,sans-fiche,
@@ -291,7 +291,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,903,693.3,-8.2,3.4,Rue du Cloître,sans-fiche,
 1203_14141,904,698.4,-10.9,5.1,Rue du Cloître,sans-fiche,
 1203_14141,905,687.8,76.0,11.7,Rue de la Providence,photo,
-1203_14141,906,747.8,10.6,10.5,Rue de Lille,reconstitue,
+1203_14141,906,747.8,10.6,10.5,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1203_14141,907,721.7,32.4,6.4,Rue de Lille,reconstitue,
 1203_14141,908,715.0,33.0,7.3,(sans nom),reconstitue,
 1203_14141,909,708.3,73.7,10.5,Rue de Lille,verifie-sv,rue de Lille, bas de rue : fiche d'après Street View août 2016 (panorama La Poivrière), comparée à une capture du jeu ; teintes et détails estimés
@@ -311,8 +311,8 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,23,759.5,140.2,10.2,Rue de l'Oratoire,sans-fiche,
 1204_14141,24,752.2,166.0,4,(sans nom),sans-fiche,
 1204_14141,25,751.1,93.7,9.1,Rue de l'Oratoire,sans-fiche,
-1204_14141,26,758.0,51.2,9.2,Rue de Lille,reconstitue,
-1204_14141,27,762.5,43.0,9.9,Rue de Lille,reconstitue,
+1204_14141,26,758.0,51.2,9.2,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
+1204_14141,27,762.5,43.0,9.9,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1204_14141,28,753.1,-51.5,13.8,(sans nom),sans-fiche,
 1204_14141,29,750.8,0.5,10.5,Parvis Notre-Dame,photo,
 1204_14141,30,761.4,209.2,10.3,Rue Saint-Martin,sans-fiche,
@@ -366,7 +366,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,154,752.1,61.6,12.3,(sans nom),reconstitue,
 1204_14141,155,768.4,70.6,6.4,(sans nom),sans-fiche,
 1204_14141,156,774.2,43.1,3.3,Rue de la Balance,sans-fiche,
-1204_14141,157,761.9,31.7,12.7,Rue de Lille,reconstitue,
+1204_14141,157,761.9,31.7,12.7,Rue de Lille,verifie-sv,capture jeu après modification (oblique rue de Lille, 10/12)
 1204_14141,158,775.1,57.7,8.8,Rue de la Balance,sans-fiche,
 1204_14141,159,783.8,53.2,5.3,Rue de la Balance,sans-fiche,
 1204_14141,160,773.3,35.3,12.9,Rue de la Balance,sans-fiche,
