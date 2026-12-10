@@ -4,7 +4,7 @@ import { emptyMesh, plan, roof, surfaceOf, walls, type Context, type Mesh } from
 import { heightAt } from './data.ts'
 import { FICHES, type Fiche } from './facades-donnees.ts'
 import { FICHES_RECONSTITUEES } from './facades-reconstituees.ts'
-import { chimney, dormer, edge, panel, putter, window_ } from './lille-lot1.ts'
+import { chimney, dormer, edge, lantern, panel, putter, window_ } from './lille-lot1.ts'
 import { rempartsOff } from './remparts.ts'
 
 export const fiche = (sector: string, index: number): Fiche | undefined => rempartsOff() ? undefined : (FICHES[sector]?.[index] ?? ((typeof location !== 'undefined' && /reconstitue=non/.test(location.search)) ? undefined : FICHES_RECONSTITUEES[sector]?.[index]))
@@ -268,6 +268,12 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
       }
       continue
     }
+    if (seen && f.store) { // store de boutique : pan incliné rendu par 4 marches et lambrequin (couleur et position d'après photo)
+      const { couleur, de, a, haut = 3.1, saillie = 1.1 } = f.store, w = Math.min(a, e.length - 0.05) - de
+      for (let k = 0; k < 4; k++) add(mesh.boxes, de + w / 2, g + haut - 0.14 * k, 0.1 + saillie * (k + 0.5) / 4, w, 0.06, saillie / 4 + 0.02, couleur)
+      add(mesh.boxes, de + w / 2, g + haut - 0.62, 0.1 + saillie, w, 0.2, 0.04, couleur)
+    }
+    if (seen && f.lanternes) for (const [u, y] of f.lanternes) lantern(mesh, e, u, g + y)
     if (f.fronton) { // pilastres entre les travées centrales et fronton triangulaire
       for (let k = 1; k < n; k++) add(mesh.boxes, step * k, g + (ground + high - 0.7) / 2, 0.14, 0.55, high - ground - 0.7, 0.2, f.cadre)
       add(mesh.boxes, e.length / 2, eave - 0.6, 0.12, e.length, 0.5, 0.22, f.cadre)

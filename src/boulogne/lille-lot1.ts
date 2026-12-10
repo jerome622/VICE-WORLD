@@ -216,7 +216,7 @@ export const TERRACE: Array<[number, number, number]> = []
 for (const [index, list] of [[194, [0.8]], [196, [0.9, 2.4, 3.9, 5.4]]] as const) for (const u of list) TERRACE.push([u, 0.65, index])
 
 // lanterne ancienne sur console en fer
-function lantern(mesh: Mesh, e: Edge, u: number, y: number) {
+export function lantern(mesh: Mesh, e: Edge, u: number, y: number) {
   const add = putter(e)
   add(mesh.boxes, u, y, 0.3, 0.05, 0.05, 0.6, '#1d2022')
   add(mesh.boxes, u, y - 0.18, 0.18, 0.04, 0.04, 0.34, '#1d2022')

@@ -96,12 +96,12 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,228,592.5,118.9,11.1,Rue Guyale,sans-fiche,
 1203_14141,229,636.1,118.0,11.4,Rue Guyale,sans-fiche,
 1203_14141,271,711.7,115.0,11.2,Rue Henry,photo,
-1203_14141,272,713.7,100.7,8.1,Rue de Lille,reconstitue,
+1203_14141,272,713.7,100.7,8.1,Rue de Lille,verifie-sv,bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue
 1203_14141,273,736.4,112.6,7.1,Rue de l'Oratoire,sans-fiche,
 1203_14141,274,745.6,116.3,3.7,Rue de l'Oratoire,sans-fiche,
 1203_14141,275,730.7,100.2,6.2,(sans nom),reconstitue,
 1203_14141,276,706.3,101.9,10.8,Rue de Lille,photo,
-1203_14141,277,716.7,91.1,10.1,Rue de Lille,reconstitue,
+1203_14141,277,716.7,91.1,10.1,Rue de Lille,verifie-sv,bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue
 1203_14141,278,740.4,90.1,6.2,(sans nom),reconstitue,
 1203_14141,279,731.1,80.6,8.7,Rue de Lille,verifie-sv,rue de Lille, bas de rue : fiche d'après Street View août 2016 (panorama La Poivrière), comparée à une capture du jeu ; teintes et détails estimés
 1203_14141,280,722.7,80.5,11,Rue de Lille,photo,
@@ -256,8 +256,8 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,868,712.9,40.1,3.1,Rue de la Providence,sans-fiche,
 1203_14141,869,702.3,46.7,4.6,Rue de la Providence,sans-fiche,
 1203_14141,870,702.6,56.6,11.1,Rue de la Providence,sans-fiche,
-1203_14141,871,701.0,73.5,7.4,Rue de Lille,reconstitue,
-1203_14141,872,700.7,82.2,11.9,Rue de Lille,reconstitue,
+1203_14141,871,701.0,73.5,7.4,Rue de Lille,verifie-sv,bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue
+1203_14141,872,700.7,82.2,11.9,Rue de Lille,verifie-sv,bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue
 1203_14141,873,693.3,79.7,11.9,Place Godefroy de Bouillon,photo,
 1203_14141,874,693.8,66.7,12,Rue de la Providence,sans-fiche,
 1203_14141,875,692.9,72.3,11.7,Rue de la Providence,sans-fiche,
