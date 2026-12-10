@@ -551,7 +551,7 @@ async function start() {
     if (!ready && (playing ? game?.player.root.visible && loaded.get(PILOT[0]!)?.district?.ready() : loaded.size > 0)) {
       step('jeu prêt')
       // &jeu=1&x=…&z=… : le personnage est déposé à cet endroit
-      if (game && query.has('x')) game.player.setPose(new THREE.Vector3(Number(query.get('x')), 0, Number(query.get('z'))), Number(query.get('cap') ?? 0))
+      if (game && query.has('x')) { game.player.setPose(new THREE.Vector3(Number(query.get('x')), 0, Number(query.get('z'))), Number(query.get('cap') ?? 0)); game.look(Number(query.get('cap') ?? 0)) } // la caméra regarde dans le même sens que le personnage
       ready = true
       localStorage.removeItem('boulogne-etape')
     }
