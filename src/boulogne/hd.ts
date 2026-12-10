@@ -1,7 +1,7 @@
 // Rendu des bâtiments détaillés : matériaux partagés, détail près du joueur, volumes texturés plus loin.
 import * as THREE from 'three'
-import type { Ground, Sector } from './data.ts'
-import { detailed, emptyMesh, footprint, inside, occupancy, simple, type Attributes, type Context, type Mesh } from './batiments.ts'
+import { surfaceAt, type Ground, type Sector } from './data.ts'
+import { detailed, emptyMesh, footprint, inside, occupancy, simple, type Attributes, type Box, type Context, type Mesh } from './batiments.ts'
 import { drivable, furnish, solids, world, type Decor } from './amenagements.ts'
 import { createNature } from './nature.ts'
 import { dayGlow, glow, litWindows, neutralRoad, night, weather } from './graphismes.ts'
@@ -11,6 +11,7 @@ import { inPlace, placeDetails, placeMesh, placeNear, placeOn, saintJeanDetails 
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
 import { commerceObstacles, commerceSigns } from './commerces.ts'
 import { espaces, espacesObstacles } from './espaces.ts'
+import { appliquer, batimentsMasques, capturer, deplaces, editeurOn, enseignes, maillage, obstaclesLampadaires, pieces, pourSecteur, routesMasquees } from './mes-objets.ts'
 import { ROAD, frame, street, streetNetwork, type Obstacle, type Road } from './rues.ts'
 
 const CHUNK = 80 // m : taille d'un îlot de chargement
@@ -443,6 +444,9 @@ const release = (group: THREE.Group) => {
 
 export async function createDistrict(sector: Sector, ground: Ground, attributes: Attributes[], materials: Materials, decor: Decor, reserve?: { x: number; z: number; count: number }, osm: Osm = { points: [], lines: [] }, pause: () => Promise<unknown> = async () => {}, site: { hidden: Set<number>; obstacles: Obstacle[] } = { hidden: new Set(), obstacles: [] }) {
   const root = new THREE.Group()
+  // maillages dessinés une seule fois (place, rond-point, espaces) : gardés pour pouvoir les redessiner après une correction
+  const fixes: Array<{ mesh: Mesh; group: THREE.Group }> = []
+  const fixe = (mesh: Mesh) => { const group = toGroup(maillage(mesh, sector.id), materials, 'near'); fixes.push({ mesh, group }); root.add(group) }
   const prints = sector.buildings.map((b) => footprint(b.ring))
   const water = ground.water.map((rings) => rings[0]!).map((r) => Array.from({ length: r.length / 2 }, (_, i) => ({ x: r[i * 2]! / 10, y: r[i * 2 + 1]! / 10 })))
   const context: Context = {
@@ -453,7 +457,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   }
   const net = streetNetwork(sector, context)
   type Slice = [Road, number, number]
-  type Chunk = { x: number; z: number; ids: number[]; slices: Slice[]; far: THREE.Group | null; near: THREE.Group | null; obstacles: Obstacle[] }
+  type Chunk = { x: number; z: number; ids: number[]; slices: Slice[]; far: THREE.Group | null; near: THREE.Group | null; obstacles: Obstacle[]; mesh: { near?: Mesh; far?: Mesh } }
   await pause() // préparation étalée sur plusieurs images : pas d'à-coup en roulant
   const crossingsRead = realCrossings(net, osm)
   const city = urbanise(sector, net, prints, osm)
@@ -477,7 +481,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     city.obstacles.push(...added.obstacles)
     const shape = emptyMesh()
     gambetta(shape, sector, ROAD)
-    root.add(toGroup(shape, materials, 'near'))
+    fixe(shape)
   }
   const placeCars = new Set<unknown>(), rueCars = new Set<unknown>() // rueCars : voitures fixes de la rue Saint-Jean, jamais rendues conduisibles
   if (placeOn(sector.id)) {
@@ -501,7 +505,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     rue.cars.forEach((c) => rueCars.add(c))
     city.obstacles.push(...rue.obstacles)
     shape.boxes.push(...rue.boxes)
-    root.add(toGroup(shape, materials, 'near'))
+    fixe(shape)
   }
   // places laissées aux voitures conduisibles : retirées du décor fixe
   const reserved: typeof items.cars = []
@@ -511,33 +515,76 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   }
   // et de la place pour sortir : pas de voiture fixe devant, derrière ni à côté
   items.cars = items.cars.filter((car) => reserved.every((other) => Math.hypot(other.x - car.x, other.z - car.z) > 7.5))
+  // objets posés à la main avec l'éditeur (après les filtres : rien n'est retiré)
+  const miens = pourSecteur(sector, net)
+  // éléments du jeu : photographiés tels quels, puis corrigés (déplacés, tournés, retirés) d'après mes-objets.json
+  const registre = capturer(items.trees, items.props, items.cars, city.lamps)
+  const origine = { trees: [...items.trees], props: [...items.props], cars: [...items.cars], lamps: [...city.lamps] }
+  const yAt = (x: number, z: number) => surfaceAt(sector, x, z) + (net.onRoad(x, z) ? ROAD : net.onWalk(x, z))
+  const refaire = () => {
+    const absents = appliquer(registre, yAt), reste = <T,>(l: T[]) => l.filter((q) => !absents.has(q as never))
+    items.trees = [...reste(origine.trees), ...miens.trees]; items.props = [...reste(origine.props), ...miens.props]; items.cars = [...reste(origine.cars), ...miens.cars]
+    city.lamps.splice(0, city.lamps.length, ...reste(origine.lamps), ...miens.lamps)
+  }
+  refaire()
   // contours d'eau IGN : les anneaux intérieurs sont des îles
   const lakes = ground.water.map((rings) => rings.map((r) => footprint(r).points))
-  const ground3 = world(sector, context, net, [...solids(items), ...city.obstacles, ...site.obstacles, ...lot1Obstacles(sector.id), ...commerceObstacles(sector.id), ...espacesObstacles(sector.id)], (x, z) => lakes.some((rings) => rings.reduce((wet, ring) => inside(ring, x, z) ? !wet : wet, false)))
+  const ground3 = world(sector, context, net, [...solids(items), ...city.obstacles, ...site.obstacles, ...lot1Obstacles(sector.id), ...commerceObstacles(sector.id), ...espacesObstacles(sector.id), ...obstaclesLampadaires(sector)], (x, z) => lakes.some((rings) => rings.reduce((wet, ring) => inside(ring, x, z) ? !wet : wet, false)))
   const chunks = new Map<string, Chunk>()
   const chunkAt = (x: number, z: number) => {
     const i = Math.floor(x / CHUNK), j = Math.floor(z / CHUNK)
     let c = chunks.get(`${i},${j}`)
-    if (!c) chunks.set(`${i},${j}`, c = { x: (i + 0.5) * CHUNK, z: (j + 0.5) * CHUNK, ids: [], slices: [], far: null, near: null, obstacles: [] })
+    if (!c) chunks.set(`${i},${j}`, c = { x: (i + 0.5) * CHUNK, z: (j + 0.5) * CHUNK, ids: [], slices: [], far: null, near: null, obstacles: [], mesh: {} })
     return c
   }
   // les bâtiments remplacés par un monument ne sont pas redessinés (leurs collisions restent)
-  prints.forEach((p, id) => site.hidden.has(id) || chunkAt((p.box[0] + p.box[2]) / 2, (p.box[1] + p.box[3]) / 2).ids.push(id))
+  let masques = batimentsMasques(sector.id) // bâtiments masqués avec l'éditeur (leurs collisions restent)
+  const centre = (id: number) => [(prints[id]!.box[0] + prints[id]!.box[2]) / 2, (prints[id]!.box[1] + prints[id]!.box[3]) / 2] as const
+  prints.forEach((_, id) => site.hidden.has(id) || masques.has(id) || chunkAt(...centre(id)).ids.push(id))
   // rues coupées en tranches de 20 m au plus
-  for (const road of net.roads) for (let from = 0; from < road.length - 0.1; from += 20) {
-    const to = Math.min(road.length, from + 20), middle = frame(road, (from + to) / 2)
-    chunkAt(middle.x, middle.z).slices.push([road, from, to])
+  let voiesMasquees = routesMasquees(sector.id)
+  const tranches = (road: Road) => Array.from({ length: Math.max(0, Math.ceil((road.length - 0.1) / 20)) }, (_, k) => { const from = k * 20, to = Math.min(road.length, from + 20), middle = frame(road, (from + to) / 2); return { from, to, chunk: chunkAt(middle.x, middle.z) } })
+  for (const road of net.roads) if (!voiesMasquees.has(road.index)) for (const t of tranches(road)) t.chunk.slices.push([road, t.from, t.to])
+  // bâtiments et voies déplacés ou tournés (éditeur et jeu) : la copie est dessinée seule, puis posée avec une translation et une rotation complète (pivot au centre, au niveau du sol)
+  const groupeDeplaces = new THREE.Group()
+  root.add(groupeDeplaces)
+  const rebatirDeplaces = () => {
+    for (const g of [...groupeDeplaces.children] as THREE.Group[]) release(g)
+    const poser = (mesh: Mesh, cx: number, cz: number, c: { x?: number; y?: number; z?: number; angle?: number; q?: number[] }, tag: Record<string, number | string>) => {
+      const y0 = ground3.height(cx, cz), inner = toGroup(mesh, materials, 'near'), wrap = new THREE.Group()
+      inner.position.set(-cx, -y0, -cz); wrap.add(inner)
+      wrap.position.set(cx + (c.x ?? 0), y0 + (c.y ?? 0), cz + (c.z ?? 0))
+      if (c.q) wrap.quaternion.set(c.q[0]!, c.q[1]!, c.q[2]!, c.q[3]!); else wrap.rotation.y = c.angle ?? 0
+      wrap.traverse((o) => Object.assign(o.userData, tag))
+      groupeDeplaces.add(wrap)
+    }
+    for (const { n, c } of deplaces(sector.id, 'bat')) {
+      if (!prints[n]) continue
+      const mesh = emptyMesh()
+      detailed(mesh, context, n)
+      poser(mesh, ...centre(n), c, { bat: n, secteur: sector.id })
+    }
+    for (const { n, c } of deplaces(sector.id, 'route')) {
+      const road = net.roads.find((r) => r.index === n)
+      if (!road) continue
+      const mesh = emptyMesh(), m = road.pts[Math.floor(road.pts.length / 2)]!
+      for (const t of tranches(road)) street(mesh, [], net, road, t.from, t.to, true)
+      poser(mesh, m[0], m[2], c, { route: n, secteur: sector.id })
+    }
   }
-  for (const q of [...items.trees, ...items.cars, ...city.lamps]) chunkAt(q.x, q.z)
+  rebatirDeplaces()
+  for (const q of [...items.trees, ...items.cars, ...items.props, ...city.lamps]) chunkAt(q.x, q.z)
   for (const b of city.boxes) chunkAt(b[0], b[2])
   await pause()
   // lot 1 de la rue de Lille : pas de panneau automatique plaqué sur les façades reconstruites
   const rebuilt = LOT1.filter((i) => lot1On(sector.id, i)).map((i) => footprint(sector.buildings[i]!.ring).points)
-  const boards = signBoards(city.signs.filter((s) => s.kind === 'rue' || !rebuilt.some((r) => r.some((q, i) => { const n = r[(i + 1) % r.length]!, dx = n.x - q.x, dz = n.y - q.y, t = Math.max(0, Math.min(1, ((s.x - q.x) * dx + (s.z - q.y) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(s.x - q.x - dx * t, s.z - q.y - dz * t) < 0.6 }))))
+  const enseignesAffichees = () => enseignes(sector.id, city.signs.filter((s) => s.kind === 'rue' || !rebuilt.some((r) => r.some((q, i) => { const n = r[(i + 1) % r.length]!, dx = n.x - q.x, dz = n.y - q.y, t = Math.max(0, Math.min(1, ((s.x - q.x) * dx + (s.z - q.y) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(s.x - q.x - dx * t, s.z - q.y - dz * t) < 0.6 }))))
+  const enseignesVisibles = () => enseignesAffichees().map((e) => e.s)
+  let boards = signBoards(enseignesVisibles())
   if (boards) root.add(boards)
   const public_ = emptyMesh()
   espaces(public_, sector)
-  if (public_.boxes.length || public_.surfaces.size) root.add(toGroup(public_, materials, 'near'))
+  if (public_.boxes.length || public_.surfaces.size) fixe(public_)
   for (const sign of commerceSigns(sector, materials.glass.envMap)) root.add(sign)
   const shopSigns = lot1Signs({ sector }, materials.glass.envMap)
   if (shopSigns) root.add(shopSigns)
@@ -553,9 +600,120 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     }
     return j.next >= total
   }
+  // arbres et voitures à tous les niveaux ; haies et petit mobilier de près seulement ; lampadaires
+  const extras = (group: THREE.Group, chunk: Chunk, level: 'near' | 'far') => {
+    const here = (q: { x: number; z: number }) => Math.floor(q.x / CHUNK) === Math.floor(chunk.x / CHUNK) && Math.floor(q.z / CHUNK) === Math.floor(chunk.z / CHUNK)
+    const extra = materials.nature.build(items.trees.filter(here), level === 'near' ? items.props.filter(here) : [], items.cars.filter(here), level === 'near')
+    for (const child of [...extra.children]) { if (level !== 'near') child.castShadow = false; child.userData.shared = true; child.userData.extra = true; group.add(child) }
+    for (const mesh of materials.lights.build(city.lamps.filter(here), level === 'near')) { mesh.userData.extra = true; group.add(mesh) }
+  }
+  // éditeur : redessine seulement les arbres, voitures et lampadaires d'un îlot (le reste de l'îlot ne bouge pas)
+  const rafraichir = (chunk: Chunk) => {
+    for (const level of ['near', 'far'] as const) {
+      const group = chunk[level]
+      if (!group) continue
+      for (const child of [...group.children]) if (child.userData.extra) { if (child instanceof THREE.InstancedMesh) child.dispose(); group.remove(child) }
+      extras(group, chunk, level)
+    }
+  }
+  // éditeur : refait un îlot entier (pièces corrigées) ; les groupes fixes et les enseignes aussi
+  const rebuildChunk = (c: Chunk) => {
+    for (const level of ['near', 'far'] as const) {
+      const mesh = c.mesh[level], old = c[level]
+      if (!mesh || !old) continue
+      const group = toGroup(maillage(mesh, sector.id), materials, level)
+      extras(group, c, level)
+      group.visible = old.visible
+      root.add(group); release(old); c[level] = group
+    }
+  }
+  const redessiner = (f: { mesh: Mesh; group: THREE.Group }) => { const group = toGroup(maillage(f.mesh, sector.id), materials, 'near'); root.add(group); release(f.group); f.group = group }
+  const rebuildBoards = () => {
+    if (boards) { boards.removeFromParent(); boards.geometry.dispose(); boards.material.map?.dispose(); boards.material.dispose() }
+    boards = signBoards(enseignesVisibles())
+    if (boards) root.add(boards)
+  }
+  // l'îlot sera reconstruit en entier au prochain passage de update()
+  const videChunk = (c: Chunk) => { for (const level of ['near', 'far'] as const) { const g = c[level]; if (g) { release(g); c[level] = null } } c.mesh = {} }
   const built: number[] = []
-  return {
+  const district = {
     root, built, world: ground3, items, net, reserved, drivable: drivable(net, decor.parkings),
+    // ---- éditeur d'objets
+    edition: {
+      registre,
+      absent: (item: object) => !items.trees.includes(item as never) && !items.props.includes(item as never) && !items.cars.includes(item as never) && !city.lamps.includes(item as never),
+      // à rappeler après un changement de mes-objets.json ; points = endroits touchés (null : tout le secteur) ;
+      // quoi : 'objets' (arbres, voitures, lampadaires), 'pieces' (boîtes, vitres…), 'enseignes'
+      corriger(points: Array<[number, number]> | null, quoi: 'objets' | 'pieces' | 'enseignes' = 'objets') {
+        refaire()
+        const tout = points === null
+        const touches = new Set(tout ? [...chunks.values()] : points.map(([x, z]) => chunkAt(x, z)))
+        if (tout || quoi === 'pieces') { for (const chunk of touches) rebuildChunk(chunk); for (const f of fixes) redessiner(f) }
+        else for (const chunk of touches) rafraichir(chunk)
+        if (tout || quoi === 'enseignes') rebuildBoards()
+        // bâtiments masqués ou réaffichés : l'îlot du bâtiment est refait en entier
+        const maintenant = batimentsMasques(sector.id), avant = masques
+        masques = maintenant
+        for (const id of new Set([...maintenant, ...avant])) {
+          if (maintenant.has(id) === avant.has(id)) continue
+          const chunk = chunkAt(...centre(id))
+          if (maintenant.has(id)) chunk.ids = chunk.ids.filter((i) => i !== id); else if (!chunk.ids.includes(id)) chunk.ids.push(id)
+          videChunk(chunk)
+        }
+        // voies masquées ou réaffichées
+        const apres = routesMasquees(sector.id)
+        for (const road of net.roads) {
+          if (apres.has(road.index) === voiesMasquees.has(road.index)) continue
+          for (const t of tranches(road)) {
+            if (apres.has(road.index)) t.chunk.slices = t.chunk.slices.filter(([r, f]) => !(r === road && f === t.from)); else t.chunk.slices.push([road, t.from, t.to])
+            videChunk(t.chunk)
+          }
+        }
+        voiesMasquees = apres
+        rebatirDeplaces()
+        district.changed++
+      },
+      batimentEn: (x: number, z: number) => prints.findIndex((p, id) => !masques.has(id) && !site.hidden.has(id) && x >= p.box[0] && x <= p.box[2] && z >= p.box[1] && z <= p.box[3] && inside(p.points, x, z)),
+      emprise: (id: number) => prints[id]?.points ?? [],
+      secteur: sector.id,
+      // la plus petite pièce (boîte, vitre, disque…) dont la surface passe par ce point
+      pieceEn(x: number, y: number, z: number, tol = 0.08) {
+        const ci = Math.floor(x / CHUNK), cj = Math.floor(z / CHUNK), meshes: Mesh[] = []
+        for (let i = ci - 1; i <= ci + 1; i++) for (let j = cj - 1; j <= cj + 1; j++) { const c = chunks.get(`${i},${j}`), m = c && (c.near ? c.mesh.near : c.mesh.far); if (m) meshes.push(m) }
+        for (const f of fixes) meshes.push(f.mesh)
+        let best: { cle: string; genre: string; b: Box; base: Box; vol: number } | null = null
+        for (const m of meshes) for (const p of pieces(m, sector.id)) {
+          const [bx, by, bz, w, h, d] = p.b, a = p.b[6] || 0, dx = x - bx, dz = z - bz, c = Math.cos(a), sn = Math.sin(a)
+          // test écrit « positif » : une valeur invalide (NaN) n'est jamais retenue
+          if (!(Math.abs(dx * c - dz * sn) <= w / 2 + tol && Math.abs(y - by) <= h / 2 + tol && Math.abs(dx * sn + dz * c) <= d / 2 + tol)) continue
+          const vol = w * h * d
+          if (!best || vol < best.vol) best = { cle: p.cle, genre: p.genre, b: p.b, base: p.base, vol }
+        }
+        return best
+      },
+      enseigneEn(x: number, y: number, z: number) {
+        let best: { cle: string; s: Sign; d: number } | null = null
+        for (const e of enseignesAffichees()) {
+          const d = Math.hypot(e.s.x - x, e.s.z - z)
+          if (d < Math.max(e.s.width / 2, 0.5) + 0.4 && Math.abs(e.s.y - y) < 1.5 && (!best || d < best.d)) best = { cle: e.cle, s: e.s, d }
+        }
+        return best
+      },
+      enseigne: (cle: string) => enseignesAffichees().find((e) => e.cle === cle),
+      routeEn(x: number, z: number) {
+        let best: { index: number; kind: string; w: number; d: number } | null = null
+        for (const r of net.roads) {
+          if (voiesMasquees.has(r.index)) continue
+          for (let i = 0; i + 1 < r.pts.length; i++) {
+            const a = r.pts[i]!, b = r.pts[i + 1]!, dx = b[0] - a[0], dz = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1)))
+            const d = Math.hypot(x - a[0] - dx * t, z - a[2] - dz * t)
+            if (d < r.w / 2 + 0.4 && (!best || d < best.d)) best = { index: r.index, kind: r.kind, w: r.w, d }
+          }
+        }
+        return best
+      },
+      route: (index: number) => net.roads.find((r) => r.index === index),
+    },
     changed: 0,
     counts: { ...city.counts, 'passages piétons relevés': crossingsRead }, lamps: city.lamps,
     get stats() { return { chunks: chunks.size, near: [...chunks.values()].filter((c) => c.near).length } },
@@ -578,11 +736,9 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
         const here = (q: { x: number; z: number }) => Math.floor(q.x / CHUNK) === Math.floor(chunk.x / CHUNK) && Math.floor(q.z / CHUNK) === Math.floor(chunk.z / CHUNK)
         // mobilier, murets et clôtures réels : de près seulement
         if (level === 'near') for (const b of city.boxes) if (here({ x: b[0], z: b[2] })) job.mesh.boxes.push(b)
-        const group = toGroup(job.mesh, materials, level)
-        // arbres et voitures à tous les niveaux ; haies et petit mobilier de près seulement
-        const extra = materials.nature.build(items.trees.filter(here), level === 'near' ? items.props.filter(here) : [], items.cars.filter(here), level === 'near')
-        for (const child of [...extra.children]) { if (level !== 'near') child.castShadow = false; child.userData.shared = true; group.add(child) }
-        for (const mesh of materials.lights.build(city.lamps.filter(here), level === 'near')) group.add(mesh)
+        if (editeurOn()) chunk.mesh[level] = job.mesh // l'éditeur retrouve ainsi chaque pièce
+        const group = toGroup(maillage(job.mesh, sector.id), materials, level)
+        extras(group, chunk, level)
         root.add(group)
         chunk[level] = group
         if (level === 'near') { if (!chunk.obstacles.length) job.obstacles.forEach(ground3.add); chunk.obstacles = job.obstacles; if (chunk.far) chunk.far.visible = false }
@@ -610,4 +766,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
       root.removeFromParent()
     },
   }
+  return district
 }
+
+export type District = Awaited<ReturnType<typeof createDistrict>>

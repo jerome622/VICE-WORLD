@@ -6,6 +6,8 @@ import { ESCALIERS as ESC1 } from './escaliers-ronde.ts'
 import { ESCALIERS2 } from './escaliers-ronde-2.ts'
 export const ESCALIERS = [...ESC1, ...ESCALIERS2]
 import { rempartsOff } from './remparts.ts'
+// chemin de ronde (dessus des murs, parapets, escaliers, sentiers) retiré à la demande de l'utilisateur ; &ronde=oui le remet
+export const rondeOff = () => rempartsOff() || typeof location === 'undefined' || !location.search.includes('ronde=oui')
 import type { Sector } from './data.ts'
 
 export const RONDE_W = 2.2
@@ -19,10 +21,10 @@ const TOUTES = [...RONDES, ...RONDES2]
 // segment de monuments.json → sommet lissé et côté extérieur
 const parSegment = new Map<number, { sommet: number; cote: number }>()
 for (const r of TOUTES) r.idx.forEach((i, k) => parSegment.set(i, { sommet: r.sommet[k]!, cote: r.cote[k]! }))
-export const rondeDuSegment = (index: number) => rempartsOff() ? undefined : parSegment.get(index)
+export const rondeDuSegment = (index: number) => rondeOff() ? undefined : parSegment.get(index)
 
 export function rondeRoads(sector: Sector) {
-  if (rempartsOff()) return []
+  if (rondeOff()) return []
   const inside = (p: [number, number, number]) => p[0] * 10 >= sector.x && p[0] * 10 < sector.x + sector.size && p[2] * 10 >= sector.z && p[2] * 10 < sector.z + sector.size
   const roads: Array<Sector['roads'][number] & { ronde: boolean }> = []
   for (const r of TOUTES) {
@@ -61,7 +63,7 @@ const voisins = (walls: Mur[]) => {
 }
 export function rondeCoudes(walls: Mur[]) {
   const trims = new Map<number, { a: [number, number]; b: [number, number] }>(), arcs: Array<[number, number]> = []
-  if (rempartsOff()) return { trims, arcs }
+  if (rondeOff()) return { trims, arcs }
   const { ext, cle } = voisins(walls), vus = new Set<string>()
   for (const [i] of parSegment) for (const k of [0, 1] as const) {
     const w = walls[i]!, vx = k ? w[2]! : w[0]!, vz = k ? w[3]! : w[1]!
@@ -102,7 +104,7 @@ export function rondeDist(x: number, z: number) {
 // jonction avec le tablier de la porte : garde-fou sur les deux bords du premier tronçon (hors du dernier mètre côté porte, qui reste ouvert)
 export function rondeRaccord() {
   const out: Array<[number, number]> = []
-  if (rempartsOff()) return out
+  if (rondeOff()) return out
   for (const r of RONDES) {
     const [ax, , az] = r.pts[0]!, [bx, , bz] = r.pts[1]!, L = Math.hypot(bx - ax, bz - az) || 1, nx = -(bz - az) / L, nz = (bx - ax) / L
     for (let s = 1.2; s <= L; s += 0.35) for (const side of [-1, 1]) out.push([ax + (bx - ax) * s / L + nx * side * 1.3, az + (bz - az) * s / L + nz * side * 1.3])
@@ -117,7 +119,7 @@ const RUSTINES: Array<[number, number]> = [[539.13, 38.38], [538.74, 38.45], [51
 // extrémités des quatre autres chaînes : le chemin s'arrête avant la tour de porte ; une rangée de garde-fou ferme le bout (pas de vide). shortcut: les tours de porte ne sont pas encore raccordées, voir bilan
 export function rondeBouchons() {
   const out: Array<[number, number]> = []
-  if (rempartsOff()) return out
+  if (rondeOff()) return out
   for (const r of RONDES2) for (const [a, b] of [[r.pts[0]!, r.pts[1]!], [r.pts.at(-1)!, r.pts.at(-2)!]] as const) {
     const L = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, nx = -(b[2] - a[2]) / L, nz = (b[0] - a[0]) / L
     for (let s = -1.3; s <= 1.3; s += 0.3) out.push([a[0] + nx * s - (b[0] - a[0]) / L * 0.2, a[2] + nz * s - (b[2] - a[2]) / L * 0.2])
@@ -127,6 +129,6 @@ export function rondeBouchons() {
 }
 
 // escaliers : volumes, garde-fous et ouvertures dans le parapet intérieur
-export const escalierBoites = () => rempartsOff() ? [] : ESCALIERS.flatMap((e) => e.boxes)
-export const escalierCercles = () => rempartsOff() ? [] : ESCALIERS.flatMap((e) => e.cercles)
-export const escalierOuvertures = () => rempartsOff() ? [] : ESCALIERS.flatMap((e) => e.ouvertures)
+export const escalierBoites = () => rondeOff() ? [] : ESCALIERS.flatMap((e) => e.boxes)
+export const escalierCercles = () => rondeOff() ? [] : ESCALIERS.flatMap((e) => e.cercles)
+export const escalierOuvertures = () => rondeOff() ? [] : ESCALIERS.flatMap((e) => e.ouvertures)

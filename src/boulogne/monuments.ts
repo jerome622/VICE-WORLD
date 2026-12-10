@@ -4,7 +4,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { litWindows, night } from './graphismes'
 import { rempartsOff } from './remparts.ts'
-import { escalierBoites, escalierCercles, escalierOuvertures, rondeCoudes, rondeDist, rondeDuSegment, rondeRaccord, rondeBouchons, tourDegres, ESCALIERS, TOUR_R } from './ronde.ts'
+import { escalierBoites, escalierCercles, escalierOuvertures, rondeCoudes, rondeDist, rondeDuSegment, rondeOff, rondeRaccord, rondeBouchons, tourDegres, ESCALIERS, TOUR_R } from './ronde.ts'
 
 type V3 = [number, number, number]
 type Shape = { ring: number[]; base: number; h: number }
@@ -439,6 +439,7 @@ function gardeCorps1(l: Lot, e: (typeof ESCALIERS)[number]) {
 }
 
 const GARDE_R = 0.2 // rayon d'un cercle de garde-fou (valeur d'origine, validée aux essais de chute)
+let murs = new Map<number, { supprime?: boolean; x?: number; z?: number; y?: number; angle?: number }>()
 function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
   l.place(0, 0, 0)
   const old = rempartsOff(), stone: Name = old ? 'moellon' : 'rempart'
@@ -451,7 +452,17 @@ function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
   }
   const ouvertures = old ? [] : escalierOuvertures()
   const coudes = old ? undefined : rondeCoudes(data.walls as number[][])
-  for (const [index, [x0, z0, x1, z1, ground, top0]] of (data.walls as Array<[number, number, number, number, number, number]>).entries()) {
+  for (const [index, w] of (data.walls as Array<[number, number, number, number, number, number]>).entries()) {
+    // éditeur : « mur:<n°> » retire, décale ou rehausse ce morceau
+    const mc = murs.get(index)
+    if (mc?.supprime) continue
+    let x0 = w[0] + (mc?.x ?? 0), z0 = w[1] + (mc?.z ?? 0), x1 = w[2] + (mc?.x ?? 0), z1 = w[3] + (mc?.z ?? 0)
+    const ground = w[4], top0 = w[5] + (mc?.y ?? 0)
+    if (mc?.angle) { // tourné autour de son milieu
+      const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2, co = Math.cos(mc.angle), si = Math.sin(mc.angle)
+      const tourne = (x: number, z: number) => [mx + (x - mx) * co + (z - mz) * si, mz - (x - mx) * si + (z - mz) * co] as const
+      ;[x0, z0] = tourne(x0, z0); [x1, z1] = tourne(x1, z1)
+    }
     if (dansPassage((x0 + x1) / 2, (z0 + z1) / 2)) continue
     const ronde = old ? undefined : rondeDuSegment(index), top = ronde?.sommet ?? top0
     const length = Math.hypot(x1 - x0, z1 - z0), angle = Math.atan2(-(z1 - z0), x1 - x0), x = (x0 + x1) / 2, z = (z0 + z1) / 2
@@ -479,7 +490,7 @@ function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
   if (!old) {
     for (const [x, y, z, w, h, d, angle, mat] of escalierBoites().map(([m, ...r]) => [...(r as number[]), m] as [number, number, number, number, number, number, number, string])) l.box(mat as Name, x, y, z, w, h, d, angle)
     for (const [x, z] of escalierCercles()) obstacles.push([x, z, 0.2])
-    gardeCorpsEscalier(l)
+    if (!rondeOff()) gardeCorpsEscalier(l)
   }
   if (!old) for (const [x, z] of [...rondeRaccord(), ...rondeBouchons()]) obstacles.push([x, z, GARDE_R])
   if (coudes) for (const [x, z] of coudes.arcs) if (rondeDist(x, z) > 0.6) obstacles.push([x, z, GARDE_R])
@@ -491,12 +502,12 @@ function ramparts(l: Lot, data: Monuments, obstacles: Obstacle[]) {
     for (const side of [-1, 1]) {
       const x = g.x + g.ux * side * (g.half + r - 0.6), z = g.z + g.uz * side * (g.half + r - 0.6)
       l.cyl(stone, x, g.y - 1.5, z, r * 1.08, r, h + 1.5, 20)
-      if (!old && g.name === 'Porte des Degrés' && side === -1) { tourPraticable(l, obstacles) } else {
+      if (!old && !rondeOff() && g.name === 'Porte des Degrés' && side === -1) { tourPraticable(l, obstacles) } else {
       l.cyl('taille', x, g.y + h, z, r + 0.3, r + 0.3, 0.5, 20)
       l.cyl(stone, x, g.y + h + 0.5, z, r, r, 0.9, 20)
       }
       for (const face of [-1, 1]) l.box('metal', x + nx * face * r, g.y + h * 0.55, z + nz * face * r, 0.35, 1.3, 0.25, angle, true)
-      obstacles.push([x, z, !old && g.name === 'Porte des Degrés' && side === -1 ? TOUR_R : r])
+      obstacles.push([x, z, !old && !rondeOff() && g.name === 'Porte des Degrés' && side === -1 ? TOUR_R : r])
       // porte des Dunes (photos) : une petite porte en arc dans chaque tour, deux baies au-dessus
       if (g.name === 'Porte des Dunes') for (const face of [-1, 1]) {
         const out = Math.atan2(nx * face, nz * face), at = (w: number, d: number) => [x + nx * face * d + g.ux * w, z + nz * face * d + g.uz * w] as const
@@ -915,8 +926,9 @@ export function createMonuments(data: Monuments) {
     for (const [key, list] of byCell) { if (!cells.has(key)) cells.set(key, []); cells.get(key)!.push({ kind, items: list }) }
   })
   const dummy = new THREE.Object3D()
-  for (const entries of cells.values()) {
+  for (const [cell, entries] of cells) {
     const group = new THREE.Group(), fine = new THREE.Group()
+    group.name = `bateaux et mobilier de quai ${cell}`
     for (const { kind, items } of entries) for (const part of models[kind]!) {
       const mesh = new THREE.InstancedMesh(part.geometry, part.material === 'coque' ? paint : all[part.material], items.length)
       items.forEach((item, i) => {
@@ -937,8 +949,45 @@ export function createMonuments(data: Monuments) {
   }
 
   const flat = new THREE.Vector3()
+  // éditeur : un monument entier peut être masqué, déplacé, tourné ou agrandi (corrections « monument:<nom> » : x, z = décalage en m)
+  const masques = new Set<THREE.Object3D>(), bases = sites.map((s) => s.box.clone())
+  type Correction = { cle: string; supprime?: boolean; x?: number; y?: number; z?: number; angle?: number; echelle?: number; q?: number[] }
+  // morceaux de mur modifiés : le rempart est rebâti seulement si ces corrections ont changé (les collisions d'origine restent)
+  let dernierMurs = ''
+  const appliquer = (list: Correction[]) => {
+    const mc = list.filter((k) => k.cle.startsWith('mur:')), cle = JSON.stringify(mc)
+    const r = sites.findIndex((s) => s.root.name === 'remparts')
+    if (cle !== dernierMurs && r >= 0) {
+      dernierMurs = cle
+      murs = new Map(mc.map((k) => [Number(k.cle.slice(4)), k]))
+      const l = lot()
+      ramparts(l, data, [])
+      const made = l.build(all)
+      made.root.name = 'remparts'
+      const vieux = sites[r]!.root
+      masques.delete(vieux); root.remove(vieux)
+      vieux.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).geometry.dispose() })
+      root.add(made.root)
+      sites[r] = { ...made, boats: false }; bases[r] = made.box.clone()
+    }
+    sites.forEach((s, i) => {
+      const c = list.find((k) => k.cle === `monument:${s.root.name}`), base = bases[i]!
+      masques.delete(s.root)
+      s.root.position.set(0, 0, 0); s.root.quaternion.identity(); s.root.scale.setScalar(1); s.box.copy(base)
+      if (!c) return
+      if (c.supprime) { masques.add(s.root); return }
+      const centre = base.getCenter(new THREE.Vector3()), k = c.echelle ?? 1
+      const q = c.q ? new THREE.Quaternion(...(c.q as [number, number, number, number])) : new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), c.angle ?? 0)
+      s.root.quaternion.copy(q); s.root.scale.setScalar(k)
+      // le pivot est le centre du monument (pied du monument pour la hauteur) ; q = rotation complète des trois anneaux
+      const P = new THREE.Vector3(centre.x, base.min.y, centre.z), RP = P.clone().applyQuaternion(q)
+      s.root.position.set(P.x - k * RP.x + (c.x ?? 0), P.y - k * RP.y, P.z - k * RP.z + (c.z ?? 0))
+      s.root.updateMatrix(); s.box.copy(base).applyMatrix4(s.root.matrix)
+    })
+  }
   return {
     root, obstacles,
+    edition: { appliquer, murs: data.walls as number[][], matieres: all as Record<string, THREE.Material>, centre: (root: THREE.Object3D) => { const i = sites.findIndex((s) => s.root === root); return i < 0 ? null : sites[i]!.box.getCenter(new THREE.Vector3()) } },
     hidden: (tile: string) => new Set([...data.masks[tile] ?? [], ...tile === '1204_14141' && !rempartsOff() ? [145] : []]),
     names: () => root.children.map((c) => c.name).filter(Boolean),
     // de loin : volumes seuls ; au-delà de la portée d'affichage : rien (le sol n'y est pas)
@@ -946,7 +995,7 @@ export function createMonuments(data: Monuments) {
       for (const s of sites) {
         const d = s.box.distanceToPoint(flat.set(camera.x, Math.max(s.box.min.y, Math.min(camera.y, s.box.max.y)), camera.z))
         // la silhouette des monuments se voit de loin ; bateaux et petits détails seulement plus près, selon la qualité
-        s.root.visible = d < (s.boats ? Math.min(far, detail * 4) : far)
+        s.root.visible = !masques.has(s.root) && d < (s.boats ? Math.min(far, detail * 4) : far)
         s.fine.visible = d < detail * (s.boats ? 0.8 : 1.4)
       }
     },

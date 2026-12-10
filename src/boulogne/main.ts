@@ -15,6 +15,9 @@ import { createHorizon, quayEdges, type Horizon } from './bords'
 import type { Osm } from './urbain'
 import { rempartsOff, REMPARTS_SECTORS } from './remparts'
 import { ZONES_PAVES } from './releves-routes'
+import { chargerMesObjets, constructions, correctionsMonuments, editeurOn, inclines } from './mes-objets'
+import { batir, batirInclines } from './constructions'
+import { createEditeur } from './editeur'
 import { createGraphics, night, water, ground, soilDetail, QUALITIES, type QualityName } from './graphismes'
 
 const PILOT = ['1203_14141'] // secteur pilote du centre-ville ; les autres gardent le rendu simple
@@ -76,7 +79,7 @@ async function start() {
   step('monuments et port')
   // &monuments=0 : sans les monuments ni le port, pour comparer
   const monuments = new URLSearchParams(location.search).get('monuments') === '0'
-    ? { root: new THREE.Group(), obstacles: [], hidden: () => new Set<number>(), update: () => {} }
+    ? { root: new THREE.Group(), obstacles: [], hidden: () => new Set<number>(), update: () => {}, edition: { appliquer: (_: unknown[]) => {}, murs: [] as number[][], matieres: {} as Record<string, THREE.Material>, centre: (_: THREE.Object3D) => null as THREE.Vector3 | null } }
     : createMonuments(await (await fetch('/data/boulogne/monuments.json')).json() as Monuments)
   scene.add(monuments.root)
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.92, side: THREE.DoubleSide, flatShading: true })
@@ -270,6 +273,10 @@ async function start() {
   const size = manifest.size
   const distanceTo = (t: { x: number; z: number }) => Math.hypot(Math.max(t.x - camera.position.x, 0, camera.position.x - t.x - size), Math.max(t.z - camera.position.z, 0, camera.position.z - t.z - size))
   const world = createWorld()
+  await chargerMesObjets() // objets posés à la main (éditeur) : lus avant la construction des secteurs
+  monuments.edition.appliquer(correctionsMonuments())
+  if (!editeurOn()) scene.add(batir(constructions(), (n) => monuments.edition.matieres[n], (n) => materials.near.get(n))) // blocs, tours et sols posés avec l'éditeur
+  if (!editeurOn()) scene.add(batirInclines(inclines(), materials)) // objets, pièces inclinés avec les trois anneaux
   let level: QualityName = quality
   const DETAIL = () => QUALITIES[level].detail
   // quartiers détaillés : tout secteur à moins de DETAIL m ; les derniers visités restent prêts
@@ -474,7 +481,7 @@ async function start() {
   addEventListener('keyup', (e) => keys.delete(e.code))
   addEventListener('blur', () => keys.clear())
   addEventListener('pointermove', (e) => {
-    if (playing || !(e.buttons & 1)) return
+    if (playing || !(e.buttons & (editeurOn() ? 2 : 1))) return // éditeur : le clic gauche sert à poser, la vue tourne avec le clic droit
     yaw -= e.movementX * 0.004
     pitch = Math.max(-1.45, Math.min(1.2, pitch - e.movementY * 0.004))
   })
@@ -493,6 +500,17 @@ async function start() {
   step('programmes graphiques')
   await warmUp(renderer, scene, camera, materials, [material, sea.material])
   const weather = createWeather(scene, camera, renderer, [materials.near, materials.far], (level) => graphics.setRain(level))
+  if (editeurOn() && !playing) {
+    // hauteur du sol : relief réel du secteur chargé (rues et trottoirs compris quand le quartier détaillé est prêt)
+    const groundAt = (x: number, z: number) => {
+      const here = [...loaded.values()].find(({ data }) => x * 10 >= data.x && x * 10 < data.x + data.size && z * 10 >= data.z && z * 10 < data.z + data.size)
+      return here ? (here.district?.world ? here.district.world.height(x, z) : heightAt(here.data, x, z)) : 0
+    }
+    const districts = () => [...loaded.values()].flatMap((l) => l.district ? [l.district] : [])
+    createEditeur({ scene, camera, canvas: renderer.domElement, materials, groundAt, districts, monuments })
+    // lecture seule, pour les mesures : éléments du jeu cliquables
+    Object.assign(window, { __elements: () => districts().flatMap((d) => d.edition.registre.filter((e) => !d.edition.absent(e.item)).map((e) => ({ cle: e.cle, type: e.type, x: e.item.x, y: e.item.y, z: e.item.z }))), __groundAt: groundAt })
+  }
   step('premiers secteurs')
   const game = playing ? createGame(scene, camera, renderer.domElement, () => graphics.quality.live, world, [Math.min(...manifest.tiles.map((t) => t.x)) + 2, Math.max(...manifest.tiles.map((t) => t.x)) + 498, Math.min(...manifest.tiles.map((t) => t.z)) + 2, Math.max(...manifest.tiles.map((t) => t.z)) + 498]) : null
   if (game) {
