@@ -103,3 +103,11 @@ Dernier bâtiment traité : 289 (haut de la rue de Lille, côté sud-est). Proch
 - Inspection par captures dans l'axe des rues (along.mjs préfixe plan.json) : Oratoire, Providence, Saint-Martin : pas de façade manifestement fausse ; défauts vus = chaussée/trottoir (rubans bleutés aux courbes de la Providence, plaque rose sur trottoir près de l'entrée de la rue) → à traiter avec les routes, après les façades. Restent en R (faute de Street View exploitable) : Providence 421 (cliché flouté), 429, 433, 434, 440, 851, 870, 874 ; Oratoire 38 ; Saint-Martin ~15 ; Château/Guyale ; Promenade ; (sans nom).
 - Dernier bâtiment traité : 44 rue du Puits d'Amour. Lien : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=607.1&z=198.2&cap=-2.18
 - Prochain : 874/851/870 (Providence, point de vue Rz9x/Rz7x), 429/433/434/440, puis Saint-Martin R restants, Château/Guyale, Promenade, (sans nom) ; puis routes.
+
+10/12 (agent de continuité 6, commits locaux depuis 9ac940b, RIEN poussé) :
+- Nouvelle méthode qui marche bien : outils/zpl.mjs (fiche R existante) ou zpl2.mjs (aussi pour les « sans fiche » : écrit <préfixe>-vues.json, point de vue 1,6 m devant l'arête) fabriquent un plan de 3 clichés par bâtiment (cap vers le centre, ±35°) -> place2/pano3.mjs -> outils/rayons.mjs (indice touché) -> planche.py ; puis fiche (ajoute-fiches.mjs) ; puis COMPARAISON DIRECTE : pose.mjs préfixe "x,z,boussole;…" avec la POSITION réelle du panorama (lignes POS du log) et le même cap -> planche photo / jeu côte à côte. Bien plus fiable que vues4.mjs (caméra trop près ou dans le mur d'en face).
+- Piège : le point de vue d'une fiche peut tomber DANS un autre bâtiment (controle.mjs : ATTENTION) : fiche retirée (229, 310 Guyale). `porte` compte depuis la droite quand on regarde la façade (107 : porte 2 sur 3 travées = à gauche).
+- Providence : 874, 870, 429 vérifiés ; 851 (vu par-dessus un portail) et 434 posés non vérifiés ; 433, 440 : aucune photo rattachable.
+- Saint-Martin : 31 vérifié ; 47, 195, 636, 638 posés. Placette 31, Cloître 890, Saint-Martin 644 posés ; Campaigno 68 vérifié.
+- Oratoire : 23, 38 (1203), 170, 641, 648 (1204) vérifiés. Aumont/Campaigno : 55, 57, 78, 58, 99 vérifiés ; 34, 53, Ursulines 47, Campaigno 67 posés.
+- Guyale : 104, 107, 335, 332 vérifiés ; 228, 333 posés.

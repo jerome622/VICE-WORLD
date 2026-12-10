@@ -83,17 +83,17 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,101,635.9,235.9,5.2,(sans nom),sans-fiche,
 1203_14141,102,586.9,144.4,8.4,Rue Guyale,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1203_14141,103,596.1,156.9,9.6,Rue Guyale,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
-1203_14141,104,602.2,167.1,11.9,Rue Guyale,reconstitue,
+1203_14141,104,602.2,167.1,11.9,Rue Guyale,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,105,599.3,176.9,3.5,Rue du Puits d'Amour,sans-fiche,
 1203_14141,106,595.8,180.9,8,Rue du Puits d'Amour,sans-fiche,
-1203_14141,107,609.6,172.2,13,Rue Guyale,reconstitue,
+1203_14141,107,609.6,172.2,13,Rue Guyale,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,108,603.9,180.5,10.6,Rue du Puits d'Amour,reconstitue,
 1203_14141,109,586.9,188.6,7.8,Promenade des Remparts,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
 1203_14141,110,589.3,194.8,5,Promenade des Remparts,reconstitue,
 1203_14141,111,593.7,196.0,8.6,Rue du Puits d'Amour,reconstitue,
 1203_14141,159,621.2,209.7,4.7,Rue du Puits d'Amour,sans-fiche,
 1203_14141,160,632.6,207.1,3.9,Rue des Ursulines,sans-fiche,
-1203_14141,228,592.5,118.9,11.1,Rue Guyale,sans-fiche,
+1203_14141,228,592.5,118.9,11.1,Rue Guyale,photo,
 1203_14141,229,636.1,118.0,11.4,Rue Guyale,reconstitue,
 1203_14141,271,711.7,115.0,11.2,Rue Henry,photo,
 1203_14141,272,713.7,100.7,8.1,Rue de Lille,verifie-sv,bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue
@@ -137,10 +137,10 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,329,532.3,55.1,9.1,Promenade des Remparts,sans-fiche,
 1203_14141,330,540.9,56.6,12.1,Promenade des Remparts,sans-fiche,
 1203_14141,331,617.9,104.8,12.9,Rue Guyale,sans-fiche,
-1203_14141,332,619.4,114.3,9.6,Rue Guyale,sans-fiche,
-1203_14141,333,625.7,113.5,10.5,Rue Guyale,sans-fiche,
+1203_14141,332,619.4,114.3,9.6,Rue Guyale,verifie-sv,Street View + capture comparée (10/12, agent 6)
+1203_14141,333,625.7,113.5,10.5,Rue Guyale,photo,
 1203_14141,334,632.7,107.6,11.4,Place de la Résistance,sans-fiche,
-1203_14141,335,630.4,115.9,10.5,Rue Guyale,sans-fiche,
+1203_14141,335,630.4,115.9,10.5,Rue Guyale,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,336,634.5,110.5,7.3,Rue Guyale,sans-fiche,
 1203_14141,337,638.7,114.5,13,Rue Guyale,photo,
 1203_14141,338,640.7,110.9,14.3,Place de la Résistance,photo,
