@@ -28,3 +28,9 @@ __pycache__/
 
 # sons Sonniss : licence, ne pas publier (docs/SONS-SPORT.md)
 public/sons/sport/
+
+# Captures de comparaison et photos de tiers : gardees sur le disque, jamais publiees
+docs/place-resistance/*.jpg
+docs/place-resistance/*.png
+docs/place-resistance/photos/
+docs/chantier-remparts/visuel-actif/
