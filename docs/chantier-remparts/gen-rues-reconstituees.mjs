@@ -3,7 +3,7 @@
 // Le point de vue est pris à 1,6 m devant l'arête la plus proche d'une route. Style choisi par rue (caractère relevé sur Street View) puis varié par indice.
 import fs from 'fs'
 const inv = fs.readFileSync('docs/FACADES-SUIVI.csv', 'utf8').split(/\r?\n/).slice(1).filter(Boolean).map(l => { const c = l.split(','); return { s: c[0], i: +c[1], h: +c[4], rue: c[5], monument: false } })
-const src = fs.readFileSync('src/boulogne/facades-donnees.ts', 'utf8') + fs.readFileSync('src/boulogne/facades-reconstituees.ts', 'utf8')
+const src = fs.readFileSync('src/boulogne/facades-donnees.ts', 'utf8') + (process.env.IGNORE_R ? '' : fs.readFileSync('src/boulogne/facades-reconstituees.ts', 'utf8')) // IGNORE_R=1 : refaire aussi les anciennes R de la rue de Lille (vues mal placées)
 const rues = process.argv.slice(2)
 const STYLES = JSON.parse(fs.readFileSync('docs/chantier-remparts/styles-rues.json', 'utf8'))
 const old = fs.existsSync('src/boulogne/facades-reconstituees-rues.ts') ? fs.readFileSync('src/boulogne/facades-reconstituees-rues.ts', 'utf8') : ''
@@ -11,17 +11,17 @@ const out = {}
 // reprise des rues déjà générées (lignes conservées sauf pour les rues redemandées)
 const sect = {}
 const load = (id) => sect[id] ??= JSON.parse(fs.readFileSync(`public/data/boulogne/${id}.json`, 'utf8'))
-const has = (s, i) => new RegExp(`'${s}': \\{[\\s\\S]*?^    ${i}: \\{ ?photo`, 'm').test(src)
+const has = (sec, i) => { const k = src.indexOf(`'${sec}': {`); while (k >= 0) { const e = src.indexOf('\n  },', k); return new RegExp(`^    ${i}: \\{ ?photo`, 'm').test(src.slice(k, e)) } return false }
 const rnd = (n) => { let x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x) }
 for (const b of inv) {
   if (!rues.includes(b.rue) || b.monument || b.h < 4.5) continue
-  if ([650, 431, 432].includes(b.i)) continue
+  if ([650, 431, 432].includes(b.i) || (b.s === '1204_14141' && [161, 184, 194, 196, 521].includes(b.i))) continue // tribunal et voisins, lot 1 de la rue de Lille
   const S = load(b.s), q = S.buildings[b.i]; if (!q) continue
   const ring = []; for (let k = 0; k < q.ring.length; k += 2) ring.push([q.ring[k] / 10, q.ring[k + 1] / 10])
   let area = 0; ring.forEach((p, k) => { const n = ring[(k + 1) % ring.length]; area += p[0] * n[1] - n[0] * p[1] })
   const sgn = Math.sign(area) || 1
   const segs = []
-  for (const r of S.roads) { if (r.kind === 'Sentier') continue; for (let k = 0; k + 5 < r.pts.length; k += 3) segs.push([r.pts[k] / 10, r.pts[k + 2] / 10, r.pts[k + 3] / 10, r.pts[k + 5] / 10]) }
+  for (const r of S.roads) { if (r.kind === 'Sentier' && b.rue !== 'Rue de Lille') continue; for (let k = 0; k + 5 < r.pts.length; k += 3) segs.push([r.pts[k] / 10, r.pts[k + 2] / 10, r.pts[k + 3] / 10, r.pts[k + 5] / 10]) }
   let best
   ring.forEach((p, k) => {
     const n = ring[(k + 1) % ring.length], dx = n[0] - p[0], dz = n[1] - p[1], L = Math.hypot(dx, dz); if (L < 2.2) return
