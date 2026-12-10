@@ -515,7 +515,7 @@ async function start() {
       choice.blur() // sinon les touches changent la liste au lieu de conduire
     })
     document.body.append(choice)
-    Object.assign(window, { __son: () => game.sounds.probe(), __cap: (v: number) => game.look(v), __auto: (x: number, z: number, h: number) => game.cars[0]?.place(x, z, h), __tp: (x: number, z: number, heading: number) => game.player.setPose(new THREE.Vector3(x, 0, z), heading), __voitures: () => game.cars.map((car) => ({ x: car.position.x, y: car.position.y, z: car.position.z, heading: car.heading, kmh: car.speedKmh, box: car.box() })), __jeu: () => ({ driving: game.driven ? game.cars.indexOf(game.driven) : -1,  pos: game.player.position.toArray(), visible: game.player.root.visible, camera: camera.position.toArray(), arm: game.arm }) })
+    Object.assign(window, { __son: () => game.sounds.probe(), __cap: (v: number) => game.look(v), __bras: (v: number) => game.bras(v), __auto: (x: number, z: number, h: number) => game.cars[0]?.place(x, z, h), __tp: (x: number, z: number, heading: number) => game.player.setPose(new THREE.Vector3(x, 0, z), heading), __voitures: () => game.cars.map((car) => ({ x: car.position.x, y: car.position.y, z: car.position.z, heading: car.heading, kmh: car.speedKmh, box: car.box() })), __jeu: () => ({ driving: game.driven ? game.cars.indexOf(game.driven) : -1,  pos: game.player.position.toArray(), visible: game.player.root.visible, camera: camera.position.toArray(), arm: game.arm }) })
   }
 
   let last = performance.now(), frames = 0, since = last, fps = 0

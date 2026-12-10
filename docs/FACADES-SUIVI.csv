@@ -163,7 +163,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1203_14141,391,674.8,-39.6,7.2,Rue du Cloître,sans-fiche,RECONSTITUE,
 1203_14141,392,672.6,-39.4,7.4,Rue du Cloître,sans-fiche,RECONSTITUE,
 1203_14141,393,745.0,-61.7,8.8,Rue de Pressy,reconstitue,RECONSTITUE,
-1203_14141,394,741.3,-70.0,9.4,Rue de Pressy,photo,A_CORRIGER,garage blanc non rendu par le moteur (porte 9 = aucune porte)
+1203_14141,394,741.3,-70.0,9.4,Rue de Pressy,photo,DOCUMENTE,"garage blanc à planches verticales sur une seule travée (centre), porte gris-vert à gauche, fenêtre à volets blancs ouverts à droite, enduit gris-taupe (Street View 2013-2025, même adresse certaine) ; arc de pierre autour du garage et étages non comparés"
 1203_14141,395,735.2,-88.1,8.6,Enclos Évéché,verifie-sv,VERIFIE,"Street View + capture comparée (10/12, agent 6)"
 1203_14141,421,663.9,5.8,10.4,Rue de la Providence,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"
 1203_14141,422,666.3,16.8,10.6,Rue de la Providence,verifie-sv,VERIFIE,"rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)"
@@ -230,7 +230,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1203_14141,669,683.5,-111.3,9.6,Promenade des Remparts,reconstitue,RECONSTITUE,
 1203_14141,843,697.6,1.3,2.6,Rue de la Providence,sans-fiche,RECONSTITUE,
 1203_14141,844,680.4,-2.0,10.3,Rue de la Providence,verifie-sv,VERIFIE,"rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)"
-1203_14141,845,691.2,15.4,10.3,Rue de la Providence,photo,A_CORRIGER,"façade en dents de scie : seule la façade principale reçoit travées et volets (845, 869) ; capture illisible, non vérifiée"
+1203_14141,845,691.2,15.4,10.3,Rue de la Providence,photo,DOCUMENTE,"dents de scie corrigées (agent 12) : volets, socle, travées sur toutes les arêtes (option toutesFaces), façade principale = arête la plus proche du point de vue (33 m, 13 travées), soubassement anthracite, volets bleus du rez ; Street View 2013-2018 (4 dates) : blanc, volets bleu vif, niches aveugles en arc non rendues, rythme des travées estimé"
 1203_14141,846,672.7,-12.8,10.7,Rue de la Providence,verifie-sv,VERIFIE,"rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)"
 1203_14141,847,677.9,-16.2,8.9,Rue du Cloître,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"
 1203_14141,848,682.1,-18.0,9,Rue du Cloître,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"
@@ -254,7 +254,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1203_14141,866,718.2,53.8,12.9,Rue de Lille,photo,RECONSTITUE,"fiche sans photo ni référence réelle (aucune photo exploitable (La Pierre chaude, restaurant) : re)"
 1203_14141,867,715.3,56.0,13.9,Rue de Lille,verifie-sv,VERIFIE,"capture jeu après modification (oblique rue de Lille, 10/12)"
 1203_14141,868,712.9,40.1,3.1,Rue de la Providence,sans-fiche,RECONSTITUE,
-1203_14141,869,702.3,46.7,4.6,Rue de la Providence,photo,A_CORRIGER,"façade en dents de scie : seule la façade principale reçoit travées et volets (845, 869) ; capture illisible, non vérifiée"
+1203_14141,869,702.3,46.7,4.6,Rue de la Providence,photo,DOCUMENTE,"portail brun-orangé (à gauche) et porte de garage blanche à panneaux (à droite) comme sur la photo Street View sept. 2017 (14 rue de la Providence), plus de bandeau sous les portes ; une seule date, pas de comparaison depuis la position exacte"
 1203_14141,870,702.6,56.6,11.1,Rue de la Providence,verifie-sv,VERIFIE,"Street View + capture (10/12, agent 6)"
 1203_14141,871,701.0,73.5,7.4,Rue de Lille,verifie-sv,DOCUMENTE,"référence prise de loin, comparaison grossière (bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue)"
 1203_14141,872,700.7,82.2,11.9,Rue de Lille,verifie-sv,DOCUMENTE,"référence prise de loin, comparaison grossière (bas de la rue de Lille, comparée à Street View août 2016 (vue de loin, affectation probable), capture du jeu relue)"
@@ -374,7 +374,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1204_14141,162,799.2,63.0,11,Rue de la Balance,photo,DOCUMENTE,
 1204_14141,163,785.9,48.4,8.1,Rue de la Balance,verifie-sv,VERIFIE,"rue de la Balance, Street View juin 2025 + capture du jeu après modification (10/12)"
 1204_14141,164,794.7,114.0,5.5,Rue Auguste d'Hautefeuille,sans-fiche,RECONSTITUE,
-1204_14141,165,798.1,105.6,10.1,Rue Auguste d'Hautefeuille,photo,A_CORRIGER,grande baie noire non rendue par le moteur
+1204_14141,165,798.1,105.6,10.1,Rue Auguste d'Hautefeuille,photo,DOCUMENTE,grande baie noire NON posée volontairement : l'attribution 165 / 172 de la photo d'Hautefeuille reste indécise (rideau brun 2013-2014 = plutôt n° 2 = 172) ; fiche inchangée
 1204_14141,166,803.6,114.2,9.5,Rue Auguste d'Hautefeuille,verifie-sv,VERIFIE,"Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, rues Pressy, Henry, Hautefeuille)"
 1204_14141,167,797.0,110.6,6.4,Rue Auguste d'Hautefeuille,sans-fiche,RECONSTITUE,
 1204_14141,168,786.3,120.3,6,Rue de l'Oratoire,sans-fiche,RECONSTITUE,
@@ -399,7 +399,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1204_14141,211,857.9,105.3,11.5,Rue Saint-Martin,verifie-sv,VERIFIE,"rue Saint-Martin, Street View juin 2025 + capture du jeu après modification (10/12)"
 1204_14141,212,867.6,99.8,11.7,Rue Saint-Martin,verifie-sv,VERIFIE,"rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)"
 1204_14141,213,877.4,86.8,10.9,Rue Saint-Martin,verifie-sv,VERIFIE,"rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)"
-1204_14141,214,894.2,78.1,9.3,Rue Saint-Martin,photo,A_CORRIGER,"doublon de fiche supprimé (garages crème vs enduit gris) : la dernière fiche (enduit gris, volets blancs) reste, non vérifiée"
+1204_14141,214,894.2,78.1,9.3,Rue Saint-Martin,photo,DOCUMENTE,"fiche conservée (enduit gris, volets blancs) = bâtiment affiché (panorama 882,70 cap 125 touche l'arête nord-ouest du 214) ; 8 travées estimées au lieu de 2 sur 26 m, volets du rez fermés comme en 2019/2025 ; ancienne fiche garages crème non réintroduite"
 1204_14141,516,778.3,2.5,8.6,Rue de Lille,verifie-sv,VERIFIE,"rue de Lille, comparée à Street View juin 2025"
 1204_14141,517,780.5,11.1,3.5,Rue de la Balance,photo,NON_RATTACHABLE,point de vue de la fiche DERRIÈRE le bâtiment 518 : le portail gris du n° 54 ne correspond à aucun bâtiment du jeu
 1204_14141,518,775.4,6.3,6.4,Rue de Lille,verifie-sv,VERIFIE,"rue de Lille, rideau métallique, Street View juin 2025 + capture après"
@@ -454,7 +454,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1204_14141,567,837.0,-8.1,8.9,Rue du Château,sans-fiche,RECONSTITUE,
 1204_14141,568,859.2,-23.1,9.1,Impasse de la Rue de Lille,verifie-sv,VERIFIE,"Street View + capture comparée (10/12, agent 6)"
 1204_14141,569,829.1,-13.3,8.7,Rue du Château,verifie-sv,VERIFIE,"rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)"
-1204_14141,570,840.8,-15.5,8.7,Impasse de la Rue de Lille,photo,A_CORRIGER,"emprise IGN (21 x 23 m, 8,7 m) ne correspond pas à la photo (long mur de pierre, grande porte brune cintrée)"
+1204_14141,570,840.8,-15.5,8.7,Impasse de la Rue de Lille,photo,A_CORRIGER,"porte cochère cintrée brune et fenêtres rectangulaires alignées sur les photos 2013/2025 ; l'emprise IGN (21 x 23 m, 8,7 m) ne correspond toujours pas à l'impasse photographiée et aucune référence ne permet de la corriger ; garages blancs de gauche non posés"
 1204_14141,571,859.0,-30.9,4.6,Impasse de la Rue de Lille,reconstitue,RECONSTITUE,
 1204_14141,572,832.6,-31.4,8.7,Impasse de la Rue de Lille,verifie-sv,VERIFIE,capture jeu après modification (10/12)
 1204_14141,573,856.5,-33.4,3,Impasse de la Rue de Lille,sans-fiche,RECONSTITUE,
@@ -475,14 +475,14 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1204_14141,634,844.1,95.9,5.2,Rue Saint-Martin,verifie-sv,VERIFIE,"Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)"
 1204_14141,635,870.3,73.7,9.3,Rue Saint-Martin,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"
 1204_14141,636,867.7,75.6,9.4,Rue Saint-Martin,photo,DOCUMENTE,
-1204_14141,637,873.2,70.2,9.2,Rue Saint-Martin,photo,A_CORRIGER,garages blancs rendus par l'option rideau (agent 11) mais 5 portes à lames au lieu de 2-3 portes pleines ; à affiner
+1204_14141,637,873.2,70.2,9.2,Rue Saint-Martin,photo,DOCUMENTE,"deux portes de garage blanches à panneaux (au lieu de 5 portes à lames), 2 travées, crème appareillé et moellon à droite comme la photo 2025 ; étages non comparés, largeur de porte réduite par l'emprise de 4,5 m"
 1204_14141,638,862.6,71.5,7.4,Rue Saint-Martin,photo,DOCUMENTE,
 1204_14141,639,865.9,78.3,9.4,Rue Saint-Martin,verifie-sv,VERIFIE,"rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)"
 1204_14141,640,867.5,59.7,3.9,Rue du Château,sans-fiche,RECONSTITUE,
 1204_14141,641,859.7,57.6,8,Rue de l'Oratoire,verifie-sv,VERIFIE,"Street View + capture comparée (10/12, agent 6)"
 1204_14141,642,866.7,48.6,3.7,Rue du Château,sans-fiche,RECONSTITUE,
 1204_14141,643,873.3,64.9,4.7,Rue Saint-Martin,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"
-1204_14141,644,880.4,65.8,6.6,Rue Saint-Martin,photo,A_CORRIGER,"hauteur/étages à confirmer : le mur bas de la photo n'est probablement pas toute l'emprise IGN (6,6 m)"
+1204_14141,644,880.4,65.8,6.6,Rue Saint-Martin,photo,RECONSTITUE,"hauteur IGN 6,6 m rétablie (LiDAR HD : 6 à 7 m au-dessus du sol sur toute l'emprise, l'ancienne gouttière à 4,3 m était fausse) ; moellon beige plus clair d'après la photo 2025 ; fenêtres estimées"
 1204_14141,645,859.3,49.2,9.8,Rue de l'Oratoire,verifie-sv,VERIFIE,"Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)"
 1204_14141,646,870.8,61.6,3.4,Rue du Château,sans-fiche,RECONSTITUE,
 1204_14141,647,873.5,52.0,2.7,Rue du Château,sans-fiche,RECONSTITUE,

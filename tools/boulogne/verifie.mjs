@@ -1,5 +1,5 @@
 // usage : node tools/boulogne/verifie.mjs "texte" 1203_14141:277 ...        (ajoute à docs/FACADES-VERIFIEES.json)
-//         node tools/boulogne/verifie.mjs --etat a-corriger|non-rattachable "texte" 1203_14141:845 ...   (docs/FACADES-ETAT.json ; --etat efface pour retirer)
+//         node tools/boulogne/verifie.mjs --etat a-corriger|documente|reconstitue|non-rattachable "texte" 1203_14141:845 ...   (docs/FACADES-ETAT.json ; --etat efface pour retirer)
 import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 const [a, ...rest] = process.argv.slice(2)
 if (a === '--etat') {

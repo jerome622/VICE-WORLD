@@ -33,7 +33,7 @@ for (const id of REMPARTS_SECTORS) {
     perRue[rue] = perRue[rue] ?? { n: 0, v: 0 }; perRue[rue].n++; if (v) perRue[rue].v++
     const e = etat[key]
     let final = statut === 'verifie-sv' || statut === 'lot1' ? 'VERIFIE' : statut === 'photo' ? 'DOCUMENTE' : 'RECONSTITUE', note = v ?? ''
-    if (e) { final = e.statut === 'a-corriger' ? 'A_CORRIGER' : 'NON_RATTACHABLE'; note = [e.note, v ? `(ancienne note : ${v})` : ''].filter(Boolean).join(' ') }
+    if (e) { final = { 'a-corriger': 'A_CORRIGER', documente: 'DOCUMENTE', reconstitue: 'RECONSTITUE' }[e.statut] ?? 'NON_RATTACHABLE'; note = [e.note, v ? `(ancienne note : ${v})` : ''].filter(Boolean).join(' ') }
     else {
       const ph = FICHES[id]?.[i]?.photo ?? ''
       if (/^aucune/.test(ph) && final !== 'RECONSTITUE') { note = `${v ? 'vérification retirée : ' : ''}fiche sans photo ni référence réelle (${v ?? ph.slice(0, 60)})`; final = 'RECONSTITUE' }

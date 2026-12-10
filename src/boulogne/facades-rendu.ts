@@ -28,9 +28,11 @@ export function sides(ring: P[]): Edge[] {
 }
 
 // la façade tournée vers un point de la rue : bien en face, longue et proche
-export function frontOf(list: Edge[], vue: [number, number]) {
+export function frontOf(list: Edge[], vue: [number, number], proche = false) {
   const score = (e: Edge) => {
-    const m = e.at(e.length / 2, 0), o = e.at(e.length / 2, 1), dx = vue[0] - m.x, dz = vue[1] - m.y, d = Math.hypot(dx, dz) || 1
+    // proche : point de l'arête le plus près du point de vue (façade très longue vue de biais depuis la rue, ex. 845) au lieu du milieu
+    const t = proche ? Math.max(0, Math.min(e.length, (vue[0] - e.from.x) * (e.to.x - e.from.x) / e.length + (vue[1] - e.from.y) * (e.to.y - e.from.y) / e.length)) : e.length / 2
+    const m = e.at(t, 0), o = e.at(t, 1), dx = vue[0] - m.x, dz = vue[1] - m.y, d = Math.hypot(dx, dz) || 1
     const face = ((o.x - m.x) * dx + (o.y - m.y) * dz) / d
     return face < 0.5 || e.length < 2 ? -1 : face ** 3 * e.length / (d + 10)
   }
@@ -146,7 +148,7 @@ function devanture(mesh: Mesh, e: Edge, u: number, g: number, step: number, h: n
 export function facade(target: Mesh, context: Context, index: number, near: boolean) {
   const mesh = target.own ??= emptyMesh() // même lumière que la rue de Lille : pas de teinte bleue
   const { sector } = context, f = fiche(sector.id, index)!, ring = context.prints[index]!.points
-  const list = sides(ring), fronts = f.vues.map((v) => frontOf(list, v)).filter((e): e is Edge => Boolean(e)), main = fronts[0] ?? list[0]!
+  const list = sides(ring), fronts = f.vues.map((v) => frontOf(list, v, f.toutesFaces)).filter((e): e is Edge => Boolean(e)), main = fronts[0] ?? list[0]!
 
   // volume et toit : ceux du générateur, faîtage parallèle à la façade sur rue
   const base = plan(context, index)
@@ -170,7 +172,7 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
   const eave = eaveVisuel, spacing = f.travees ? main.length / f.travees : 2
   const brisis = f.faitage ? Math.min(3.4, f.faitage * 0.7) : 2.3 // hauteur du brisis raide (ancienne valeur fixe : 2,3 m)
   for (const e of list) {
-    const seen = fronts.includes(e), add = putter(e)
+    const principal = fronts.includes(e), seen = principal || Boolean(f.toutesFaces), add = putter(e) // toutesFaces : travées, volets, niches, socle et garde-corps aussi sur les arêtes latérales ; porte, porche et devanture restent sur la façade principale
     const free = (u: number, y: number) => {
       const q = e.at(u, 0.5)
       return !context.neighbours(q.x, q.y, index).some((id) => (sector.buildings[id]!.base ?? base.ground) + (sector.buildings[id]!.h ?? 6) > y)
@@ -216,14 +218,14 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
     for (let bay = 0; bay < n; bay++) {
       const u = step * (bay + 0.5), h = Math.min(2.5, ground - 0.5)
       if (!free(u, g + 1.5)) continue
-      if (seen && bay === f.porche && f.portail) porcheCintre(mesh, e, u, g, Math.min(2.6, step * 0.9), h, f.cadre, f.bois ?? '#9a9ea0')
-      else if (seen && bay === f.porte && f.portail) portailFronton(mesh, e, u, g, Math.min(2.4, h), f.cadre, f.bois ?? '#9a9ea0')
-      else if (seen && bay === f.porche) { // porte cochère cintrée
+      if (principal && bay === f.porche && f.portail) porcheCintre(mesh, e, u, g, Math.min(2.6, step * 0.9), h, f.cadre, f.bois ?? '#9a9ea0')
+      else if (principal && bay === f.porte && f.portail) portailFronton(mesh, e, u, g, Math.min(2.4, h), f.cadre, f.bois ?? '#9a9ea0')
+      else if (principal && bay === f.porche) { // porte cochère cintrée
         const width = Math.min(2.4, step * 0.85)
         add(mesh.boxes, u, g + h / 2, 0.05, width, h, 0.08, f.bois ?? '#3a332c')
         for (const s of [-1, 1]) add(mesh.boxes, u + s * (width / 2 + 0.14), g + h / 2, 0.1, 0.28, h, 0.2, f.cadre)
         add(mesh.boxes, u, g + h + 0.16, 0.1, width + 0.56, 0.32, 0.2, f.cadre)
-      } else if (seen && bay === f.porte && (!f.auvent || e === main)) { // avec auvent : la porte n'existe que sur la façade principale (la photo ne la montre qu'une fois)
+      } else if (principal && bay === f.porte && (!f.auvent || e === main)) { // avec auvent : la porte n'existe que sur la façade principale (la photo ne la montre qu'une fois)
         add(mesh.boxes, u, g + h / 2, 0.04, 1.05, h, 0.07, f.bois ?? '#4a2f22')
         for (const s of [-0.65, 0.65]) add(mesh.boxes, u + s, g + h / 2, 0.08, 0.2, h, 0.16, f.cadre)
         add(mesh.boxes, u, g + h + 0.12, 0.1, 1.6, 0.24, 0.2, f.cadre)
@@ -234,15 +236,20 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
           add(mesh.boxes, u, g + h + 0.7, 0.98, 2.1, 0.14, 0.04, '#3b4146')
           add(mesh.glass, u, g + h + 0.6, 0.5, 1.9, 0.02, 0.9, '#ffffff')
         }
-      } else if (seen && f.rideau) { // rideau métallique baissé : lames horizontales dans un encadrement de pierre
-        const width = Math.min(step - 0.5, 3.4)
+      } else if (principal && f.rideau && (!f.rideauTravees || f.rideauTravees.includes(bay))) { // rideau métallique baissé (lames horizontales) ou porte de garage blanche (lames verticales ou panneaux) dans un encadrement de pierre
+        const style = f.rideauStyle ?? 'lames', width = Math.min(step - 0.5, style === 'lames' ? 3.4 : 3.0), line = style === 'lames' ? '#3a3d40' : shade_(f.rideau, 0.74)
         add(mesh.boxes, u, g + h / 2, 0.05, width, h, 0.06, f.rideau)
-        for (let y = 0.1; y < h; y += 0.12) add(mesh.boxes, u, g + y, 0.085, width, 0.025, 0.03, '#3a3d40')
-        for (const s of [-1, 1]) add(mesh.boxes, u + s * (width / 2 + 0.12), g + h / 2, 0.08, 0.24, h, 0.14, f.cadre)
+        if (style === 'lames') for (let y = 0.1; y < h; y += 0.12) add(mesh.boxes, u, g + y, 0.085, width, 0.025, 0.03, line)
+        else if (style === 'vertical') for (let x = -width / 2 + 0.2; x < width / 2 - 0.05; x += 0.2) add(mesh.boxes, u + x, g + h / 2, 0.085, 0.022, h - 0.06, 0.03, line)
+        else { // panneaux carrés d'une porte sectionnelle : 4 rangées, joints verticaux tous les 0,55 m, cadre de la porte
+          for (let k = 1; k < 4; k++) add(mesh.boxes, u, g + h * k / 4, 0.085, width - 0.1, 0.03, 0.03, line)
+          for (let x = -width / 2 + 0.55; x < width / 2 - 0.2; x += 0.55) add(mesh.boxes, u + x, g + h / 2, 0.085, 0.025, h - 0.06, 0.03, line)
+        }
+        for (const t of [-1, 1]) add(mesh.boxes, u + t * (width / 2 + 0.12), g + h / 2, 0.08, 0.24, h, 0.14, f.cadre)
         add(mesh.boxes, u, g + h + 0.15, 0.1, width + 0.5, 0.3, 0.16, f.cadre)
-        add(mesh.boxes, u, g + h + 0.4, 0.12, width, 0.4, 0.1, '#1d1f21') // caisson du rideau
-      } else if (seen && f.devanture) devanture(mesh, e, u, g, step, h, f.devanture, bay === f.devanture.porte)
-      else if (seen && f.vitrine) {
+        if (style === 'lames') add(mesh.boxes, u, g + h + 0.4, 0.12, width, 0.4, 0.1, '#1d1f21') // caisson du rideau
+      } else if (principal && f.devanture) devanture(mesh, e, u, g, step, h, f.devanture, bay === f.devanture.porte)
+      else if (principal && f.vitrine) {
         const width = step - 0.3
         add(mesh.glass, u, g + 0.5 + (h - 0.5) / 2, 0.03, width, h - 0.5, 0.03, '#ffffff')
         add(mesh.boxes, u, g + 0.25, 0.05, width, 0.5, 0.1, f.vitrine)
@@ -250,10 +257,11 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
         add(mesh.boxes, u, g + h + 0.25, 0.07, step, 0.5, 0.12, f.vitrine)
       } else {
         window_(mesh, e, u, g, { w, low: 0.9, high: h, arch: f.arc, surround: f.cadre, panes: 3 })
-        if (f.voletsBas && seen) for (const s of [-1, 1]) add(mesh.boxes, u + s * w / 4, g + (0.9 + h) / 2, 0.11, w / 2 - 0.02, h - 0.9, 0.04, f.voletsBas)
+        if (f.voletsBas && seen && f.voletsBasOuverts) for (const s of [-1, 1]) add(mesh.boxes, u + s * (w * 0.75 + 0.12), g + (0.9 + h) / 2, 0.09, w / 2, h - 0.9, 0.05, f.voletsBas) // volets ouverts contre le mur
+        else if (f.voletsBas && seen) for (const s of [-1, 1]) add(mesh.boxes, u + s * w / 4, g + (0.9 + h) / 2, 0.11, w / 2 - 0.02, h - 0.9, 0.04, f.voletsBas)
       }
     }
-    add(mesh.boxes, e.length / 2, g + 0.2, 0.05, e.length, 0.7, 0.1, '#98917f') // soubassement
+    if (f.soubassement !== '') add(mesh.boxes, e.length / 2, g + 0.2, 0.05, e.length, 0.7, 0.1, f.soubassement ?? '#98917f') // soubassement ('' = aucun : devant des portes de garage il masquerait le bas des portes)
     if (f.bandeaux) for (let floor = 0; floor < f.niveaux; floor++) add(mesh.boxes, e.length / 2, g + ground + floor * storey, 0.07, e.length, 0.18, 0.14, f.bandeaux)
     if (f.rayures && seen) for (let y = ground + 0.35; y < high - 0.5; y += 0.62) add(mesh.boxes, e.length / 2, g + y, 0.025, e.length, 0.13, 0.015, f.rayures)
     if (f.chaines && seen) for (const end of [0, 1]) for (let y = 0.8, k = 0; y < high - 0.5; y += 0.44, k++) {

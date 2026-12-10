@@ -35,3 +35,44 @@ Règle : URL et métadonnées seulement, aucune image tierce dans git. Aucune fa
 
 ## Corrections de moteur
 Aucune faite dans cette passe (dents de scie 845/869, garages 394/637, baie noire 165 restent notés dans REPRISE-FACADES.md).
+
+# Passe de l'agent 11 (10/12/2026)
+
+## Anciens panoramas Street View datés (réellement ouverts)
+Méthode : Google Maps, panorama à la position de la fiche, lien « Voir plus de dates », clic sur chaque date (script local F:\VICE-WORLD-tests\place2\zqh2.mjs ; captures locales place2\zqh-p<indice>-<date>.jpg et planches zqhs-<indice>.jpg, non versionnées, aucune image tierce dans git). Provenance : Google Street View, dates lues dans l'interface.
+| Bâtiment | Secteur | Dates trouvées | Ce que les anciennes dates apportent | Attribution |
+|---|---|---|---|---|
+| 394 (1 rue de Pressy) | 1203 | 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2023, 2025 | même grande porte de garage blanche, mêmes volets blancs ; rien de nouveau (10 dates ouvertes, 1 planche non relue en détail) | certaine (même adresse, même cap) |
+| 845 (rue de la Providence 18/9) | 1203 | 2013, 2014, 2015, 2017, 2018 | façade blanche à panneaux en arc, volets bleu vif, soubassement anthracite : confirme la fiche, aucune nouvelle information | probable |
+| 869 | 1203 | une seule date proposée | rien | - |
+| 570 (11 impasse de la rue de Lille) | 1204 | 2013, 2025 | 2013 : même grande porte brune cintrée, garage blanc à gauche, 2 fenêtres à volets roulants sur moellon ; confirme la photo, le problème d'emprise IGN reste | probable |
+| 637 (48 rue Saint-Martin) | 1204 | 2013, 2014, 2018, 2019, 2020, 2025 | garages blancs à panneaux, enduit crème à joints, moellon à droite : confirme la fiche, aucune date sans voiture meilleure | certaine |
+| 165 (2 rue Auguste d'Hautefeuille d'après Google) | 1204 | 2013, 2014, 2020, 2025 | 2013 et 2014 : rideau métallique brun écaillé dans un encadrement de pierre, mur gris à faux joints ; 2020 et 2025 : même mur gris, à ce cap on ne voit plus le rideau | voir ci-dessous |
+| 644 (48 rue Saint-Martin) | 1204 | 2013, 2014, 2018, 2019, 2025 | moellon, fenêtre à cadre brun arrondi, bâtiment voisin à encadrements blancs : même description que la fiche | probable |
+| 214 | 1204 | 2013, 2014, 2018, 2019, 2025 | 2013 et 2014 : rez avec vitrine de boutique (articles visibles derrière la vitre), volets blancs, enduit gris ; 2019 et 2025 : volets fermés | probable |
+Les 74 façades « documentées » n'ont PAS été reprises une à une (non fait, voir REPRISE-FACADES.md).
+
+## Tranche 165 / 172 (photo Commons S1, 2017)
+Constat : Google nomme « 2 rue Auguste d'Hautefeuille » le panorama pris vers le centre du 165 ; la fiche 172 (vérifiée) est aussi libellée « 2 rue d'Hautefeuille », et la fiche 165 « n° 4 ». Les rideaux bruns de 2013-2014 correspondent à ceux de la photo Commons de 2017. Captures du jeu depuis (804,9 ; 100,4) aux caps 205, 232, 260 et depuis le point GPS Commons (797,8 ; 93,9) cap 190 : zqhg-0..3 (visuel-actif, locales). Les captures du jeu sont trop proches du mur et l'avatar masque la façade : pas de comparaison de travées/bandeau/lanterne possible.
+Conclusion : NON TRANCHÉ. Aucune fiche modifiée, 165 reste « à corriger ». Pistes : le rideau brun semble appartenir à l'adresse « 2 » (donc plutôt 172 que 165) ; à confirmer par un panorama pris plus loin dans la rue.
+
+## Recherche web (résultats de recherche lus ; pages ouvertes = seulement celles marquées « ouverte »)
+- Pressy : résultats de recherche lus ; seule structure d'accueil trouvée = « Enclos de l'Evêché », 6 rue de Pressy (Booking, Priceline, etc., chambres d'hôtes). Page Booking : redirection, NON ouverte. Aucune photo de façade exploitée.
+- Providence, Saint-Martin, Oratoire, Hautefeuille, Bernet, Échevins : résultats de recherche lus ; uniquement des PDF de l'Inventaire Hauts-de-France (hôtels n° 2 Pressy, 16-18 Providence, 34 et 48 Saint-Martin, 2-4 Oratoire, hôtel Dixmude de Hames 4-6-8 Hautefeuille, 1 et 3 Bernet), le PDF de dossier ouvert est bloqué par l'anti-robot (« Vérification de la connexion ») : NON lus. Aucun commerce ni annonce immobilière avec adresse précise trouvé. Henry, Placette : rien.
+- Orpi (annonces) : résultats lus, aucune adresse de rue.
+Rien d'attribuable : aucun statut changé par cette recherche.
+
+## Correction de moteur appliquée
+- 637 (rue Saint-Martin) : option existante `rideau` (#e6e4de) ajoutée à la fiche : le rez-de-chaussée montre maintenant des portes de garage blanches (avant : fenêtres). Limite : 5 portes à lames au lieu de 2 ou 3 portes pleines ; statut reste « à corriger ». Captures avant/après : visuel-actif/zqg637a-0.jpg, zqg637b-0.jpg, zqg637b-1.jpg ; planche F:\VICE-WORLD-tests\place2\zqg637.jpg.
+- Non fait : dents de scie 845/869, garage 394 (une seule des trois travées est un garage, l'option rideau s'applique à toutes), baie noire 165 (attribution non tranchée).
+
+## Passe de l'agent 12 (10/12) : reprise des 8 bâtiments « à corriger »
+Aucune nouvelle photo cherchée. Comparaisons faites avec les panoramas déjà conservés en local (F:\VICE-WORLD-tests\place2\zqh-p<indice>-*.jpg, non versionnés) depuis la position demandée du panorama (zq8/ref.sh, captures F:\VICE-WORLD-tests\zq8\zqref<indice>-0.jpg). Mesure de hauteur : IGN LiDAR HD (WMS-R data.geopf.fr, MNS moins MNT), script F:\VICE-WORLD-tests\zq8\lidar.py.
+- 845 : photos 2013 à 2018 (« 18 / 9 rue de la Providence ») : mur blanc, volets bleu vif, soubassement anthracite, niches aveugles en arc entre les fenêtres. Rendu : volets bleus du rez et de l'étage sur toutes les arêtes, soubassement anthracite. Niches non posées.
+- 869 : cliché P8b (14 rue de la Providence, sept. 2017) : portail brun-orangé à gauche, porte de garage blanche à panneaux à droite, mur blanc bas. Rendu : portail cintré brun + garage blanc à panneaux.
+- 394 : 10 dates (2013-2025), même adresse certaine (1 rue de Pressy) : porte gris-vert, grand garage blanc à planches verticales, fenêtres à volets blancs ouverts, enduit gris-taupe. Rendu : garage sur la travée centrale seulement, fenêtre à volets ouverts, enduit taupe.
+- 637 : photo 2025 (48 rue Saint-Martin) : calcaire crème appareillé, deux portes de garage blanches à panneaux carrés, moellon à droite. Rendu : 2 travées, 2 portes sectionnelles (au lieu de 5 portes à lames).
+- 570 : photos 2013 et 2025 (11 impasse de la rue de Lille) : grande porte brune cintrée à arc de pierre, fenêtres rectangulaires, garage blanc sur le mur voisin. Rendu : porte cochère cintrée brune, fenêtres rectangulaires. L'emprise IGN (21 x 23 m) n'a pas pu être confrontée à une référence : non modifiée.
+- 165 : aucune modification. La grande baie noire n'est pas posée : le panorama 2025 pris vers le 165 ne montre pas de baie (mur gris à bossages), le rideau brun de 2013-2014 est à l'adresse « 2 » (plutôt 172), l'attribution de la photo Commons reste indécise.
+- 644 : LiDAR HD (MNS - MNT) sur l'emprise : 6 à 7 m au-dessus du sol, crête 7,0 m ; IGN BD TOPO : 6,6 m. La hauteur de gouttière de 4,3 m posée par l'agent 7 n'était pas soutenue : retirée, hauteur IGN conservée. La photo 2025 (moellon beige, fenêtre à barreaux, fenêtre brune cintrée) ne montre pas le haut du mur.
+- 214 : panorama demandé en (882,1 ; 69,5) cap 125 : le rayon touche l'arête nord-ouest du 214 (le 644 est en face, côté nord-ouest de la rue) ; enduit gris et volets blancs écaillés = fiche conservée. L'ancienne fiche (garages crème) n'est pas revenue. Photo 2013 : rez avec vitrine et volets ouverts ; 2019 et 2025 : volets fermés (rendu : fermés).

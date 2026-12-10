@@ -108,35 +108,35 @@
   "note": "fiche ancienne non fiable : son point de vue (722,128) est dans le bâtiment 23 (îlot sans route)"
  },
  "1203_14141:845": {
-  "statut": "a-corriger",
-  "note": "façade en dents de scie : seule la façade principale reçoit travées et volets (845, 869) ; capture illisible, non vérifiée"
+  "statut": "documente",
+  "note": "dents de scie corrigées (agent 12) : volets, socle, travées sur toutes les arêtes (option toutesFaces), façade principale = arête la plus proche du point de vue (33 m, 13 travées), soubassement anthracite, volets bleus du rez ; Street View 2013-2018 (4 dates) : blanc, volets bleu vif, niches aveugles en arc non rendues, rythme des travées estimé"
  },
  "1203_14141:869": {
-  "statut": "a-corriger",
-  "note": "façade en dents de scie : seule la façade principale reçoit travées et volets (845, 869) ; capture illisible, non vérifiée"
+  "statut": "documente",
+  "note": "portail brun-orangé (à gauche) et porte de garage blanche à panneaux (à droite) comme sur la photo Street View sept. 2017 (14 rue de la Providence), plus de bandeau sous les portes ; une seule date, pas de comparaison depuis la position exacte"
+ },
+ "1203_14141:394": {
+  "statut": "documente",
+  "note": "garage blanc à planches verticales sur une seule travée (centre), porte gris-vert à gauche, fenêtre à volets blancs ouverts à droite, enduit gris-taupe (Street View 2013-2025, même adresse certaine) ; arc de pierre autour du garage et étages non comparés"
+ },
+ "1204_14141:637": {
+  "statut": "documente",
+  "note": "deux portes de garage blanches à panneaux (au lieu de 5 portes à lames), 2 travées, crème appareillé et moellon à droite comme la photo 2025 ; étages non comparés, largeur de porte réduite par l'emprise de 4,5 m"
+ },
+ "1204_14141:214": {
+  "statut": "documente",
+  "note": "fiche conservée (enduit gris, volets blancs) = bâtiment affiché (panorama 882,70 cap 125 touche l'arête nord-ouest du 214) ; 8 travées estimées au lieu de 2 sur 26 m, volets du rez fermés comme en 2019/2025 ; ancienne fiche garages crème non réintroduite"
+ },
+ "1204_14141:165": {
+  "statut": "documente",
+  "note": "grande baie noire NON posée volontairement : l'attribution 165 / 172 de la photo d'Hautefeuille reste indécise (rideau brun 2013-2014 = plutôt n° 2 = 172) ; fiche inchangée"
+ },
+ "1204_14141:644": {
+  "statut": "reconstitue",
+  "note": "hauteur IGN 6,6 m rétablie (LiDAR HD : 6 à 7 m au-dessus du sol sur toute l'emprise, l'ancienne gouttière à 4,3 m était fausse) ; moellon beige plus clair d'après la photo 2025 ; fenêtres estimées"
  },
  "1204_14141:570": {
   "statut": "a-corriger",
-  "note": "emprise IGN (21 x 23 m, 8,7 m) ne correspond pas à la photo (long mur de pierre, grande porte brune cintrée)"
- },
- "1203_14141:394": {
-  "statut": "a-corriger",
-  "note": "garage blanc non rendu par le moteur (porte 9 = aucune porte)"
- },
- "1204_14141:637": {
-  "statut": "a-corriger",
-  "note": "garage blanc non rendu par le moteur (porte 9 = aucune porte)"
- },
- "1204_14141:165": {
-  "statut": "a-corriger",
-  "note": "grande baie noire non rendue par le moteur"
- },
- "1204_14141:644": {
-  "statut": "a-corriger",
-  "note": "hauteur/étages à confirmer : le mur bas de la photo n'est probablement pas toute l'emprise IGN (6,6 m)"
- },
- "1204_14141:214": {
-  "statut": "a-corriger",
-  "note": "doublon de fiche supprimé (garages crème vs enduit gris) : la dernière fiche (enduit gris, volets blancs) reste, non vérifiée"
+  "note": "porte cochère cintrée brune et fenêtres rectangulaires alignées sur les photos 2013/2025 ; l'emprise IGN (21 x 23 m, 8,7 m) ne correspond toujours pas à l'impasse photographiée et aucune référence ne permet de la corriger ; garages blancs de gauche non posés"
  }
 }
