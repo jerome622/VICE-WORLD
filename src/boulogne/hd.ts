@@ -191,7 +191,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     trottoir: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 5, cols: 5, joint: '#77746d', gap: 3, colors: ['#a9a69e', '#9f9c94', '#b2afa6', '#97948d'] }), 1.8), 2.5, 0.9],
     // dalles gris-rose du trottoir de la place (Street View 2025)
     // rue Saint-Jean : dalles rectangulaires rose-brun (Street View juin 2025), joints sombres
-    trottoir_brique: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 8, cols: 4, joint: '#786a60', gap: 3, colors: ['#a97a64', '#9f705c', '#b08470', '#966756', '#a77862'] }), 1.8), 2.5, 0.9],
+    trottoir_brique: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 8, cols: 4, joint: '#6a5a52', gap: 3, colors: ['#8f5d50', '#86564a', '#97665a', '#7f5247', '#8b5b4f'] }), 1.8), 2.5, 0.9],
     trottoir_chaud: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 5, cols: 5, joint: '#857f7a', gap: 3, colors: ['#aba59f', '#a39d97', '#b4aea8', '#9c9690'] }), 1.8), 2.5, 0.9],
     enduit_vieux: [() => texture(1024, (c, h, r) => { flat('#e6e2d8', 90)(c, h, r); patina(c, r, 60, 0.28) }, 1.1), 3.2, 0.95],
     moellon: [() => texture(1024, (c, h, r) => { rubble(c, h, r) }, 3.4), 2.4, 0.93],

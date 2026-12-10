@@ -7,6 +7,7 @@ import { drape, soilAt, terrainOf } from './sol.ts'
 import { seeded, surfaceOf, type Context, type Mesh } from './batiments.ts'
 import { rondeRoads } from './ronde.ts'
 import { inPlace, placeNear, placeRaised, saintJean } from './place.ts'
+import { RELEVES, ROUTES_OFF } from './releves-routes.ts'
 
 export const ROAD = 0.05, KERB = 0.12 // hauteur de la chaussée au-dessus du relief, hauteur de bordure
 const STEP = 1.25, WALK = 2.2, FILL = 4 // pas d'échantillon, trottoir courant, largeur maximale jusqu'à la façade
@@ -204,13 +205,14 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const paved = (s: number, offset: number) => { const f = frame(road, s); return pave22(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
   const strip = (name: string, a: number, b: number, o1: number, o2: number, lift: number) => manual((a + b) / 2, (o1 + o2) / 2) || (paved((a + b) / 2, (o1 + o2) / 2) && (name === 'peinture' || name === 'caniveau' || !(name = 'pave_lille'))) || quad(mesh, name, point(a, o1, lift), point(a, o2, lift), point(b, o2, lift), point(b, o1, lift), 1, false, name === 'pave_gres' ? [[o1, a], [o2, a], [o2, b], [o1, b]] : undefined)
   const half = road.w / 2, path = road.kind === 'Sentier', stony = road.kind === 'Route empierrée'
-  const surface = path || stony ? 'allee' : road.sol === 'paves' ? 'pave_gres' : 'asphalte'
+  const releve = ROUTES_OFF ? undefined : RELEVES[sector.id]?.[road.index]
+  const surface = path || stony ? 'allee' : (releve?.sol ?? road.sol) === 'paves' ? 'pave_gres' : 'asphalte'
   const columns = Math.max(1, Math.ceil(road.w / 2.5))
   const steps = Math.max(1, Math.ceil((to - from) / STEP))
   const crossings = net.crossings.get(road.id) ?? [], junctions = net.junctions.get(road.id) ?? []
   const clearOf = (s: number, d: number) => junctions.every((j) => Math.abs(j - s) > d) && crossings.every((c) => Math.abs(c.at - s) > d)
   // photos Panoramax du port et du front de mer : trottoirs en enrobé ; Haute-Ville (1203, 1204) sans photo, inchangée
-    const pavement = !sector.sol && road.id % 3 === 2 ? 'paves' : sector.sol && !/^120[34]_/.test(sector.id) ? 'trottoir_enrobe' : 'trottoir'
+    const pavement = releve?.trottoir ? { paves: 'paves', brique: 'trottoir_brique', enrobe: 'trottoir_enrobe' }[releve.trottoir] : !sector.sol && road.id % 3 === 2 ? 'paves' : sector.sol && !/^120[34]_/.test(sector.id) ? 'trottoir_enrobe' : 'trottoir'
   const widths = [-1, 1].map((side) => Array.from({ length: steps + 1 }, (_, i) => walkWidth(net, road, from + (to - from) * i / steps, side)))
   // pilote, haut de la rue de Lille (photo 20 : trottoir bas) : bordure de 3 cm (hauteur estimée) pour ne plus monter dans les portes
   const middle = frame(road, road.length / 2), lille = streetDistance(middle.x, middle.z) <= 2

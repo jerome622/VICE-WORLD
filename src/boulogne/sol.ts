@@ -37,8 +37,8 @@ export function drawnAt(x: number, z: number) {
   return best
 }
 
-// Ces deux matières n'existent pas dans le jeu : leurs pavés sortaient en blanc, éclairés même la nuit.
-const MISSING: Record<string, string> = { pave_gres: 'pave_lille', paves: 'trottoir' }
+// pave_gres est remplacé par pave_lille dans les remparts ; `paves` existe maintenant (hd.ts) et n'est plus remplacé (&routes=non : ancien remplacement par `trottoir`).
+const MISSING: Record<string, string> = typeof location !== 'undefined' && location.search.includes('routes=non') ? { pave_gres: 'pave_lille', paves: 'trottoir' } : { pave_gres: 'pave_lille' }
 
 type V = number[] // x, z, surélévation, uv (2), couleur (3)
 const LINES = [(p: V) => p[0]!, (p: V) => p[1]!, (p: V) => p[0]! + p[1]!]

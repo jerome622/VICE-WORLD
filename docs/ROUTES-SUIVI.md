@@ -106,3 +106,60 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot2`.
 - Données réellement présentes : routes IGN = tracé, largeur de classe (3, 4, 5,5 m), nature, sens, niveau, rien d'autre ; lignes OSM = nom et segments seulement (pas de surface, trottoir, voies). Il n'y a donc aucune donnée pour tracer d'autres trottoirs, marquages ou passages que ceux que `rues.ts` déduit déjà (passages piétons OSM déjà utilisés). Rien n'a été inventé en plus.
 - Tests : tsc propre ; les 11 tools/boulogne/test*.mjs sortent avec le code 0 (test-lille-lot1 sans ligne OK).
 - Non fait (reste) : lots 3 et 4 (pavés ou enrobé confirmés par Street View ouvert, plaque rose, eau rue Guyale, point sur un toit, largeurs réelles, parkings, niveaux, raccords), échantillons par commune (Saint-Martin-Boulogne, Le Portel, Wimille, Wimereux). Aucune rue passée à VÉRIFIÉ.
+
+## 8. Lot 3 (agent 19, 10/12/2026) : Street View ouvert, Haute-Ville rue par rue, défauts, communes
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot3` (src, ce suivi, REPRISE-FACADES). Source : Google Maps / Street View ouverts pour de vrai dans un navigateur sans fenêtre (outil F:\VICE-WORLD-tests\zr\sv19.mjs, svc.mjs), 10/12/2026, images de juin 2025 sauf mention. Usage : comparaison visuelle seulement, rien n'est copié ni tracé d'après Street View ; les choix de matière ci-dessous sont des relevés d'observation. Captures (non versionnées) dans F:\VICE-WORLD-tests\zr : sv19-rNN.jpg (photo), zr19c-N.jpg (jeu avant, à sec `&pluie=0`), zr19e-N.jpg (jeu après), planches p19e-0.jpg et p19e-1.jpg (photo | avant | après), p19b-*.jpg et p19c-*.jpg (les 28 rues, photo | jeu).
+
+Méthode : pour chaque rue, point de vue Street View réel (position lue dans l'adresse, convertie en repère du jeu), puis le jeu posé au même endroit, même cap (cap du jeu = -cap compas), caméra à 2,5 m. Piège corrigé : le cap de points.mjs (agent 17) n'est pas le cap du jeu ; ne pas le réutiliser.
+
+Code (désactivable par `&routes=non`) :
+- `src/boulogne/releves-routes.ts` (nouveau) : table secteur -> index de tronçon -> {sol, trottoir}, avec la rue et la source en commentaire. Lue par `rues.ts` (surface de la chaussée et matière du trottoir).
+- `rues.ts` : la règle `road.id % 3 === 2` (trottoir « paves » sans donnée) ne s'applique QU'AUX SECTEURS NON PILOTES (les 308 hors `sols4`) ; elle ne touche pas la Haute-Ville. Elle est laissée telle quelle : c'est INVENTÉ (un tronçon sur trois), à remplacer par des relevés commune par commune.
+- `sol.ts` : dans les remparts, `paves` n'est plus remplacé par `trottoir` (la matière existe depuis le lot 2) ; `pave_gres` reste remplacé par `pave_lille` (look validé des photos).
+- `hd.ts` : `trottoir_brique` plus brun-rouge (était rose-mauve) d'après la rue Saint-Jean et la rue de Pressy.
+
+Constat important : en Haute-Ville, le trottoir dessiné par la géométrie n'existe que là où la rue est assez large ; ailleurs le « trottoir » vu en jeu est la texture de sol `sol4.jpg`/`mat4.png` (classes estimées), que ce lot ne modifie pas. Les entrées de la table n'agissent donc que sur les parties dessinées en géométrie.
+
+| Rue (tronçon) | Observation Street View | Rendu du jeu | Statut |
+|---|---|---|---|
+| Cloître (1203/15) | pavés de mur à mur, pas de trottoir dallé ; IGN disait enrobé | chaussée et trottoirs maintenant en pavés (lien ci-dessous) | VÉRIFIÉ (zr19e-1, zr19lien2) |
+| Guyale (1203/101) | pavés de grès, trottoir surélevé en pavés (avril 2023) | chaussée pavés ok, trottoir de gauche en pavés ; à droite la « placette » reste un grand aplat gris du sol | VÉRIFIÉ pour la chaussée ; placette À CORRIGER (donnée de sol) |
+| Saint-Jean (1203/14) | pavés + trottoirs rouge-brun | pavés + brique plus brune | VÉRIFIÉ (couleur de la brique RECONSTITUÉE) |
+| Saint-Martin (1204/77) | enrobé gris, trottoir étroit en enrobé | chaussée maintenant en enrobé (était pavés) | VÉRIFIÉ ; un peu sombre à l'ombre |
+| Bernet (1204/49), Parvis Notre-Dame (1203/46) | pavés, trottoirs en pavés | trottoirs géométriques en pavés | VÉRIFIÉ |
+| Pressy (1203/7) | pavés, trottoir brique rouge-brun à gauche | brique seulement sur les bouts dessinés en géométrie ; le reste est du sol | DOCUMENTÉ (partiel) |
+| Henry (1203/73) | pavés des deux côtés | chaussée pavés ok ; trottoir de gauche = dalles du sol (non modifiable ici) | À CORRIGER (donnée de sol) |
+| Place de la Résistance (1203/10, 0, 51, 120) | pavés, trottoir dalles gris | pavés et dalles ok ; parking du jeu en gris lisse (réel : pavés) | VÉRIFIÉ pour la chaussée ; parking À CORRIGER |
+| Porte des Dunes (1203/41) | pavés sous la porte | pavés ok | VÉRIFIÉ |
+| Providence (1203/75), Aumont (1203/84), Hector Berlioz (1204/81), Enclos de l'Évêché (1203/44), Promenade des Douves | enrobé | enrobé | VÉRIFIÉ |
+| Ursulines (1203/88), Puits d'Amour (1203/91), Échevins (1203/98), Château (1204/42) | pavés | pavés ok (parking des Échevins gris au lieu de pavés ; trottoir du Château en larges dalles bleutées alors que la photo montre peu ou pas de trottoir) | VÉRIFIÉ chaussée ; trottoirs À CORRIGER |
+| Hautefeuille (1204/76) | enrobé près de l'angle Saint-Martin puis pavés vers le nord-ouest, pas de trottoir (mur de pierre) ; photos sv19-hA, sv19-hB | pavés sur tout le tronçon ; l'enrobé des 10 premiers mètres n'est pas séparable (un seul tronçon IGN) | DOCUMENTÉ ; À CORRIGER (10 m d'enrobé) |
+| Campaigno (1203/89), Balance (1204/41), Oratoire (1203/103 et 1204/66,79,78) | sol de la photo flou ou masqué par la voiture : pavés probables mais non lisibles | pavés (Oratoire 1203 : enrobé selon IGN) | DOCUMENTÉ seulement, non confirmé |
+| Rue de Lille 1203/78 (piétonne) | pavés avec bande de dalles claires et bande de brique rose | grande bande de dalles BLEU FONCÉ (dalle_sombre, lille.ts) | À CORRIGER (couleur trop bleue, zone pilote rue de Lille : non touchée) |
+| Rue de Lille 1204 (impasse, 72) | trottoir brique rose-brun devant le 72 | trottoir gris | À CORRIGER |
+| Remparts, Godefroy, Placette, Promenade des Remparts | non comparés en détail | | DOCUMENTÉ |
+
+Résultat : 12 rues VÉRIFIÉES (chaussée), 3 DOCUMENTÉES partiellement, 5 DOCUMENTÉES non confirmées, les autres À CORRIGER ou non comparées. Une rue n'est dite VÉRIFIÉE que pour ce que la comparaison montre ; les parties de sol (placette, parkings) restent à faire.
+
+Défauts :
+- Plaque rose sur un trottoir : la seule matière rose du jeu est `trottoir_brique` (rues Saint-Jean, Pressy, début de la rue de Lille), trop rose-mauve avant le lot (rendu saturé à l'ombre). Teinte rapprochée de la photo (brun-rouge). Autre plaque rose non trouvée : aucun pixel magenta en dehors de cette matière.
+- Eau au pied du mur rue Guyale : introuvable à sec (vues zr19h de dessus, toutes directions, aucune zone bleue ni eau). Sous pluie, le sol mouillé (meteo.ts, matières WET) reflète le ciel et ressemble à une flaque : comportement voulu, pas une erreur de géométrie. Non corrigé.
+- Point de capture sur un toit : ce n'est pas un défaut de rendu mais une pose d'un outil de capture ; non localisé, rien à corriger dans le jeu.
+
+Orthophoto et largeurs (lot 3, point 3) : non disponible sans invention. Dans les six secteurs pilotes l'orthophoto n'est pas chargée (le sol est `sol4.jpg`, déjà dérivé) ; les rues de 3 m de la Haute-Ville sont masquées par les toits et les ombres, donc la largeur visible de la chaussée n'est pas mesurable. Largeurs IGN (classes 3 et 4 m) inchangées. Marquages : seuls ceux déjà déduits par `rues.ts` ; l'orthophoto n'apporte rien de fiable dans les rues étroites. Places et parvis : place de la Résistance et Parvis Notre-Dame sont comparées ci-dessus ; rien de nouveau tracé.
+
+Communes (Street View ouvert, vues à sec, jeu avant `&routes=non` / après ; captures zr19i-av-N.jpg / zr19i-ap-N.jpg, planches pc3-0.jpg, pc3-1.jpg ; positions 10/12/2026) :
+| Commune | Rue (Street View) | Constat | Statut |
+|---|---|---|---|
+| Le Portel | rue Mgr Haffreingue | asphalte gris, caniveau en pavés ; le jeu est masqué par une haie à cet endroit | DOCUMENTÉ, non comparable |
+| Wimereux | rue Sainte-Marguerite | asphalte gris, trottoir enrobé ; jeu : asphalte brun foncé au soleil | RECONSTITUÉ (matière juste, couleur plus brune que la photo grise : lumière du jeu) |
+| Outreau | rue Raymond Petit | asphalte, trottoir enrobé ; jeu : plus de bleu-lilas profond après le lot 2, reste des taches gris-bleu à l'ombre | RECONSTITUÉ |
+| Saint-Martin-Boulogne | rue de la Croix Abot | trottoir enrobé gris ; jeu : taches gris-bleu atténuées | RECONSTITUÉ |
+| Wimille / Wimereux (D940) | D940 | asphalte sombre, marquages blancs en tirets, accotements herbeux ; jeu identique en couleur et marquages | VÉRIFIÉ |
+Pas de correction de couleur supplémentaire dans les communes : l'écart restant vient de la lumière de jeu (soleil à 11 h contre ciel couvert de la photo), non de la matière. Un seul échantillon par commune : ne pas généraliser.
+
+Lien de contrôle ouvert pour de vrai (joueur 2,5 m des façades, mur à 60 m, caméra à 2,5 m, hors bâtiment) : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=690.6&z=-34.5&cap=-1.047 (rue du Cloître en pavés). Ajouter `&routes=non` pour l'ancien rendu.
+
+Tests : tsc propre ; les 13 tools/boulogne/test*.mjs sortent avec le code 0. Façades : facades-donnees.ts, facades-rendu.ts, batiments.ts, monuments.ts identiques octet par octet à la sauvegarde. Non testé : conduite, FPS, nuit, iPad, pluie sur les nouveaux pavés.
+Reste : sol des placettes et parkings (donnée sols4), trottoirs du sol (Henry, Château, Pressy), brique de la rue de Lille, 10 m d'enrobé de Hautefeuille, vérification des rues non confirmées, remplacement de la règle `id % 3` par des relevés.
