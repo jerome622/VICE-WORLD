@@ -396,7 +396,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,195,872.7,91.6,11,Rue Saint-Martin,reconstitue,
 1204_14141,196,759.5,5.0,10.1,Rue de Lille,sans-fiche,
 1204_14141,210,851.2,111.4,11.5,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
-1204_14141,211,857.9,105.3,11.5,Rue Saint-Martin,reconstitue,
+1204_14141,211,857.9,105.3,11.5,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View juin 2025 + capture du jeu après modification (10/12)
 1204_14141,212,867.6,99.8,11.7,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
 1204_14141,213,877.4,86.8,10.9,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
 1204_14141,214,894.2,78.1,9.3,Rue Saint-Martin,reconstitue,
@@ -470,8 +470,8 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,616,892.9,43.7,13.1,Promenade des Remparts,reconstitue,
 1204_14141,617,888.3,54.1,7.4,Rue du Château,reconstitue,
 1204_14141,618,890.3,40.0,12.5,Promenade des Remparts,sans-fiche,
-1204_14141,632,848.5,92.4,5.3,Rue Saint-Martin,reconstitue,
-1204_14141,633,853.8,87.0,5.3,Rue Saint-Martin,reconstitue,
+1204_14141,632,848.5,92.4,5.3,Rue Saint-Martin,photo,
+1204_14141,633,853.8,87.0,5.3,Rue Saint-Martin,photo,
 1204_14141,634,844.1,95.9,5.2,Rue Saint-Martin,photo,
 1204_14141,635,870.3,73.7,9.3,Rue Saint-Martin,reconstitue,
 1204_14141,636,867.7,75.6,9.4,Rue Saint-Martin,reconstitue,
