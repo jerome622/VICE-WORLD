@@ -103,6 +103,11 @@ function setts(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random:
   }
 }
 
+// teinte moins saturée de 40 % : les moellons du jeu étaient plus orangés/dorés que les photos (Street View)
+function calme(hex: string) {
+  const [r, g, b] = [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)), l = 0.3 * r! + 0.59 * g! + 0.11 * b!
+  return '#' + [r, g, b].map((v) => Math.round(l + (v! - l) * 0.6).toString(16).padStart(2, '0')).join('')
+}
 // moellons : rangs de hauteurs inégales, pierres aux angles irréguliers, joints de mortier clair
 function rubble(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random: () => number) {
   const size = c.canvas.width, rows: number[] = []
@@ -118,7 +123,7 @@ function rubble(c: CanvasRenderingContext2D, h: CanvasRenderingContext2D, random
     for (let x = random() * 90, end = x + size; x < end - 8;) {
       let w = 45 + random() * random() * 280
       if (end - x - w < 90) w = end - x
-      const colour = ['#b9aa86', '#8d816a', '#cbbd9a', '#746c58', '#ada28a', '#a38a68', '#9c9a8c', '#c0a578'][Math.floor(random() * 8)]!, v = 150 + random() * 100 | 0
+      const colour = calme(['#b9aa86', '#8d816a', '#cbbd9a', '#746c58', '#ada28a', '#a38a68', '#9c9a8c', '#c0a578'][Math.floor(random() * 8)]!), v = 150 + random() * 100 | 0
       const j = () => random() * 16, q = [[4 + j(), 4 + j()], [w * 0.5, 3 + j() * 0.5], [w - 4 - j(), 4 + j()], [w - 4 - j() * 0.5, tall * 0.5], [w - 4 - j(), tall - 4 - j()], [w * 0.5, tall - 3 - j() * 0.5], [4 + j(), tall - 4 - j()], [4 + j() * 0.5, tall * 0.5]]
       const speckles = Array.from({ length: 14 }, () => [random() * w * 0.8 + w * 0.1, random() * tall * 0.7 + tall * 0.15, 2 + random() * 6, random()])
       for (const dx of [0, -size]) {
