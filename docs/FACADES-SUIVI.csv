@@ -316,7 +316,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,28,753.1,-51.5,13.8,(sans nom),sans-fiche,
 1204_14141,29,750.8,0.5,10.5,Parvis Notre-Dame,photo,
 1204_14141,30,761.4,209.2,10.3,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
-1204_14141,31,765.8,199.6,11.9,Rue Saint-Martin,reconstitue,
+1204_14141,31,765.8,199.6,11.9,Rue Saint-Martin,verifie-sv,Street View + capture (10/12, agent 6)
 1204_14141,32,761.3,200.5,7.1,Rue Saint-Martin,sans-fiche,
 1204_14141,33,778.8,178.6,12,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
 1204_14141,34,765.7,194.1,13,Rue Saint-Martin,sans-fiche,
@@ -332,7 +332,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,44,778.9,124.9,7.6,Rue de l'Oratoire,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, caps ±40°)
 1204_14141,45,794.0,123.0,6.9,Rue Auguste d'Hautefeuille,sans-fiche,
 1204_14141,46,796.9,123.6,8.6,Rue Auguste d'Hautefeuille,sans-fiche,
-1204_14141,47,811.0,140.6,7,Rue Saint-Martin,reconstitue,
+1204_14141,47,811.0,140.6,7,Rue Saint-Martin,photo,
 1204_14141,48,814.8,128.8,9.3,Rue Auguste d'Hautefeuille,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, rues Pressy, Henry, Hautefeuille)
 1204_14141,49,758.2,135.9,7.2,Rue de l'Oratoire,sans-fiche,
 1204_14141,50,788.2,122.3,4.3,Rue de l'Oratoire,sans-fiche,
@@ -393,7 +393,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,192,771.3,-89.0,8.3,(sans nom),sans-fiche,
 1204_14141,193,751.2,8.1,5.6,Rue de Lille,reconstitue,
 1204_14141,194,754.9,8.3,10.5,Rue de Lille,reconstitue,
-1204_14141,195,872.7,91.6,11,Rue Saint-Martin,reconstitue,
+1204_14141,195,872.7,91.6,11,Rue Saint-Martin,photo,
 1204_14141,196,759.5,5.0,10.1,Rue de Lille,sans-fiche,
 1204_14141,210,851.2,111.4,11.5,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
 1204_14141,211,857.9,105.3,11.5,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View juin 2025 + capture du jeu après modification (10/12)
@@ -474,9 +474,9 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,633,853.8,87.0,5.3,Rue Saint-Martin,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1204_14141,634,844.1,95.9,5.2,Rue Saint-Martin,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1204_14141,635,870.3,73.7,9.3,Rue Saint-Martin,reconstitue,
-1204_14141,636,867.7,75.6,9.4,Rue Saint-Martin,reconstitue,
+1204_14141,636,867.7,75.6,9.4,Rue Saint-Martin,photo,
 1204_14141,637,873.2,70.2,9.2,Rue Saint-Martin,reconstitue,
-1204_14141,638,862.6,71.5,7.4,Rue Saint-Martin,reconstitue,
+1204_14141,638,862.6,71.5,7.4,Rue Saint-Martin,photo,
 1204_14141,639,865.9,78.3,9.4,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
 1204_14141,640,867.5,59.7,3.9,Rue du Château,sans-fiche,
 1204_14141,641,859.7,57.6,8,Rue de l'Oratoire,reconstitue,
