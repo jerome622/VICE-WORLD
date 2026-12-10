@@ -1,6 +1,792 @@
 {
- "Rue Saint-Martin": { "note": "rue Saint-Martin, moellon brun-gris, encadrements de pierre claire, volets blancs ou gris, quelques villas crème (Street View 2018-2025)", "bois": ["#5a3a28", "#6b4a30", "#2f3a36", "#1f2f2a"], "volets": ["#e6e4dd", "#b9bcc4", "#8f95a0"],
-   "archetypes": [ {"mur":"moellon","teintes":["#a39478","#9c8e72","#a89a7e"],"cadres":["#e4ddc9","#d9d2bc"],"volets":0.6,"chaines":"#d6cfb8"}, {"mur":"moellon","teintes":["#8f887b","#98917f"],"cadres":["#ddd6c2","#e8e2d0"],"gris":true,"volets":0.5}, {"mur":"enduit_vieux","teintes":["#e0d9c6","#d9d2bc","#e6e0cf"],"cadres":["#f1ede2","#e6e0cf"],"volets":0.7} ] },
- "defaut": { "note": "rue de la Haute-Ville sans photo exploitable : matériaux courants du quartier (moellon, enduit, brique)", "bois": ["#4e342a", "#3f4a44", "#5a3322", "#2c3a34", "#4a4038"], "volets": ["#e6e4dd", "#8f95a0", "#4f6a58"],
-   "archetypes": [ {"mur":"enduit_vieux","teintes":["#d9d2bc","#c9c1ab","#e2dcc8","#d3c8ae"],"cadres":["#e4dcc6","#d6cfba"],"volets":0.3}, {"mur":"moellon","teintes":["#a39478","#8f887b"],"cadres":["#ddd6c2","#cfc8b4"],"gris":true,"volets":0.3}, {"mur":"brique","teintes":["#9a5a46","#8c5240","#a4664e"],"cadres":["#d6cfb8","#cfc8b4"],"chaines":"#d3ccb6"}, {"mur":"enduit_vieux","teintes":["#b9b4aa","#c4beb0"],"cadres":["#e6e0cf"],"volets":0.4} ] }
+ "Rue Saint-Martin": {
+  "note": "rue Saint-Martin, moellon brun-gris, encadrements de pierre claire, volets blancs ou gris, quelques villas crème (Street View 2018-2025)",
+  "bois": [
+   "#5a3a28",
+   "#6b4a30",
+   "#2f3a36",
+   "#1f2f2a"
+  ],
+  "volets": [
+   "#e6e4dd",
+   "#b9bcc4",
+   "#8f95a0"
+  ],
+  "archetypes": [
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#a39478",
+     "#9c8e72",
+     "#a89a7e"
+    ],
+    "cadres": [
+     "#e4ddc9",
+     "#d9d2bc"
+    ],
+    "volets": 0.6,
+    "chaines": "#d6cfb8"
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#8f887b",
+     "#98917f"
+    ],
+    "cadres": [
+     "#ddd6c2",
+     "#e8e2d0"
+    ],
+    "gris": true,
+    "volets": 0.5
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#e0d9c6",
+     "#d9d2bc",
+     "#e6e0cf"
+    ],
+    "cadres": [
+     "#f1ede2",
+     "#e6e0cf"
+    ],
+    "volets": 0.7
+   }
+  ]
+ },
+ "defaut": {
+  "note": "rue de la Haute-Ville sans photo exploitable : matériaux courants du quartier (moellon, enduit, brique)",
+  "bois": [
+   "#4e342a",
+   "#3f4a44",
+   "#5a3322",
+   "#2c3a34",
+   "#4a4038"
+  ],
+  "volets": [
+   "#e6e4dd",
+   "#8f95a0",
+   "#4f6a58"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#d9d2bc",
+     "#c9c1ab",
+     "#e2dcc8",
+     "#d3c8ae"
+    ],
+    "cadres": [
+     "#e4dcc6",
+     "#d6cfba"
+    ],
+    "volets": 0.3
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#a39478",
+     "#8f887b"
+    ],
+    "cadres": [
+     "#ddd6c2",
+     "#cfc8b4"
+    ],
+    "gris": true,
+    "volets": 0.3
+   },
+   {
+    "mur": "brique",
+    "teintes": [
+     "#9a5a46",
+     "#8c5240",
+     "#a4664e"
+    ],
+    "cadres": [
+     "#d6cfb8",
+     "#cfc8b4"
+    ],
+    "chaines": "#d3ccb6"
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#b9b4aa",
+     "#c4beb0"
+    ],
+    "cadres": [
+     "#e6e0cf"
+    ],
+    "volets": 0.4
+   }
+  ]
+ },
+ "Rue de la Providence": {
+  "note": "rue de la Providence, maisons de pierre grise à bossages et encadrements clairs, ou enduit blanc à volets bleus vifs, soubassement sombre (Street View 2017)",
+  "bois": [
+   "#5a3a28",
+   "#4a3326",
+   "#1f4fb0",
+   "#2f3a36"
+  ],
+  "volets": [
+   "#1f4fb0",
+   "#e6e4dd",
+   "#2a56b8"
+  ],
+  "archetypes": [
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#7d776c",
+     "#847d70",
+     "#76726a"
+    ],
+    "cadres": [
+     "#cfc8b4",
+     "#d9d2bc"
+    ],
+    "gris": true,
+    "volets": 0.2
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#ebe8de",
+     "#e4e0d4"
+    ],
+    "cadres": [
+     "#f4f1e8"
+    ],
+    "volets": 0.9
+   },
+   {
+    "mur": "brique",
+    "teintes": [
+     "#8a5a48",
+     "#7c5042"
+    ],
+    "cadres": [
+     "#d6cfb8"
+    ],
+    "chaines": "#d3ccb6"
+   }
+  ]
+ },
+ "Rue de l'Oratoire": {
+  "note": "rue de l'Oratoire, hauts murs de moellon gris-ocre, maisons enduit clair à encadrements de brique rouge ou volets brun-rouge (Street View 2025)",
+  "bois": [
+   "#4a2f22",
+   "#5a3a28",
+   "#2f3a36"
+  ],
+  "volets": [
+   "#7a3a2a",
+   "#6a3426",
+   "#e6e4dd"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#d4d2cc",
+     "#e0ddd2",
+     "#d9d2bc"
+    ],
+    "cadres": [
+     "#9a5a52",
+     "#a86a5a"
+    ],
+    "volets": 0.4
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#e8e6e8",
+     "#dcdce0"
+    ],
+    "cadres": [
+     "#f1ede2"
+    ],
+    "volets": 0.9
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#8f887b",
+     "#9a9484"
+    ],
+    "cadres": [
+     "#d6cfb8"
+    ],
+    "gris": true,
+    "volets": 0.4
+   }
+  ]
+ },
+ "Rue du Cloître": {
+  "note": "rue du Cloître, moellon beige-gris à encadrements de pierre claire, portes et garages bleus, volets crème ou verts (Street View 2005)",
+  "bois": [
+   "#1f3f70",
+   "#2a4a7a",
+   "#6a5a50"
+  ],
+  "volets": [
+   "#e6e0cf",
+   "#2f5a40"
+  ],
+  "archetypes": [
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#9a927e",
+     "#a39a84",
+     "#948d7e"
+    ],
+    "cadres": [
+     "#e0d9c4",
+     "#d6cfb8"
+    ],
+    "gris": true,
+    "volets": 0.5,
+    "chaines": "#d6cfb8"
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#e0d3b6",
+     "#e6dcc2"
+    ],
+    "cadres": [
+     "#f1ede2"
+    ],
+    "volets": 0.4
+   }
+  ]
+ },
+ "Rue de la Balance": {
+  "note": "rue de la Balance, enduits lisses crème ou pêche, volets verts, soubassement gris sombre, portes bleues (Street View 2025)",
+  "bois": [
+   "#1f5aa8",
+   "#2a4a7a",
+   "#1f5a3e"
+  ],
+  "volets": [
+   "#1f5a3e",
+   "#2a6a48",
+   "#e6e4dd"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#ebe3d0",
+     "#e6dcc4",
+     "#f0e8d8"
+    ],
+    "cadres": [
+     "#f6f2e8"
+    ],
+    "volets": 0.7
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#e6c9ac",
+     "#e0c2a4"
+    ],
+    "cadres": [
+     "#f6f2e8"
+    ],
+    "volets": 0.5
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#9a9484",
+     "#a39c8a"
+    ],
+    "cadres": [
+     "#ddd6c2"
+    ],
+    "gris": true,
+    "volets": 0.4
+   }
+  ]
+ },
+ "Rue du Château": {
+  "note": "rue du Château, moellon gris-ocre, volets blancs écaillés, portes bleu-gris, hauts murs de jardin en moellon (Street View 2025)",
+  "bois": [
+   "#3d5568",
+   "#4a6070",
+   "#5a3a28"
+  ],
+  "volets": [
+   "#e6e4dd",
+   "#ddd8c8"
+  ],
+  "archetypes": [
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#9c9072",
+     "#a3977a",
+     "#948a72"
+    ],
+    "cadres": [
+     "#e4ddc9",
+     "#d9d2bc"
+    ],
+    "gris": true,
+    "volets": 0.8
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#bdb8ae",
+     "#c4beb0"
+    ],
+    "cadres": [
+     "#e6e0cf"
+    ],
+    "volets": 0.7
+   }
+  ]
+ },
+ "Rue Guyale": {
+  "note": "rue Guyale, moellon brun-gris à encadrements de pierre claire, portes et garages bleu clair (Street View 2023)",
+  "bois": [
+   "#7aa0d0",
+   "#6a92c4",
+   "#5a3a28"
+  ],
+  "volets": [
+   "#e6e4dd",
+   "#7aa0d0"
+  ],
+  "archetypes": [
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#8f866f",
+     "#9a9078",
+     "#948b76"
+    ],
+    "cadres": [
+     "#ddd6c2",
+     "#cfc8b4"
+    ],
+    "gris": true,
+    "volets": 0.3,
+    "chaines": "#d6cfb8"
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#847b68",
+     "#8c826e"
+    ],
+    "cadres": [
+     "#e0d9c4"
+    ],
+    "gris": true,
+    "volets": 0.2
+   }
+  ]
+ },
+ "Rue de Campaigno": {
+  "note": "rue de Campaigno, moellon brun à encadrements de pierre, grandes portes et garages bleus ou verts, pierre de taille crème (Street View 2025)",
+  "bois": [
+   "#1f4fa0",
+   "#2f6a48",
+   "#5a3a28"
+  ],
+  "volets": [
+   "#2f6a48",
+   "#e6e4dd"
+  ],
+  "archetypes": [
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#8f866f",
+     "#9a9078",
+     "#948b76"
+    ],
+    "cadres": [
+     "#e0d9c4",
+     "#d6cfb8"
+    ],
+    "gris": true,
+    "volets": 0.5
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#e4dcc0",
+     "#e0d8bc"
+    ],
+    "cadres": [
+     "#f1ede2"
+    ],
+    "volets": 0.2
+   }
+  ]
+ },
+ "Rue du Puits d'Amour": {
+  "note": "rue du Puits d’Amour, enduits gris clair et moellon (Street View 2025 voisin : rue des Ursulines)",
+  "bois": [
+   "#4a3326",
+   "#2f3a36",
+   "#5a3a28"
+  ],
+  "volets": [
+   "#e6e4dd",
+   "#8f95a0"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#cfcfca",
+     "#d6d4cc",
+     "#c9c7c0"
+    ],
+    "cadres": [
+     "#ece8dc"
+    ],
+    "volets": 0.4
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#8f887b",
+     "#9a9484"
+    ],
+    "cadres": [
+     "#d6cfb8"
+    ],
+    "gris": true,
+    "volets": 0.3
+   }
+  ]
+ },
+ "Rue des Ursulines": {
+  "note": "rue des Ursulines, enduit gris clair écaillé laissant voir le moellon, hôtels particuliers à 4 niveaux (Street View 2025)",
+  "bois": [
+   "#4a3326",
+   "#2f3a36",
+   "#5a3a28"
+  ],
+  "volets": [
+   "#e6e4dd",
+   "#8f95a0"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#cfcfca",
+     "#d6d4cc",
+     "#c9c7c0"
+    ],
+    "cadres": [
+     "#ece8dc"
+    ],
+    "volets": 0.4
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#8f887b",
+     "#9a9484"
+    ],
+    "cadres": [
+     "#d6cfb8"
+    ],
+    "gris": true,
+    "volets": 0.3
+   }
+  ]
+ },
+ "Rue d'Aumont": {
+  "note": "rue d’Aumont, enduits crème ou blancs à encadrements clairs, portes vert sombre ou bois brun, moellon brun, quelques volets bleus (Street View 2025)",
+  "bois": [
+   "#2b3a38",
+   "#5a2f1c",
+   "#3a2f2a"
+  ],
+  "volets": [
+   "#3a5aa8",
+   "#e6e4dd"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#ece6d6",
+     "#e6dfcc",
+     "#f0ebde"
+    ],
+    "cadres": [
+     "#f6f2e8"
+    ],
+    "volets": 0.3
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#8f866f",
+     "#9a9078"
+    ],
+    "cadres": [
+     "#e0d9c4"
+    ],
+    "gris": true,
+    "volets": 0.3
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#d9d0b8",
+     "#d3c8ae"
+    ],
+    "cadres": [
+     "#ece6d4"
+    ],
+    "volets": 0.5
+   }
+  ]
+ },
+ "Rue Auguste d'Hautefeuille": {
+  "note": "rue Auguste d’Hautefeuille, moellon ocre à encadrements de pierre, volets vert sauge, longs murs de jardin couverts de lierre (Street View 2025)",
+  "bois": [
+   "#2f3a36",
+   "#9aa896",
+   "#5a3a28"
+  ],
+  "volets": [
+   "#9aa896",
+   "#a8b4a2"
+  ],
+  "archetypes": [
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#9c9072",
+     "#a3977a",
+     "#948a72"
+    ],
+    "cadres": [
+     "#d6cfb8",
+     "#cfc8b4"
+    ],
+    "gris": true,
+    "volets": 0.7
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#cfc8b4",
+     "#c9c1ab"
+    ],
+    "cadres": [
+     "#e6e0cf"
+    ],
+    "volets": 0.6
+   }
+  ]
+ },
+ "Rue Henry": {
+  "note": "rue Henry, pierre calcaire beige, volets en bois brun, portes bleu vif ou rouges, enduit gris-bleu (Street View 2025)",
+  "bois": [
+   "#1f2f8a",
+   "#8a2a28",
+   "#2f3a36"
+  ],
+  "volets": [
+   "#5a3022",
+   "#6a3a28",
+   "#4a5266"
+  ],
+  "archetypes": [
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#bfb394",
+     "#c8bda0",
+     "#b8ad90"
+    ],
+    "cadres": [
+     "#e6e0cf"
+    ],
+    "gris": true,
+    "volets": 0.7
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#9aa4b0",
+     "#a4acb4"
+    ],
+    "cadres": [
+     "#d6d4cc"
+    ],
+    "volets": 0.5
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#d9d2bc",
+     "#cfc8b4"
+    ],
+    "cadres": [
+     "#ece6d4"
+    ],
+    "volets": 0.4
+   }
+  ]
+ },
+ "Rue de Pressy": {
+  "note": "rue de Pressy, immeubles des années 1950 en crépi gris à fenêtres blanches, murs enduits clairs (Street View 2025)",
+  "bois": [
+   "#4a3a30",
+   "#5a3322",
+   "#2f3a36"
+  ],
+  "volets": [
+   "#e6e4dd"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#8a8378",
+     "#938b80",
+     "#847d73"
+    ],
+    "cadres": [
+     "#ece8dc"
+    ],
+    "volets": 0.1
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#d9d2bc",
+     "#e0dac8"
+    ],
+    "cadres": [
+     "#f1ede2"
+    ],
+    "volets": 0.2
+   }
+  ]
+ },
+ "Rue de Bernet": {
+  "note": "rue de Bernet, crépi gris des années 1950 à garages bruns, maison de moellon brun à volets blancs (Street View 2017)",
+  "bois": [
+   "#5a3322",
+   "#6a3a28",
+   "#2f3a36"
+  ],
+  "volets": [
+   "#e6e4dd"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#8f8a80",
+     "#9a9488"
+    ],
+    "cadres": [
+     "#ece8dc"
+    ],
+    "volets": 0.1
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#8f866f",
+     "#9a9078"
+    ],
+    "cadres": [
+     "#e0d9c4"
+    ],
+    "gris": true,
+    "volets": 0.8
+   }
+  ]
+ },
+ "Rue des Echevins": {
+  "note": "rue de la Haute-Ville sans photo exploitable : matériaux courants du quartier (moellon, enduit, brique)",
+  "bois": [
+   "#4e342a",
+   "#3f4a44",
+   "#5a3322",
+   "#2c3a34",
+   "#4a4038"
+  ],
+  "volets": [
+   "#e6e4dd",
+   "#8f95a0",
+   "#4f6a58"
+  ],
+  "archetypes": [
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#d9d2bc",
+     "#c9c1ab",
+     "#e2dcc8",
+     "#d3c8ae"
+    ],
+    "cadres": [
+     "#e4dcc6",
+     "#d6cfba"
+    ],
+    "volets": 0.3
+   },
+   {
+    "mur": "moellon",
+    "teintes": [
+     "#a39478",
+     "#8f887b"
+    ],
+    "cadres": [
+     "#ddd6c2",
+     "#cfc8b4"
+    ],
+    "gris": true,
+    "volets": 0.3
+   },
+   {
+    "mur": "brique",
+    "teintes": [
+     "#9a5a46",
+     "#8c5240",
+     "#a4664e"
+    ],
+    "cadres": [
+     "#d6cfb8",
+     "#cfc8b4"
+    ],
+    "chaines": "#d3ccb6"
+   },
+   {
+    "mur": "enduit_vieux",
+    "teintes": [
+     "#b9b4aa",
+     "#c4beb0"
+    ],
+    "cadres": [
+     "#e6e0cf"
+    ],
+    "volets": 0.4
+   }
+  ]
+ }
 }

@@ -14,7 +14,7 @@ const load = (id) => sect[id] ??= JSON.parse(fs.readFileSync(`public/data/boulog
 const has = (s, i) => new RegExp(`'${s}': \\{[\\s\\S]*?^    ${i}: \\{ ?photo`, 'm').test(src)
 const rnd = (n) => { let x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x) }
 for (const b of inv) {
-  if (!rues.includes(b.rue) || b.monument || b.h < 5.5) continue
+  if (!rues.includes(b.rue) || b.monument || b.h < 4.5) continue
   if ([650, 431, 432].includes(b.i)) continue
   const S = load(b.s), q = S.buildings[b.i]; if (!q) continue
   const ring = []; for (let k = 0; k < q.ring.length; k += 2) ring.push([q.ring[k] / 10, q.ring[k + 1] / 10])
@@ -30,13 +30,13 @@ for (const b of inv) {
     let d = 1e9
     for (const [x1, z1, x2, z2] of segs) { const ex = x2 - x1, ez = z2 - z1, t = Math.max(0, Math.min(1, ((vx - x1) * ex + (vz - z1) * ez) / (ex * ex + ez * ez || 1))); d = Math.min(d, Math.hypot(vx - x1 - t * ex, vz - z1 - t * ez)) }
     const sc = L / (1 + d)
-    if (d < 6 && (!best || sc > best.sc)) best = { sc, L, vue: [+vx.toFixed(1), +vz.toFixed(1)] }
+    if (d < 9 && (!best || sc > best.sc)) best = { sc, L, vue: [+vx.toFixed(1), +vz.toFixed(1)] }
   })
   if (!best) continue
   if (has(b.s, b.i)) continue
   const st = STYLES[b.rue] ?? STYLES.defaut, r = (k) => rnd(b.i * 31 + k), pick = (a, k) => a[Math.floor(r(k) * a.length)]
   const arch = pick(st.archetypes, 1), niv = Math.max(1, Math.min(4, Math.round((b.h - 3.4) / 2.9)))
-  const f = { photo: `aucune (reconstitué : ${st.note})`, fiabilite: 'R', vues: [best.vue], mur: [arch.mur, pick(arch.teintes, 2)], toit: ['ardoise', pick(['#858b98', '#7c8290', '#8f95a0'], 3)], niveaux: niv, travees: Math.max(1, Math.round(best.L / 2.7)), cadre: pick(arch.cadres, 4), bois: pick(st.bois, 5), arc: false }
+  const f = { photo: `aucune (reconstitué : ${st.note})`.replace(/'/g, '’'), fiabilite: 'R', vues: [best.vue], mur: [arch.mur, pick(arch.teintes, 2)], toit: ['ardoise', pick(['#858b98', '#7c8290', '#8f95a0'], 3)], niveaux: niv, travees: Math.max(1, Math.round(best.L / 2.7)), cadre: pick(arch.cadres, 4), bois: pick(st.bois, 5), arc: false }
   f.porte = Math.floor(r(6) * Math.min(f.travees, 3))
   if (arch.gris) f.gris = true
   if (arch.volets && r(7) < arch.volets) f.volets = pick(st.volets, 8)
