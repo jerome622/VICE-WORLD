@@ -62,8 +62,8 @@ export function drape(out: Mesh, raw: Mesh['surfaces'], sector: Sector, drop = 0
     for (let k = 0; k < s.positions.length / 3; k += 3) {
       const swap = Boolean(MISSING[name]) && wallsAt(sector.id, s.positions[k * 3]!, s.positions[k * 3 + 2]!)
       const to = into(swap ? MISSING[name]! : name)
-      // gris froid des photos Commons (rues Saint-Jean et du Puits d'Amour) ; teinte estimée
-      if (swap && name === 'pave_gres') for (let i = k; i < k + 3; i++) { s.colors[i * 3] = 1.05; s.colors[i * 3 + 1] = 1.18; s.colors[i * 3 + 2] = 1.38 }
+      // gris des photos Commons (rues Saint-Jean et du Puits d'Amour) ; teinte estimée. Le bleu fort (1,18 / 1,38) donnait des rubans bleus : adouci, &routes=non le rend
+      if (swap && name === 'pave_gres') for (let i = k; i < k + 3; i++) { { const cold = typeof location !== 'undefined' && location.search.includes('routes=non'); s.colors[i * 3] = cold ? 1.05 : 1.0; s.colors[i * 3 + 1] = cold ? 1.18 : 1.07; s.colors[i * 3 + 2] = cold ? 1.38 : 1.15 } }
       const tri: V[] = [0, 1, 2].map((n) => {
         const i = k + n, x = s.positions[i * 3]!, z = s.positions[i * 3 + 2]!
         return [x, z, s.positions[i * 3 + 1]! - soilAt(sector, x, z), s.uvs[i * 2]!, s.uvs[i * 2 + 1]!, s.colors[i * 3]!, s.colors[i * 3 + 1]!, s.colors[i * 3 + 2]!]

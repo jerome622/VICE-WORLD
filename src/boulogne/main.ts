@@ -317,7 +317,7 @@ async function start() {
       if (paves) {
         const mat = await materialMap(tile.id)
         paved.addEventListener('dispose', () => { mat.dispose(); (mat.image as ImageBitmap).close() })
-        soilDetail(paved, mat, data.x / 10, data.z / 10, data.size / 10)
+        soilDetail(paved, mat, data.x / 10, data.z / 10, data.size / 10, /^120[34]_/.test(tile.id))
       }
       await pause()
       renderer.initTexture(paved.map!)

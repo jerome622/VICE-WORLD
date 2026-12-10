@@ -4,7 +4,7 @@ import type { Ground, Sector } from './data.ts'
 import { detailed, emptyMesh, footprint, inside, occupancy, simple, type Attributes, type Context, type Mesh } from './batiments.ts'
 import { drivable, furnish, solids, world, type Decor } from './amenagements.ts'
 import { createNature } from './nature.ts'
-import { dayGlow, glow, litWindows, night, weather } from './graphismes.ts'
+import { dayGlow, glow, litWindows, neutralRoad, night, weather } from './graphismes.ts'
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
 import { inPlace, placeDetails, placeMesh, placeNear, placeOn, saintJeanDetails } from './place.ts'
@@ -268,6 +268,11 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   glass.envMap = null // les vitres reflètent le vrai ciel avec ses nuages
   glass.envMapIntensity = 1.6
   for (const set of [near, far]) (set.get('asphalte') as THREE.MeshStandardMaterial).color.multiply(new THREE.Color('#ffefdc')) // compense le bleu du ciel reflété
+  // routes : trottoirs, bordures, caniveaux et pavés recevaient le même bleu du ciel reflété, sans la compensation de l'asphalte (trottoirs et pavés bleutés) ; &routes=non : sans
+  if (!(typeof location !== 'undefined' && location.search.includes('routes=non'))) {
+    for (const [name, amount] of Object.entries({ asphalte: 0.55, trottoir: 0.3, trottoir_chaud: 0.3, bordure: 0.3, caniveau: 0.3 })) for (const m of new Set([near.get(name)!, far.get(name)!])) neutralRoad(m, amount)
+    for (const [name, tint] of Object.entries({ trottoir: '#ffeedb', trottoir_chaud: '#fff0de', bordure: '#fff1df', caniveau: '#ffefdc' })) for (const m of new Set([near.get(name)!, far.get(name)!])) (m as THREE.MeshStandardMaterial).color.multiply(new THREE.Color(tint))
+  }
   // verre de devanture : transparent, reflet discret (le verre opaque des fenêtres cacherait l'intérieur des commerces)
   const vitrage = new THREE.MeshStandardMaterial({ color: '#b4c6d0', roughness: 0.04, metalness: 0, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide })
   near.set('vitrage', vitrage); far.set('vitrage', vitrage)
