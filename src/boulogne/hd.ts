@@ -197,6 +197,10 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     moellon: [() => texture(1024, (c, h, r) => { rubble(c, h, r) }, 3.4), 2.4, 0.93],
     // pavés usés : tailles, teintes et alignement irréguliers, joints sombres
     pave_lille: [() => texture(1024, (c, h, r) => { setts(c, h, r, '#3f3b35', ['#77736a', '#66635c', '#8f897f', '#524f49', '#7a6f60', '#848079', '#6b6a66', '#5f574c'], 26, 24, 58); patina(c, r, 55, 0.9) }, 3), 2.6, 0.84],
+    // matières de rue absentes jusqu'ici (sortaient blanches hors des remparts) : pavés de grès gris-ocre, pavés de trottoir plus clairs, enrobé de trottoir gris foncé
+    pave_gres: [() => texture(1024, (c, h, r) => { setts(c, h, r, '#4a4640', ['#8a8478', '#7c776c', '#6f6b62', '#928a7a', '#837a69', '#76736b'], 28, 22, 40); patina(c, r, 45, 0.7) }, 3), 2.6, 0.84],
+    paves: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 14, cols: 10, joint: '#6d6a64', gap: 3, colors: ['#9a968d', '#8f8b83', '#a39f96', '#88847c'] }), 1.8), 2.2, 0.88],
+    trottoir_enrobe: [() => texture(256, flat('#7b7a77', 120), 1.4), 2.5, 0.88],
     bande_brique: [() => texture(1024, (c, h, r) => { setts(c, h, r, '#37302b', ['#6e463a', '#5f3d34', '#7a5043', '#56392f', '#68493d'], 30, 52, 78) }, 3), 2.6, 0.86],
     dalle_sombre: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 6, cols: 4, joint: '#3f3d3a', gap: 3, colors: ['#5a5753', '#524f4b', '#625e58'] }), 1.6), 2.4, 0.86],
     velo_rouge: [() => texture(256, flat('#8a4a42', 60), 1.2), 2, 0.92],
@@ -270,7 +274,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   for (const set of [near, far]) (set.get('asphalte') as THREE.MeshStandardMaterial).color.multiply(new THREE.Color('#ffefdc')) // compense le bleu du ciel reflété
   // routes : trottoirs, bordures, caniveaux et pavés recevaient le même bleu du ciel reflété, sans la compensation de l'asphalte (trottoirs et pavés bleutés) ; &routes=non : sans
   if (!(typeof location !== 'undefined' && location.search.includes('routes=non'))) {
-    for (const [name, amount] of Object.entries({ asphalte: 0.55, trottoir: 0.3, trottoir_chaud: 0.3, bordure: 0.3, caniveau: 0.3 })) for (const m of new Set([near.get(name)!, far.get(name)!])) neutralRoad(m, amount)
+    for (const [name, amount] of Object.entries({ asphalte: 0.55, trottoir: 0.3, trottoir_chaud: 0.3, bordure: 0.3, caniveau: 0.3, pave_gres: 0.3, paves: 0.3, trottoir_enrobe: 0.4 })) for (const m of new Set([near.get(name)!, far.get(name)!])) neutralRoad(m, amount)
     for (const [name, tint] of Object.entries({ trottoir: '#ffeedb', trottoir_chaud: '#fff0de', bordure: '#fff1df', caniveau: '#ffefdc' })) for (const m of new Set([near.get(name)!, far.get(name)!])) (m as THREE.MeshStandardMaterial).color.multiply(new THREE.Color(tint))
   }
   // verre de devanture : transparent, reflet discret (le verre opaque des fenêtres cacherait l'intérieur des commerces)

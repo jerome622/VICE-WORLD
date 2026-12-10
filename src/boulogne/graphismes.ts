@@ -121,7 +121,7 @@ export function soilDetail(material: THREE.Material, mat: THREE.Texture, x: numb
 
 // vrai sol des secteurs sans relevé : brins d'herbe, touffes, zones sèches et terre à l'échelle du mètre, fondus avec la distance (pas de scintillement) ; l'eau garde ses vaguelettes
 export function ground(material: THREE.Material) {
-  patch(material, 'vice-ground', [['#include <map_fragment>', `
+  patch(material, ROUTES_OFF ? 'vice-ground' : 'vice-ground-road', [['#include <map_fragment>', `
     vec2 gp = viceWorld.xz;
     float gpx = max(fwidth(gp.x), fwidth(gp.y));
     float gFine = 1.0 - smoothstep(0.03, 0.2, gpx), gMid = 1.0 - smoothstep(0.3, 1.5, gpx);
@@ -147,7 +147,11 @@ export function ground(material: THREE.Material) {
       float m0 = viceNoise(bp * 2.1), mx = viceNoise((bp + vec2(0.3, 0.0)) * 2.1), mz = viceNoise((bp + vec2(0.0, 0.3)) * 2.1);
       vec2 grad = vec2(hx - h0, hz - h0) / e * 0.035 * bf + vec2(mx - m0, mz - m0) / 0.3 * 0.16 * bm;
       normal = normalize(normal + (viewMatrix * vec4(-grad.x, 0.0, -grad.y, 0.0)).xyz);
-    }`]])
+    }`], ...(!ROUTES_OFF ? [['#include <opaque_fragment>', `#include <opaque_fragment>
+    { // routes : à l'ombre, enrobé et gravier de la photo sortaient bleu-lilas ; ni l'herbe ni l'eau ne sont touchées (&routes=non : sans)
+      float vl = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(vl * 1.05, vl, vl * 0.94), 0.7 * (1.0 - lawn) * smoothstep(0.25, 0.35, roughnessFactor)); // l'eau réelle = rugosité basse (la teinte bleue seule ne suffit pas : l'ombre de l'enrobé est bleue)
+    }`] as [string, string]] : [])])
 }
 
 // eau : là où la rugosité est très faible, des vaguelettes animées renvoient le ciel

@@ -97,3 +97,12 @@ Statut de toutes ces lignes : tracé DOCUMENTÉ (IGN, ±1 m), nature du revêtem
 3. Haute-Ville : confirmer pavés ou enrobé rue par rue (Hautefeuille, Campaigno, Aumont, Saint-Martin) avec Street View ouvert ; largeurs réelles (IGN = 3 ou 4 m) ; passages piétons OSM déjà tracés ; mobilier automatique.
 4. Plaque rose (non localisée), eau au pied du mur rue Guyale, point de capture sur un toit.
 5. Zones piétonnes, parkings, entrées privées, différences de niveau : non commencé.
+
+## 7. Lot 2 (agent 18, 10/12/2026) : matières absentes et sols des secteurs non pilotes
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot2`.
+- `hd.ts` : matières `pave_gres` (pavés de grès gris-ocre), `paves` (pavés de trottoir gris clair), `trottoir_enrobe` (enrobé gris foncé) définies, avec la même neutralisation que le lot 1 (30 à 40 %). Avant : blanc hors remparts (capture F:\VICE-WORLD-tests\zr\zr18m-p0.jpg, courbe blanche à gauche devenue grise, secteur 1202_14141). Statut : RECONSTITUÉ (teintes plausibles, rien de mesuré sur place). Remarque : `paves` en trottoir vient d'une règle `road.id % 3 === 2` de rues.ts, sans donnée derrière : à considérer comme inventé.
+- `graphismes.ts` `ground()` : correction finale vers un gris chaud (70 %) pour tout ce qui n'est ni pelouse ni eau réelle (eau = rugosité basse, pas « pixel bleu », car l'ombre de l'enrobé est bleue sur la photo). Outreau 1198_14136 : zr18a-1.jpg (avant) / zr18c-1.jpg (après) ; eau conservée bleue (1202_14140 et 1199_14141 : zr18w-p0.jpg, zr18w-p1.jpg). `&routes=non` rend l'ancien.
+- Données réellement présentes : routes IGN = tracé, largeur de classe (3, 4, 5,5 m), nature, sens, niveau, rien d'autre ; lignes OSM = nom et segments seulement (pas de surface, trottoir, voies). Il n'y a donc aucune donnée pour tracer d'autres trottoirs, marquages ou passages que ceux que `rues.ts` déduit déjà (passages piétons OSM déjà utilisés). Rien n'a été inventé en plus.
+- Tests : tsc propre ; les 11 tools/boulogne/test*.mjs sortent avec le code 0 (test-lille-lot1 sans ligne OK).
+- Non fait (reste) : lots 3 et 4 (pavés ou enrobé confirmés par Street View ouvert, plaque rose, eau rue Guyale, point sur un toit, largeurs réelles, parkings, niveaux, raccords), échantillons par commune (Saint-Martin-Boulogne, Le Portel, Wimille, Wimereux). Aucune rue passée à VÉRIFIÉ.
