@@ -32,7 +32,9 @@ export function area(points: P[]) {
 export function family(a: Attributes, height: number, surface: number, nearWater: boolean, random: () => number): Family {
   const nature = a?.nature ?? '', usage = a?.usage ?? ''
   if (/Eglise|Chapelle|Monument|Tour|Château|Fort|Arc/.test(nature) || usage === 'Religieux' || usage === 'Sportif') return 'public'
-  if (/Industriel|Silo|Serre/.test(nature) || usage === 'Industriel' || usage === 'Agricole') return nearWater ? 'portuaire' : 'industriel'
+  // nature générique « Industriel, agricole ou commercial » : un petit volume bas est une remise, pas un hangar en tôle
+  const petit = height < 5.5 && surface < 60
+  if ((/Industriel|Silo|Serre/.test(nature) || usage === 'Industriel' || usage === 'Agricole') && !(petit && usage !== 'Industriel' && !/Silo|Serre/.test(nature))) return nearWater ? 'portuaire' : 'industriel'
   if (usage === 'Annexe' || a?.leger || height < 3.2 || surface < 22) return 'annexe'
   if (usage === 'Commercial et services') return surface > 700 && height < 9 ? (nearWater ? 'portuaire' : 'industriel') : 'commerce'
   if ((a?.logements ?? 0) >= 8 && ((a?.annee ?? 0) >= 1950 || /^3|^0?3/.test(a?.murs ?? ''))) return 'contemporain'
