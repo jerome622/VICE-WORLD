@@ -86,7 +86,7 @@ export function neutralRoad(material: THREE.Material, amount: number) {
 // sol des secteurs pilotes : joints, grain, réparations et fissures calculés à l'écran selon la matière (nets de près).
 // matières : carte `mat` (indice × 10, ordre de tools/boulogne/sols3.py) ; origin : coin du secteur en mètres
 const ROUTES_OFF = typeof location !== 'undefined' && location.search.includes('routes=non')
-// zones : segments [ax, az, bx, bz, rayon, trottoirs] où le sol « minéral indéterminé » (et parking) devient pavés ; trottoirs = 1 : les trottoirs et dalles aussi (relevés Street View, releves-routes.ts)
+// zones : segments [ax, az, bx, bz, rayon, trottoirs] où le sol « minéral indéterminé » (et parking) devient pavés ; trottoirs = 1 : les trottoirs et dalles aussi   (relevés Street View, releves-routes.ts)
 export function soilDetail(material: THREE.Material, mat: THREE.Texture, x: number, z: number, size: number, warm = false, zones: number[][] = []) {
   const viceZ = Array.from({ length: 16 }, () => new THREE.Vector4())
   zones.slice(0, 8).forEach(([ax, az, bx, bz, r, w], i) => { viceZ[i * 2]!.set(ax!, az!, bx!, bz!); viceZ[i * 2 + 1]!.set(r!, w!, 0, 0) })
@@ -140,7 +140,8 @@ export function ground(material: THREE.Material) {
     float lawn = gGrass * (1.0 - gWater);
     gc = mix(gc, vec3(0.2, 0.38, 0.045) * (0.8 + blade * 0.35 + tuft * 0.25), lawn * 0.7); // pelouse d'un vert vif (couleur en espace linéaire)
     gc *= vec3(1.08, 1.0, 0.9); // la lumière du jeu est bleutée : la photo aérienne retrouve ses gris chauds d'enrobé et de gravier
-    diffuseColor.rgb = mix(gc, diffuseColor.rgb, gWater);`], ['#include <normal_fragment_maps>', WAVES + `
+    diffuseColor.rgb = mix(gc, diffuseColor.rgb, gWater);
+    ${ROUTES_OFF ? '' : 'float gMax = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), gLum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)); diffuseColor.rgb *= mix(1.0, 0.2 / max(gLum, 0.2), (1.0 - smoothstep(0.2, 0.4, (gMax - min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b))) / max(gMax, 0.001))) * (1.0 - lawn)); // gravier, béton, terre-plein de la photo aérienne sortaient blancs (Street View : gris 130-170) ; plafonné à 0,2 ; le sable, plus saturé, est épargné'}`], ['#include <normal_fragment_maps>', WAVES + `
     // relief : micro-bosses de l'herbe et grain de l'enrobé, lus par la lumière (s'estompent avec la distance)
     if (gWater < 0.5) {
       vec2 bp = viceWorld.xz;

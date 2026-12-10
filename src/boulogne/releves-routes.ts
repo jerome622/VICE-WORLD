@@ -1,7 +1,7 @@
 // Haute-Ville : revêtements relevés rue par rue sur Street View (juin 2025 sauf mention), seulement là où la donnée IGN/OSM ne dit pas ou se trompe.
 // Clé : secteur -> index du tronçon dans <secteur>.json (champ roads). Tout ce qui n'est pas listé garde la règle automatique.
 // Statuts et sources : docs/ROUTES-SUIVI.md section 8. &routes=non : ancien rendu.
-export type Releve = { enrobeM?: number; sol?: 'paves' | 'enrobe'; trottoir?: 'paves' | 'brique' | 'enrobe' }
+export type Releve = { enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe'; rive?: 'blanche' | 'jaune' }
 export const RELEVES: Record<string, Record<number, Releve>> = {
   '1203_14141': {
     101: { sol: 'paves', trottoir: 'paves' }, // rue Guyale : pavés de grès de mur à mur, trottoir surélevé en pavés (SV avril 2023)
@@ -34,3 +34,24 @@ export const ZONES_PAVES: Record<string, number[][]> = ROUTES_OFF ? {} : {
   '1203_14141': [[606, 136, 606, 136, 14, 0], [718, 232, 718, 232, 22, 0], [688.7, 101.3, 712.5, 141.7, 4, 1], [658, 202.3, 667.9, 191.9, 3.5, 1], [667.9, 191.9, 684, 176.6, 3.5, 1], [684, 176.6, 700.2, 156.5, 3.5, 1]],
   '1204_14141': [[805.4, -29.5, 826, -5.4, 3.5, 1], [826, -5.4, 849.1, 21.6, 3.5, 1], [849.1, 21.6, 856.7, 29.3, 3.5, 1], [764.9, 9.6, 771.9, 18.1, 3, 1], [771.9, 18.1, 779.5, 28, 3, 1], [779.5, 28, 787.1, 37.5, 3, 1], [787.1, 37.5, 815.9, 74.1, 3, 1]],
 }
+
+// Lot 6 (agent 22) : lignes de bordure relevées sur Street View ouvert (10/12/2026). Index de tronçons trouvés par zr\gen22.mjs (rue OSM nommée, ≥ 70 % des points à moins de 4 m).
+// blanche = ligne de rive continue côté campagne (D341 route de Desvres mai 2025, chemin de Pelinghen mai 2025, chemin de Gravois oct. 2024, route de Rupembert juin 2025) ; jaune = ligne continue de bordure au pied du trottoir (rue Calmette juin 2019, rue Georges Romain août 2017). Le second côté est ESTIMÉ.
+const RIVES: Array<[Releve['rive'], Record<string, number[]>]> = [
+  ['blanche', { '1198_14133': [4, 5, 9, 10, 11, 15, 17, 20, 22, 23], '1199_14132': [0] }],
+  ['blanche', { '1208_14140': [1, 26, 27, 28, 29, 33, 34, 43, 44, 45, 46, 47], '1210_14139': [29, 32, 33, 47], '1211_14139': [9, 10, 11, 12, 13, 16], '1212_14138': [5, 8, 9, 10, 11, 13, 14, 15, 21, 24, 25, 32, 33, 36, 38] }],
+  ['blanche', { '1208_14140': [30, 31, 41], '1208_14141': [14], '1209_14141': [17, 21, 22, 23], '1209_14142': [11, 15] }],
+  ['blanche', { '1207_14148': [0], '1207_14149': [5, 10, 11, 13], '1208_14145': [1, 2, 3], '1208_14146': [0, 2], '1208_14147': [0], '1209_14145': [5, 6, 7], '1210_14145': [1], '1211_14144': [1, 9, 10], '1211_14145': [4], '1212_14143': [1, 6, 9, 24], '1212_14144': [8], '1213_14143': [13, 32, 33, 53] }],
+  ['jaune', { '1203_14151': [15, 91, 1], '1203_14152': [10, 40] }],
+]
+for (const [rive, sectors] of RIVES) for (const [id, list] of Object.entries(sectors)) for (const i of list) { const sector = (RELEVES[id] ??= {}); sector[i] = { ...sector[i], rive } }
+
+// Lot 6 : centre de Boulogne hors Haute-Ville (Street View juin 2025 sauf mention).
+Object.assign(RELEVES['1201_14141'] ??= {}, {
+  4: { sol: 'brique', trottoir: 'enrobe' }, // quai Gambetta : chaussée/promenade en pavés de brique rouge en chevrons, ponton de bois côté eau (SV août 2016) ; tronçon 4 ESTIMÉ (même rue, non vu)
+  14: { sol: 'brique', trottoir: 'enrobe' }, // idem, tronçon vu au 90 quai Gambetta
+})
+// rue Nationale (Boulogne) : stationnement des deux côtés, aucun axe peint (SV juin 2025, au 123) ; les autres tronçons sont ESTIMÉS sans axe
+for (const [id, list] of Object.entries({ '1202_14140': [0, 25, 56, 59], '1203_14140': [9, 15, 19, 28, 40, 49, 50, 53, 55, 59, 60, 62, 68, 70], '1204_14140': [21, 28, 44] })) for (const i of list) { const sector = (RELEVES[id] ??= {}); sector[i] = { ...sector[i], axe: false } }
+// Le Portel, quai de la Vierge (front de mer) : trottoir côté immeubles en enrobé/dalles rouge-brun, chaussée enrobé, stationnement en épi côté mer (SV avril 2023, au 41) ; côté exact ESTIMÉ, autres tronçons de la rue non vus
+for (const i of [36, 47, 56, 63, 78]) { const sector = (RELEVES['1197_14137'] ??= {}); sector[i] = { ...sector[i], trottoir: 'brique' } }

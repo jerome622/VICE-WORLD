@@ -210,6 +210,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     caniveau: [() => texture(256, flat('#6a6862', 90), 1.4), 2, 0.8],
     allee: [() => texture(256, flat('#9b8f7a', 190), 2.4), 3, 1],
     peinture: [() => texture(256, (c, _h, r) => { c.fillStyle = '#e6e4da'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(70,70,70,${r() * 0.5})`; c.fillRect(r() * 256, r() * 256, 1 + r() * 6, 1 + r() * 3) } }, 0.4), 2, 0.7],
+    peinture_jaune: [() => texture(256, (c, _h, r) => { c.fillStyle = '#d8b32a'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(70,70,70,${r() * 0.5})`; c.fillRect(r() * 256, r() * 256, 1 + r() * 6, 1 + r() * 3) } }, 0.4), 2, 0.7],
   } as const
   const near = new Map<string, THREE.Material>(), far = new Map<string, THREE.Material>()
   for (const [name, [make, metres, roughness]] of Object.entries(specs)) {
@@ -277,6 +278,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     for (const [name, amount] of Object.entries({ asphalte: 0.7, trottoir: 0.3, trottoir_chaud: 0.3, bordure: 0.3, caniveau: 0.3, pave_gres: 0.3, paves: 0.3, trottoir_enrobe: 0.7, trottoir_brique: 0.35 })) for (const m of new Set([near.get(name)!, far.get(name)!])) neutralRoad(m, amount)
     // lot 5 : Street View (Outreau, Le Portel, Saint-Martin, Wimille, Wimereux, Boulogne, juin 2025) montre un enrobé gris moyen (~115-135 sur 255) ; le jeu était à ~70 (brun, R>G>B), même au soleil : éclairci ~×2 après éclairage, teinte rendue neutre
     for (const m of new Set([near.get('asphalte')!, far.get('asphalte')!])) (m as THREE.MeshStandardMaterial).color.multiply(new THREE.Color(1.85, 1.98, 2.08))
+    for (const m of new Set([near.get('trottoir_enrobe')!, far.get('trottoir_enrobe')!])) (m as THREE.MeshStandardMaterial).color.multiply(new THREE.Color(0.72, 0.72, 0.72)) // lot 6 : trottoir d'enrobé rendu à ~185 sur 255 au soleil, Street View ~110-130 (rue du Docteur Degand, juin 2025)
     for (const [name, tint] of Object.entries({ trottoir: '#ffeedb', trottoir_chaud: '#fff0de', bordure: '#fff1df', caniveau: '#ffefdc' })) for (const m of new Set([near.get(name)!, far.get(name)!])) (m as THREE.MeshStandardMaterial).color.multiply(new THREE.Color(tint))
   }
   // verre de devanture : transparent, reflet discret (le verre opaque des fenêtres cacherait l'intérieur des commerces)
@@ -287,9 +289,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   glow(interieur, 'vice-interieur', 'diffuseColor.rgb * 2.2')
   near.set('interieur', interieur); far.set('interieur', interieur)
   litWindows(glass)
-  const paint = near.get('peinture') as THREE.MeshStandardMaterial
-  paint.polygonOffset = true
-  paint.polygonOffsetFactor = -2
+  for (const name of ['peinture', 'peinture_jaune']) { const paint = near.get(name) as THREE.MeshStandardMaterial; paint.polygonOffset = true; paint.polygonOffsetFactor = -2 }
   return { near, far, glass, trim, manhole, nature: createNature(), lights: createLights() }
 }
 export type Materials = Awaited<ReturnType<typeof createMaterials>>
@@ -392,7 +392,7 @@ function signBoards(signs: Sign[]) {
 const unit = new THREE.BoxGeometry(1, 1, 1)
 const disc = new THREE.CylinderGeometry(0.5, 0.5, 1, 16)
 const ball = new THREE.SphereGeometry(0.5, 10, 7)
-const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'trottoir_brique', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
+const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'trottoir_brique', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'peinture_jaune', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
 function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
   const group = new THREE.Group()
   for (const [name, s] of mesh.surfaces) {

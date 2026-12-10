@@ -206,7 +206,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const strip = (name: string, a: number, b: number, o1: number, o2: number, lift: number) => manual((a + b) / 2, (o1 + o2) / 2) || (paved((a + b) / 2, (o1 + o2) / 2) && (name === 'peinture' || name === 'caniveau' || !(name = 'pave_lille'))) || quad(mesh, name, point(a, o1, lift), point(a, o2, lift), point(b, o2, lift), point(b, o1, lift), 1, false, name === 'pave_gres' ? [[o1, a], [o2, a], [o2, b], [o1, b]] : undefined)
   const half = road.w / 2, path = road.kind === 'Sentier', stony = road.kind === 'Route empierrée'
   const releve = ROUTES_OFF ? undefined : RELEVES[sector.id]?.[road.index]
-  const surface = path || stony ? 'allee' : (releve?.sol ?? road.sol) === 'paves' ? 'pave_gres' : 'asphalte'
+  const surface = path || stony ? 'allee' : releve?.sol === 'brique' ? 'pave_rouge' : (releve?.sol ?? road.sol) === 'paves' ? 'pave_gres' : 'asphalte'
   const columns = Math.max(1, Math.ceil(road.w / 2.5))
   const steps = Math.max(1, Math.ceil((to - from) / STEP))
   const crossings = net.crossings.get(road.id) ?? [], junctions = net.junctions.get(road.id) ?? []
@@ -303,13 +303,24 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const box = (s: number, offset: number, up: number, w: number, h: number, d: number, tone: string) => { if (manual(s, offset)) return; const f = frame(road, s); const p = point(s, offset, lilleAt(sector.id, f.x, f.z) && up > 0.2 ? up - KERB : up); mesh.boxes.push([p[0], p[1], p[2], w, h, d, frame(road, s).angle, tone]) }
   const obstacle = (s: number, offset: number, radius: number) => { if (manual(s, offset)) return; const p = point(s, offset, 0); obstacles.push([p[0], p[2], radius]) }
   const mark = (a: number, b: number, o1: number, o2: number) => strip('peinture', a, b, o1, o2, ROAD + 0.012)
+  // lot 6 : lignes de bordure relevées (releves-routes.ts) ; blanche seulement côté campagne (sans trottoir), jaune seulement au pied d'un trottoir ; coupées aux carrefours et passages
+  if (releve?.rive && !path && !stony) for (let s = from; s < to; s += 3) {
+    const end = Math.min(to, s + 3), c = (s + end) / 2
+    if (!clearOf(c, 6)) continue
+    for (const side of [-1, 1]) {
+      const walk = walkWidth(net, road, c, side) > 0
+      if (releve.rive === 'blanche' ? walk : !walk) continue
+      if (releve.rive === 'blanche') strip('peinture', s, end, side * (half - 0.45), side * (half - 0.33), ROAD + 0.012)
+      else strip('peinture_jaune', s, end, side * (half - 0.42), side * (half - 0.28), ROAD + 0.012)
+    }
+  }
   const main = road.kind === 'Route à 1 chaussée' || road.kind === 'Route à 2 chaussées'
   // stationnement : du côté droit, seulement si la voie restante suffit
   const lane = road.oneway ? 3.5 : 5.5
   const parkingSide = !sector.releves && road.kind === 'Route à 1 chaussée' && road.w - 2 >= lane ? (road.oneway < 0 ? -1 : 1) : 0
   // axe central (voies à double sens assez larges) ou files (grands sens uniques)
   const axis = parkingSide ? -parkingSide : 0
-  const lanes = !sector.releves || sector.releves.axes.includes(road.index)
+  const lanes = releve?.axe !== false && (!sector.releves || sector.releves.axes.includes(road.index))
   if (lanes && main && road.w >= 5.5 && (road.oneway === 0 || road.w >= 7.5)) for (let s = Math.ceil(from / 6) * 6; s < to; s += 6) if (s + 3 <= road.length && clearOf(s + 1.5, 7)) mark(s, s + 3, axis - 0.06, axis + 0.06)
   if (parkingSide) for (let s = Math.ceil(from / 5.2) * 5.2; s < to; s += 5.2) {
     if (s + 5.2 > road.length || !clearOf(s + 2.6, 9)) continue
