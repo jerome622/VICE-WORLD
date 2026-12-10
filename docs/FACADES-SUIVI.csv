@@ -2,7 +2,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14140,221,710.2,263.8,15.5,(sans nom),reconstitue,
 1203_14140,974,730.5,269.4,4,Promenade des Remparts,sans-fiche,
 1203_14141,11,659.9,217.7,7.7,Rue des Ursulines,reconstitue,
-1203_14141,23,718.4,128.2,8.2,Rue de l'Oratoire,reconstitue,
+1203_14141,23,718.4,128.2,8.2,Rue de l'Oratoire,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,24,731.3,123.0,8.3,Rue de l'Oratoire,sans-fiche,
 1203_14141,25,718.5,115.9,13.2,Rue Henry,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, rues Pressy, Henry, Hautefeuille)
 1203_14141,26,738.1,120.8,4.7,Rue de l'Oratoire,sans-fiche,
@@ -17,7 +17,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,35,718.1,153.4,11.2,Rue de l'Oratoire,photo,
 1203_14141,36,746.0,150.8,11.3,Rue de l'Oratoire,sans-fiche,
 1203_14141,37,737.5,146.2,13,Rue de l'Oratoire,photo,
-1203_14141,38,708.9,151.0,10.7,Rue de l'Oratoire,reconstitue,
+1203_14141,38,708.9,151.0,10.7,Rue de l'Oratoire,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,39,735.1,150.4,5.6,Rue de l'Oratoire,sans-fiche,
 1203_14141,40,750.1,164.5,3.5,(sans nom),sans-fiche,
 1203_14141,41,748.9,161.8,5,(sans nom),sans-fiche,
@@ -379,7 +379,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,167,797.0,110.6,6.4,Rue Auguste d'Hautefeuille,sans-fiche,
 1204_14141,168,786.3,120.3,6,Rue de l'Oratoire,sans-fiche,
 1204_14141,169,784.2,113.1,12,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
-1204_14141,170,790.0,107.2,9.7,Rue de l'Oratoire,reconstitue,
+1204_14141,170,790.0,107.2,9.7,Rue de l'Oratoire,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1204_14141,171,794.7,106.8,8.9,Rue Auguste d'Hautefeuille,sans-fiche,
 1204_14141,172,795.6,101.4,10.5,Rue Auguste d'Hautefeuille,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, rues Pressy, Henry, Hautefeuille)
 1204_14141,184,773.5,-19.4,15.4,Rue de Lille,sans-fiche,
@@ -479,14 +479,14 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,638,862.6,71.5,7.4,Rue Saint-Martin,photo,
 1204_14141,639,865.9,78.3,9.4,Rue Saint-Martin,verifie-sv,rue Saint-Martin, Street View 2018-2025 + capture du jeu après modification (10/12)
 1204_14141,640,867.5,59.7,3.9,Rue du Château,sans-fiche,
-1204_14141,641,859.7,57.6,8,Rue de l'Oratoire,reconstitue,
+1204_14141,641,859.7,57.6,8,Rue de l'Oratoire,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1204_14141,642,866.7,48.6,3.7,Rue du Château,sans-fiche,
 1204_14141,643,873.3,64.9,4.7,Rue Saint-Martin,reconstitue,
 1204_14141,644,880.4,65.8,6.6,Rue Saint-Martin,photo,
 1204_14141,645,859.3,49.2,9.8,Rue de l'Oratoire,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1204_14141,646,870.8,61.6,3.4,Rue du Château,sans-fiche,
 1204_14141,647,873.5,52.0,2.7,Rue du Château,sans-fiche,
-1204_14141,648,853.6,60.9,7.2,Rue de l'Oratoire,reconstitue,
+1204_14141,648,853.6,60.9,7.2,Rue de l'Oratoire,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1204_14141,649,849.3,64.4,8.5,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,650,840.8,62.4,11,Rue de l'Oratoire,sans-fiche,
 1204_14141,651,832.8,71.6,8.7,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
