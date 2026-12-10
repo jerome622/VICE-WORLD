@@ -13,7 +13,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,31,612.2,151.0,9.2,Placette,photo,
 1203_14141,32,748.5,199.4,8.7,Rue d'Aumont,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
 1203_14141,33,744.8,187.4,10.9,Rue d'Aumont,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
-1203_14141,34,725.3,164.4,11.6,Rue d'Aumont,reconstitue,
+1203_14141,34,725.3,164.4,11.6,Rue d'Aumont,photo,
 1203_14141,35,718.1,153.4,11.2,Rue de l'Oratoire,photo,
 1203_14141,36,746.0,150.8,11.3,Rue de l'Oratoire,sans-fiche,
 1203_14141,37,737.5,146.2,13,Rue de l'Oratoire,photo,
@@ -26,18 +26,18 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,44,611.3,201.1,9.3,Rue du Puits d'Amour,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, caps ±40°)
 1203_14141,45,618.9,195.9,8.9,Rue du Puits d'Amour,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
 1203_14141,46,632.2,188.9,8.9,Rue des Ursulines,reconstitue,
-1203_14141,47,684.5,220.6,7.2,Rue des Ursulines,reconstitue,
+1203_14141,47,684.5,220.6,7.2,Rue des Ursulines,photo,
 1203_14141,48,679.5,216.8,11.7,Rue des Ursulines,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
 1203_14141,49,654.5,161.0,9.8,Rue du Puits d'Amour,sans-fiche,
 1203_14141,50,653.8,154.6,12.5,Rue du Puits d'Amour,photo,
 1203_14141,51,650.3,157.2,11.9,Rue du Puits d'Amour,photo,
 1203_14141,52,653.8,162.9,8.8,Rue du Puits d'Amour,sans-fiche,
-1203_14141,53,669.7,161.2,7.5,Rue de Campaigno,reconstitue,
+1203_14141,53,669.7,161.2,7.5,Rue de Campaigno,photo,
 1203_14141,54,667.7,149.5,10.7,Place Godefroy de Bouillon,sans-fiche,
-1203_14141,55,671.7,144.5,13,Rue d'Aumont,reconstitue,
+1203_14141,55,671.7,144.5,13,Rue d'Aumont,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,56,663.5,146.9,13.7,Place Godefroy de Bouillon,reconstitue,
-1203_14141,57,686.0,151.0,12.9,Rue d'Aumont,reconstitue,
-1203_14141,58,684.8,163.0,12.5,Rue de Campaigno,reconstitue,
+1203_14141,57,686.0,151.0,12.9,Rue d'Aumont,verifie-sv,Street View + capture comparée (10/12, agent 6)
+1203_14141,58,684.8,163.0,12.5,Rue de Campaigno,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,59,672.0,136.1,10.8,Rue d'Aumont,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
 1203_14141,60,668.3,139.8,13,Place Godefroy de Bouillon,reconstitue,
 1203_14141,61,664.6,142.1,13.2,Place Godefroy de Bouillon,reconstitue,
@@ -46,7 +46,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,64,669.5,144.7,12.3,Place Godefroy de Bouillon,sans-fiche,
 1203_14141,65,648.9,166.1,11.9,Rue du Puits d'Amour,photo,
 1203_14141,66,640.2,174.8,11.2,Rue des Ursulines,reconstitue,
-1203_14141,67,662.3,182.3,7.5,Rue de Campaigno,reconstitue,
+1203_14141,67,662.3,182.3,7.5,Rue de Campaigno,photo,
 1203_14141,68,668.6,176.2,7.9,Rue de Campaigno,verifie-sv,Street View + capture (10/12, agent 6)
 1203_14141,69,659.4,187.5,9,Rue de Campaigno,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1203_14141,70,673.5,171.2,8,Rue de Campaigno,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
@@ -57,7 +57,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,75,674.4,176.3,10,Rue de Campaigno,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1203_14141,76,656.2,188.4,6.5,Rue des Ursulines,sans-fiche,
 1203_14141,77,687.3,126.6,11.3,Rue d'Aumont,photo,
-1203_14141,78,692.2,130.0,13.4,Rue d'Aumont,reconstitue,
+1203_14141,78,692.2,130.0,13.4,Rue d'Aumont,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,79,692.0,121.3,15,Rue Henry,photo,
 1203_14141,80,700.7,132.8,9.7,Rue Henry,photo,
 1203_14141,81,695.3,137.0,11,Rue d'Aumont,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
@@ -78,7 +78,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,96,709.6,225.6,4.1,Rue des Echevins,sans-fiche,
 1203_14141,97,698.5,176.8,13.1,Rue de Campaigno,photo,
 1203_14141,98,695.7,172.4,10.4,Rue de Campaigno,reconstitue,
-1203_14141,99,692.8,173.9,10.9,Rue de Campaigno,reconstitue,
+1203_14141,99,692.8,173.9,10.9,Rue de Campaigno,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,100,623.3,226.0,5.5,(sans nom),sans-fiche,
 1203_14141,101,635.9,235.9,5.2,(sans nom),sans-fiche,
 1203_14141,102,586.9,144.4,8.4,Rue Guyale,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
