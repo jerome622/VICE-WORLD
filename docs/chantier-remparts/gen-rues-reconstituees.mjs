@@ -2,7 +2,7 @@
 // autres que la rue de Lille. Usage : node docs/chantier-remparts/gen-rues-reconstituees.mjs "Rue Saint-Martin" "Rue de la Providence" ...
 // Le point de vue est pris à 1,6 m devant l'arête la plus proche d'une route. Style choisi par rue (caractère relevé sur Street View) puis varié par indice.
 import fs from 'fs'
-const inv = fs.readFileSync('docs/FACADES-SUIVI.csv', 'utf8').split(/\r?\n/).slice(1).filter(Boolean).map(l => { const c = l.split(','); return { s: c[0], i: +c[1], h: +c[4], rue: c[5], monument: false } })
+const inv = fs.readFileSync('docs/FACADES-SUIVI.csv', 'utf8').split(/\r?\n/).slice(1).filter(Boolean).map(l => { const c = l.split(','); return { s: c[0], i: +c[1], x: +c[2], z: +c[3], h: +c[4], rue: c[5], monument: false } })
 const src = fs.readFileSync('src/boulogne/facades-donnees.ts', 'utf8') + (process.env.IGNORE_R ? '' : fs.readFileSync('src/boulogne/facades-reconstituees.ts', 'utf8')) // IGNORE_R=1 : refaire aussi les anciennes R de la rue de Lille (vues mal placées)
 const rues = process.argv.slice(2)
 const STYLES = JSON.parse(fs.readFileSync('docs/chantier-remparts/styles-rues.json', 'utf8'))
@@ -17,6 +17,7 @@ for (const b of inv) {
   if (!rues.includes(b.rue) || b.monument || b.h < 4.5) continue
   if ([650, 431, 432].includes(b.i) || (b.s === '1204_14141' && [161, 184, 194, 196, 521].includes(b.i))) continue // tribunal et voisins, lot 1 de la rue de Lille
   const S = load(b.s), q = S.buildings[b.i]; if (!q) continue
+  if (Math.hypot(b.x - 606, b.z - 62) < 60) continue // place de la Résistance, tribunal, jardin du beffroi, rue Saint-Jean : zone protégée
   const ring = []; for (let k = 0; k < q.ring.length; k += 2) ring.push([q.ring[k] / 10, q.ring[k + 1] / 10])
   let area = 0; ring.forEach((p, k) => { const n = ring[(k + 1) % ring.length]; area += p[0] * n[1] - n[0] * p[1] })
   const sgn = Math.sign(area) || 1
