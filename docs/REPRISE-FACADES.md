@@ -114,3 +114,9 @@ Dernier bâtiment traité : 289 (haut de la rue de Lille, côté sud-est). Proch
 - Château/Balance : 523 vérifié ; 538, 555, 614, 617, 616 (Promenade), 522 posés (comparaison peu lisible).
 - Pressy 388, Puits d Amour 108 vérifiés ; Pressy 394 posé (garage blanc non rendu).
 - Revérification à 1,6 m (comparaison photo/jeu depuis la position du panorama) : 97, 395, 549 (porche brun ajouté), 557 passés vérifiés ; 30 (fiche refaite : enduit gris, porte verte, fenêtres murées), 145 (moellon gris), 845, 869 restent posés non vérifiés (caméra dans le mur, capture illisible).
+- Parvis Notre-Dame 863, 901, place Godefroy 60, impasse de la rue de Lille 568 vérifiés ; Hautefeuille 165 posé (baie noire non rendue). « (sans nom) » et Promenade des Remparts : aucun panorama utilisable (les clichés tombent sur d'autres bâtiments, 1203_14140:221 est dans un autre secteur), non traités. 56, 61, 92, 570, 914, 847, 848 : non attribués ou déjà couverts.
+
+ÉTAT DE REPRISE (10/12, fin agent de continuité 6) :
+- Dernier bâtiment traité : 568 (impasse de la rue de Lille). Environ 38 façades vérifiées en plus et 20 posées (voir FACADES-SUIVI.csv).
+- Limites connues : seule la façade principale reçoit travées/volets (845, 869 : captures illisibles, caméra dans le mur, non vérifiés) ; étages en enduit sur rez de moellon non rendus (55, 57) ; garages blancs et grande baie noire non rendus (394, 165) ; l'index `porte` compte depuis la droite ou la gauche selon l'orientation de la façade (à contrôler par capture à chaque fois).
+- Prochain : 433, 440, 851, 421 (aucune photo rattachable) ; 56, 61, 92, 570, 914, 847, 848 ; Saint-Martin 122, 124, 127, 131, 136, 214, 635, 637, 643 ; (sans nom) et Promenade (pas de panorama) ; puis, seulement après validation de toutes les façades, les routes.

@@ -39,7 +39,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,57,686.0,151.0,12.9,Rue d'Aumont,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,58,684.8,163.0,12.5,Rue de Campaigno,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,59,672.0,136.1,10.8,Rue d'Aumont,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
-1203_14141,60,668.3,139.8,13,Place Godefroy de Bouillon,reconstitue,
+1203_14141,60,668.3,139.8,13,Place Godefroy de Bouillon,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,61,664.6,142.1,13.2,Place Godefroy de Bouillon,reconstitue,
 1203_14141,62,658.4,148.7,13.4,Rue du Puits d'Amour,photo,
 1203_14141,63,656.0,152.1,13.2,Rue du Puits d'Amour,photo,
@@ -248,7 +248,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,860,706.0,5.4,4.4,(sans nom),sans-fiche,
 1203_14141,861,715.6,-5.7,4.8,(sans nom),sans-fiche,
 1203_14141,862,719.2,-3.6,3.5,(sans nom),sans-fiche,
-1203_14141,863,723.9,-19.9,9.9,Parvis Notre-Dame,reconstitue,
+1203_14141,863,723.9,-19.9,9.9,Parvis Notre-Dame,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,864,710.4,42.8,3,Rue de la Providence,sans-fiche,
 1203_14141,865,707.9,47.1,7.6,Rue de la Providence,sans-fiche,
 1203_14141,866,718.2,53.8,12.9,Rue de Lille,photo,
@@ -286,7 +286,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,898,721.9,-7.9,3.3,(sans nom),sans-fiche,
 1203_14141,899,725.2,-8.7,3.4,(sans nom),sans-fiche,
 1203_14141,900,715.7,-29.9,10.2,Rue du Cloître,verifie-sv,rue du Cloître, Street View 2018-2025 + capture du jeu après modification (10/12)
-1203_14141,901,728.0,-33.8,13,Parvis Notre-Dame,reconstitue,
+1203_14141,901,728.0,-33.8,13,Parvis Notre-Dame,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,902,696.9,-28.0,6.5,Rue du Cloître,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, caps ±40°)
 1203_14141,903,693.3,-8.2,3.4,Rue du Cloître,sans-fiche,
 1203_14141,904,698.4,-10.9,5.1,Rue du Cloître,sans-fiche,
@@ -374,7 +374,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,162,799.2,63.0,11,Rue de la Balance,photo,
 1204_14141,163,785.9,48.4,8.1,Rue de la Balance,verifie-sv,rue de la Balance, Street View juin 2025 + capture du jeu après modification (10/12)
 1204_14141,164,794.7,114.0,5.5,Rue Auguste d'Hautefeuille,sans-fiche,
-1204_14141,165,798.1,105.6,10.1,Rue Auguste d'Hautefeuille,reconstitue,
+1204_14141,165,798.1,105.6,10.1,Rue Auguste d'Hautefeuille,photo,
 1204_14141,166,803.6,114.2,9.5,Rue Auguste d'Hautefeuille,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, rues Pressy, Henry, Hautefeuille)
 1204_14141,167,797.0,110.6,6.4,Rue Auguste d'Hautefeuille,sans-fiche,
 1204_14141,168,786.3,120.3,6,Rue de l'Oratoire,sans-fiche,
@@ -452,7 +452,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,565,861.7,16.0,7.9,Rue de Bernet,photo,
 1204_14141,566,849.9,-5.5,8.1,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1204_14141,567,837.0,-8.1,8.9,Rue du Château,sans-fiche,
-1204_14141,568,859.2,-23.1,9.1,Impasse de la Rue de Lille,reconstitue,
+1204_14141,568,859.2,-23.1,9.1,Impasse de la Rue de Lille,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1204_14141,569,829.1,-13.3,8.7,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1204_14141,570,840.8,-15.5,8.7,Impasse de la Rue de Lille,reconstitue,
 1204_14141,571,859.0,-30.9,4.6,Impasse de la Rue de Lille,reconstitue,
