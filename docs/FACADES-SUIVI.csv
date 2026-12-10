@@ -406,8 +406,8 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,519,818.3,19.0,8.5,Rue du Château,sans-fiche,
 1204_14141,520,788.4,0.5,7.8,Rue de Lille,verifie-sv,capture jeu après modification (10/12)
 1204_14141,521,775.2,12.2,7,Rue de la Balance,reconstitue,
-1204_14141,522,780.6,21.1,9,Rue de la Balance,reconstitue,
-1204_14141,523,785.0,25.5,11.2,Rue de la Balance,reconstitue,
+1204_14141,522,780.6,21.1,9,Rue de la Balance,photo,
+1204_14141,523,785.0,25.5,11.2,Rue de la Balance,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1204_14141,524,788.9,29.8,11.7,Rue de la Balance,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé (10/12, caps ±40°)
 1204_14141,525,793.3,26.2,11.1,Rue de la Balance,reconstitue,
 1204_14141,526,797.6,3.4,3,Rue de Lille,reconstitue,
@@ -422,7 +422,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,535,808.3,37.5,7.1,Rue de la Balance,verifie-sv,rue de la Balance, Street View juin 2025 + capture du jeu après modification (10/12)
 1204_14141,536,816.8,43.2,7.3,Rue de la Balance,verifie-sv,rue de la Balance, Street View juin 2025 + capture du jeu après modification (10/12)
 1204_14141,537,823.5,3.8,8.9,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
-1204_14141,538,812.6,-6.1,13.2,Rue du Château,reconstitue,
+1204_14141,538,812.6,-6.1,13.2,Rue du Château,photo,
 1204_14141,539,826.8,34.8,5.8,Rue de l'Oratoire,sans-fiche,
 1204_14141,540,810.0,-13.3,9,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
 1204_14141,541,805.1,-13.5,9.5,Rue du Château,verifie-sv,capture jeu après modification (10/12)
@@ -439,7 +439,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,552,807.6,52.3,8,Rue de la Balance,photo,
 1204_14141,553,844.0,29.3,11.9,Rue du Château,photo,
 1204_14141,554,822.6,24.9,8,Rue du Château,sans-fiche,
-1204_14141,555,832.0,17.4,9,Rue du Château,reconstitue,
+1204_14141,555,832.0,17.4,9,Rue du Château,photo,
 1204_14141,556,824.3,11.3,4.9,Rue du Château,sans-fiche,
 1204_14141,557,823.8,60.1,8,Rue de l'Oratoire,photo,
 1204_14141,558,822.0,61.7,4.7,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
@@ -465,10 +465,10 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,611,861.3,-68.6,15.5,Rue de Lille,verifie-sv,rue de Lille, Street View juin 2025 + capture après
 1204_14141,612,847.7,-53.0,15.5,Rue de Lille,verifie-sv,rue de Lille, Street View juin 2025 + capture après
 1204_14141,613,844.3,-47.3,12.7,Impasse de la Rue de Lille,verifie-sv,capture jeu après modification (10/12)
-1204_14141,614,883.4,43.5,13.3,Rue du Château,reconstitue,
+1204_14141,614,883.4,43.5,13.3,Rue du Château,photo,
 1204_14141,615,874.5,32.7,9.3,Rue du Château,verifie-sv,rue du Château / Guyale / de Campaigno, Street View 2025 + capture du jeu après modification (10/12)
-1204_14141,616,892.9,43.7,13.1,Promenade des Remparts,reconstitue,
-1204_14141,617,888.3,54.1,7.4,Rue du Château,reconstitue,
+1204_14141,616,892.9,43.7,13.1,Promenade des Remparts,photo,
+1204_14141,617,888.3,54.1,7.4,Rue du Château,photo,
 1204_14141,618,890.3,40.0,12.5,Promenade des Remparts,sans-fiche,
 1204_14141,632,848.5,92.4,5.3,Rue Saint-Martin,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
 1204_14141,633,853.8,87.0,5.3,Rue Saint-Martin,verifie-sv,Street View juin 2025 + capture du jeu après modification, rattachement contrôlé par distance (10/12)
