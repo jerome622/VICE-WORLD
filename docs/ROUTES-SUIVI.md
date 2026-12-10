@@ -163,3 +163,41 @@ Lien de contrôle ouvert pour de vrai (joueur 2,5 m des façades, mur à 60 m, c
 
 Tests : tsc propre ; les 13 tools/boulogne/test*.mjs sortent avec le code 0. Façades : facades-donnees.ts, facades-rendu.ts, batiments.ts, monuments.ts identiques octet par octet à la sauvegarde. Non testé : conduite, FPS, nuit, iPad, pluie sur les nouveaux pavés.
 Reste : sol des placettes et parkings (donnée sols4), trottoirs du sol (Henry, Château, Pressy), brique de la rue de Lille, 10 m d'enrobé de Hautefeuille, vérification des rues non confirmées, remplacement de la règle `id % 3` par des relevés.
+
+## 9. Lot 4 (agent 20, 10/12/2026) : Lille, sols pavés, rues non confirmées, communes
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot4` (src, ce suivi, REPRISE-FACADES). Sources : Google Maps / Street View ouverts pour de vrai (navigateur sans fenêtre, outils zr\sv19.mjs et place2\zqh2.mjs, dates multiples), 10/12/2026 ; comparaison visuelle seulement, rien copié. Captures (non versionnées) dans F:\VICE-WORLD-tests\zr : zr20a (Lille après) / zr20av (routes=non) / zr19c-18 (avant), p20b (impasse), zr20c-3 (placette avant) / zr20j-0 (après), p20j, p20k (Henry, Château, Échevins), zr20m, p20o (Hautefeuille avant/après), p20p, p20t (Campaigno, Balance), p20c (communes). Tout se désactive par `&routes=non`.
+
+Code :
+- `hd.ts` : `dalle_sombre` (bande de la rue de Lille) recevait la lumière bleutée du ciel (seuls pave_lille et bande_brique avaient la « lumière d'ombre » neutre) et était trop sombre : ajoutée à `shade()`, dalles éclaircies (#7d7870...). Résultat : dalles gris chaud comme la photo (juin 2016 / Street View). `trottoir_brique` neutralisé à 35 % (violet à l'ombre).
+- `releves-routes.ts` : nouveau champ `enrobeM` (premiers mètres d'enrobé d'un tronçon, lu par `rues.ts`), relevés 1203/89 (Campaigno), 1204/41 (Balance), 1204/42 (Château), 1204/40 (impasse de Lille, brique) ; et `ZONES_PAVES` : segments [x, z, x2, z2, rayon, trottoirs] où le SOL (texture sol4/mat4) classé « minéral indéterminé » ou parking est rendu en pavés (et trottoirs/dalles si trottoirs = 1). Lu par `main.ts` puis `graphismes.ts` (`soilDetail`, 8 segments par secteur, joints plus marqués). Les données sols4/mat4 ne sont PAS modifiées.
+- `rues.ts` : relevé trottoir « paves » = matière `pave_gres` (les mêmes petits pavés que la chaussée, comme sur Street View) au lieu de `paves` (grandes dalles bleutées) ; premiers mètres d'enrobé de la rue d'Hautefeuille.
+
+| Élément | Constat Street View | Rendu | Statut |
+|---|---|---|---|
+| Rue de Lille 1203/78 (dalles) | dalles gris clair + bandes de brique mauve | dalles gris chaud (plus de bleu marine) ; bandes de brique rouge un peu saturées | VÉRIFIÉ (zr20a vs sv19-r18) |
+| Impasse de Lille 1204/40 (72) | trottoir en dalles rouge-brun | brique rouge-brun sur le trottoir dessiné (géométrie) ; le pied de façade reste du sol gris | DOCUMENTÉ partiel (zr20b2) |
+| Placette Guyale | pavés de grès (avr. 2023) | aplat gris remplacé par des pavés (cercle 606,136 r14) | VÉRIFIÉ (zr20j-0 vs sv19-g20a) ; limite du cercle approximative |
+| Rue Henry 1203/73 | pavés des deux côtés | trottoir de gauche en pavés (avant : dalles bleues) | VÉRIFIÉ (p20j) |
+| Rue du Château 1204/42 | pavés, trottoir étroit ou absent | trottoirs en pavés (le bout de brique à droite n'est pas reproduit) | VÉRIFIÉ chaussée, trottoir DOCUMENTÉ |
+| Parking / abords rue des Échevins | pavés | cercle (718,232 r22) rendu en pavés | VÉRIFIÉ pour la matière (p20k, zr20m) |
+| Rue de Pressy | trottoir brique d'un seul côté | non modifié (le côté n'a pas pu être fixé) | DOCUMENTÉ partiel |
+| Rue d'Hautefeuille 1204/76 | enrobé près de la rue Saint-Martin, puis pavés | 10 premiers mètres en enrobé (longueur estimée), le reste pavés ; la voie traverse une grande place dans le jeu, la rue étroite de la photo n'y correspond pas toujours | DOCUMENTÉ ; longueur RECONSTITUÉE |
+| Rue de Campaigno 1203/89 | pavés (juin 2025, juil. 2015) | pavés, trottoirs en pavés, pas de dalles | VÉRIFIÉ (p20t) |
+| Rue de la Balance 1204/41 | pavés (avr. 2023, mai 2018, août 2013) | pavés, trottoirs en pavés | VÉRIFIÉ |
+| Rue de l'Oratoire 1203/103 | enrobé gris, marquages, pavés par endroits au pied des murs | enrobé (IGN) | VÉRIFIÉ pour l'enrobé (p20p) |
+
+Communes (Street View juin 2025, deuxième rue par commune ; jeu à sec avant/après = identique car les routes de ces secteurs n'ont pas de relevé ; planche p20c, captures zr20c0 / zr20c1, photos sv19-c20*) :
+| Commune | Rue | Constat | Statut |
+|---|---|---|---|
+| Outreau | rue Paul Bert | asphalte gris, fil d'eau jaune ; jeu : chaussée plus sombre, cour d'école pâle (la photo aérienne IGN y est blanche) | RECONSTITUÉ |
+| Le Portel | rue Charles Lamarre (sans haie) | asphalte gris, ligne jaune, bordures ; jeu : chaussée brun foncé, trottoir en dalles | RECONSTITUÉ |
+| Saint-Martin-Boulogne | rue du Mont Joie | chaussée étroite entre herbe et grillage, en grande partie masquée ; jeu : chaussée plus large avec flaques claires (marquages) | DOCUMENTÉ, non comparable |
+| Wimereux | rue du Docteur Vautrin | asphalte gris, marquages jaunes ; jeu : asphalte brun, trottoir en dalles à droite | RECONSTITUÉ |
+| Wimille | rue du Bon Secours (le centre se charge maintenant) | asphalte gris, accotement herbeux ; jeu : chaussée plus brune | RECONSTITUÉ |
+Aucune correction de couleur dans les communes : l'écart (chaussée plus sombre/brune, sols pâles) vient de la lumière du jeu (soleil à 11 h contre ciel couvert) et de la photo aérienne IGN (cour d'école blanche), pas d'une matière fausse. Une seule rue par commune de plus : ne pas généraliser.
+
+Non traité : eau rue Guyale (sol mouillé = reflet du ciel par conception, pas de correction), point sur un toit (pose d'outil), Pressy (côté de la brique), brique du pied de façade rue de Lille 72 (sol), règle `id % 3`, largeurs réelles.
+
+Tests : tsc propre ; les 13 tools/boulogne/test*.mjs sortent avec le code 0 (voir tests20.log). Façades : facades-donnees.ts, facades-rendu.ts, batiments.ts, monuments.ts identiques octet par octet à la sauvegarde. Non testé : conduite, FPS, nuit, pluie sur les nouveaux pavés, iPad.
+Lien de contrôle (ouvert pour de vrai, joueur à 3,9 m d'un bâtiment, caméra hors bâtiment, rue de Lille dalles + brique) : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=722&z=69&cap=-3.997

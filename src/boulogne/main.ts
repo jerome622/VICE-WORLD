@@ -14,6 +14,7 @@ import { createMonuments, type Monuments } from './monuments'
 import { createHorizon, quayEdges, type Horizon } from './bords'
 import type { Osm } from './urbain'
 import { rempartsOff, REMPARTS_SECTORS } from './remparts'
+import { ZONES_PAVES } from './releves-routes'
 import { createGraphics, night, water, ground, soilDetail, QUALITIES, type QualityName } from './graphismes'
 
 const PILOT = ['1203_14141'] // secteur pilote du centre-ville ; les autres gardent le rendu simple
@@ -317,7 +318,7 @@ async function start() {
       if (paves) {
         const mat = await materialMap(tile.id)
         paved.addEventListener('dispose', () => { mat.dispose(); (mat.image as ImageBitmap).close() })
-        soilDetail(paved, mat, data.x / 10, data.z / 10, data.size / 10, /^120[34]_/.test(tile.id))
+        soilDetail(paved, mat, data.x / 10, data.z / 10, data.size / 10, /^120[34]_/.test(tile.id), ZONES_PAVES[tile.id])
       }
       await pause()
       renderer.initTexture(paved.map!)

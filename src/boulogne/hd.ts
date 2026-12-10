@@ -202,7 +202,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     paves: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 14, cols: 10, joint: '#6d6a64', gap: 3, colors: ['#9a968d', '#8f8b83', '#a39f96', '#88847c'] }), 1.8), 2.2, 0.88],
     trottoir_enrobe: [() => texture(256, flat('#7b7a77', 120), 1.4), 2.5, 0.88],
     bande_brique: [() => texture(1024, (c, h, r) => { setts(c, h, r, '#37302b', ['#6e463a', '#5f3d34', '#7a5043', '#56392f', '#68493d'], 30, 52, 78) }, 3), 2.6, 0.86],
-    dalle_sombre: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 6, cols: 4, joint: '#3f3d3a', gap: 3, colors: ['#5a5753', '#524f4b', '#625e58'] }), 1.6), 2.4, 0.86],
+    dalle_sombre: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 6, cols: 4, joint: '#3f3d3a', gap: 3, colors: ['#7d7870', '#726e67', '#88837a'] }), 1.6), 2.4, 0.86],
     velo_rouge: [() => texture(256, flat('#8a4a42', 60), 1.2), 2, 0.92],
     pave_rouge: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 14, cols: 10, joint: '#8a7a72', gap: 3, colors: ['#a97a70', '#9d7066', '#b3857a', '#97716a'] }), 1.8), 2, 0.9],
     herbe: [() => texture(256, (c, h, r) => { c.fillStyle = '#6f8446'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 5000; i++) { c.fillStyle = ['#5f7539', '#7c9150', '#8a9a5c', '#667c40'][r() * 4 | 0]!; c.fillRect(r() * 256, r() * 256, 2, 4); h.fillStyle = '#c0c0c0'; h.fillRect(r() * 256, r() * 256, 2, 3) } }, 1), 2, 0.98],
@@ -274,7 +274,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   for (const set of [near, far]) (set.get('asphalte') as THREE.MeshStandardMaterial).color.multiply(new THREE.Color('#ffefdc')) // compense le bleu du ciel reflété
   // routes : trottoirs, bordures, caniveaux et pavés recevaient le même bleu du ciel reflété, sans la compensation de l'asphalte (trottoirs et pavés bleutés) ; &routes=non : sans
   if (!(typeof location !== 'undefined' && location.search.includes('routes=non'))) {
-    for (const [name, amount] of Object.entries({ asphalte: 0.55, trottoir: 0.3, trottoir_chaud: 0.3, bordure: 0.3, caniveau: 0.3, pave_gres: 0.3, paves: 0.3, trottoir_enrobe: 0.4 })) for (const m of new Set([near.get(name)!, far.get(name)!])) neutralRoad(m, amount)
+    for (const [name, amount] of Object.entries({ asphalte: 0.55, trottoir: 0.3, trottoir_chaud: 0.3, bordure: 0.3, caniveau: 0.3, pave_gres: 0.3, paves: 0.3, trottoir_enrobe: 0.4, trottoir_brique: 0.35 })) for (const m of new Set([near.get(name)!, far.get(name)!])) neutralRoad(m, amount)
     for (const [name, tint] of Object.entries({ trottoir: '#ffeedb', trottoir_chaud: '#fff0de', bordure: '#fff1df', caniveau: '#ffefdc' })) for (const m of new Set([near.get(name)!, far.get(name)!])) (m as THREE.MeshStandardMaterial).color.multiply(new THREE.Color(tint))
   }
   // verre de devanture : transparent, reflet discret (le verre opaque des fenêtres cacherait l'intérieur des commerces)
@@ -401,7 +401,7 @@ function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
     g.computeVertexNormals()
     g.computeBoundingSphere()
     const base = materials[level].get(name)!
-    const m = new THREE.Mesh(g, name === 'pave_lille' || name === 'bande_brique' ? shade(base) : base) // sol de la rue : même lumière d'ombre
+    const m = new THREE.Mesh(g, name === 'pave_lille' || name === 'bande_brique' || name === 'dalle_sombre' ? shade(base) : base) // sol de la rue : même lumière d'ombre
     m.castShadow = level === 'near' && !STREET.includes(name)
     m.receiveShadow = true
     group.add(m)

@@ -212,7 +212,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const crossings = net.crossings.get(road.id) ?? [], junctions = net.junctions.get(road.id) ?? []
   const clearOf = (s: number, d: number) => junctions.every((j) => Math.abs(j - s) > d) && crossings.every((c) => Math.abs(c.at - s) > d)
   // photos Panoramax du port et du front de mer : trottoirs en enrobé ; Haute-Ville (1203, 1204) sans photo, inchangée
-    const pavement = releve?.trottoir ? { paves: 'paves', brique: 'trottoir_brique', enrobe: 'trottoir_enrobe' }[releve.trottoir] : !sector.sol && road.id % 3 === 2 ? 'paves' : sector.sol && !/^120[34]_/.test(sector.id) ? 'trottoir_enrobe' : 'trottoir'
+    const pavement = releve?.trottoir ? { paves: 'pave_gres', brique: 'trottoir_brique', enrobe: 'trottoir_enrobe' }[releve.trottoir] : !sector.sol && road.id % 3 === 2 ? 'paves' : sector.sol && !/^120[34]_/.test(sector.id) ? 'trottoir_enrobe' : 'trottoir'
   const widths = [-1, 1].map((side) => Array.from({ length: steps + 1 }, (_, i) => walkWidth(net, road, from + (to - from) * i / steps, side)))
   // pilote, haut de la rue de Lille (photo 20 : trottoir bas) : bordure de 3 cm (hauteur estimée) pour ne plus monter dans les portes
   const middle = frame(road, road.length / 2), lille = streetDistance(middle.x, middle.z) <= 2
@@ -234,7 +234,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       }
       continue
     }
-    for (let k = 0; k < columns; k++) strip(surface, a, b, -half + road.w * k / columns, -half + road.w * (k + 1) / columns, path ? ROAD - 0.01 : ROAD)
+    for (let k = 0; k < columns; k++) strip(releve?.enrobeM && (a + b) / 2 < releve.enrobeM ? 'asphalte' : surface, a, b, -half + road.w * k / columns, -half + road.w * (k + 1) / columns, path ? ROAD - 0.01 : ROAD)
     for (const [n, side] of [-1, 1].entries()) {
       let w1 = widths[n]![i]!, w2 = widths[n]![i + 1]!, from1 = a, to1 = b
       if (!w1 && !w2) continue

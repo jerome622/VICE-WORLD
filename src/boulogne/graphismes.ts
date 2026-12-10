@@ -86,9 +86,14 @@ export function neutralRoad(material: THREE.Material, amount: number) {
 // sol des secteurs pilotes : joints, grain, réparations et fissures calculés à l'écran selon la matière (nets de près).
 // matières : carte `mat` (indice × 10, ordre de tools/boulogne/sols3.py) ; origin : coin du secteur en mètres
 const ROUTES_OFF = typeof location !== 'undefined' && location.search.includes('routes=non')
-export function soilDetail(material: THREE.Material, mat: THREE.Texture, x: number, z: number, size: number, warm = false) {
+// zones : segments [ax, az, bx, bz, rayon, trottoirs] où le sol « minéral indéterminé » (et parking) devient pavés ; trottoirs = 1 : les trottoirs et dalles aussi (relevés Street View, releves-routes.ts)
+export function soilDetail(material: THREE.Material, mat: THREE.Texture, x: number, z: number, size: number, warm = false, zones: number[][] = []) {
+  const viceZ = Array.from({ length: 16 }, () => new THREE.Vector4())
+  zones.slice(0, 8).forEach(([ax, az, bx, bz, r, w], i) => { viceZ[i * 2]!.set(ax!, az!, bx!, bz!); viceZ[i * 2 + 1]!.set(r!, w!, 0, 0) })
   patch(material, ROUTES_OFF ? 'vice-soil' : warm ? 'vice-soil-warm' : 'vice-soil-road', [['#include <map_fragment>', `
+    float viceCob = 0.0;
     int kind = int(texture2D(viceMat, (viceWorld.xz - viceTile.xy) / viceTile.z).r * 25.5 + 0.5);
+    ${ROUTES_OFF ? '' : `for (int zi = 0; zi < 8; zi++) { vec4 za = viceZ[zi * 2], zb = viceZ[zi * 2 + 1]; if (zb.x > 0.0) { vec2 ab = za.zw - za.xy; float tt = clamp(dot(viceWorld.xz - za.xy, ab) / max(dot(ab, ab), 0.0001), 0.0, 1.0); if (distance(viceWorld.xz, za.xy + ab * tt) < zb.x && (kind == 0 || kind == 7 || (zb.y > 0.5 && (kind == 2 || kind == 4)))) { kind = 3; viceCob = 1.0; } } }`}
     vec2 p = viceWorld.xz;
     float px = max(fwidth(p.x), fwidth(p.y));
     float fine = 1.0 - smoothstep(0.02, 0.12, px), near = 1.0 - smoothstep(0.1, 0.6, px);
@@ -98,13 +103,13 @@ export function soilDetail(material: THREE.Material, mat: THREE.Texture, x: numb
     ${ROUTES_OFF ? '' : 'if (kind == 0 || kind == 4 || kind == 5) diffuseColor.rgb *= 0.8; // minéral, dalles, béton : sortaient blancs au soleil (223/255)'}
     if (kind == 2) diffuseColor.rgb *= ${ROUTES_OFF ? '0.78' : '0.68'}; // trottoir estimé (0,68 : le 0,78 sortait blanc au soleil) : enrobé sans joints, comme sur les photos
     // joints : taille du bloc en mètres (pavés, dalles, trottoir, quai, béton, bordure, ponton)
-    vec2 cell = kind == 3 ? vec2(0.16, 0.12) : kind == 4 ? vec2(0.6, 0.4) : kind == 6 ? vec2(0.9, 0.5) : kind == 5 ? vec2(4.0, 4.0) : kind == 16 ? vec2(1.0, 0.18) : kind == 18 ? vec2(3.0, 0.18) : vec2(0.0);
+    vec2 cell = kind == 3 ? (viceCob > 0.5 ? vec2(0.22, 0.16) : vec2(0.16, 0.12)) : kind == 4 ? vec2(0.6, 0.4) : kind == 6 ? vec2(0.9, 0.5) : kind == 5 ? vec2(4.0, 4.0) : kind == 16 ? vec2(1.0, 0.18) : kind == 18 ? vec2(3.0, 0.18) : vec2(0.0);
     if (cell.x > 0.0) {
       vec2 q = p / cell; q.x += mod(floor(q.y), 2.0) * 0.5;
       vec2 edge = min(fract(q), 1.0 - fract(q)) * cell;
       float shown = 1.0 - smoothstep(cell.y * 0.15, cell.y * 0.6, px);
-      diffuseColor.rgb *= 1.0 - 0.38 * shown * (1.0 - smoothstep(0.008, 0.008 + px, min(edge.x, edge.y)));
-      diffuseColor.rgb *= 1.0 + (viceHash(floor(q)) - 0.5) * 0.2 * shown;
+      diffuseColor.rgb *= 1.0 - (0.38 + 0.25 * viceCob) * shown * (1.0 - smoothstep(0.008, 0.008 + px, min(edge.x, edge.y)));
+      diffuseColor.rgb *= 1.0 + (viceHash(floor(q)) - 0.5) * (0.2 + 0.4 * viceCob) * shown;
     }
     // réparations et fissures : chaussée, parking, zone commerciale, béton
     if (kind == 1 || kind == 7 || kind == 8 || kind == 5) {
@@ -112,10 +117,10 @@ export function soilDetail(material: THREE.Material, mat: THREE.Texture, x: numb
       if (viceHash(patchCell) > 0.94) diffuseColor.rgb *= 0.84;
       float crack = abs(viceNoise(p * 0.7) - 0.5) + abs(viceNoise(p * 3.0) - 0.5) * 0.15;
       diffuseColor.rgb *= 1.0 - 0.3 * near * step(0.62, viceNoise(p * 0.09)) * (1.0 - smoothstep(0.008, 0.02, crack));
-    }`], ['#include <normal_fragment_maps>', WAVES], ...(!ROUTES_OFF ? [['#include <opaque_fragment>', NEUTRAL(0.55)] as [string, string]] : [])], { viceMat: { value: mat }, viceTile: { value: new THREE.Vector3(x, z, size) } })
+    }`], ['#include <normal_fragment_maps>', WAVES], ...(!ROUTES_OFF ? [['#include <opaque_fragment>', NEUTRAL(0.55)] as [string, string]] : [])], { viceMat: { value: mat }, viceTile: { value: new THREE.Vector3(x, z, size) }, viceZ: { value: viceZ } })
   material.onBeforeCompile = ((compile) => (shader: Parameters<typeof compile>[0], renderer: THREE.WebGLRenderer) => {
     compile.call(material, shader, renderer)
-    shader.fragmentShader = 'uniform sampler2D viceMat;\nuniform vec3 viceTile;\n' + shader.fragmentShader
+    shader.fragmentShader = 'uniform sampler2D viceMat;\nuniform vec3 viceTile;\nuniform vec4 viceZ[16];\n' + shader.fragmentShader
   })(material.onBeforeCompile)
 }
 
