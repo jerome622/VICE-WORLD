@@ -163,7 +163,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1203_14141,391,674.8,-39.6,7.2,Rue du Cloître,sans-fiche,RECONSTITUE,
 1203_14141,392,672.6,-39.4,7.4,Rue du Cloître,sans-fiche,RECONSTITUE,
 1203_14141,393,745.0,-61.7,8.8,Rue de Pressy,reconstitue,RECONSTITUE,
-1203_14141,394,741.3,-70.0,9.4,Rue de Pressy,photo,DOCUMENTE,"garage blanc à planches verticales sur une seule travée (centre), porte gris-vert à gauche, fenêtre à volets blancs ouverts à droite, enduit gris-taupe (Street View 2013-2025, même adresse certaine) ; arc de pierre autour du garage et étages non comparés"
+1203_14141,394,741.3,-70.0,9.4,Rue de Pressy,photo,DOCUMENTE,"arc surbaisse de pierre autour du garage pose (option rideauArc, Street View aout 2016 1 rue de Pressy) ; garage blanc a planches verticales sur la travee centrale, porte gris-vert a gauche, fenetre a volets blancs ouverts a droite ; etages non compares"
 1203_14141,395,735.2,-88.1,8.6,Enclos Évéché,verifie-sv,VERIFIE,"Street View + capture comparée (10/12, agent 6)"
 1203_14141,421,663.9,5.8,10.4,Rue de la Providence,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"
 1203_14141,422,666.3,16.8,10.6,Rue de la Providence,verifie-sv,VERIFIE,"rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)"
@@ -230,7 +230,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,statut_final,note
 1203_14141,669,683.5,-111.3,9.6,Promenade des Remparts,reconstitue,RECONSTITUE,
 1203_14141,843,697.6,1.3,2.6,Rue de la Providence,sans-fiche,RECONSTITUE,
 1203_14141,844,680.4,-2.0,10.3,Rue de la Providence,verifie-sv,VERIFIE,"rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)"
-1203_14141,845,691.2,15.4,10.3,Rue de la Providence,photo,DOCUMENTE,"dents de scie corrigées (agent 12) : volets, socle, travées sur toutes les arêtes (option toutesFaces), façade principale = arête la plus proche du point de vue (33 m, 13 travées), soubassement anthracite, volets bleus du rez ; Street View 2013-2018 (4 dates) : blanc, volets bleu vif, niches aveugles en arc non rendues, rythme des travées estimé"
+1203_14141,845,691.2,15.4,10.3,Rue de la Providence,photo,DOCUMENTE,"niches aveugles en arc posees au rez (option nichesRez, travees 2 et 3 a cote du porche, d'apres Street View sept. 2017 pano 680.8;20.3 caps 76 et 110 : fenetre, niche, niche, porche) ; rythme du reste du rez non confirme ; dents de scie corrigees (toutesFaces), soubassement anthracite, volets bleus"
 1203_14141,846,672.7,-12.8,10.7,Rue de la Providence,verifie-sv,VERIFIE,"rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)"
 1203_14141,847,677.9,-16.2,8.9,Rue du Cloître,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"
 1203_14141,848,682.1,-18.0,9,Rue du Cloître,reconstitue,NON_RATTACHABLE,"références cherchées (Street View, Commons, Inventaire), aucune rattachable à ce bâtiment (agents 6 à 8)"

@@ -246,7 +246,8 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
           for (let x = -width / 2 + 0.55; x < width / 2 - 0.2; x += 0.55) add(mesh.boxes, u + x, g + h / 2, 0.085, 0.025, h - 0.06, 0.03, line)
         }
         for (const t of [-1, 1]) add(mesh.boxes, u + t * (width / 2 + 0.12), g + h / 2, 0.08, 0.24, h, 0.14, f.cadre)
-        add(mesh.boxes, u, g + h + 0.15, 0.1, width + 0.5, 0.3, 0.16, f.cadre)
+        if (f.rideauArc) arche(mesh, e, u, g + h, width / 2, 0.45, 0.3, f.cadre, shade_(f.rideau, 1.5), 'enduit_vieux') // arc surbaissé de pierre autour du garage (photo 394)
+        else add(mesh.boxes, u, g + h + 0.15, 0.1, width + 0.5, 0.3, 0.16, f.cadre)
         if (style === 'lames') add(mesh.boxes, u, g + h + 0.4, 0.12, width, 0.4, 0.1, '#1d1f21') // caisson du rideau
       } else if (principal && f.devanture) devanture(mesh, e, u, g, step, h, f.devanture, bay === f.devanture.porte)
       else if (principal && f.vitrine) {
@@ -255,7 +256,8 @@ export function facade(target: Mesh, context: Context, index: number, near: bool
         add(mesh.boxes, u, g + 0.25, 0.05, width, 0.5, 0.1, f.vitrine)
         for (const s of [-width / 2, width / 2]) add(mesh.boxes, u + s, g + h / 2, 0.06, 0.16, h, 0.12, f.vitrine)
         add(mesh.boxes, u, g + h + 0.25, 0.07, step, 0.5, 0.12, f.vitrine)
-      } else {
+      } else if (principal && f.nichesRez?.includes(bay)) niche(mesh, e, u, g, 0.8, h, Math.min(step - 0.9, 1.4), f.cadre, f.mur[1], f.mur[0]) // niche aveugle en arc au rez (photo 845)
+      else {
         window_(mesh, e, u, g, { w, low: 0.9, high: h, arch: f.arc, surround: f.cadre, panes: 3 })
         if (f.voletsBas && seen && f.voletsBasOuverts) for (const s of [-1, 1]) add(mesh.boxes, u + s * (w * 0.75 + 0.12), g + (0.9 + h) / 2, 0.09, w / 2, h - 0.9, 0.05, f.voletsBas) // volets ouverts contre le mur
         else if (f.voletsBas && seen) for (const s of [-1, 1]) add(mesh.boxes, u + s * w / 4, g + (0.9 + h) / 2, 0.11, w / 2 - 0.02, h - 0.9, 0.04, f.voletsBas)
