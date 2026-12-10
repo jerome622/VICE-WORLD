@@ -1,6 +1,6 @@
 # Reprise du chantier des façades (Haute-Ville, Boulogne-sur-Mer)
 
-Dernier commit local : ba5a801 (rien poussé sur GitHub, ne rien pousser).
+Dernier commit local : voir `git log` (ba5a801 à l'origine du fichier) (rien poussé sur GitHub, ne rien pousser).
 Lien de test : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=800&z=-26&cap=1.05
 
 ## Objectif
@@ -45,3 +45,14 @@ Bas de la rue de Lille, côté place Godefroy (10/12, panorama Street View août
 Non fait : stores/enseignes, lanternes, nuit, autres rues.
 
 Dernier bâtiment traité : 909 (rue de Lille, bas). Prochain : 872, 871, 277, 272, 276, 878 (bas de rue, côté place Godefroy) ; Street View : réutiliser le panorama La Poivrière en faisant varier le cap (pano2.mjs, cap 215 pour le bas de rue).
+
+10/12 (suite, agent de continuité) :
+- Moteur : nouvelles options de fiche `store` (pan incliné en 4 marches + lambrequin ; de, a, haut, saillie en m depuis le début de la façade) et `lanternes` ([u, hauteur]) dans facades-donnees.ts / facades-rendu.ts (la fonction `lantern` de lille-lot1.ts est exportée). Les lanternes ne s'allument pas la nuit (pas d'émissif).
+- Fiches ajoutées d'après Street View : 277, 272, 872, 871 (août 2016, vues de loin, AFFECTATION PROBABLE) ; 288, 283, 282, 289 (Herboristerie, avril 2025 : panorama « Herboristerie Notre Dame » vers x738 z52, pano2.mjs avec 40° et 220°, comparaison GROSSIÈRE). Store brun + lanterne sur 285, store vert + lanterne sur 886, store rouge sur 272.
+- 276 et 878 avaient déjà des fiches (photos 09 et 21) : non touchés.
+- Piège : pour vérifier un bâtiment, se placer à 1,6 m devant la façade (px,pz de liste.json reculé le long de hd) et NON à 3,5 m (on se retrouve dans le bâtiment d'en face, rue étroite). Contrôle de 867, 889, 516 : 889 (moellon, Froggy Blues) et 516/518 (rideau) conformes en capture ; 867 : rez-de-chaussée sans vitrine visible (la fiche demande `vitrine` mais le moteur ne l'affiche pas) ; 517 : point de vue encore à refaire.
+- Mur de la fontaine (moellon orangé) : le bâtiment ou muret responsable n'a PAS été localisé (ce n'est pas la barrière OSM de urbain.ts : essai sans effet, annulé). À chercher avec la liste des bâtiments autour de (796,-27).
+- Nuit (HEURE=23) vue en bas de rue : fenêtres allumées, lampadaires OK, devantures sombres.
+- Panoramas utiles : « La Poivrière » (août 2016, bas de rue, jusqu'à x≈728) et « Herboristerie Notre Dame » (avril 2025, x≈738 z≈52, le plus utile pour le haut de la rue) ; regarder 40° (nord-est) et 220° (sud-ouest). Côté nord-ouest en 2025 : Papi Henri (devanture brune, store noir), immeuble crème à balcon et lanterne : non rattachés à un indice, laissés en R.
+- Reste côté rue de Lille : 866 (La Pierre chaude), 280/281 comparaison faible, 853-855, 876, 879-885, 906-907, 888, 883, 26, 27, 157, 193, 520, 526, 572-576, 613, 697, 700, 568-574 ; puis les 24 autres rues (suivi CSV).
+Dernier bâtiment traité : 289 (haut de la rue de Lille, côté sud-est). Prochain : 888, 883 (côté nord-ouest, Papi Henri probable), 26, 27, 157 (côté sud-est, entre l'Herboristerie et la basilique), puis 866.

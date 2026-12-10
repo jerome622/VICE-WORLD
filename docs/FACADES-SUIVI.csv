@@ -112,7 +112,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,286,707.1,108.9,9.5,Rue Henry,photo,
 1203_14141,287,709.1,107.0,6,Rue Henry,sans-fiche,
 1203_14141,288,740.6,55.8,12.5,Rue de Lille,verifie-sv,côté sud-est de la rue de Lille, Street View avril 2025 (Herboristerie), comparaison GROSSIÈRE (couleurs, portes, devantures ; détails de décor non reproduits), capture relue
-1203_14141,289,747.5,55.9,14.1,Rue de Lille,verifie-sv,côté sud-est de la rue de Lille, Street View avril 2025 (Herboristerie), comparaison GROSSIÈRE (couleurs, portes, devantures ; détails de décor non reproduits), capture relue
+1203_14141,289,747.5,55.9,14.1,Rue de Lille,verifie-sv,Street View avril 2025 (de loin), comparaison grossière, capture relue (store de 289 retiré : apparaissait aussi du mauvais côté, non expliqué)
 1203_14141,294,554.5,74.8,3.2,(sans nom),sans-fiche,
 1203_14141,309,586.3,93.1,15.3,(sans nom),sans-fiche,
 1203_14141,310,601.6,106.3,9.6,Rue Guyale,sans-fiche,
@@ -273,7 +273,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,885,744.0,10.5,10.1,Rue de Lille,reconstitue,
 1203_14141,886,713.8,65.1,8.6,Rue de Lille,verifie-sv,Street View août 2016 : store vert et lanterne ajoutés, capture relue
 1203_14141,887,727.8,-10.2,3.7,(sans nom),sans-fiche,
-1203_14141,888,728.6,41.8,9.1,Rue de Lille,reconstitue,
+1203_14141,888,728.6,41.8,9.1,Rue de Lille,verifie-sv,Street View avril 2025 (de loin), comparaison grossière, capture relue (store de 289 retiré : apparaissait aussi du mauvais côté, non expliqué)
 1203_14141,889,723.9,42.2,8.5,Rue de Lille,photo,
 1203_14141,890,673.6,-16.6,9.3,Rue du Cloître,sans-fiche,
 1203_14141,891,688.3,-19.4,8,Rue du Cloître,sans-fiche,
