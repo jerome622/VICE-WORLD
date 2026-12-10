@@ -76,7 +76,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,94,706.8,194.6,11,Rue d'Aumont,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
 1203_14141,95,706.7,183.5,11.9,Rue d'Aumont,verifie-sv,rue d'Aumont / des Ursulines / du Puits d'Amour, Street View 2013-2025 + capture du jeu après modification (10/12)
 1203_14141,96,709.6,225.6,4.1,Rue des Echevins,sans-fiche,
-1203_14141,97,698.5,176.8,13.1,Rue de Campaigno,photo,
+1203_14141,97,698.5,176.8,13.1,Rue de Campaigno,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,98,695.7,172.4,10.4,Rue de Campaigno,reconstitue,
 1203_14141,99,692.8,173.9,10.9,Rue de Campaigno,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,100,623.3,226.0,5.5,(sans nom),sans-fiche,
@@ -164,7 +164,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1203_14141,392,672.6,-39.4,7.4,Rue du Cloître,sans-fiche,
 1203_14141,393,745.0,-61.7,8.8,Rue de Pressy,reconstitue,
 1203_14141,394,741.3,-70.0,9.4,Rue de Pressy,photo,
-1203_14141,395,735.2,-88.1,8.6,Enclos Évéché,photo,
+1203_14141,395,735.2,-88.1,8.6,Enclos Évéché,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1203_14141,421,663.9,5.8,10.4,Rue de la Providence,reconstitue,
 1203_14141,422,666.3,16.8,10.6,Rue de la Providence,verifie-sv,rue de la Providence / du Cloître, Street View 2017-2025 + capture du jeu après modification (10/12)
 1203_14141,423,658.4,2.8,4.7,Rue de la Providence,sans-fiche,
@@ -433,7 +433,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,546,814.8,48.9,6.3,Rue de la Balance,sans-fiche,
 1204_14141,547,818.3,51.8,8,Rue de la Balance,sans-fiche,
 1204_14141,548,812.7,55.3,11.7,Rue de la Balance,photo,
-1204_14141,549,835.8,41.7,7.5,Rue de l'Oratoire,photo,
+1204_14141,549,835.8,41.7,7.5,Rue de l'Oratoire,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1204_14141,550,828.7,50.4,12.8,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,551,814.7,63.1,7,Rue de la Balance,photo,
 1204_14141,552,807.6,52.3,8,Rue de la Balance,photo,
@@ -441,7 +441,7 @@ secteur,indice,x,z,hauteur,rue_osm,statut,note
 1204_14141,554,822.6,24.9,8,Rue du Château,sans-fiche,
 1204_14141,555,832.0,17.4,9,Rue du Château,photo,
 1204_14141,556,824.3,11.3,4.9,Rue du Château,sans-fiche,
-1204_14141,557,823.8,60.1,8,Rue de l'Oratoire,photo,
+1204_14141,557,823.8,60.1,8,Rue de l'Oratoire,verifie-sv,Street View + capture comparée (10/12, agent 6)
 1204_14141,558,822.0,61.7,4.7,Rue de l'Oratoire,verifie-sv,rue de l'Oratoire, Street View 2020-2025 + capture du jeu après modification (10/12)
 1204_14141,559,816.6,66.8,4.6,Rue de la Balance,verifie-sv,rue de la Balance, Street View juin 2025 + capture du jeu après modification (10/12)
 1204_14141,560,819.9,64.3,4.4,Rue de l'Oratoire,sans-fiche,

@@ -113,3 +113,4 @@ Dernier bâtiment traité : 289 (haut de la rue de Lille, côté sud-est). Proch
 - Guyale : 104, 107, 335, 332 vérifiés ; 228, 333 posés.
 - Château/Balance : 523 vérifié ; 538, 555, 614, 617, 616 (Promenade), 522 posés (comparaison peu lisible).
 - Pressy 388, Puits d Amour 108 vérifiés ; Pressy 394 posé (garage blanc non rendu).
+- Revérification à 1,6 m (comparaison photo/jeu depuis la position du panorama) : 97, 395, 549 (porche brun ajouté), 557 passés vérifiés ; 30 (fiche refaite : enduit gris, porte verte, fenêtres murées), 145 (moellon gris), 845, 869 restent posés non vérifiés (caméra dans le mur, capture illisible).
