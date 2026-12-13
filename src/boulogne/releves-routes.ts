@@ -131,3 +131,30 @@ Object.assign(RELEVES['1205_14149'] ??= {}, {
   62: { gauche: { materiau: 'paves', largeur: 2.8 } },
   13: { droite: { materiau: 'paves', largeur: 2.8 } },
 })
+
+// Mission 26 : largeur VISUELLE de chaussée relevée sur Street View (la collision garde Road.w). Seuls les tronçons au point de la photo sont relevés ; les autres tronçons de ces rues ne le sont PAS. Largeurs estimées à vue (± 0,5 m).
+// Rue Danton (SV avril 2023, au 120) : enrobé d'environ 3 m entre haies et talus.
+// Rue du Denacre (SV juin 2025) : route d'environ 3 m entre haies.
+// Route de Pissevert (SV mai 2025) : chemin d'environ 3 m, revêtement clair, entre champs.
+// Rue d'Houlouve (SV juin 2025, au 90) : route d'environ 3 m entre champ et herbe.
+// Rue de la Capelle (SV octobre 2024, au 17) : voie étroite, environ 3 m.
+// Rue de la Chapelle (SV mai 2023, au 62) : chemin de terre et gravier d'environ 2,8 m entre herbe et champ.
+// Chemin du Nocquet (SV juin 2013, ancienne image) : chemin de terre et sable d'environ 3 m.
+// Rue de la Cluse, Saint-Martin (SV juin 2025, au 38) : rue d'environ 3 m entre mur de pierre et clôtures.
+// Rue du Bon Secours (SV juin 2025, au 64) : voie d'environ 3,2 m entre haies (bande plantée au milieu non représentée).
+for (const [secteur, index, chaussee] of [
+  ['1200_14132', 9, { largeur: 3 }],
+  ['1206_14143', 3, { largeur: 3 }],
+  ['1209_14157', 3, { largeur: 3 }],
+  ['1204_14151', 4, { largeur: 3 }],
+  ['1213_14142', 14, { largeur: 3 }],
+  ['1214_14142', 3, { largeur: 2.8, matiere: 'terre' }],
+  ['1197_14133', 3, { largeur: 3, matiere: 'terre' }],
+  ['1206_14142', 23, { largeur: 3 }],
+  ['1205_14145', 34, { largeur: 3.2 }],
+] as [string, number, Chaussee][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], chaussee })
+// Mission 26 (suite) : Chemin du Nocquet, tronçon 2 (route empierrée vue au même point, même terre battue) ; avenue Jean-Baptiste Gournay (SV juin 2025, au 26) : passage piéton de 6 bandes au lieu de 3, tronçon 10 seul.
+for (const [secteur, index, chaussee] of [
+  ['1197_14133', 2, { largeur: 3, matiere: 'terre' }],
+  ['1198_14138', 10, { bandes: 6 }],
+] as [string, number, Chaussee][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], chaussee })

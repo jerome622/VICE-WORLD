@@ -380,7 +380,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     if (c.zebra !== false) {
       // nombre réel de bandes relevé (`chaussee.bandes`) : réparties sur toute la largeur ; sinon une bande par mètre
       const n = ch?.bandes
-      if (n && n > 1) for (let k = 0; k < n; k++) { const o = -cl + 0.45 + (2 * cl - 0.8 - 0.5) * k / (n - 1); mark(c.at - 1.5, c.at + 1.5, o, o + 0.5) }
+      if (n && n > 1) { const pitch = (2 * cl - 0.8 - 0.5) / (n - 1), bw = Math.min(0.5, pitch * 0.55); for (let k = 0; k < n; k++) { const o = -cl + 0.45 + pitch * k; mark(c.at - 1.5, c.at + 1.5, o, o + bw) } }
       else for (let o = -cl + 0.45; o + 0.5 <= cr - 0.35; o += 1) mark(c.at - 1.5, c.at + 1.5, o, o + 0.5)
     }
     if (c.stop) {

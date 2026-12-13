@@ -17,7 +17,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Boulevard de la Liberté | secondaire | 880 | 1198_14136 | Reconstituée | SV juin 2025 (au 89) : enrobé avec bande rapiécée noire, bas-côté herbeux, stationnement ; jeu : tirets centraux non vus sur la photo |
 | Rue Georges Bizet | résidentielle | 582 | 1198_14136 | Reconstituée | enrobé gris, caniveau en pavés, trottoir enrobé |
 | Boulevard du Général de Gaulle | tertiaire | 569 | 1198_14136 | Reconstituée | lot 7, SV avril 2023 (au 99 D236) : enrobé, stationnement à gauche, trottoir gris ; jeu cohérent |
-| Chemin du Nocquet | locale | 501 | 1197_14133 | À corriger | mission 25, SV juin 2013 (ancienne image) : chemin de terre et sable avec flaque ; le jeu rend du pavé/enrobé, pas d'option « terre » dans le moteur |
+| Chemin du Nocquet | locale | 501 | 1197_14133 | Vérifiée en partie | mission 25 puis 26, SV juin 2013 (ancienne image) : chemin de terre et sable d'environ 3 m ; relevé « chaussee » (terre battue, 3 m) posé sur les tronçons 2 et 3, changement visible dans l'avant/après ; autres tronçons non relevés |
 | Rue Carnot | résidentielle | 451 | 1198_14137 | Vérifiée visuellement | lot 7, SV juin 2025 (au 51) : chaussée enrobé, trottoir en pavés gris sombre à droite avec bornes ; le jeu rendait déjà des pavés, relevé posé pour la fixer ; autres tronçons ESTIMÉS |
 | Rue de Tihen | résidentielle | 398 | 1198_14136 | Reconstituée | lot 8, SV avril 2023 : enrobé gris, trottoir enrobé, portail bleu ; jeu cohérent |
 | Boulevard du Maréchal Lyautey | tertiaire | 396 | 1198_14137 | Reconstituée | lot 7, SV juin 2025 (au 55 D236) : trottoir rouge-brun côté droit, potelets bleus. Trottoir brique posé (releves-routes.ts), NON visible au point de contrôle (carrefour) donc non vérifié ; tronçons autres que le point vu ESTIMÉS |
@@ -147,7 +147,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Boulevard de l'Europe | primaire | 1291 | 1202_14139 | À corriger | lot 7, SV juin 2025 (au 6) : ligne de rive blanche nette entre chaussée et haie ; le jeu montre une bande vert pâle à cet endroit, cause non cherchée |
 | Rue des Hauts Fourneaux | tertiaire | 1280 | 1201_14134 | Reconstituée | lot 8, SV avril 2023 (au 199) : enrobé, hachures centrales blanches, glissière à droite ; hachures non rendues |
 | Rue Roger Salengro | tertiaire | 1277 | 1202_14136 | Reconstituée | lot 8, SV avril 2023 (au 168) : enrobé gris, axe en tirets, trottoirs enrobé, stationnement à droite ; jeu cohérent |
-| Rue Danton | locale | 1241 | 1201_14132 | À corriger | lot 8, SV avril 2023 (au 120) : chemin d'environ 3 m en enrobé entre haies et talus herbeux ; le jeu trace une surface large et grise (sol), non corrigé |
+| Rue Danton | locale | 1241 | 1201_14132 | À corriger | lot 8 puis mission 26, SV avril 2023 (au 120) : chemin d'environ 3 m ; relevé 3 m posé sur le tronçon 9 (4 m physiques) mais changement non visible (moins de 1 % de pixels) : l'écart vient du sol autour, pas posé en correction |
 | Rue Carnot | résidentielle | 1213 | 1199_14138 | Reconstituée | lot 8, SV juin 2025 (au 248, Le Portel) : enrobé, stationnement à gauche, trottoir droit étroit beige-rosé ; le jeu rend des pavés gris, écart de teinte non tranché, non corrigé |
 | Boulevard du 8 Mai | secondaire | 1093 | 1201_14137 | Reconstituée | lot 7, SV juin 2025 (au 118 D119) : enrobé gris, glissière métallique à gauche, talus ; jeu cohérent, aucune correction |
 | Rue René Cassin | résidentielle | 1061 | 1202_14134 | À rechercher | lot 8 : panorama Street View vide, rien relevé |
@@ -158,7 +158,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Boulevard Sarraz Bournet | tertiaire | 920 | 1199_14140 | Reconstituée | lot 8, SV juin 2025 (au 345) : enrobé gris, trottoir enrobé étroit, talus à droite ; jeu cohérent, surface claire du côté talus (sol) |
 | Chemin Rural de Berquin | résidentielle | 898 | 1200_14134 | Reconstituée | mission 25, SV juillet 2019 (rue du Professeur Clerc) : enrobé étroit, sentier gravier à droite non rendu ; jeu cohérent pour la chaussée |
 | Rue de Constantine | primaire | 838 | 1200_14140 | Reconstituée | mission 25, SV juin 2025 (N1 au 51) : enrobé, ligne de rive, trottoir enrobé à droite derrière une bordure ; jeu cohérent |
-| Avenue Jean-Baptiste Gournay | résidentielle | 833 | 1198_14138 | Reconstituée | lot 10, SV juin 2025 (au 26) : enrobé, passage piéton de 6 bandes (le jeu en trace 3), trottoirs enrobé ; jeu cohérent pour la matière |
+| Avenue Jean-Baptiste Gournay | résidentielle | 833 | 1198_14138 | Vérifiée en partie | lot 10 puis mission 26, SV juin 2025 (au 26) : passage piéton de 6 bandes ; relevé « bandes » 6 sur le tronçon 10 (les bandes sont plus fines que la réalité car la chaussée du jeu fait 4 m), visible dans l'avant/après ; reste de la rue non relevé |
 | Pont Jean-Jacques Rousseau | tertiaire | 819 | 1202_14138 | Non comparable | giratoire et viaduc : la vue du jeu tombe dans le talus |
 | Rue des Masurettes | tertiaire | 796 | 1201_14136 | Reconstituée | lot 10, SV juin 2025 (au 24) : enrobé rapiécé, trottoirs enrobé ; jeu cohérent |
 | Rue du Mont Neuf | résidentielle | 780 | 1201_14137 | Reconstituée | lot 10, SV juin 2025 (au 193) : enrobé, trottoir gauche enrobé, mur à droite ; jeu cohérent |
@@ -459,7 +459,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue d'Ambleteuse | tertiaire | 986 | 1201_14144 | Reconstituée | lot 8, SV juin 2025 (au 40) : enrobé gris fissuré, trottoir enrobé à droite, haies ; jeu cohérent |
 | Rue Nationale | résidentielle | 942 | 1203_14140 | Reconstituée | lot 6 : stationnement des deux côtés et aucun axe peint (SV juin 2025, au 123) : tirets centraux retirés sur la rue Nationale ; autres tronçons ESTIMÉS |
 | Rue au Bois | secondaire | 916 | 1206_14142 | Reconstituée | mission 25, SV juin 2025 : le panorama du point milieu porte le nom « rue Jean Jaurès » (rattachement à confirmer) ; enrobé, ligne centrale, stationnement de camping-cars à droite ; jeu cohérent |
-| Rue du Denacre | locale | 909 | 1206_14143 | À corriger | mission 25, SV juin 2025 : route de ~3 m en enrobé entre haies ; le jeu trace une chaussée beaucoup plus large (pas de relevé de largeur par rue) |
+| Rue du Denacre | locale | 909 | 1206_14143 | Vérifiée en partie | mission 25 puis 26, SV juin 2025 : route d'environ 3 m ; relevé « chaussee » 3 m sur le tronçon 3 (4 m physiques), rétrécissement visible (4 % de pixels), autres tronçons non relevés |
 | Rue de Marlborough | secondaire | 902 | 1205_14143 | Reconstituée | lot 7, SV juin 2025 (panorama D96, point du milieu de la rue) : enrobé, trottoir enrobé étroit à droite, plus clair dans le jeu |
 | Rue de Wicardenne | résidentielle | 862 | 1205_14142 | Reconstituée | lot 8, SV juin 2025 (au 39) : enrobé gris, trottoirs enrobé, potelets ; jeu cohérent |
 | Boulevard du Bassin Napoléon | primaire | 857 | 1201_14140 | À corriger | lot 7, SV juin 2025 : chaussée rapiécée, piste rouge-brun en bordure et blocs de pierre ; le jeu montre une grande surface claire sans piste rouge, non corrigé (pas d'option de relevé pour une piste) |
@@ -472,12 +472,12 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue de Bomarsund | résidentielle | 733 | 1202_14142 | Reconstituée | lot 8, SV juin 2025 (au 13) : enrobé gris, caniveau à grille, stationnement à droite, trottoir gauche gris-rosé ; jeu cohérent |
 | Rue Jules Ferry | résidentielle | 708 | 1205_14141 | Reconstituée | lot 7, SV juin 2025 (au 61) : enrobé étroit, trottoir gris ; jeu cohérent |
 | Cité Bressloff | service | 688 | 1205_14143 | À rechercher |  |
-| Rue de la Cluse | résidentielle | 688 | 1206_14142 | À corriger | lot 10, SV juin 2025 (au 38) : rue d'environ 3 m entre mur de pierre et murs de clôture ; le jeu trace une chaussée plus large (pas d'option de largeur de chaussée) |
+| Rue de la Cluse | résidentielle | 688 | 1206_14142 | À corriger | lot 10 puis mission 26, SV juin 2025 (au 38) : rue d'environ 3 m ; relevé 3 m sur le tronçon 23, changement non visible (2 %) ; le tronçon voisin 9 fait déjà 3 m ; non compté comme corrigé |
 | Rue Alfred de Musset | résidentielle | 687 | 1205_14144 | Reconstituée | lot 10, SV mai 2023 (au 138) : enrobé, trottoirs enrobé gris, mur de brique à droite ; jeu cohérent |
 | Rue Ferdinand Buisson | résidentielle | 666 | 1202_14139 | Reconstituée | lot 10, SV juin 2025 (panorama rue Jules Verne, rattachement à confirmer) : enrobé, arbres, stationnement ; jeu cohérent |
 | Chemin de Saint-Martin | locale | 648 | 1207_14142 | À rechercher |  |
 | Rue de la Paix | résidentielle | 647 | 1204_14142 | Reconstituée | enrobé gris, tirets centraux, trottoir enrobé, mur |
-| Rue du Vieil Atre | résidentielle | 625 | 1204_14140 | À corriger | lot 10, SV juin 2025 (au 24) : trottoir gauche étroit en enrobé ; le jeu rend ce trottoir avec une texture pavée (cause non cherchée), non corrigé |
+| Rue du Vieil Atre | résidentielle | 625 | 1204_14140 | À corriger | lot 10 puis mission 26, SV juin 2025 (au 24) : cause trouvée : le trottoir est bien en enrobé (matière « trottoir_enrobe ») mais sa texture à gros grain ressemble à du pavé ; un relevé de matériau ne change donc rien ; corriger la texture toucherait tous les trottoirs en enrobé, non fait |
 | Avenue de Normandie | résidentielle | 619 | 1204_14144 | Reconstituée | lot 10, SV juin 2025 (au 26) : enrobé, stationnement à droite, trottoirs enrobé ; jeu cohérent |
 | Rue du Chanoine Pillons | résidentielle | 608 | 1204_14139 | À rechercher |  |
 | Rue Beaurepaire | résidentielle | 604 | 1203_14142 | À rechercher |  |
@@ -942,7 +942,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Route d'Auvringhen | résidentielle | 1581 | 1205_14149 | Non comparable | chemin encaissé sous feuillage, masqué dans le jeu |
 | Chemin de Grisendal | tertiaire | 1429 | 1210_14148 | À rechercher |  |
 | Rue de l'Aiglon | secondaire | 1301 | 1204_14144 | Reconstituée | SV juin 2025 (au 106) : enrobé gris, trottoir étroit, murets ; jeu cohérent |
-| Rue du Bon Secours | résidentielle | 1277 | 1205_14145 | À corriger | lot 10, SV juin 2025 (au 64) : voie étroite entre haies avec bande plantée au milieu ; le jeu trace une chaussée large, non corrigé |
+| Rue du Bon Secours | résidentielle | 1277 | 1205_14145 | Vérifiée en partie | lot 10 puis mission 26, SV juin 2025 (au 64) : voie d'environ 3,2 m ; relevé « chaussee » 3,2 m sur le tronçon 34 (4 m physiques), rétrécissement visible (4 % de pixels) ; bande plantée centrale non représentée ; autres tronçons non relevés |
 | Chemin d'Honvault | tertiaire | 1217 | 1203_14146 | À rechercher |  |
 | Route de la Vallée | tertiaire | 1158 | 1208_14145 | Reconstituée | enrobé gris rapiécé, tirets centraux, accotement herbeux |
 | Route d'Olincthun au Pire Aller | locale | 1142 | 1210_14146 | À rechercher |  |
@@ -1016,7 +1016,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
 | L'Européenne | autoroute | 7087 | 1209_14152 | À rechercher |  |
-| Route de Pissevert | tertiaire | 2827 | 1209_14157 | À corriger | mission 25, SV mai 2025 : chemin d'environ 3 m en revêtement clair entre champs ; jeu plus large et plus sombre |
+| Route de Pissevert | tertiaire | 2827 | 1209_14157 | Vérifiée en partie | mission 25 puis 26, SV mai 2025 : chemin d'environ 3 m ; relevé « chaussee » 3 m sur le tronçon 3 (4 m physiques), rétrécissement visible (5 % de pixels), autres tronçons non relevés ; revêtement clair non reproduit |
 | Route de la Slack | tertiaire | 2735 | 1206_14157 | Reconstituée | mission 25, SV mai 2025 : enrobé gris, glissière et clôture verte, accotement ; jeu cohérent |
 | Route de la Menandelle | locale | 2231 | 1208_14152 | Non comparable | chemin étroit sous couvert, vue du jeu sous un tronc |
 | Avenue François Mitterrand | primaire | 1687 | 1203_14153 | Reconstituée | mission 25, SV juin 2025 (au 99) : enrobé, ligne de rive, talus herbeux et mur à gauche ; jeu cohérent |
@@ -1025,7 +1025,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Chemin des Oies | résidentielle | 1376 | 1205_14155 | À rechercher |  |
 | Rue Carnot | primaire | 1374 | 1203_14150 | Documentée | SV juillet 2008 (ancien) : passage piéton, ligne jaune de bordure, trottoirs ; jeu : passage et potelets présents, ligne jaune non rendue (date trop ancienne pour la tracer) |
 | Rue Nationale | tertiaire | 1365 | 1210_14153 | À corriger | lot 10, SV juin 2025 (au 32, Wacquinghen) : route rurale d'environ 5 m, accotement herbeux, pas de trottoir ; le jeu rend une surface large et claire |
-| Rue d'Houlouve | résidentielle | 1284 | 1204_14151 | À corriger | lot 10, SV juin 2025 (au 90) : route de ~3 m entre champ et herbe ; le jeu trace une chaussée plus large |
+| Rue d'Houlouve | résidentielle | 1284 | 1204_14151 | Vérifiée en partie | lot 10 puis mission 26, SV juin 2025 (au 90) : route d'environ 3 m ; relevé « chaussee » 3 m sur le tronçon 4 (4 m physiques), rétrécissement visible (4 % de pixels), autres tronçons non relevés |
 | Rue Raoul Lebeurre | résidentielle | 1167 | 1205_14150 | Reconstituée | lot 10, SV mai 2023 (au 11 D233) : enrobé, passage piéton de 7 bandes (le jeu n'en montre pas à ce point), trottoir gauche gravier, haie à droite ; jeu cohérent pour la chaussée |
 | Rue René Cassin | tertiaire | 1112 | 1204_14152 | Reconstituée | lot 10, SV mai 2023 (au 56) : enrobé, stationnement à droite, trottoir gauche étroit ; jeu cohérent |
 | Chemin des Garennes | résidentielle | 1100 | 1206_14155 | À rechercher |  |
@@ -1244,8 +1244,8 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Chemin de Pelinghen | primaire | 927 | 1208_14141 | Reconstituée | lot 6 : ligne de rive blanche ajoutée côté campagne (SV mai 2025) |
 | Chemin du Bois de Souverain Moulin | résidentielle | 915 | 1212_14144 | À rechercher |  |
 | Bois du Mont Lambert | primaire | 840 | 1210_14139 | À rechercher |  |
-| Rue de la Capelle | résidentielle | 820 | 1213_14142 | À corriger | lot 10, SV octobre 2024 (au 17) : voie étroite et abîmée entre arbres ; le jeu trace une surface plus large |
-| Rue de la Chapelle | résidentielle | 810 | 1214_14142 | À corriger | lot 10, SV mai 2023 (au 62) : chemin de terre et gravier entre herbe et champ ; le jeu le trace en enrobé, pas d'option « terre » |
+| Rue de la Capelle | résidentielle | 820 | 1213_14142 | À corriger | lot 10 puis mission 26, SV octobre 2024 (au 17) : voie étroite ; relevé 3 m sur le tronçon 14, changement non visible (2 %) ; non compté comme corrigé |
+| Rue de la Chapelle | résidentielle | 810 | 1214_14142 | Vérifiée en partie | lot 10 puis mission 26, SV mai 2023 (au 62) : chemin de terre et gravier ; relevé « chaussee » (terre battue, 2,8 m) sur le tronçon 3, changement visible dans l'avant/après ; autres tronçons non relevés |
 | Rue de l'Hippodrome | résidentielle | 808 | 1213_14141 | Reconstituée | lot 10, SV juin 2019 (au 8) : enrobé avec lignes de rive, trottoir enrobé à droite devant portail ; jeu cohérent |
 | Rue du Four à Chaux | résidentielle | 789 | 1205_14139 | À rechercher |  |
 | Rue du Moulin l'Abbé | résidentielle | 747 | 1213_14142 | À rechercher |  |

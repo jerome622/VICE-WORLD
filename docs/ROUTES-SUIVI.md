@@ -349,3 +349,25 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot10`. Méthode des lots pr
 - Constat : sur ces rues urbaines résidentielles le jeu est le plus souvent cohérent avec Street View pour la chaussée et le trottoir ; les écarts restants sont la largeur de chaussée, les marquages de passage piéton (5 à 7 bandes réelles contre 3 dans le jeu) et les chemins de terre. Une option de largeur de chaussée par rue n'a pas été ajoutée : elle toucherait aux collisions (Road.w) et donc au gameplay, interdit par la mission.
 - Lien de contrôle (visite libre à 1,6 m, pas jeu=1) : rue Pilâtre de Rozier http://localhost:5173/boulogne.html?boulogne=1&x=1411.8&z=-4085.7&cap=-2.391
 Non testé : conduite, FPS, nuit, pluie, iPad. Rien n'est poussé sur GitHub.
+
+## 17. Mission 26 : largeur visuelle de chaussée (13/12/2026)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-largeur-visuelle-20261213`.
+
+### Nouvelle option du moteur (releves-routes.ts, rues.ts)
+`chaussee: { largeur, matiere: 'terre'|'gravier'|'enrobe'|'paves', bord, raccord, bandes }` par tronçon. Seule la PEINTURE change : l'enrobé, les lignes de rive, l'axe, les passages piétons. `Road.w`, les obstacles, les trottoirs et le réseau (collisions, conduite) ne sont jamais modifiés ; la largeur visuelle ne dépasse jamais la largeur physique.
+- Un côté qui porte un trottoir ou une bande cyclable garde sa limite physique (la bordure est à la limite physique).
+- Raccord : sur 6 m (réglable) à chaque bout, la largeur rejoint la moyenne avec le tronçon voisin relevé, ou la largeur physique à un carrefour non relevé.
+- `matiere: 'terre'` : nouvelle matière « terre_battue » (chemins de terre). `bandes` : nombre réel de bandes d'un passage piéton (bandes plus fines si la chaussée est étroite).
+- Test : `tools/boulogne/test-largeur-visuelle.mjs` (13e test) : rue étroite, grand axe, deux tronçons voisins, carrefour, piste cyclable sur chaussée étroite, passage de 5/6/7 bandes, terre, et collisions identiques (obstacles, Road.w, tracé). 13 tests sur 13, tsc propre.
+- Limite : une chaussée visuelle ne peut pas être plus large que la route physique du jeu (la route de 4 m ne devient pas 6 m).
+
+### Reprise des rues « À corriger » (captures avant/après aux mêmes points)
+Corrigées avec changement visible (passées en « Vérifiée en partie ») : Chemin du Nocquet (terre, tronçons 2 et 3), rue de la Chapelle (terre, tronçon 3), avenue J.-B. Gournay (passage de 6 bandes, tronçon 10), rue du Denacre (3 m, tronçon 3), route de Pissevert (3 m, tronçon 3), rue d'Houlouve (3 m, tronçon 4), rue du Bon Secours (3,2 m, tronçon 34). Les 4 derniers rétrécissent de 4 m à 3 m seulement : changement réel mais discret (4 à 5 % de pixels).
+Relevés posés mais changement NON visible, donc rues non comptées comme corrigées : Danton, rue de la Cluse (tronçon 23), rue de la Capelle. Vieil Atre : la cause est trouvée (texture à gros grain de « trottoir_enrobe », pas un pavé) ; non corrigée car la changer toucherait tous les trottoirs en enrobé. Chemin de Cuverville : aucun tronçon trouvé au point de la photo, non relevé. Rue du Cap, Poterie, Léon Sergent, Chemin de la Cluse : les tronçons font déjà 3 m, rien à rétrécir ; leur écart vient du sol et de la couleur, pas de la largeur. Boulevard de l'Europe, Petit Port, Tour d'Odre, bassin Napoléon, rue Nationale : non traitées.
+Aucun relevé ne s'étend au-delà du tronçon vu ; les autres tronçons de ces rues restent estimés.
+
+### Bilan
+Rues « À corriger » : 20 avant, 14 après (7 corrigées, passées en « Vérifiée en partie », dont 3 changements nets). Totaux : 154 rues comparées sur 1 281 : Vérifiée visuellement 5, Vérifiée en partie 15, Reconstituée 102, Documentée 10, À corriger 14, Non comparable 8 ; 1 127 À RECHERCHER. Aucune commune terminée. La reprise des 1 127 rues restantes n'a PAS été commencée dans cette mission.
+Liens de contrôle (visite libre, pas `jeu=1`) : rue de la Chapelle http://localhost:5173/boulogne.html?boulogne=1&x=5835.7&z=-477.7&cap=-3.246 ; avenue Gournay http://localhost:5173/boulogne.html?boulogne=1&x=-1856.4&z=1482.3&cap=-4.014 ; rue du Denacre : coordonnées dans zr/vj-c3.json (non reprises ici).
+Non testé : conduite, FPS, nuit, pluie, iPad, mode `jeu=1`, collisions en jeu (seulement par test du code).
