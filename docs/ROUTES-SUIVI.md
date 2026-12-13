@@ -445,3 +445,11 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot15`. 32 rues : 16 de la l
 - Après le lot : 288 rues comparées sur 1 281 : vérifiée visuellement 5, vérifiée en partie 30, reconstituée 200, documentée 14, à corriger 20, non comparable 19 ; 993 À RECHERCHER. Boulogne hors Haute-Ville 91/483 (392 restantes), Outreau 66/303 (237 restantes), Le Portel 42/126, Wimille 25/77, Wimereux 38/207, Saint-Martin 26/85. Aucune commune terminée ; aucune rue n'est vérifiée en entier au-delà des 5 déjà comptées.
 Liens (visite libre, pas jeu=1) : rue Félix Adam http://localhost:5173/boulogne.html?boulogne=1&x=165.5&z=153.2&cap=-0.942 ; rue Hippolyte Adam http://localhost:5173/boulogne.html?boulogne=1&x=-923.4&z=1407.5&cap=-5.812
 Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
+
+## 24. Mission 32, lot 16 : Le Portel, Wimereux, Wimille, Saint-Martin (13/12/2026)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot16`. 32 rues, 8 par commune de la liste (4 longues, 2 moyennes, 2 courtes) ; le décompte suit la section de l'inventaire. Une seule prise de vue par rue. Planches pl-c10-*.jpg (local).
+- Résultat : 0 correction. Aucun relevé ajouté. J'ai essayé une chaussée de 3 m sur le chemin de Terlincthun, la route du Petit Rupembert et le chemin de l'Espagnerie (tronçons 1204_14146#6, 1209_14145#4, 1206_14145#1) : ils étaient déjà à 3 m, le rendu n'a pas changé (pl-m33.jpg), donc rien n'est compté.
+- Le Portel : 8 comparées, 7 reconstituées, 1 non comparable (rue Battez, panorama de la rue Carnot). Wimereux : 8 comparées, 4 reconstituées, 2 documentées (avenue Léo Lagrange, rue de la Grangette), 2 non comparables (route de Calais, square Jacques Brel). Wimille : 8 comparées, 6 reconstituées, 2 documentées (route de Grisendal, route du Petit Rupembert). Saint-Martin : 8 comparées, 7 reconstituées, 1 non comparable (chemin de Villebois : image noire).
+- Total général : 320 rues comparées sur 1 281 : vérifiée visuellement 5, vérifiée en partie 30, reconstituée 224, documentée 18, à corriger 20, non comparable 23 ; 961 à rechercher. Par commune : Le Portel 50/126, Outreau 66/303, Boulogne 91/483, Wimille 33/77, Wimereux 46/207, Saint-Martin 34/85. Aucune rue vérifiée en entier en plus des 5.
+Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
