@@ -264,7 +264,9 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     for (let k = 0; k < cols; k++) strip(releve?.enrobeM && m < releve.enrobeM ? 'asphalte' : surfaceVisuelle, a, b, -vl + (vl + vr) * k / cols, -vl + (vl + vr) * (k + 1) / cols, path ? ROAD - 0.01 : ROAD + Math.min(0.06, Math.max(0, ch?.sureleve ?? 0)))
     // bord laissé libre par une chaussée visuelle plus étroite : le terrain reste visible (`bord: 'terre'` pour un bord de terre)
     const bordMat = matiereBord(ch?.bord)
-    if (bordMat) { if (vl < half - 0.05) strip(bordMat, a, b, -half, -vl, ROAD - 0.012); if (vr < half - 0.05) strip(bordMat, a, b, vr, half, ROAD - 0.012) }
+    // `bord: 'herbe'` : accotement d'herbe de 1,8 m contre la chaussée, là où Street View montre de l'herbe et le sol aérien un aplat gris (routes de campagne) ; jamais d'un côté avec trottoir
+    if (ch?.bord === 'herbe') { if (!keepSide(0, i)) strip('herbe', a, b, -vl - 1.8, -vl, ROAD - 0.012); if (!keepSide(1, i)) strip('herbe', a, b, vr, vr + 1.8, ROAD - 0.012) }
+    else if (bordMat) { if (vl < half - 0.05) strip(bordMat, a, b, -half, -vl, ROAD - 0.012); if (vr < half - 0.05) strip(bordMat, a, b, vr, half, ROAD - 0.012) }
     for (const [n, side] of [-1, 1].entries()) {
       let w1 = widths[n]![i]!, w2 = widths[n]![i + 1]!, from1 = a, to1 = b
       if (!w1 && !w2) continue

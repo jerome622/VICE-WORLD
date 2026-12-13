@@ -8,7 +8,7 @@ export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; larg
 // Largeur VISUELLE de la chaussée d'un tronçon (mission 26) : seule la peinture change (enrobé, bords, marquages), jamais Road.w ni les collisions, ni les obstacles, ni les trottoirs (restent à la limite physique).
 // `largeur` : mètres ; appliquée seulement du côté sans trottoir (un côté avec trottoir garde son bord physique). Raccord : sur `raccord` mètres (6 par défaut) à chaque bout, la largeur rejoint celle du tronçon voisin (moyenne) quand un voisin touche ce bout.
 // `matiere` : revêtement ('terre' = terre battue). `bord` : matière du bord laissé libre quand la chaussée est plus étroite que la donnée (rien par défaut : le terrain reste visible). `bandes` : nombre réel de bandes des passages piétons de ce tronçon.
-export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enrobe' | 'paves' | 'rouge'; bord?: 'terre' | 'aucun'; raccord?: number; bandes?: number; sureleve?: number }
+export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enrobe' | 'paves' | 'rouge'; bord?: 'terre' | 'herbe' | 'aucun'; raccord?: number; bandes?: number; sureleve?: number }
 // Mission 28 : `largeur` peut dépasser la largeur physique (jusqu'à +6 m) : seule la peinture s'élargit, jamais Road.w ni les collisions ; un côté avec trottoir ou bande cyclable garde sa limite physique. `matiere: 'rouge'` = revêtement rouge-brun délavé (enrobe_rouge). `sureleve` (m, 0 à 0,06) : relève la chaussée peinte au-dessus d'un sol qui la masque.
 export type Releve = { chaussee?: Chaussee; enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
@@ -39,7 +39,7 @@ export const ROUTES_OFF = typeof location !== 'undefined' && location.search.inc
 
 // Résolution par côté (side = -1 gauche, +1 droite). Les relevés anciens (trottoir = un matériau pour les deux côtés) restent valables ; gauche/droite les précisent côté par côté.
 export const matiereChaussee = (m: NonNullable<Chaussee['matiere']>) => ({ terre: 'terre_battue', gravier: 'allee', enrobe: 'asphalte', paves: 'pave_gres', rouge: 'enrobe_rouge' } as const)[m]
-export const matiereBord = (b: Chaussee['bord']) => (b === 'terre' ? 'terre_battue' as const : undefined)
+export const matiereBord = (b: Chaussee['bord']) => (b === 'terre' ? 'terre_battue' as const : b === 'herbe' ? 'herbe' as const : undefined)
 export const coteDe = (r: Releve | undefined, side: number): Cote => (side < 0 ? r?.gauche : r?.droite) ?? {}
 export const sansTrottoir = (r: Releve | undefined, side: number) => Boolean(coteDe(r, side).aucun) || (r?.trottoir === 'aucun' && !coteDe(r, side).materiau && !coteDe(r, side).largeur)
 export const pisteDe = (r: Releve | undefined, side: number): Piste | undefined => (r?.piste && (r.piste.cote === 'gauche' ? -1 : 1) === side ? r.piste : undefined)
@@ -216,3 +216,8 @@ for (const [secteur, index, rel] of [
 for (const [secteur, index, rel] of [
   ['1211_14147', 2, { chaussee: { matiere: 'gravier' } }],
 ] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
+
+// Mission 34 : routes de campagne (Street View 2019 à 2025) : accotement d'herbe contre la chaussée, là où le sol aérien rendait un aplat gris. Un seul tronçon par rue (celui de la photo), le reste de chaque rue n'est pas relevé.
+for (const [secteur, index] of [['1205_14147', 0], ['1204_14145', 0], ['1209_14146', 1], ['1210_14153', 3], ['1197_14135', 0], ['1199_14141', 21], ['1209_14143', 0]] as [string, number][]) {
+  const sector = (RELEVES[secteur] ??= {}); sector[index] = { ...sector[index], chaussee: { ...sector[index]?.chaussee, bord: 'herbe' } }
+}

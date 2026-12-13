@@ -472,3 +472,9 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-mission34`. Cause : le détail d'un
 - Place Dalton : essai de pavés par zone sans effet : ce secteur (1202_14140) utilise la photo aérienne comme sol, pas la carte de matériaux ; non corrigée, essai retiré.
 - À refaire : les relevés « sans changement visible » des chemins ruraux (Grisendal, Danton, Cluse, Capelle, Chemin Vert, etc.) sont à retester avec le correctif ; les 19 autres anomalies restent notées « à corriger ».
 Non testé : conduite, FPS (la boucle supplémentaire parcourt les routes des secteurs chargés à chaque image, non mesurée), nuit, pluie, iPad, jeu=1.
+
+## 28. Mission 34 (suite) : accotements d'herbe sur les routes de campagne (13/12/2026)
+
+Preuve : sur 7 routes de campagne (Street View 2019 à 2025), le bas-côté est de l'herbe, alors que le jeu rendait un aplat gris (sol aérien). Ajout de `bord: 'herbe'` dans `Chaussee` : accotement d'herbe de 1,8 m de chaque côté (jamais côté trottoir ou bande cyclable), matière « herbe » déjà existante ; seule la peinture change, ni `Road.w`, ni collisions. Posé sur un tronçon par rue : route de la Poterie, route du Chemin Vert, route d'Olincthun, rue Nationale (Wacquinghen), rue du Cap, rue du Petit Port, chemin de la Cluse : « vérifiée en partie » (avant/après pl-m49.jpg, pl-m50.jpg). Essayé sans changement visible, non posé : rue Danton, rue de la Capelle, chemin de Grisendal.
+- Après : 8 anomalies corrigées avec Cuverville (section 27) ; 12 « à corriger » restantes. Totaux : vérifiée en partie 38, à corriger 12, le reste inchangé (352 comparées).
+Limites : l'herbe s'arrête net à la limite du tronçon relevé ; teinte d'herbe un peu plus vive et plus uniforme que la photo. Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1 ; pas de test automatique pour `bord: 'herbe'`.
