@@ -457,3 +457,10 @@ Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
 ## 25. Mission 33 : les 20 rues « à corriger » reprises (13/12/2026)
 
 Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-mission33`. Nouveaux panoramas des 20 rues (planches pl-c11-*.jpg, local). Résultat : 0 correction, 20 anomalies gardées. Essais sans changement visible, donc non posés : trottoir en enrobé (rue de la Tour d'Odre), piste rouge (boulevard du Bassin Napoléon), chaussée claire (chemin de Cuverville). Piste rouge-brun du boulevard Prince Albert : le trait apparaît du côté des maisons et non du côté du parc, géométrie non fiable, retiré. Pour les chemins ruraux, l'écart vient du sol large autour, que le relevé ne commande pas. Aucun code modifié.
+
+## 26. Lot 17 : six communes (13/12/2026)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot17`. 32 rues (Boulogne 7, Outreau 7, Le Portel 6, Wimereux 6, Wimille 3, Saint-Martin 3 d'après la liste de départ ; le décompte ci-dessous suit les sections de l'inventaire). Une seule prise de vue par rue, planches pl-c12-*.jpg (local). Résultat : 0 correction, aucun relevé ajouté, aucun code modifié.
+- Par commune (inventaire) : Le Portel 6 comparées (5 reconstituées, 1 non comparable) ; Outreau 7 (7 reconstituées) ; Boulogne 7 (5 reconstituées, 2 documentées) ; Wimille 3 (1 reconstituée, 1 documentée, 1 non comparable) ; Wimereux 6 (4 reconstituées, 2 documentées) ; Saint-Martin 3 (2 reconstituées, 1 non comparable).
+- Total général : 352 rues comparées sur 1 281 : vérifiée visuellement 5, vérifiée en partie 30, reconstituée 248, documentée 23, à corriger 20, non comparable 26 ; 929 à rechercher. Par commune : Le Portel 56/126, Outreau 73/303, Boulogne 98/483, Wimille 36/77, Wimereux 52/207, Saint-Martin 37/85. Aucune commune terminée.
+Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.

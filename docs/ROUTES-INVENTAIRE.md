@@ -2,7 +2,7 @@
 
 Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.json) hors secteurs 1203_14141 et 1204_14141 (Haute-Ville : voir ROUTES-SUIVI.md section 4). Commune = plus proche centre-ville (approximatif, aux limites une rue peut être dans la commune voisine). Longueur = somme des segments dans les secteurs chargés. Une rue absente de ce tableau n'a pas de nom OSM. Statut par rue : À rechercher / Documentée / Reconstituée / Vérifiée visuellement / À corriger / Non comparable (voir ROUTES-SUIVI.md section 10 pour les sources et les constats).
 
-## Le Portel : 126 rues nommées, 50 comparées à Street View
+## Le Portel : 126 rues nommées, 56 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Quai Duguay Trouin | résidentielle | 220 | 1197_14137 | Vérifiée en partie | lot 13, SV avril 2023 (au 28) : chaussée en pavés, terrasses de restaurant ; relevé « paves » sur le tronçon 81, visible dans l'avant/après ; autres tronçons non relevés |
 | Rue du Maréchal Foch | résidentielle | 217 | 1197_14137 | À rechercher |  |
 | Rue du Monaclin | résidentielle | 213 | 1197_14137 | Reconstituée | enrobé gris, enrochement et promenade (non rendus) |
-| Résidence de la Salle | résidentielle | 209 | 1198_14136 | À rechercher |  |
+| Résidence de la Salle | résidentielle | 209 | 1198_14136 | Non comparable | lot 17, SV avril 2023 (« 24 rue des Castors ») : le panorama obtenu porte une autre rue |
 | Rue Coquel | résidentielle | 204 | 1198_14137 | À rechercher |  |
 | Rue du Révérend Père Coppin | résidentielle | 199 | 1197_14136 | À rechercher |  |
 | Rue de l'Abbé Boidin | résidentielle | 199 | 1198_14138 | À rechercher |  |
@@ -61,7 +61,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue de l'Amiral Courbet | résidentielle | 171 | 1197_14137 | À rechercher |  |
 | Rue Jeanne d'Arc | résidentielle | 171 | 1197_14137 | À rechercher |  |
 | Rue du Lieutenant Herbez | résidentielle | 168 | 1197_14137 | À rechercher |  |
-| Rue de la Neuville | résidentielle | 166 | 1197_14137 | À rechercher |  |
+| Rue de la Neuville | résidentielle | 166 | 1197_14137 | Reconstituée | lot 17, SV juin 2019 (au 19) : enrobé étroit, bornes, trottoir droit ; jeu cohérent |
 | Rue de la Station | service | 164 | 1197_14136 | À rechercher |  |
 | Rue de la Mer | résidentielle | 158 | 1197_14136 | Reconstituée | enrobé, ligne blanche de rive (non rendue), trottoir enrobé |
 | Rue du Bocage | résidentielle | 157 | 1198_14136 | À rechercher |  |
@@ -76,7 +76,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Frédéric Chopin | résidentielle | 142 | 1198_14136 | À rechercher |  |
 | Impasse Stein | service | 142 | 1198_14137 | À rechercher |  |
 | Rue du Brigadier Rockingham | résidentielle | 140 | 1197_14135 | À rechercher |  |
-| Rue Jacques Cartier | résidentielle | 136 | 1197_14136 | À rechercher |  |
+| Rue Jacques Cartier | résidentielle | 136 | 1197_14136 | Reconstituée | lot 17, SV avril 2023 (au 16) : enrobé étroit, trottoirs ; jeu cohérent |
 | Rue Faidherbe | résidentielle | 134 | 1198_14137 | Reconstituée | lot 14, SV avril 2023 (au 33) : enrobé étroit, stationnement à droite, trottoir droit ; jeu cohérent |
 | Rue Jean Pourre | résidentielle | 133 | 1197_14137 | À rechercher |  |
 | Place Poincaré | tertiaire | 129 | 1198_14137 | À rechercher |  |
@@ -90,7 +90,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Amiral Ronarch | résidentielle | 107 | 1197_14137 | À rechercher |  |
 | Rue Frédéric Sauvage | résidentielle | 107 | 1198_14136 | À rechercher |  |
 | Rue Gilles | résidentielle | 104 | 1198_14137 | À rechercher |  |
-| Rue Jean Bart | résidentielle | 102 | 1197_14137 | À rechercher |  |
+| Rue Jean Bart | résidentielle | 102 | 1197_14137 | Reconstituée | lot 17, SV mai 2018 (au 4) : enrobé étroit, stationnement à droite ; jeu cohérent |
 | Rue Meunier | résidentielle | 96 | 1197_14136 | À rechercher |  |
 | Rue Surcouf | résidentielle | 96 | 1197_14136 | À rechercher |  |
 | Rue Jean Philippe Rameau | résidentielle | 96 | 1198_14136 | À rechercher |  |
@@ -104,7 +104,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Lieutenant Robert | résidentielle | 78 | 1197_14137 | À rechercher |  |
 | Rue Charles Gounod | résidentielle | 77 | 1198_14135 | À rechercher |  |
 | Rue Brazin | résidentielle | 75 | 1198_14137 | À rechercher |  |
-| Rue de l'Amiral Rosamel | résidentielle | 71 | 1198_14137 | À rechercher |  |
+| Rue de l'Amiral Rosamel | résidentielle | 71 | 1198_14137 | Reconstituée | lot 17, SV juin 2025 (au 2) : enrobé étroit, mur à gauche ; jeu cohérent |
 | Rue Monseigneur Leprêtre | résidentielle | 71 | 1198_14137 | À rechercher |  |
 | Rue Augustin Lobez | résidentielle | 69 | 1197_14136 | À rechercher |  |
 | Quai du Calvaire | résidentielle | 68 | 1197_14137 | À rechercher |  |
@@ -116,7 +116,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Square Charles Gounod | service | 57 | 1198_14135 | À rechercher |  |
 | Rue Gustave Charpentier | résidentielle | 57 | 1198_14136 | À rechercher |  |
 | Promenade du Petit Golf | service | 56 | 1198_14137 | À rechercher |  |
-| Rue Coppin | résidentielle | 53 | 1197_14137 | À rechercher |  |
+| Rue Coppin | résidentielle | 53 | 1197_14137 | Reconstituée | lot 17, SV juin 2019 (au 5) : enrobé étroit, stationnement ; jeu cohérent |
 | Impasse Lamirand | service | 53 | 1198_14137 | À rechercher |  |
 | Rue du Lieutenant Bernard | service | 50 | 1198_14137 | À rechercher |  |
 | Rue Sœur Renée Tack | résidentielle | 40 | 1198_14137 | À rechercher |  |
@@ -133,7 +133,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Chemin Rural de la Warenne | secondaire | 21 | 1198_14133 | À rechercher | lot 11 : le panorama obtenu est « Chem. de Gravois » (Équihen), pas la bonne rue ; non comparée |
 | Rue Henri Prudhomme | résidentielle | 12 | 1198_14132 | À rechercher |  |
 
-## Outreau : 303 rues nommées, 66 comparées à Street View
+## Outreau : 303 rues nommées, 73 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -183,7 +183,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Pierre Brossolette | résidentielle | 592 | 1199_14138 | Reconstituée | lot 15, SV juin 2025 (au 37) : enrobé, trottoirs ; jeu cohérent |
 | Rue Auguste et Pierre Vanheeckhoet | locale | 590 | 1199_14140 | Reconstituée | lot 6 : sol pâle (photo aérienne) assombri ; bord en herbe et pavés non rendus, rue non revue |
 | Rue Apolline | résidentielle | 589 | 1204_14137 | Documentée | lot 15, SV juin 2025 (au 47) : traversée surélevée peinte en rouge non reproduite ; chaussée cohérente |
-| Rue des Margats | locale | 588 | 1199_14140 | À rechercher |  |
+| Rue des Margats | locale | 588 | 1199_14140 | Reconstituée | lot 17, SV juin 2025 (au 481) : grand carrefour en enrobé, marquages blancs non reproduits ; chaussée cohérente |
 | Rue Georges Guynemer | résidentielle | 588 | 1201_14138 | À rechercher |  |
 | Rue Alfred Letailleur | résidentielle | 579 | 1200_14135 | À rechercher |  |
 | Rue du Havet | résidentielle | 575 | 1201_14133 | À rechercher |  |
@@ -224,7 +224,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Boulevard de la Liane | primaire | 348 | 1203_14135 | Documentée | lot 11 puis mission 28, SV juin 2025 (panneau D901E3, Saint-Léonard) : traversée cyclable rouge ; le panorama ne porte pas le nom de la rue (D901E3), rattachement non confirmé : rien posé |
 | Boulevard d'Arras | tertiaire | 342 | 1199_14138 | À rechercher |  |
 | Boulevard Chanzy | tertiaire | 341 | 1202_14138 | Non comparable | lot 14, SV juin 2025 (« 7 boulevard industriel ») : le panorama obtenu porte une autre rue ; non comparée |
-| Résidence Albert Gambart | résidentielle | 337 | 1201_14133 | À rechercher |  |
+| Résidence Albert Gambart | résidentielle | 337 | 1201_14133 | Reconstituée | lot 17, SV avril 2023 (au 15) : enrobé, trottoir droit en enrobé, pelouse ; jeu cohérent |
 | Rue Saint-Vincent de Paul | service | 336 | 1201_14139 | À rechercher |  |
 | Rue des Dunes | locale | 333 | 1199_14140 | À rechercher |  |
 | Avenue du Général San Martin | résidentielle | 330 | 1199_14137 | À rechercher |  |
@@ -266,7 +266,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue d'Alsace | service | 238 | 1201_14140 | À rechercher |  |
 | Rue Jean-Jacques Rousseau | résidentielle | 237 | 1200_14137 | À rechercher |  |
 | Rue Haffreingue | tertiaire | 231 | 1202_14132 | Reconstituée | lot 14, SV octobre 2024 (au 272) : enrobé, mur de pierre à gauche ; jeu cohérent |
-| Rue Ernest Descleve | résidentielle | 230 | 1201_14138 | À rechercher |  |
+| Rue Ernest Descleve | résidentielle | 230 | 1201_14138 | Reconstituée | lot 17, SV juin 2025 (au 2) : enrobé, marquage orange de stationnement non reproduit ; chaussée cohérente |
 | Rue Karl Marx | résidentielle | 226 | 1201_14137 | À rechercher |  |
 | Allée Alfred Siabas | résidentielle | 224 | 1201_14136 | À rechercher |  |
 | Rue Louis David | résidentielle | 222 | 1204_14136 | À rechercher |  |
@@ -303,7 +303,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Square de la Fraternité | service | 171 | 1200_14138 | À rechercher |  |
 | Rue Charles Péguy | résidentielle | 170 | 1199_14138 | À rechercher |  |
 | Rue du 24 Septembre | résidentielle | 169 | 1200_14137 | À rechercher |  |
-| Square de la Verte Voie | résidentielle | 169 | 1201_14136 | À rechercher |  |
+| Square de la Verte Voie | résidentielle | 169 | 1201_14136 | Reconstituée | lot 17, SV juin 2025 (au 17) : enrobé large, stationnement, pelouse ; jeu cohérent |
 | Résidence Pierre Loti | résidentielle | 168 | 1199_14137 | À rechercher |  |
 | Impasse Pont Pitendal | résidentielle | 168 | 1203_14136 | À rechercher |  |
 | Square Arthur Rimbaud | résidentielle | 166 | 1199_14137 | À rechercher |  |
@@ -340,7 +340,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Allée des Ormeaux | service | 133 | 1199_14135 | À rechercher |  |
 | Square Baudelaire | résidentielle | 131 | 1199_14137 | À rechercher |  |
 | Rue Firmin Blondeel | résidentielle | 131 | 1200_14136 | À rechercher |  |
-| Rue Albert Thomas | résidentielle | 131 | 1201_14138 | À rechercher |  |
+| Rue Albert Thomas | résidentielle | 131 | 1201_14138 | Reconstituée | lot 17, SV avril 2023 (au 4) : enrobé, stationnement à gauche ; jeu cohérent |
 | Rue Robert Delattre | résidentielle | 130 | 1201_14136 | À rechercher |  |
 | Rue Joseph Gournay | résidentielle | 129 | 1199_14138 | À rechercher |  |
 | Jardin des Poètes | résidentielle | 129 | 1200_14136 | À rechercher |  |
@@ -375,7 +375,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Allée Lavoisier | résidentielle | 97 | 1201_14136 | À rechercher |  |
 | Rue Lucien Hénon | résidentielle | 94 | 1201_14136 | À rechercher |  |
 | Rue Haigneré | service | 94 | 1201_14139 | À rechercher |  |
-| Avenue de Béthune | tertiaire | 92 | 1199_14138 | À rechercher |  |
+| Avenue de Béthune | tertiaire | 92 | 1199_14138 | Reconstituée | lot 17, SV juin 2025 (au 113) : enrobé large, marquages blancs non reproduits ; chaussée cohérente |
 | Rue Nelson Mandela | résidentielle | 92 | 1201_14137 | À rechercher |  |
 | Rue des Bouleaux | résidentielle | 89 | 1199_14135 | À rechercher |  |
 | Rue d'Estienne d'Orves | résidentielle | 89 | 1199_14138 | À rechercher |  |
@@ -408,7 +408,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue des Prunus | résidentielle | 68 | 1200_14135 | À rechercher |  |
 | Square George Sand | service | 65 | 1199_14136 | À rechercher |  |
 | Rue Jean Macé | résidentielle | 65 | 1201_14138 | À rechercher |  |
-| Rue Pierre Héliot | service | 64 | 1201_14138 | À rechercher |  |
+| Rue Pierre Héliot | service | 64 | 1201_14138 | Reconstituée | lot 17, SV juin 2025 (au 12) : enrobé étroit, maisons basses ; jeu cohérent |
 | Impasse Carnot | service | 63 | 1198_14138 | À rechercher |  |
 | Rue Judith Renaudin | résidentielle | 61 | 1198_14137 | À rechercher |  |
 | Rue du Docteur M Vanheeckhoet | résidentielle | 61 | 1200_14139 | À rechercher |  |
@@ -441,7 +441,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Residence des Flandres | service | 22 | 1200_14137 | À rechercher |  |
 | Route Nationale | secondaire | 4 | 1203_14135 | À rechercher |  |
 
-## Boulogne : 483 rues nommées, 91 comparées à Street View
+## Boulogne : 483 rues nommées, 98 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -498,7 +498,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Henri Malo | résidentielle | 485 | 1204_14138 | Reconstituée | lot 15, SV juin 2025 (au 103) : enrobé, stationnement, trottoirs ; jeu cohérent |
 | Boulevard Diderot | tertiaire | 478 | 1202_14140 | Reconstituée | lot 13, SV juin 2025 (D940) : enrobé, trottoir gauche en pavés non reproduit, îlot central ; chaussée cohérente |
 | Rue de Sandettie | résidentielle | 471 | 1202_14143 | Non comparable | lot 15, SV juin 2025 (« Allée Kodiak ») : le panorama obtenu porte une autre voie |
-| Rue Maquetra | résidentielle | 459 | 1205_14141 | À rechercher |  |
+| Rue Maquetra | résidentielle | 459 | 1205_14141 | Reconstituée | lot 17, SV juin 2025 (au 54) : enrobé étroit, haut mur de pierre à droite, trottoir gauche ; jeu cohérent |
 | Avenue John Kennedy | secondaire | 457 | 1203_14138 | Vérifiée en partie | lot 13, SV juin 2025 (au 49) : bande rouge à gauche de la chaussée ; piste peinte rouge 1,5 m sur le tronçon 9, visible dans l'avant/après (bande réelle plus large et centrale par endroits) ; autres tronçons non relevés |
 | Route de la Vallée | tertiaire | 457 | 1206_14144 | À rechercher |  |
 | Rue Léonce Tobo | résidentielle | 449 | 1201_14143 | À rechercher |  |
@@ -571,7 +571,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Aspirant Leuregans | résidentielle | 266 | 1203_14142 | Reconstituée | enrobé gris, trottoir enrobé, stationnement |
 | Sentier de Belle Isle | service | 264 | 1205_14139 | À rechercher |  |
 | Rue Émile Roux | résidentielle | 263 | 1203_14143 | À rechercher |  |
-| Allée Chateaubriand | service | 263 | 1204_14144 | À rechercher |  |
+| Allée Chateaubriand | service | 263 | 1204_14144 | Documentée | lot 17, SV août 2013 (panorama ancien, sans numéro) : aire de stationnement et voie large ; le jeu y montre un vaste sol ouvert, écart non tranché |
 | Rue Monsigny | résidentielle | 261 | 1202_14141 | À rechercher |  |
 | Allée Alexandre Line | résidentielle | 261 | 1204_14143 | À rechercher |  |
 | Rue Claude Bernard | résidentielle | 259 | 1203_14143 | À rechercher |  |
@@ -634,7 +634,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue du Révérend Père Halluin | résidentielle | 211 | 1204_14144 | À rechercher |  |
 | Rue Corneille | résidentielle | 210 | 1205_14143 | À rechercher |  |
 | Allée Denis Thueux | résidentielle | 209 | 1201_14142 | À rechercher |  |
-| Rue des Corsaires | résidentielle | 209 | 1202_14142 | À rechercher |  |
+| Rue des Corsaires | résidentielle | 209 | 1202_14142 | Reconstituée | lot 17, SV juin 2025 (au 41) : enrobé en pente, marquage axial pointillé, trottoirs ; jeu cohérent |
 | Allée des Peupliers | résidentielle | 209 | 1205_14140 | Documentée | le panorama tombe sur la rue de l'Hôpital : enrobé gris, ligne de rive, talus herbeux |
 | Résidence Auguste Comte | résidentielle | 209 | 1205_14143 | À rechercher |  |
 | Rue Roger Salengro | résidentielle | 209 | 1206_14141 | Reconstituée | lot 14, SV juin 2025 (au 18) : enrobé étroit, barrières, passage piéton ; jeu cohérent |
@@ -696,7 +696,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Chemin des Sources | résidentielle | 161 | 1204_14143 | À rechercher |  |
 | Place Louise Michel | service | 160 | 1205_14144 | À rechercher |  |
 | Rue Jacques Brocquant | résidentielle | 158 | 1202_14142 | À rechercher |  |
-| Rue du Docteur Ovion | résidentielle | 157 | 1202_14142 | À rechercher |  |
+| Rue du Docteur Ovion | résidentielle | 157 | 1202_14142 | Reconstituée | lot 17, SV juin 2025 (au 36) : enrobé, stationnement à droite, trottoirs ; jeu cohérent |
 | Rue du Maréchal Lefebvre | résidentielle | 157 | 1204_14144 | À rechercher |  |
 | Square Andrée Leblond | service | 155 | 1201_14143 | À rechercher |  |
 | Rue Michel Ange | résidentielle | 155 | 1205_14141 | À rechercher |  |
@@ -752,7 +752,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Charles Giraud | résidentielle | 128 | 1202_14142 | À rechercher |  |
 | Rue du Mont de Terre | résidentielle | 127 | 1203_14140 | À rechercher |  |
 | Rue Charles Gide | résidentielle | 127 | 1205_14140 | À rechercher |  |
-| Rue du Fort Rouge | résidentielle | 126 | 1202_14141 | À rechercher |  |
+| Rue du Fort Rouge | résidentielle | 126 | 1202_14141 | Reconstituée | lot 17, SV juin 2025 (au 23) : enrobé étroit, stationnement, trottoir droit ; jeu cohérent |
 | Square Claude Debussy | service | 126 | 1202_14141 | À rechercher |  |
 | Rue Jean Zay | résidentielle | 125 | 1205_14142 | À rechercher |  |
 | Allée Louis Labarre | résidentielle | 124 | 1202_14141 | À rechercher |  |
@@ -809,7 +809,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Impasse Lorel | résidentielle | 94 | 1206_14142 | À rechercher |  |
 | Rue Leuliette | résidentielle | 93 | 1202_14141 | À rechercher |  |
 | Rue de Wimille | résidentielle | 93 | 1203_14142 | À rechercher |  |
-| Impasse Defachel | résidentielle | 93 | 1207_14141 | À rechercher |  |
+| Impasse Defachel | résidentielle | 93 | 1207_14141 | Reconstituée | lot 17, SV juin 2025 (au 42) : voie courte en enrobé, garage à droite ; trottoir du jeu plus texturé, jeu cohérent |
 | Allée Damrémont | résidentielle | 92 | 1202_14139 | À rechercher |  |
 | Allée Lesueur | service | 92 | 1203_14143 | À rechercher |  |
 | Rue du Détroit | résidentielle | 91 | 1201_14143 | À rechercher |  |
@@ -866,7 +866,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Buffon | résidentielle | 63 | 1206_14142 | À rechercher |  |
 | Rue de la Pompe | résidentielle | 62 | 1202_14141 | À rechercher |  |
 | Rue Douglas Aigre | résidentielle | 61 | 1202_14140 | À rechercher |  |
-| Allée Victor Jara | résidentielle | 61 | 1205_14141 | À rechercher |  |
+| Allée Victor Jara | résidentielle | 61 | 1205_14141 | Documentée | lot 17, SV juin 2025 (sans numéro) : aire de stationnement pavée ; le jeu y montre un espace ouvert, écart non tranché |
 | Impasse Porte Royale | résidentielle | 59 | 1203_14140 | À rechercher |  |
 | Rue de la Pérouse | résidentielle | 58 | 1202_14142 | À rechercher |  |
 | Allée Isabey | service | 58 | 1203_14144 | À rechercher |  |
@@ -929,7 +929,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue de la Tour Françoise | service | 8 | 1203_14140 | À rechercher |  |
 | Rue Louis Fontaine | service | 7 | 1201_14140 | À rechercher |  |
 
-## Wimille : 77 rues nommées, 33 comparées à Street View
+## Wimille : 77 rues nommées, 36 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -965,7 +965,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Avenue Victor Hugo | résidentielle | 376 | 1205_14145 | Reconstituée | lot 13, SV juin 2025 (avenue Victor Hugo) : enrobé, passage piéton, trottoir droit ; jeu cohérent |
 | Rue de Ledinghen | tertiaire | 372 | 1206_14150 | Vérifiée visuellement | devant l'église : chaussée enrobé, trottoir en pavés de grès, passage piéton (relevé ajouté, côté estimé) |
 | Parc Bon Secours | résidentielle | 370 | 1205_14145 | À rechercher |  |
-| Ferme du Héré | service | 347 | 1212_14148 | À rechercher |  |
+| Ferme du Héré | service | 347 | 1212_14148 | Documentée | lot 17, SV juil. 2013 (« Pittefaux ») : chemin de gravier clair ; rattachement à la commune à confirmer, panorama ancien |
 | Impasse du Petit Rupembert | résidentielle | 340 | 1209_14144 | À rechercher |  |
 | Voie de Cuverville | résidentielle | 334 | 1210_14145 | À rechercher |  |
 | Rue Henri Lassemblée | résidentielle | 279 | 1206_14148 | À rechercher |  |
@@ -981,7 +981,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue du Presbytère | résidentielle | 165 | 1206_14150 | À rechercher |  |
 | Rond-Point du Fort de la Crèche | primaire | 154 | 1201_14146 | À rechercher |  |
 | Rue Napoléon 1er | résidentielle | 140 | 1202_14146 | À rechercher |  |
-| Rue Charles de Calonne | résidentielle | 139 | 1205_14149 | À rechercher |  |
+| Rue Charles de Calonne | résidentielle | 139 | 1205_14149 | Reconstituée | lot 17, SV juil. 2013 (au 14) : enrobé, bordure et trottoir de brique à droite non reproduits ; chaussée cohérente |
 | Place Montaigne | résidentielle | 107 | 1205_14145 | À rechercher |  |
 | Rue de Schmallenberg | résidentielle | 98 | 1202_14149 | À rechercher |  |
 | Allée Claude Monet | service | 93 | 1205_14150 | À rechercher |  |
@@ -995,7 +995,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Allée des Anciens Combattants | résidentielle | 63 | 1206_14149 | À rechercher |  |
 | Place Molière | résidentielle | 54 | 1205_14145 | À rechercher |  |
 | Rue Maisonfort | résidentielle | 51 | 1205_14149 | À rechercher |  |
-| Square Marie Josèphe de Lattaignant de Ledinghen | locale | 48 | 1206_14149 | À rechercher |  |
+| Square Marie Josèphe de Lattaignant de Ledinghen | locale | 48 | 1206_14149 | Non comparable | lot 17, SV juin 2025 (« 6 D237 ») : le panorama obtenu porte une autre route |
 | Impasse des Bergeronnettes | résidentielle | 45 | 1204_14149 | À rechercher |  |
 | Place La Bruyère | résidentielle | 45 | 1205_14145 | À rechercher |  |
 | Place Musset | résidentielle | 41 | 1205_14145 | À rechercher |  |
@@ -1011,7 +1011,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Place Lamartine | résidentielle | 16 | 1205_14145 | À rechercher |  |
 | Rue Raoul Lebeurre | tertiaire | 12 | 1206_14150 | À rechercher |  |
 
-## Wimereux : 207 rues nommées, 46 comparées à Street View
+## Wimereux : 207 rues nommées, 52 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -1044,7 +1044,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Avenue Léo Lagrange | résidentielle | 670 | 1204_14153 | Documentée | lot 16, SV mai 2023 (« rue Léo Lagrange ») : le jeu montre une chaussée plus large qu'au point de la photo ; écart non tranché |
 | Rue Jean Mermoz | résidentielle | 646 | 1204_14154 | Reconstituée | lot 16, SV mai 2023 (au 26) : enrobé étroit, muret de pierre à gauche ; jeu cohérent |
 | Rue Louis Blériot | résidentielle | 617 | 1206_14150 | À rechercher |  |
-| Rue Maryse Bastié | résidentielle | 616 | 1204_14153 | À rechercher |  |
+| Rue Maryse Bastié | résidentielle | 616 | 1204_14153 | Reconstituée | lot 17, SV mai 2023 (au 24) : enrobé usé, trottoir pavé à droite ; jeu cohérent |
 | Rue Napoléon | primaire | 605 | 1203_14150 | Reconstituée | lot 11, SV août 2016 (D233E1) : enrobé, trottoirs enrobé, passage piéton ; jeu cohérent |
 | Rue Jean Moulin | tertiaire | 558 | 1204_14152 | À rechercher |  |
 | Rue Jean Marie Bourguignon | résidentielle | 511 | 1204_14153 | À rechercher |  |
@@ -1077,7 +1077,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Saint-Victor | résidentielle | 320 | 1203_14150 | À rechercher |  |
 | Quai Alfred Giard | zone de rencontre | 320 | 1203_14151 | Non comparable | lot 13, SV mai 2016 (D233E1) : le panorama porte un autre nom ; trottoir non confirmé, rien posé |
 | Rue Pierre-Ange Romain | résidentielle | 319 | 1205_14150 | À rechercher |  |
-| Rue des Lauriers | résidentielle | 317 | 1204_14154 | À rechercher |  |
+| Rue des Lauriers | résidentielle | 317 | 1204_14154 | Reconstituée | lot 17, SV juil. 2013 (au 25, panorama ancien) : enrobé, carrefour en courbe ; jeu cohérent |
 | Rue Arthur Rimbaud | résidentielle | 310 | 1205_14153 | À rechercher |  |
 | Rue du Maréchal de Lattre de Tassigny | résidentielle | 298 | 1203_14150 | Reconstituée | enrobé gris, caniveau pavé, trottoir enrobé étroit, murs de pierre |
 | Rue de Waterzelle | service | 298 | 1206_14152 | À rechercher |  |
@@ -1108,7 +1108,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Square Nungesser et Coli | résidentielle | 209 | 1204_14153 | À rechercher |  |
 | Avenue de la Source | résidentielle | 205 | 1204_14151 | Documentée | le panorama tombe dans un hameau voisin : enrobé gris, trottoir enrobé |
 | Rue Sainte-Marguerite | résidentielle | 204 | 1203_14151 | À rechercher |  |
-| Rue Jeanne d'Arc | résidentielle | 202 | 1203_14151 | À rechercher |  |
+| Rue Jeanne d'Arc | résidentielle | 202 | 1203_14151 | Reconstituée | lot 17, SV juin 2019 (au 40) : enrobé, trottoirs, mur blanc à droite ; jeu cohérent |
 | Allée du Québec | service | 197 | 1205_14153 | À rechercher |  |
 | Rue Saint-Exupéry | résidentielle | 195 | 1203_14154 | À rechercher |  |
 | Impasse des Genêts | résidentielle | 195 | 1205_14152 | À rechercher |  |
@@ -1138,7 +1138,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Allée André Malraux | résidentielle | 150 | 1204_14152 | À rechercher |  |
 | Rue Pilâtre de Rozier | primaire | 149 | 1203_14151 | Reconstituée | lot 11, SV juin 2025 (au 3 D940, Wimereux) : enrobé, trottoir droit enrobé ; le jeu a un talus herbeux là où la photo montre un mur de pierre (terrain, non traité) ; chaussée cohérente |
 | Allée des Tilleuls | résidentielle | 149 | 1205_14154 | À rechercher |  |
-| Rue Edmond Audran | résidentielle | 149 | 1205_14154 | À rechercher |  |
+| Rue Edmond Audran | résidentielle | 149 | 1205_14154 | Reconstituée | lot 17, SV mai 2023 (au 6) : enrobé, trottoir droit ; jeu cohérent |
 | Rue Jules Massenet | résidentielle | 148 | 1206_14154 | À rechercher |  |
 | Allée Belle Vue | résidentielle | 146 | 1204_14152 | À rechercher |  |
 | Rue Duguay Trouin | résidentielle | 143 | 1203_14152 | À rechercher |  |
@@ -1169,7 +1169,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Charles Péguy | résidentielle | 93 | 1204_14152 | À rechercher |  |
 | Rue Robert Planquette | résidentielle | 93 | 1205_14154 | À rechercher |  |
 | Allée Paul Éluard | résidentielle | 91 | 1203_14152 | À rechercher |  |
-| Rue de la Rochette | piétonne | 89 | 1203_14151 | À rechercher |  |
+| Rue de la Rochette | piétonne | 89 | 1203_14151 | Documentée | lot 17, SV juil. 2013 (au 7) : voie en bord de mer avec barrière et pavés ; ces éléments ne sont pas reproduits, panorama ancien |
 | Rue d'Alsace | résidentielle | 88 | 1203_14150 | À rechercher |  |
 | Rue Jacques Offenbach | résidentielle | 88 | 1205_14154 | À rechercher |  |
 | Allée Charles Dickens | résidentielle | 86 | 1203_14153 | À rechercher |  |
@@ -1196,7 +1196,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Square Bernard Shaw | service | 60 | 1203_14153 | À rechercher |  |
 | Square Marin la Meslée | résidentielle | 60 | 1204_14153 | À rechercher |  |
 | Allée Pierre de Coubertin | résidentielle | 55 | 1204_14153 | À rechercher |  |
-| Allée des Genêts | service | 53 | 1204_14153 | À rechercher |  |
+| Allée des Genêts | service | 53 | 1204_14153 | Documentée | lot 17, SV juil. 2013 (au 2) : cul-de-sac en enrobé ; le jeu y montre un carrefour large, écart non tranché, panorama ancien |
 | Place Omer Dewavrin | résidentielle | 52 | 1203_14151 | À rechercher |  |
 | Allée Marie Curie | résidentielle | 50 | 1205_14153 | À rechercher |  |
 | Square Pelletier Doisy | résidentielle | 49 | 1204_14153 | À rechercher |  |
@@ -1223,7 +1223,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue du Vieux Port | résidentielle | 17 | 1203_14151 | À rechercher |  |
 | Le Courtil de l'Église | résidentielle | 15 | 1210_14158 | À rechercher |  |
 
-## Saint-Martin : 85 rues nommées, 34 comparées à Street View
+## Saint-Martin : 85 rues nommées, 37 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -1253,7 +1253,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Le Blanc Pignon | résidentielle | 714 | 1210_14142 | Reconstituée | lot 16, SV mai 2025 : chemin d'enrobé usé, accotements herbeux ; jeu cohérent |
 | Rue Charles Gide | résidentielle | 702 | 1205_14139 | À rechercher |  |
 | Rue de l'Epissotte | résidentielle | 603 | 1210_14139 | Reconstituée | enrobé gris clair, bordure, haie |
-| Rue Fontaine du Bourreau | locale | 598 | 1206_14138 | À rechercher |  |
+| Rue Fontaine du Bourreau | locale | 598 | 1206_14138 | Reconstituée | lot 17, SV juin 2025 (au 21) : enrobé, accotement herbeux, haie ; jeu cohérent |
 | Chemin de la Watine | résidentielle | 588 | 1211_14143 | À rechercher |  |
 | Rue de Patin | résidentielle | 580 | 1205_14137 | À rechercher |  |
 | Rue du Boudoir | résidentielle | 579 | 1212_14138 | À rechercher |  |
@@ -1278,7 +1278,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Viaduc d'Echinghen | autoroute | 246 | 1206_14136 | À rechercher |  |
 | Rue Louis Lumière | résidentielle | 245 | 1212_14142 | À rechercher |  |
 | Chemin de Bertinghen | service | 236 | 1205_14138 | À rechercher |  |
-| Résidence Bellay | résidentielle | 229 | 1205_14138 | À rechercher |  |
+| Résidence Bellay | résidentielle | 229 | 1205_14138 | Non comparable | lot 17, SV juin 2025 (sans voie nommée) : le panorama obtenu montre une pelouse sans rue identifiable ; non comparée |
 | Rue des Bouleaux | résidentielle | 228 | 1205_14138 | À rechercher |  |
 | Allée des Jardins d'Anemone | zone de rencontre | 225 | 1206_14138 | Documentée | zone de rencontre devant des garages : enrobé gris, haie ; le jeu montre un grand aplat clair |
 | Rue Léon Théry | résidentielle | 213 | 1207_14141 | À rechercher |  |
@@ -1298,7 +1298,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Résidence Huplandre | résidentielle | 109 | 1214_14143 | À rechercher |  |
 | Rue Edmond Dumont | résidentielle | 99 | 1207_14141 | À rechercher |  |
 | Rue Griset | locale | 99 | 1210_14139 | À rechercher |  |
-| Impasse Sainte-Ide | résidentielle | 93 | 1204_14137 | À rechercher |  |
+| Impasse Sainte-Ide | résidentielle | 93 | 1204_14137 | Reconstituée | lot 17, SV juin 2014 (au 2) : enrobé étroit, mur de pierre à droite, panorama ancien ; jeu cohérent |
 | Rue du Château | tertiaire | 93 | 1212_14138 | À rechercher |  |
 | Impasse du Moulin l'Abbé | locale | 91 | 1213_14142 | À rechercher |  |
 | Clos des Perce-Neige | résidentielle | 88 | 1210_14139 | À rechercher |  |
