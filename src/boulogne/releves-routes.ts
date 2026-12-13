@@ -173,3 +173,11 @@ for (const [secteur, index, rel] of [
   ['1204_14153', 37, { chaussee: { largeur: 6.5, sureleve: 0.03 } }],
   ['1201_14139', 35, { piste: { cote: 'droite', type: 'separee', couleur: 'rouge', largeur: 1.8, force: true } }],
 ] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
+
+// Mission 29, lot 12 (largeurs estimées à vue ; un seul tronçon par rue, celui du point de la photo) :
+// (Route du Chemin Vert, Wimille : relevé de 3,3 m essayé, aucun changement visible, retiré.) Chemin des Oies, Wimereux (SV mai 2023, au 30) : chemin de terre et gravier d'environ 3 m ;
+// Route de Peulinghen, Saint-Martin (SV mai 2025, au 109) : chemin de terre et gravier d'environ 3 m.
+for (const [secteur, index, chaussee] of [
+  ['1205_14155', 1, { largeur: 3, matiere: 'terre' }],
+  ['1210_14141', 1, { largeur: 3, matiere: 'terre' }],
+] as [string, number, Chaussee][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], chaussee })

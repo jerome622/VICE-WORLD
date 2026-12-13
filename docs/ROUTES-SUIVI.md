@@ -405,3 +405,13 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-mission28`.
 - Après : 172 rues comparées : vérifiée visuellement 5, vérifiée en partie 19, reconstituée 113, documentée 11, à corriger 16, non comparable 8 ; 1 109 À RECHERCHER.
 Liens (visite libre, pas jeu=1) : Route Nationale http://localhost:5173/boulogne.html?boulogne=1&x=6098&z=-813.5&cap=-1.78 ; Bon Air http://localhost:5173/boulogne.html?boulogne=1&x=1015.3&z=-5792&cap=-1.501 ; Montesquieu http://localhost:5173/boulogne.html?boulogne=1&x=-361&z=1122.9&cap=-2.164
 Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
+
+## 20. Mission 29, lot 12 (13/12/2026)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot12`. 28 rues résidentielles, locales et rurales les plus longues parmi les « à rechercher » (Le Portel 4, Outreau 5, Boulogne 6, Wimille 4, Wimereux 5, Saint-Martin 4). Photos sv22-c6_N.jpg, jeu avant zr29av-c6-N.jpg, planches pl-c6-*.jpg, avant/après pl-m29.jpg.
+- Corrigées réellement : 2, toutes deux en terre battue sur le tronçon vu : chemin des Oies (Wimereux, tronçon 1) et route de Peulinghen (Saint-Martin, tronçon 1). Passées en « vérifiée en partie ».
+- Reconstituées sans correction : 21 (comparaison visuelle d'un seul point par rue ; les marquages jaunes de bordure, zigzags et passages obliques ne sont pas reproduits). Documentée : 1 (rue de Brequerecque, îlot rouge peint). À corriger : 2 (route d'Olincthun : sol large ; route du Chemin Vert de Wimille : relevé 3,3 m essayé sans changement visible, retiré). Autres : 2 « Vérifiée en partie » comptées ci-dessus.
+- Après le lot : 200 rues comparées sur 1 281 : vérifiée visuellement 5, vérifiée en partie 21, reconstituée 136, documentée 12, à corriger 18, non comparable 8 ; 1 081 À RECHERCHER. Par commune : Le Portel 35/126, Outreau 39/303, Boulogne hors Haute-Ville 51/483, Wimille 23/77, Wimereux 28/207, Saint-Martin 24/85. Aucune commune terminée.
+- Anomalie conservée : Chemin de Grisendal (sol gris, voir section 19), non traité.
+Liens (visite libre, pas jeu=1) : chemin des Oies http://localhost:5173/boulogne.html?boulogne=1&x=1387.4&z=-6861.7&cap=-5.027 ; route de Peulinghen http://localhost:5173/boulogne.html?boulogne=1&x=4018.3&z=163.4&cap=-0.628
+Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
