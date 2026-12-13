@@ -7,7 +7,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
 | Chemin de Gravois | secondaire | 1741 | 1198_14133 | Reconstituée | lot 6 : bande claire du terre-plein assombrie (photo aérienne trop blanche, ground()), ligne de rive blanche ajoutée côté campagne (SV oct. 2024) ; terre-plein rosé réel (SV) non reproduit en teinte |
-| Boulevard Raymond Splingard | secondaire | 1641 | 1198_14134 | À corriger | lot 7, SV avril 2023 : piste cyclable rouge-brun à gauche non rendue (aucune option de relevé pour une piste) |
+| Boulevard Raymond Splingard | secondaire | 1641 | 1198_14134 | Vérifiée visuellement | mission 24, SV avril 2023 (carrefour du chemin de Ningles) : bande cyclable rouge peinte à gauche vers le nord-nord-est, ~1,8 m (largeur estimée) ; posée sur les tronçons 18, 12 et 9 (90 premiers mètres), comparée en capture (pl-spl24b.jpg) : côté et couleur conformes, petits vides aux nœuds ; reste du boulevard NON relevé |
 | Rue Saint-Michel | résidentielle | 1338 | 1198_14136 | Reconstituée | lot 7, SV avril 2023 (au 101) : enrobé gris étroit, trottoir enrobé, murets ; jeu cohérent |
 | Chemin d'Ecault | locale | 1192 | 1200_14132 | À rechercher |  |
 | Rue du Cap | locale | 1166 | 1197_14135 | À corriger | lot 7, SV juin 2019 : chemin étroit (~3 m) en enrobé clair sans marquage entre herbes ; le jeu trace une chaussée plus large et sombre, non corrigé |
@@ -514,7 +514,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue de Solférino | secondaire | 413 | 1201_14140 | À rechercher |  |
 | Rue Claude Chappe | résidentielle | 413 | 1203_14144 | À rechercher |  |
 | Rue Édouard Branly | tertiaire | 413 | 1204_14140 | À rechercher |  |
-| Rue Victor Hugo | résidentielle | 409 | 1202_14141 | À corriger | SV juin 2025 (au 84) : trottoir gauche en pavés rouges, stationnement, tirets ; jeu : trottoir gris (côté rouge non rendu) |
+| Rue Victor Hugo | résidentielle | 409 | 1202_14141 | Vérifiée visuellement | mission 24, SV juin 2025 (au 84) : trottoir de gauche (côté place) en dalles rouge-brun posé (tronçon 56, ~2,2 m estimés), comparé en capture (pl-vh24.jpg) : côté et couleur conformes ; trottoir droit enrobé gris inchangé ; autres tronçons NON relevés |
 | Rue Georges Honoré | service | 408 | 1200_14141 | À rechercher |  |
 | Place Jean Moulin | résidentielle | 407 | 1206_14141 | À rechercher |  |
 | Rue Jules César | résidentielle | 405 | 1204_14140 | À rechercher |  |

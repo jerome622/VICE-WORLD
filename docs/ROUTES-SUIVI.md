@@ -303,4 +303,10 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-moteur-routes-20261213` (src, tools
 - Limite : un trottoir séparé ou forcé n'apparaît que là où il reste de la place libre (≥ 0,7 m) ; un trottoir « force » n'est jamais posé dans un bâtiment.
 
 ### Premier relevé avec les nouvelles options
-Avenue Percier et Fontaine (tronçons 3 et 49, SV juin 2025 au 54) : pavés gris de 1,4 m côté parking, enrobé de l'autre côté ; l'essai faux du lot 8 est remplacé. Statut passé à Vérifiée visuellement pour ces deux tronçons ; le reste de la rue n'est pas relevé. Comptes : 106 rues comparées dont Vérifiée visuellement 6.
+Avenue Percier et Fontaine (tronçons 3 et 49, SV juin 2025 au 54) : pavés gris de 1,4 m côté parking, enrobé de l'autre côté ; l'essai faux du lot 8 est remplacé. Statut passé à Vérifiée visuellement pour ces deux tronçons ; le reste de la rue n'est pas relevé. Comptes : 105 rues comparées (inchangé : l avenue était déjà comptée), dont Vérifiée visuellement 6.
+
+### Relevés refaits avec les options par côté (mission 24)
+- Boulevard Raymond Splingard (Le Portel, SV avril 2023) : bande cyclable rouge peinte à gauche, ~1,8 m estimés, tronçons 18, 12 et 9 (jusqu'à 90 m, option `jusqua`). Vérifiée visuellement (côté et couleur), petits vides aux nœuds.
+- Rue Victor Hugo (Boulogne, SV juin 2025) : trottoir de gauche en dalles rouge-brun (~2,2 m estimés, tronçon 56). Vérifiée visuellement. Le boulevard Gambetta D940 reste À corriger : la piste rouge-brun est dans la zone du rond-point tracée à la main (gambetta.ts), hors du moteur de rues.
+- Nouvel outil `tools/boulogne/troncons-proches.mjs <secteur|*> <x> <z> [rayon] [cap de la vue]` : liste les tronçons proches et dit si gauche/droite du relevé sont ceux de la photo ou inversés. Option de piste `jusqua` (mètres depuis le début du tronçon).
+Comptes : voir ROUTES-INVENTAIRE.md (105 rues comparées, dont Vérifiée visuellement 8 ; 1 176 À RECHERCHER).

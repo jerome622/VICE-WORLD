@@ -3,8 +3,8 @@
 // Statuts et sources : docs/ROUTES-SUIVI.md section 8. &routes=non : ancien rendu.
 // Trottoir d'UN côté. `force` (avec `largeur`) : pose le trottoir relevé même sans bâtiment voisin, sur la place libre (jamais dans un bâtiment ni sur une autre chaussée). Gauche/droite = dans le sens des points du tronçon (s croissant) : côté +1 = droite. Le cap compas du tronçon se lit avec tools/boulogne/sens-troncon.mjs.
 export type Cote = { aucun?: true; largeur?: number; force?: true; materiau?: 'paves' | 'brique' | 'enrobe' | 'dalles' }
-// Piste cyclable d'UN côté. 'bande' : peinte sur la chaussée contre la bordure (largeur = bande peinte). 'separee' : surface propre au niveau du trottoir, entre la bordure et le trottoir, prise sur la largeur de trottoir libre (rien si ce côté n'a pas de trottoir).
-export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; largeur?: number; materiau?: 'enrobe' | 'beton'; couleur?: 'rouge' | 'vert' | 'bleu' | 'naturel' }
+// Piste cyclable d'UN côté. `jusqua` : mètres depuis le début du tronçon au-delà desquels la piste n'est pas relevée. 'bande' : peinte sur la chaussée contre la bordure (largeur = bande peinte). 'separee' : surface propre au niveau du trottoir, entre la bordure et le trottoir, prise sur la largeur de trottoir libre (rien si ce côté n'a pas de trottoir).
+export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; largeur?: number; jusqua?: number; materiau?: 'enrobe' | 'beton'; couleur?: 'rouge' | 'vert' | 'bleu' | 'naturel' }
 export type Releve = { enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
   '1203_14141': {
@@ -89,4 +89,18 @@ if (typeof location !== 'undefined' && !ROUTES_OFF) {
 Object.assign(RELEVES['1203_14144'] ??= {}, {
   3: { droite: { materiau: 'paves', largeur: 1.4, force: true }, gauche: { materiau: 'enrobe' } },
   49: { gauche: { materiau: 'paves', largeur: 1.4, force: true }, droite: { materiau: 'enrobe' } },
+})
+
+// Mission 24, lot 9 : boulevard Raymond Splingard (D119, Le Portel), SV avril 2023 au carrefour du chemin de Ningles : bande cyclable rouge sur la chaussée, côté gauche en regardant vers le nord-nord-est (~1,8 m, largeur ESTIMÉE).
+// Tronçon 18 : sens 19° (même sens que la vue) = gauche ; tronçon 12 : sens 197° (opposé) = droite. Les autres tronçons du boulevard ne sont pas relevés (piste vue sur ~100 m seulement).
+Object.assign(RELEVES['1198_14134'] ??= {}, {
+  18: { piste: { cote: 'gauche', type: 'bande', largeur: 1.8, couleur: 'rouge' } },
+  12: { piste: { cote: 'droite', type: 'bande', largeur: 1.8, couleur: 'rouge' } },
+  9: { piste: { cote: 'gauche', type: 'bande', largeur: 1.8, couleur: 'rouge', jusqua: 90 } }, // sens 26° (même sens que la vue) ; la photo montre la bande sur ~90 m après le carrefour, rien au-delà n'est relevé
+})
+
+// Mission 24, lot 9 : rue Victor Hugo (Boulogne), SV juin 2025 au 84 : trottoir de gauche (côté de la place, vers le nord-ouest) en dalles rouge-brun, ~2,2 m (largeur ESTIMÉE) ; trottoir de droite (commerces) en enrobé gris, inchangé.
+// Tronçon 56 : sens 327° (même sens que la vue à 323°) = gauche de la photo. Les autres tronçons de la rue ne sont pas relevés.
+Object.assign(RELEVES['1202_14141'] ??= {}, {
+  56: { gauche: { materiau: 'brique', largeur: 2.2, force: true } },
 })

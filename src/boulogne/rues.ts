@@ -219,6 +219,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     const pavement = releve?.trottoir && releve.trottoir !== 'aucun' ? { paves: 'pave_gres', brique: 'trottoir_brique', enrobe: 'trottoir_enrobe' }[releve.trottoir] : (sector.sol || !ROUTES_OFF) && !/^120[34]_14141$/.test(sector.id) ? 'trottoir_enrobe' : !sector.sol && road.id % 3 === 2 && ROUTES_OFF ? 'paves' : 'trottoir'
   // matériau de trottoir d'un côté : le relevé par côté prime sur le relevé commun
   const pavementOf = (side: number) => ({ paves: 'pave_gres', brique: 'trottoir_brique', enrobe: 'trottoir_enrobe', dalles: 'trottoir' } as const)[coteDe(releve, side).materiau!] ?? pavement
+  const inReach = (p: { jusqua?: number }, v: number) => !p.jusqua || v <= p.jusqua // piste relevée seulement sur les premiers mètres du tronçon
   const widths = [-1, 1].map((side) => Array.from({ length: steps + 1 }, (_, i) => walkWidth(net, road, from + (to - from) * i / steps, side)))
   // pilote, haut de la rue de Lille (photo 20 : trottoir bas) : bordure de 3 cm (hauteur estimée) pour ne plus monter dans les portes
   const middle = frame(road, road.length / 2), lille = streetDistance(middle.x, middle.z) <= 2
@@ -254,7 +255,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       if (manual((from1 + to1) / 2, side * (half + 0.5))) continue
       const inner = side * (half + 0.15), la = lifted(from1), lb = lifted(to1)
       if (paved((from1 + to1) / 2, side * (half + 0.5))) { quad(mesh, 'pave_lille', point(from1, side * half, ROAD), point(from1, side * (half + w1), ROAD), point(to1, side * (half + w2), ROAD), point(to1, side * half, ROAD)); continue }
-      const pv = pavementOf(side), lane = pisteDe(releve, side)?.type === 'separee' ? pisteDe(releve, side) : undefined
+      const pv = pavementOf(side), lane = pisteDe(releve, side)?.type === 'separee' && inReach(pisteDe(releve, side)!, (from1 + to1) / 2) ? pisteDe(releve, side) : undefined
       // piste cyclable séparée : surface propre entre la bordure et le trottoir, filet de séparation, puis le trottoir restant
       const laneOut = lane ? (w: number) => half + Math.min(0.15 + largeurPiste(lane), w) : undefined
       const footMat = pv === 'trottoir' && saintJean(sector.id, here.x, here.z) ? 'trottoir_brique' : pv === 'trottoir' && placeNear(sector.id, here.x, here.z) ? 'trottoir_chaud' : pv
@@ -273,7 +274,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     }
     // bande cyclable peinte sur la chaussée contre la bordure (relevé `piste`, type 'bande'), hors carrefours et passages
     const band = releve?.piste?.type === 'bande' ? releve.piste : undefined
-    if (band && !path && !stony && clearOf((a + b) / 2, 4)) {
+    if (band && !path && !stony && inReach(band, (a + b) / 2) && clearOf((a + b) / 2, 4)) {
       const side = band.cote === 'gauche' ? -1 : 1, bw = Math.min(largeurPiste(band), half - 1.2)
       if (bw > 0.4) { strip(matierePiste(band), a, b, side * (half - bw), side * (half - 0.3), ROAD + 0.008); strip('peinture', a, b, side * (half - bw - 0.05), side * (half - bw + 0.05), ROAD + 0.012) }
     }
