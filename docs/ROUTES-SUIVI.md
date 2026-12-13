@@ -261,8 +261,26 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot7` (src, ce suivi, invent
 - Écarts vus sur toutes les rues et non traités : marquages jaunes de bordure et places handicapées, passages piétons à 5 bandes (le jeu en trace 3), trottoirs en texture de sol (sols4) plus grenus que la photo, ombres plus contrastées que le ciel couvert.
 
 ### Comptes après le lot (inventaire 1 281 rues)
-86 rues comparées (Vérifiée visuellement 5, Reconstituée 57, Documentée 10, À corriger 7, Non comparable 7), 1 195 À RECHERCHER. Par commune : Le Portel 18/126, Outreau 15/303, Boulogne hors Haute-Ville 24/483, Wimille 10/77, Wimereux 10/207, Saint-Martin 9/85. AUCUNE COMMUNE N'EST TERMINÉE.
+86 rues comparées (Vérifiée visuellement 5, Reconstituée 57, Documentée 10, À corriger 6, Non comparable 8), 1 195 À RECHERCHER. Par commune : Le Portel 18/126, Outreau 15/303, Boulogne hors Haute-Ville 24/483, Wimille 10/77, Wimereux 10/207, Saint-Martin 9/85. AUCUNE COMMUNE N'EST TERMINÉE.
 
 ### Restant et suite
 Les 1 195 rues À RECHERCHER, dont Outreau (bourg : rue Carnot et Salengro à refaire avec un autre point de vue, Gournay, Danton, Cassin), le reste du front de mer du Portel (Splingard au sud, Peupliers, Tihen), le centre de Boulogne (Ambleteuse, Tour d'Odre, Wicardenne, Camp de Droite, Bomarsund, Curie) puis les quartiers résidentiels. Les « À corriger » ci-dessus supposent d'abord d'ajouter au moteur une option de piste cyclable et une largeur de chaussée par rue.
 Non testé : conduite, FPS, nuit, iPad, pluie. Rien n'est poussé sur GitHub (consigne de la mission). Lien de contrôle (rue d'Outreau au Portel, trottoir rouge-brun ; vu en capture de visite libre à 1,6 m, PAS ouvert en mode jeu=1 avec avatar) : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=-1892.7&z=2085.3&cap=-4.66
+
+## 13. Lot 8 (mission 23, 13/12/2026) : Outreau, centre de Boulogne, Le Portel (20 rues visées, 19 comparées)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot8`. Même méthode que le lot 7 (sel22, sv22, vj22, vues). Captures : photos sv22-c2_N.jpg, jeu avant zr23av-c2-N.jpg, planches pl-c2-av-*.jpg ; essai avenue Percier et Fontaine : zr23ap-c2-0.jpg, pl-c2-ap.jpg. Aucune façade ni monument touché.
+
+### Résultat
+- Rues Carnot (Le Portel, 1199_14138) et Roger Salengro (Outreau), ratées au lot 7, sont maintenant comparées. Rue René Cassin : panorama vide, reste À RECHERCHER.
+- AUCUNE correction conservée dans le code ce lot. Un essai a été fait et ANNULÉ : avenue Percier et Fontaine (trottoir droit en pavés sur la photo) ; le relevé `trottoir` agit des deux côtés et posait les pavés à gauche, contre la photo. Le moteur n'a pas d'option « côté » : à ajouter avant de corriger.
+- Reconstituées, jeu cohérent avec la photo pour la chaussée (13) : Salengro, Hauts Fourneaux (hachures non rendues), Alexandre Adam, Sarraz Bournet, Ambleteuse, Wicardenne, Camp de Droite, Pierre et Marie Curie, Bomarsund, François Boulanger, Massenet, Tihen, Maurice Ravel, plus Carnot du Portel et Vauxhall avec écart noté.
+- À corriger, non corrigées (4) : rue Danton et rue du Petit Port (voies étroites de 3 à 3,5 m que le jeu trace sur une large surface grise, cause = photo aérienne et largeur de chaussée), rue de la Tour d'Odre (pavés du secteur pilote 1201_14142, texture sol4 : la photo montre un trottoir enrobé), avenue Percier et Fontaine.
+- Écarts communs non traités : hachures centrales, passages piétons à 5 ou 7 bandes (le jeu en trace 3), chemins stabilisés beiges, marquages jaunes.
+
+### Comptes après le lot (inventaire 1 281 rues)
+105 rues comparées (Vérifiée visuellement 5, Reconstituée 72, Documentée 10, À corriger 10, Non comparable 8), 1 176 À RECHERCHER. Par commune : Le Portel 21/126, Outreau 23/303, Boulogne hors Haute-Ville 32/483, Wimille 10/77, Wimereux 10/207, Saint-Martin 9/85. AUCUNE COMMUNE N'EST TERMINÉE.
+
+### Constat de méthode
+Sur 38 rues comparées aux lots 7 et 8, 4 corrections seulement sont justifiées par la photo, et la chaussée du jeu est le plus souvent cohérente. Les écarts qui restent (largeurs, côtés, pistes, marquages, texture des sols pilotes) ne se règlent pas par un relevé rue par rue avec les options actuelles : ils demandent des fonctions moteur (option de côté, largeur de chaussée, piste cyclable, hachures). À décider avec l'utilisateur avant de continuer à pure comparaison.
+Non testé : conduite, FPS, nuit, iPad, pluie. Rien n'est poussé sur GitHub.
