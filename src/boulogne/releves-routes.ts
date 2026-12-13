@@ -203,3 +203,11 @@ for (const [secteur, index, rel] of [
   ['1203_14150', 15, { droite: { materiau: 'brique', largeur: 1.5, force: true } }],
   ['1206_14141', 18, { gauche: { materiau: 'brique', largeur: 1.5, force: true } }],
 ] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
+
+// Mission 31 (lot 15, quartiers résidentiels ; un tronçon par rue, celui du point de la photo) :
+// rue Félix Adam, Boulogne (SV avril 2023, au 18) : chaussée en pavés, tronçon 126 ;
+// rue Hippolyte Adam, Outreau (SV juin 2025, au 175) : chaussée en enrobé rouge-brun délavé et trottoirs de pavés autobloquants gris des deux côtés, tronçon 39.
+for (const [secteur, index, rel] of [
+  ['1202_14141', 126, { chaussee: { matiere: 'paves' } }],
+  ['1200_14138', 39, { chaussee: { matiere: 'rouge' }, gauche: { materiau: 'paves' }, droite: { materiau: 'paves' } }],
+] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
