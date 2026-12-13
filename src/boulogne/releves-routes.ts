@@ -1,7 +1,11 @@
 // Haute-Ville : revêtements relevés rue par rue sur Street View (juin 2025 sauf mention), seulement là où la donnée IGN/OSM ne dit pas ou se trompe.
 // Clé : secteur -> index du tronçon dans <secteur>.json (champ roads). Tout ce qui n'est pas listé garde la règle automatique.
 // Statuts et sources : docs/ROUTES-SUIVI.md section 8. &routes=non : ancien rendu.
-export type Releve = { enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe'; rive?: 'blanche' | 'jaune' }
+// Trottoir d'UN côté. `force` (avec `largeur`) : pose le trottoir relevé même sans bâtiment voisin, sur la place libre (jamais dans un bâtiment ni sur une autre chaussée). Gauche/droite = dans le sens des points du tronçon (s croissant) : côté +1 = droite. Le cap compas du tronçon se lit avec tools/boulogne/sens-troncon.mjs.
+export type Cote = { aucun?: true; largeur?: number; force?: true; materiau?: 'paves' | 'brique' | 'enrobe' | 'dalles' }
+// Piste cyclable d'UN côté. 'bande' : peinte sur la chaussée contre la bordure (largeur = bande peinte). 'separee' : surface propre au niveau du trottoir, entre la bordure et le trottoir, prise sur la largeur de trottoir libre (rien si ce côté n'a pas de trottoir).
+export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; largeur?: number; materiau?: 'enrobe' | 'beton'; couleur?: 'rouge' | 'vert' | 'bleu' | 'naturel' }
+export type Releve = { enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
   '1203_14141': {
     101: { sol: 'paves', trottoir: 'paves' }, // rue Guyale : pavés de grès de mur à mur, trottoir surélevé en pavés (SV avril 2023)
@@ -27,6 +31,19 @@ Object.assign(RELEVES, {
   },
 })
 export const ROUTES_OFF = typeof location !== 'undefined' && location.search.includes('routes=non')
+
+// Résolution par côté (side = -1 gauche, +1 droite). Les relevés anciens (trottoir = un matériau pour les deux côtés) restent valables ; gauche/droite les précisent côté par côté.
+export const coteDe = (r: Releve | undefined, side: number): Cote => (side < 0 ? r?.gauche : r?.droite) ?? {}
+export const sansTrottoir = (r: Releve | undefined, side: number) => Boolean(coteDe(r, side).aucun) || (r?.trottoir === 'aucun' && !coteDe(r, side).materiau && !coteDe(r, side).largeur)
+export const pisteDe = (r: Releve | undefined, side: number): Piste | undefined => (r?.piste && (r.piste.cote === 'gauche' ? -1 : 1) === side ? r.piste : undefined)
+export const largeurPiste = (p: Piste) => p.largeur ?? (p.type === 'bande' ? 1.5 : 1.8)
+export const matierePiste = (p: Piste) => (p.couleur && p.couleur !== 'naturel' ? ({ rouge: 'velo_rouge', vert: 'velo_vert', bleu: 'velo_bleu' } as const)[p.couleur] : p.materiau === 'beton' ? 'piste_beton' : 'piste_enrobe')
+// Largeur de trottoir finalement dessinée d'un côté, d'après la largeur libre `natural` : 0 si « aucun », plafonnée par `largeur` (+ la piste séparée, qui s'y ajoute).
+export function largeurCote(r: Releve | undefined, side: number, natural: number) {
+  if (!natural || sansTrottoir(r, side)) return 0
+  const c = coteDe(r, side), p = pisteDe(r, side), lane = p?.type === 'separee' ? largeurPiste(p) : 0
+  return c.largeur ? Math.min(natural, c.largeur + lane) : natural
+}
 
 // Sols : segments [ax, az, bx, bz, rayon, trottoirs] où le sol (texture sol4/mat4, classes estimées) est rendu en pavés ; trottoirs = 1 : trottoirs et dalles aussi.
 // Relevé Street View (avril 2023 / juin 2025) : placette Guyale et parking des Échevins en pavés (la donnée disait « minéral indéterminé » = aplat gris) ; rue Henry pavés des deux côtés ; rue du Château, rue de Campaigno et rue de la Balance en pavés de mur à mur (SV juin 2025, avr. 2023, juil. 2015), peu ou pas de trottoir.
@@ -59,3 +76,17 @@ for (const i of [36, 47, 56, 63, 78]) { const sector = (RELEVES['1197_14137'] ??
 // Lot 7 (mission 23, 13/12/2026) : Le Portel, Street View juin 2025 (rue d'Outreau au 53 D235, boulevard du Maréchal Lyautey au 55 D236, rue Carnot au 51).
 // Un seul point par rue a été vu : les autres tronçons de la même rue (trouvés par zr\gen22.mjs) sont ESTIMÉS.
 for (const [list, trottoir] of [[[12, 13, 35, 36], 'brique'], [[5, 6, 66, 67, 88, 95, 99], 'brique'], [[25, 37, 56, 59, 62, 63, 69, 72, 95], 'paves']] as const) for (const i of list) { const sector = (RELEVES['1198_14137'] ??= {}); sector[i] = { ...sector[i], trottoir } }
+
+// Essais : &rtest=[["secteur",index,{...relevé...}],...] (JSON) ajoute des relevés SANS toucher au fichier ; sert aux captures de contrôle, jamais utilisé par les rues documentées.
+if (typeof location !== 'undefined' && !ROUTES_OFF) {
+  const t = new URLSearchParams(location.search).get('rtest')
+  if (t) try { for (const [id, i, r] of JSON.parse(t) as Array<[string, number, Releve]>) (RELEVES[id] ??= {})[i] = { ...RELEVES[id]?.[i], ...r } } catch { /* paramètre mal formé : ignoré */ }
+}
+
+// Mission 24 : premier relevé utilisant les options par côté. Avenue Percier et Fontaine (Boulogne), Street View juin 2025 au 54, vue vers l'est-nord-est :
+// trottoir de droite (côté du parking) en pavés gris d'environ 1,4 m contre la bordure ; trottoir de gauche en enrobé gris derrière une haie.
+// Tronçon 3 : sens ENE (74°), droite = côté parking. Tronçon 49 : sens opposé (253°), le côté parking est donc la gauche. Autres tronçons de la rue non relevés.
+Object.assign(RELEVES['1203_14144'] ??= {}, {
+  3: { droite: { materiau: 'paves', largeur: 1.4, force: true }, gauche: { materiau: 'enrobe' } },
+  49: { gauche: { materiau: 'paves', largeur: 1.4, force: true }, droite: { materiau: 'enrobe' } },
+})

@@ -284,3 +284,23 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot8`. Même méthode que le
 ### Constat de méthode
 Sur 37 rues comparées aux lots 7 et 8, 3 corrections seulement sont justifiées par la photo, et la chaussée du jeu est le plus souvent cohérente. Les écarts qui restent (largeurs, côtés, pistes, marquages, texture des sols pilotes) ne se règlent pas par un relevé rue par rue avec les options actuelles : ils demandent des fonctions moteur (option de côté, largeur de chaussée, piste cyclable, hachures). À décider avec l'utilisateur avant de continuer à pure comparaison.
 Non testé : conduite, FPS, nuit, iPad, pluie. Rien n'est poussé sur GitHub.
+
+## 14. Mission 24 (13/12/2026) : moteur routier par côté, pistes cyclables
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-moteur-routes-20261213` (src, tools). Code : `releves-routes.ts` (types et fonctions pures), `rues.ts` (`walkWidth`, `lay`), `hd.ts` et `meteo.ts` (matières). Test : `tools/boulogne/test-releves-cotes.mjs` (12e fichier de test). Outil : `tools/boulogne/sens-troncon.mjs <secteur> <index>` donne le cap du tronçon, donc ce que veulent dire « gauche » et « droite ».
+
+### Options de relevé (par tronçon, dans RELEVES)
+- `gauche` / `droite` : `{ aucun?, largeur?, materiau?, force? }`. « Droite » = à droite quand on avance dans le sens des points du tronçon. `aucun` : pas de trottoir de ce côté. `largeur` : largeur de trottoir en mètres, jamais plus que la place libre. `materiau` : `paves`, `brique`, `enrobe`, `dalles`. `force` (avec `largeur`) : pose le trottoir relevé même sans bâtiment voisin, sur la place libre (jamais dans un bâtiment ni sur une autre chaussée).
+- `trottoir: 'aucun'` : rue sans trottoir des deux côtés (sauf côté explicitement relevé). `trottoir: 'paves'|'brique'|'enrobe'` (ancien relevé, deux côtés) reste valable ; `gauche`/`droite` le précisent côté par côté.
+- `piste: { cote, type, largeur?, materiau?, couleur? }`. `type: 'bande'` : bande peinte sur la chaussée contre la bordure, avec filet blanc, hors carrefours et passages (largeur par défaut 1,5 m). `type: 'separee'` : surface propre au niveau du trottoir entre la bordure et le trottoir, filet de séparation, prise sur la largeur de trottoir libre (largeur par défaut 1,8 m ; rien si ce côté n'a pas de trottoir). `couleur` : `rouge`, `vert`, `bleu` (peintes) ou `naturel` avec `materiau` `enrobe` ou `beton`.
+- Collisions : la hauteur de trottoir suit la largeur réellement dessinée, donc seules les rues relevées avec ces options changent de collision.
+- `&rtest=[["secteur",index,{relevé}],...]` (JSON dans l'adresse) injecte un relevé pour un essai de capture sans toucher au fichier. `&routes=non` coupe tout.
+
+### Vérification
+- 7 cas de test sur les tronçons 3, 38, 49 de 1203_14144, même vue : trottoir à gauche seul, à droite seul, deux matériaux différents (brique et pavés), piste séparée rouge d'un côté, bande rouge peinte, rue sans trottoir, deux côtés plus piste verte. Captures `F:\VICE-WORLD-tests\zr\zr24-t0..t8-0.jpg`, planche `pl-t24.jpg`. Tous conformes à l'attendu (le côté « droite » du tronçon 3 est à gauche de la vue, parce que le tronçon va dans le sens opposé à la vue : sens vérifié avec l'outil).
+- Compatibilité : 3 rues déjà relevées (rue d'Outreau du Portel, rue Carnot du Portel, boulevard du 8 Mai) recapturées après la modification : routes identiques, seuls les nuages diffèrent (Carnot : 0 pixel différent). Anciens relevés inchangés.
+- tsc propre, 12 fichiers de test sur 12 sans échec.
+- Limite : un trottoir séparé ou forcé n'apparaît que là où il reste de la place libre (≥ 0,7 m) ; un trottoir « force » n'est jamais posé dans un bâtiment.
+
+### Premier relevé avec les nouvelles options
+Avenue Percier et Fontaine (tronçons 3 et 49, SV juin 2025 au 54) : pavés gris de 1,4 m côté parking, enrobé de l'autre côté ; l'essai faux du lot 8 est remplacé. Statut passé à Vérifiée visuellement pour ces deux tronçons ; le reste de la rue n'est pas relevé. Comptes : 106 rues comparées dont Vérifiée visuellement 6.

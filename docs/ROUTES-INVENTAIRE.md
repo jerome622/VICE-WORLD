@@ -451,7 +451,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Route de Calais | secondaire | 1387 | 1205_14144 | À rechercher |  |
 | Rue du Chemin Vert | tertiaire | 1359 | 1202_14143 | À rechercher |  |
 | Boulevard Daunou | service | 1210 | 1202_14140 | Documentée | SV juin 2014 : le panorama tombe sur l'impasse Daunou (chaussée large, bordures, ligne blanche) ; jeu : arbres devant, non comparable de près |
-| Avenue Percier et Fontaine | résidentielle | 1057 | 1203_14144 | À corriger | lot 8, SV juin 2025 (au 54) : trottoir droit en pavés gris contre la bordure, chaussée enrobé. Essai de relevé annulé : le trottoir pavé se posait du côté gauche (le relevé agit sur les deux côtés), donc faux ; aucune option de côté dans le moteur |
+| Avenue Percier et Fontaine | résidentielle | 1057 | 1203_14144 | Vérifiée visuellement | mission 24, SV juin 2025 (au 54) : trottoir du côté parking en pavés gris d'environ 1,4 m contre la bordure, trottoir opposé en enrobé ; posé par côté (droite/gauche + force) sur les tronçons 3 et 49 et comparé en capture (pl-perc24.jpg) ; autres tronçons de la rue NON relevés |
 | Boulevard Chanzy | tertiaire | 1034 | 1202_14139 | Reconstituée | lot 7, SV juin 2025 (au 30) : enrobé étroit, trottoir gris clair large ; le jeu rend le trottoir en texture de sol grenue (sols4, non modifiée) |
 | Boulevard Voltaire | tertiaire | 1028 | 1203_14139 | Reconstituée | lot 7, SV juin 2025 (au 28 D119) : enrobé, haie de terre-plein, stationnement à droite ; jeu cohérent |
 | Rue de la Colonne | secondaire | 1026 | 1206_14142 | Reconstituée | lot 7, SV juin 2025 (au 58) : enrobé rapiécé, stationnement à droite, trottoir enrobé gris ; jeu cohérent |
