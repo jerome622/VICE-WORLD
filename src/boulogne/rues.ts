@@ -7,7 +7,7 @@ import { drape, soilAt, terrainOf } from './sol.ts'
 import { seeded, surfaceOf, type Context, type Mesh } from './batiments.ts'
 import { rondeRoads } from './ronde.ts'
 import { inPlace, placeNear, placeRaised, saintJean } from './place.ts'
-import { RELEVES, ROUTES_OFF, coteDe, largeurCote, largeurPiste, matierePiste, pisteDe } from './releves-routes.ts'
+import { RELEVES, ROUTES_OFF, coteDe, dansPortee, largeurCote, largeurPiste, matierePiste, pisteDe } from './releves-routes.ts'
 
 export const ROAD = 0.05, KERB = 0.12 // hauteur de la chaussée au-dessus du relief, hauteur de bordure
 const STEP = 1.25, WALK = 2.2, FILL = 4 // pas d'échantillon, trottoir courant, largeur maximale jusqu'à la façade
@@ -168,9 +168,11 @@ export function walkWidth(net: Network, road: Road, s: number, side: number) {
   // relevé par côté (trottoir absent, largeur imposée) : seulement les rues relevées ; sans relevé, la largeur automatique est inchangée
   const releve = ROUTES_OFF ? undefined : RELEVES[net.sector.id]?.[road.index]
   const forced = releve && coteDe(releve, side).force && coteDe(releve, side).largeur // trottoir relevé sur la photo mais sans bâtiment voisin : posé quand même, sur la place réellement libre
-  if (!urban || free < 0.7) return forced && free >= 0.7 ? largeurCote(releve, side, free) : 0
+  // piste séparée relevée avec `force` : la place de la piste est posée là où elle est relevée, même sans trottoir naturel
+  const lane = releve && pisteDe(releve, side), laneForced = lane && lane.type === 'separee' && lane.force && dansPortee(lane, s) && free >= 0.7 ? Math.min(free, largeurPiste(lane) + 0.15) : 0
+  if (!urban || free < 0.7) return Math.max(forced && free >= 0.7 ? largeurCote(releve, side, free) : 0, laneForced)
   const natural = wall || (releve && coteDe(releve, side).largeur) ? free : Math.min(WALK, free)
-  return releve ? largeurCote(releve, side, natural) : natural
+  return Math.max(releve ? largeurCote(releve, side, natural) : natural, laneForced)
 }
 
 type Corner = [x: number, y: number, z: number]
@@ -210,7 +212,8 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const strip = (name: string, a: number, b: number, o1: number, o2: number, lift: number) => manual((a + b) / 2, (o1 + o2) / 2) || (paved((a + b) / 2, (o1 + o2) / 2) && (name === 'peinture' || name === 'caniveau' || !(name = 'pave_lille'))) || quad(mesh, name, point(a, o1, lift), point(a, o2, lift), point(b, o2, lift), point(b, o1, lift), 1, false, name === 'pave_gres' ? [[o1, a], [o2, a], [o2, b], [o1, b]] : undefined)
   const half = road.w / 2, path = road.kind === 'Sentier', stony = road.kind === 'Route empierrée'
   const releve = ROUTES_OFF ? undefined : RELEVES[sector.id]?.[road.index]
-  const surface = path || stony ? 'allee' : releve?.sol === 'brique' ? 'pave_rouge' : (releve?.sol ?? road.sol) === 'paves' ? 'pave_gres' : 'asphalte'
+  const surface = (path || stony) && !releve?.sol ? 'allee' : // un relevé `sol` l'emporte sur « route empierrée » (IGN) quand Street View montre un enrobé
+     releve?.sol === 'brique' ? 'pave_rouge' : (releve?.sol ?? road.sol) === 'paves' ? 'pave_gres' : 'asphalte'
   const columns = Math.max(1, Math.ceil(road.w / 2.5))
   const steps = Math.max(1, Math.ceil((to - from) / STEP))
   const crossings = net.crossings.get(road.id) ?? [], junctions = net.junctions.get(road.id) ?? []
@@ -219,7 +222,6 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     const pavement = releve?.trottoir && releve.trottoir !== 'aucun' ? { paves: 'pave_gres', brique: 'trottoir_brique', enrobe: 'trottoir_enrobe' }[releve.trottoir] : (sector.sol || !ROUTES_OFF) && !/^120[34]_14141$/.test(sector.id) ? 'trottoir_enrobe' : !sector.sol && road.id % 3 === 2 && ROUTES_OFF ? 'paves' : 'trottoir'
   // matériau de trottoir d'un côté : le relevé par côté prime sur le relevé commun
   const pavementOf = (side: number) => ({ paves: 'pave_gres', brique: 'trottoir_brique', enrobe: 'trottoir_enrobe', dalles: 'trottoir' } as const)[coteDe(releve, side).materiau!] ?? pavement
-  const inReach = (p: { jusqua?: number }, v: number) => !p.jusqua || v <= p.jusqua // piste relevée seulement sur les premiers mètres du tronçon
   const widths = [-1, 1].map((side) => Array.from({ length: steps + 1 }, (_, i) => walkWidth(net, road, from + (to - from) * i / steps, side)))
   // pilote, haut de la rue de Lille (photo 20 : trottoir bas) : bordure de 3 cm (hauteur estimée) pour ne plus monter dans les portes
   const middle = frame(road, road.length / 2), lille = streetDistance(middle.x, middle.z) <= 2
@@ -255,7 +257,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       if (manual((from1 + to1) / 2, side * (half + 0.5))) continue
       const inner = side * (half + 0.15), la = lifted(from1), lb = lifted(to1)
       if (paved((from1 + to1) / 2, side * (half + 0.5))) { quad(mesh, 'pave_lille', point(from1, side * half, ROAD), point(from1, side * (half + w1), ROAD), point(to1, side * (half + w2), ROAD), point(to1, side * half, ROAD)); continue }
-      const pv = pavementOf(side), lane = pisteDe(releve, side)?.type === 'separee' && inReach(pisteDe(releve, side)!, (from1 + to1) / 2) ? pisteDe(releve, side) : undefined
+      const pv = pavementOf(side), lane = pisteDe(releve, side)?.type === 'separee' && dansPortee(pisteDe(releve, side)!, (from1 + to1) / 2) ? pisteDe(releve, side) : undefined
       // piste cyclable séparée : surface propre entre la bordure et le trottoir, filet de séparation, puis le trottoir restant
       const laneOut = lane ? (w: number) => half + Math.min(0.15 + largeurPiste(lane), w) : undefined
       const footMat = pv === 'trottoir' && saintJean(sector.id, here.x, here.z) ? 'trottoir_brique' : pv === 'trottoir' && placeNear(sector.id, here.x, here.z) ? 'trottoir_chaud' : pv
@@ -274,7 +276,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     }
     // bande cyclable peinte sur la chaussée contre la bordure (relevé `piste`, type 'bande'), hors carrefours et passages
     const band = releve?.piste?.type === 'bande' ? releve.piste : undefined
-    if (band && !path && !stony && inReach(band, (a + b) / 2) && clearOf((a + b) / 2, 4)) {
+    if (band && !path && !stony && dansPortee(band, (a + b) / 2) && clearOf((a + b) / 2, 4)) {
       const side = band.cote === 'gauche' ? -1 : 1, bw = Math.min(largeurPiste(band), half - 1.2)
       if (bw > 0.4) { strip(matierePiste(band), a, b, side * (half - bw), side * (half - 0.3), ROAD + 0.008); strip('peinture', a, b, side * (half - bw - 0.05), side * (half - bw + 0.05), ROAD + 0.012) }
     }

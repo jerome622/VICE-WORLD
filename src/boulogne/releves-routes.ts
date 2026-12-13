@@ -3,8 +3,8 @@
 // Statuts et sources : docs/ROUTES-SUIVI.md section 8. &routes=non : ancien rendu.
 // Trottoir d'UN côté. `force` (avec `largeur`) : pose le trottoir relevé même sans bâtiment voisin, sur la place libre (jamais dans un bâtiment ni sur une autre chaussée). Gauche/droite = dans le sens des points du tronçon (s croissant) : côté +1 = droite. Le cap compas du tronçon se lit avec tools/boulogne/sens-troncon.mjs.
 export type Cote = { aucun?: true; largeur?: number; force?: true; materiau?: 'paves' | 'brique' | 'enrobe' | 'dalles' }
-// Piste cyclable d'UN côté. `jusqua` : mètres depuis le début du tronçon au-delà desquels la piste n'est pas relevée. 'bande' : peinte sur la chaussée contre la bordure (largeur = bande peinte). 'separee' : surface propre au niveau du trottoir, entre la bordure et le trottoir, prise sur la largeur de trottoir libre (rien si ce côté n'a pas de trottoir).
-export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; largeur?: number; jusqua?: number; materiau?: 'enrobe' | 'beton'; couleur?: 'rouge' | 'vert' | 'bleu' | 'naturel' }
+// Piste cyclable d'UN côté. `force` : la piste séparée est posée même sans trottoir naturel (sur la place libre, seulement entre `depuis` et `jusqua`). `depuis` / `jusqua` : la piste n'est relevée qu'entre ces distances (mètres depuis le début du tronçon). 'bande' : peinte sur la chaussée contre la bordure (largeur = bande peinte). 'separee' : surface propre au niveau du trottoir, entre la bordure et le trottoir, prise sur la largeur de trottoir libre (rien si ce côté n'a pas de trottoir).
+export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; largeur?: number; jusqua?: number; depuis?: number; force?: true; materiau?: 'enrobe' | 'beton'; couleur?: 'rouge' | 'vert' | 'bleu' | 'naturel' }
 export type Releve = { enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
   '1203_14141': {
@@ -36,6 +36,8 @@ export const ROUTES_OFF = typeof location !== 'undefined' && location.search.inc
 export const coteDe = (r: Releve | undefined, side: number): Cote => (side < 0 ? r?.gauche : r?.droite) ?? {}
 export const sansTrottoir = (r: Releve | undefined, side: number) => Boolean(coteDe(r, side).aucun) || (r?.trottoir === 'aucun' && !coteDe(r, side).materiau && !coteDe(r, side).largeur)
 export const pisteDe = (r: Releve | undefined, side: number): Piste | undefined => (r?.piste && (r.piste.cote === 'gauche' ? -1 : 1) === side ? r.piste : undefined)
+// la piste est-elle relevée à la distance v (mètres depuis le début du tronçon) ?
+export const dansPortee = (p: { jusqua?: number; depuis?: number }, v: number) => (!p.jusqua || v <= p.jusqua) && (!p.depuis || v >= p.depuis)
 export const largeurPiste = (p: Piste) => p.largeur ?? (p.type === 'bande' ? 1.5 : 1.8)
 export const matierePiste = (p: Piste) => (p.couleur && p.couleur !== 'naturel' ? ({ rouge: 'velo_rouge', vert: 'velo_vert', bleu: 'velo_bleu' } as const)[p.couleur] : p.materiau === 'beton' ? 'piste_beton' : 'piste_enrobe')
 // Largeur de trottoir finalement dessinée d'un côté, d'après la largeur libre `natural` : 0 si « aucun », plafonnée par `largeur` (+ la piste séparée, qui s'y ajoute).
@@ -104,3 +106,11 @@ Object.assign(RELEVES['1198_14134'] ??= {}, {
 Object.assign(RELEVES['1202_14141'] ??= {}, {
   56: { gauche: { materiau: 'brique', largeur: 2.2, force: true } },
 })
+
+// Mission 25, lot 9 (Street View, vues citées avec leur cap ; autres tronçons de chaque rue NON relevés).
+// Route de Calais (Saint-Martin, D96) vue au carrefour de la station-service, cap 222° (SO), juin 2025 : piste cyclable séparée rouge-brun avec bordure côté droit de la vue, ~2,2 m (largeur ESTIMÉE). Tronçon 25 : sens 43° (opposé à la vue), donc côté gauche ; seule la partie vue (de 54 m à la fin, ~70 m) est posée.
+Object.assign(RELEVES['1205_14144'] ??= {}, { 25: { piste: { cote: 'gauche', type: 'separee', couleur: 'rouge', largeur: 2.2, depuis: 54, force: true } } })
+// Rue du Chemin Vert (Boulogne), au 73, cap 237°, juin 2025 : trottoir droit en dalles rose-brun d'environ 1,8 m (largeur ESTIMÉE) contre la bordure, murets de clôture derrière. Tronçon 27 : même sens que la vue.
+Object.assign(RELEVES['1202_14143'] ??= {}, { 27: { droite: { materiau: 'brique', largeur: 1.8 } } })
+// Chemin d'Ecault (Le Portel), cap 211°, avril 2023 : chemin en enrobé gris abîmé (la donnée IGN dit « route empierrée », rendue en pierraille/pavés) ; tronçons 0 et 1 seulement (dans les 45 m du point vu).
+Object.assign(RELEVES['1200_14132'] ??= {}, { 0: { sol: 'enrobe' }, 1: { sol: 'enrobe' } })

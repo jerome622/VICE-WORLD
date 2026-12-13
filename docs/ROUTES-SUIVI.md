@@ -310,3 +310,24 @@ Avenue Percier et Fontaine (tronçons 3 et 49, SV juin 2025 au 54) : pavés gris
 - Rue Victor Hugo (Boulogne, SV juin 2025) : trottoir de gauche en dalles rouge-brun (~2,2 m estimés, tronçon 56). Vérifiée visuellement. Le boulevard Gambetta D940 reste À corriger : la piste rouge-brun est dans la zone du rond-point tracée à la main (gambetta.ts), hors du moteur de rues.
 - Nouvel outil `tools/boulogne/troncons-proches.mjs <secteur|*> <x> <z> [rayon] [cap de la vue]` : liste les tronçons proches et dit si gauche/droite du relevé sont ceux de la photo ou inversés. Option de piste `jusqua` (mètres depuis le début du tronçon).
 Comptes : voir ROUTES-INVENTAIRE.md (105 rues comparées, dont Vérifiée visuellement 8 ; 1 176 À RECHERCHER).
+
+## 15. Lot 9 (mission 25, 13/12/2026) : 23 rues rurales et périphériques, trois corrections
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot9`. Méthode du lot 7 (sel22, sv22, vj22, vues), outils `troncons-proches.mjs` et `sens-troncon.mjs` pour les côtés. Captures (non versionnées, F:\VICE-WORLD-tests\zr) : photos sv22-c3_N.jpg, jeu avant zr25av-c3-N.jpg, après zr25ap-c3-*.jpg, planches pl-c3-*.jpg, pl-c3-ap.jpg, pl-c3-cal.jpg.
+
+### Bilan du lot
+- Nouvelles rues comparées : 23 (Le Portel 4, Outreau 3, Boulogne 4, Wimille 4, Wimereux 4, Saint-Martin 4). Rue René Cassin écartée (panorama vide au lot 8).
+- Rues corrigées réellement : 3, avec capture avant/après conforme et du bon côté : Chemin d'Ecault du Portel (chemin d'enrobé rendu en pierraille ; le relevé `sol` l'emporte maintenant sur « route empierrée »), Route de Calais (piste cyclable séparée rouge-brun à droite, option `force` + `depuis`), rue du Chemin Vert (trottoir droit en dalles rose-brun).
+- Vérifiées visuellement : 3 (ces trois rues). Reconstituées : 13 (jeu déjà cohérent, aucune correction comptée). À corriger, non corrigées : 7 (chemins de 3 m que le jeu trace trop larges : Denacre, Poterie, Léon Sergent, Cuverville, Pissevert, Cluse ; chemin de terre du Nocquet sans option « terre »). Documentées : 0. Non comparables : 0.
+- Après le lot : 128 rues comparées (Vérifiée visuellement 11, Reconstituée 85, Documentée 10, À corriger 14, Non comparable 8), 1 153 À RECHERCHER. Par commune : Le Portel 25/126, Outreau 26/303, Boulogne hors Haute-Ville 36/483, Wimille 14/77, Wimereux 14/207, Saint-Martin 13/85. AUCUNE COMMUNE N'EST TERMINÉE.
+
+### Moteur
+- `sol` d'un relevé prime sur « Route empierrée » (rues.ts). Piste : options `depuis` et `jusqua` (portée en mètres) et `force` (piste séparée posée sans trottoir naturel, sur la place libre, dans sa portée). Fonction `dansPortee` dans releves-routes.ts. tsc propre, 12 tests sur 12.
+- Constat : sur les rues rurales, l'écart principal est la largeur de chaussée (3 m réels contre 4 à 7 m dans le jeu) ; il n'existe pas d'option de largeur de chaussée par rue.
+
+### Liens de contrôle (visite libre à 1,6 m, même position et cap que la photo ; PAS ouverts en mode jeu=1 avec avatar)
+- Chemin d'Ecault : http://localhost:5173/boulogne.html?boulogne=1&x=-1052.4&z=4533.7&cap=-3.683
+- Route de Calais : http://localhost:5173/boulogne.html?boulogne=1&x=1461.6&z=-1434.8&cap=-3.875
+- Rue du Chemin Vert : http://localhost:5173/boulogne.html?boulogne=1&x=-6.4&z=-901&cap=-4.136
+- Boulevard Splingard : ...&x=-1933.7&z=3638.6&cap=-0.297 ; avenue Percier et Fontaine : ...&x=465.5&z=-1549.2&cap=-1.222 ; rue Victor Hugo : ...&x=-141.1&z=35.6&cap=-5.637 (même base d'adresse).
+Non testé : conduite, FPS, nuit, pluie, iPad. Rien n'est poussé sur GitHub.
