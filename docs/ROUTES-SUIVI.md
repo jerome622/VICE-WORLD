@@ -371,3 +371,13 @@ Aucun relevé ne s'étend au-delà du tronçon vu ; les autres tronçons de ces 
 Rues « À corriger » : 20 avant, 14 après (7 corrigées, passées en « Vérifiée en partie », dont 3 changements nets). Totaux : 154 rues comparées sur 1 281 : Vérifiée visuellement 5, Vérifiée en partie 15, Reconstituée 102, Documentée 10, À corriger 14, Non comparable 8 ; 1 127 À RECHERCHER. Aucune commune terminée. La reprise des 1 127 rues restantes n'a PAS été commencée dans cette mission.
 Liens de contrôle (visite libre, pas `jeu=1`) : rue de la Chapelle http://localhost:5173/boulogne.html?boulogne=1&x=5835.7&z=-477.7&cap=-3.246 ; avenue Gournay http://localhost:5173/boulogne.html?boulogne=1&x=-1856.4&z=1482.3&cap=-4.014 ; rue du Denacre : coordonnées dans zr/vj-c3.json (non reprises ici).
 Non testé : conduite, FPS, nuit, pluie, iPad, mode `jeu=1`, collisions en jeu (seulement par test du code).
+
+## 18. Mission 27, lot 11 (13/12/2026)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot11`. Rues choisies : les mieux classées (primaires, secondaires, tertiaires, locales) parmi les « à rechercher » ; places, ponts, ronds-points et bois écartés. Photos sv22-c5_N.jpg, jeu avant zr27av-c5-N.jpg, planches pl-c5-*.jpg, avant/après Honvault pl-c5-hon.jpg.
+- Rues étudiées : 19 (Le Portel 2, Outreau 3, Boulogne 6, Wimille 1, Wimereux 4, Saint-Martin 3). 18 comparées ; chemin rural de la Warenne reste « à rechercher » (le panorama obtenu était un autre chemin, Équihen).
+- Corrigée réellement : 1 (chemin d'Honvault, 3 m sur le tronçon 5, rétrécissement visible, « vérifiée en partie »).
+- Reconstituées sans correction : 11. À corriger non corrigées : 5 (Montesquieu : chemin rose-brun à droite ; boulevard de l'Europe : bande rouge-brun ; Grisendal : écart de sol ; Bon Air ; Route Nationale de La Capelle : chaussée du jeu plus étroite que la réalité, pas d'option d'élargissement). Documentée : 1 (boulevard de la Liane, traversée cyclable rouge non reproduite).
+- Après le lot : 172 rues comparées sur 1 281 : vérifiée visuellement 5, vérifiée en partie 16, reconstituée 113, documentée 11, à corriger 19, non comparable 8 ; 1 109 À RECHERCHER. Par commune : Le Portel 31/126, Outreau 34/303, Boulogne hors Haute-Ville 45/483, Wimille 19/77, Wimereux 23/207, Saint-Martin 20/85. Aucune commune terminée.
+- Lien de contrôle (visite libre, pas jeu=1) : chemin d'Honvault http://localhost:5173/boulogne.html?boulogne=1&x=309&z=-2510.5&cap=-0.14
+Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.

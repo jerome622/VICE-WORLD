@@ -158,3 +158,6 @@ for (const [secteur, index, chaussee] of [
   ['1197_14133', 2, { largeur: 3, matiere: 'terre' }],
   ['1198_14138', 10, { bandes: 6 }],
 ] as [string, number, Chaussee][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], chaussee })
+
+// Mission 27, lot 11 : chemin d'Honvault (Wimereux), SV juin 2021 (au 10) : enrobé d'environ 3 m entre champ et haie ; tronçon 5 seul (4 m physiques).
+;((RELEVES['1203_14146'] ??= {})[5] = { ...RELEVES['1203_14146']?.[5], chaussee: { largeur: 3 } })
