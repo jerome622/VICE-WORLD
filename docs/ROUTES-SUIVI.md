@@ -426,3 +426,13 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot13`. 31 rues et places ce
 - Anomalies à traiter : chemin de Grisendal (sol gris), place Dalton, traversées cyclables rouges à confirmer (boulevard de la Liane), bandes cyclables rouges larges de l'avenue Kennedy.
 Liens (visite libre, pas jeu=1) : quai Duguay-Trouin http://localhost:5173/boulogne.html?boulogne=1&x=-2437.9&z=1961.2&cap=-6.266 ; avenue Kennedy http://localhost:5173/boulogne.html?boulogne=1&x=692.9&z=1385.6&cap=-0.07 ; boulevard Thiriez http://localhost:5173/boulogne.html?boulogne=1&x=235.4&z=-4369.4&cap=-0.192 ; avenue de la Mer http://localhost:5173/boulogne.html?boulogne=1&x=410.3&z=-4415.8&cap=-1.676
 Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
+
+## 22. Mission 14, lot 14 : rues commerçantes restantes (13/12/2026)
+
+Serveur relancé avant le lot (mémoire libre 15 Go sur 32 Go, port 5173 libre, page boulogne.html servie, captures fonctionnelles). Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot14`. Rue d'Outreau du Portel (vérifiée visuellement au lot 7) et rue Carnot de Wimereux (documentée sur une image de 2008, seule référence) n'ont pas été refaites.
+- 24 rues étudiées (Boulogne 14, Outreau/Le Portel/Wimereux/Saint-Martin pour le reste) ; 4 « non comparables » car le panorama portait une autre rue (rue Pasteur et rue Saint-Louis de Wimereux, avenue de Lattre de Tassigny, boulevard Chanzy).
+- Corrigées réellement (« vérifiée en partie ») : 3 : rue d'Outreau de Boulogne (enrobé rouge-brun délavé, tronçons 4 et 18, matière « enrobe_rouge » ajoutée car la teinte vive de la piste était trop forte), rue Notre-Dame de Wimereux (trottoir de brique rose), route de Desvres (trottoir rouge-brun). Chacune confirmée par un avant/après (pl-m31.jpg, pl-m31b.jpg). Soit 3 rues corrigées (4 tronçons).
+- Reconstituées : 17 (marquages jaunes de bordure, pavés rose d'un rond-point et d'un trottoir du boulevard Eurvin non reproduits).
+- Après le lot : 256 rues comparées sur 1 281 : vérifiée visuellement 5, vérifiée en partie 28, reconstituée 173, documentée 13, à corriger 20, non comparable 17 ; 1 025 À RECHERCHER. Par commune : Le Portel 42/126, Outreau 50/303, Boulogne hors Haute-Ville 75/483, Wimille 25/77, Wimereux 38/207, Saint-Martin 26/85. Aucune commune terminée.
+Liens (visite libre, pas jeu=1) : rue d'Outreau http://localhost:5173/boulogne.html?boulogne=1&x=-432.6&z=1440&cap=-4.049 ; rue Notre-Dame http://localhost:5173/boulogne.html?boulogne=1&x=298.1&z=-4656.2&cap=-3.264 ; route de Desvres http://localhost:5173/boulogne.html?boulogne=1&x=2059.1&z=74.9&cap=-2.81
+Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.

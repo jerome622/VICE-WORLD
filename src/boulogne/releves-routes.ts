@@ -9,7 +9,7 @@ export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; larg
 // `largeur` : mètres ; appliquée seulement du côté sans trottoir (un côté avec trottoir garde son bord physique). Raccord : sur `raccord` mètres (6 par défaut) à chaque bout, la largeur rejoint celle du tronçon voisin (moyenne) quand un voisin touche ce bout.
 // `matiere` : revêtement ('terre' = terre battue). `bord` : matière du bord laissé libre quand la chaussée est plus étroite que la donnée (rien par défaut : le terrain reste visible). `bandes` : nombre réel de bandes des passages piétons de ce tronçon.
 export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enrobe' | 'paves' | 'rouge'; bord?: 'terre' | 'aucun'; raccord?: number; bandes?: number; sureleve?: number }
-// Mission 28 : `largeur` peut dépasser la largeur physique (jusqu'à +6 m) : seule la peinture s'élargit, jamais Road.w ni les collisions ; un côté avec trottoir ou bande cyclable garde sa limite physique. `matiere: 'rouge'` = revêtement rouge-brun (velo_rouge). `sureleve` (m, 0 à 0,06) : relève la chaussée peinte au-dessus d'un sol qui la masque.
+// Mission 28 : `largeur` peut dépasser la largeur physique (jusqu'à +6 m) : seule la peinture s'élargit, jamais Road.w ni les collisions ; un côté avec trottoir ou bande cyclable garde sa limite physique. `matiere: 'rouge'` = revêtement rouge-brun délavé (enrobe_rouge). `sureleve` (m, 0 à 0,06) : relève la chaussée peinte au-dessus d'un sol qui la masque.
 export type Releve = { chaussee?: Chaussee; enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
   '1203_14141': {
@@ -38,7 +38,7 @@ Object.assign(RELEVES, {
 export const ROUTES_OFF = typeof location !== 'undefined' && location.search.includes('routes=non')
 
 // Résolution par côté (side = -1 gauche, +1 droite). Les relevés anciens (trottoir = un matériau pour les deux côtés) restent valables ; gauche/droite les précisent côté par côté.
-export const matiereChaussee = (m: NonNullable<Chaussee['matiere']>) => ({ terre: 'terre_battue', gravier: 'allee', enrobe: 'asphalte', paves: 'pave_gres', rouge: 'velo_rouge' } as const)[m]
+export const matiereChaussee = (m: NonNullable<Chaussee['matiere']>) => ({ terre: 'terre_battue', gravier: 'allee', enrobe: 'asphalte', paves: 'pave_gres', rouge: 'enrobe_rouge' } as const)[m]
 export const matiereBord = (b: Chaussee['bord']) => (b === 'terre' ? 'terre_battue' as const : undefined)
 export const coteDe = (r: Releve | undefined, side: number): Cote => (side < 0 ? r?.gauche : r?.droite) ?? {}
 export const sansTrottoir = (r: Releve | undefined, side: number) => Boolean(coteDe(r, side).aucun) || (r?.trottoir === 'aucun' && !coteDe(r, side).materiau && !coteDe(r, side).largeur)
@@ -191,4 +191,15 @@ for (const [secteur, index, rel] of [
   ['1203_14138', 9, { piste: { cote: 'gauche', type: 'bande', couleur: 'rouge', largeur: 1.5 } }],
   ['1202_14150', 0, { droite: { materiau: 'brique', largeur: 1.8, force: true } }],
   ['1203_14150', 75, { gauche: { materiau: 'brique', largeur: 1.4, force: true }, droite: { materiau: 'brique', largeur: 1.4, force: true } }],
+] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
+
+// Mission 14 (lot 14, rues commerçantes ; un à deux tronçons par rue, ceux du point de la photo) :
+// rue d'Outreau, Boulogne (SV juin 2025, au 17) : enrobé rouge-brun sur la chaussée, tronçons 4 et 18 (même sens que la vue) ;
+// rue Notre-Dame, Wimereux (SV juin 2019, au 12) : trottoir de brique rose d'environ 1,5 m à gauche de la photo = côté droit du tronçon 15 (sens opposé) ;
+// route de Desvres, Saint-Martin (SV juin 2025, au 30) : trottoir rouge-brun d'environ 1,5 m à droite de la photo = côté gauche du tronçon 18 (sens opposé).
+for (const [secteur, index, rel] of [
+  ['1201_14138', 4, { chaussee: { matiere: 'rouge' } }],
+  ['1201_14138', 18, { chaussee: { matiere: 'rouge' } }],
+  ['1203_14150', 15, { droite: { materiau: 'brique', largeur: 1.5, force: true } }],
+  ['1206_14141', 18, { gauche: { materiau: 'brique', largeur: 1.5, force: true } }],
 ] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })

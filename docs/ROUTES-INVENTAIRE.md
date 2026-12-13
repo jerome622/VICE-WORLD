@@ -2,7 +2,7 @@
 
 Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.json) hors secteurs 1203_14141 et 1204_14141 (Haute-Ville : voir ROUTES-SUIVI.md section 4). Commune = plus proche centre-ville (approximatif, aux limites une rue peut être dans la commune voisine). Longueur = somme des segments dans les secteurs chargés. Une rue absente de ce tableau n'a pas de nom OSM. Statut par rue : À rechercher / Documentée / Reconstituée / Vérifiée visuellement / À corriger / Non comparable (voir ROUTES-SUIVI.md section 10 pour les sources et les constats).
 
-## Le Portel : 126 rues nommées, 41 comparées à Street View
+## Le Portel : 126 rues nommées, 42 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -77,7 +77,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Impasse Stein | service | 142 | 1198_14137 | À rechercher |  |
 | Rue du Brigadier Rockingham | résidentielle | 140 | 1197_14135 | À rechercher |  |
 | Rue Jacques Cartier | résidentielle | 136 | 1197_14136 | À rechercher |  |
-| Rue Faidherbe | résidentielle | 134 | 1198_14137 | À rechercher |  |
+| Rue Faidherbe | résidentielle | 134 | 1198_14137 | Reconstituée | lot 14, SV avril 2023 (au 33) : enrobé étroit, stationnement à droite, trottoir droit ; jeu cohérent |
 | Rue Jean Pourre | résidentielle | 133 | 1197_14137 | À rechercher |  |
 | Place Poincaré | tertiaire | 129 | 1198_14137 | À rechercher |  |
 | Allée des Fleurs | service | 128 | 1199_14135 | À rechercher |  |
@@ -133,7 +133,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Chemin Rural de la Warenne | secondaire | 21 | 1198_14133 | À rechercher | lot 11 : le panorama obtenu est « Chem. de Gravois » (Équihen), pas la bonne rue ; non comparée |
 | Rue Henri Prudhomme | résidentielle | 12 | 1198_14132 | À rechercher |  |
 
-## Outreau : 303 rues nommées, 44 comparées à Street View
+## Outreau : 303 rues nommées, 50 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -188,7 +188,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Alfred Letailleur | résidentielle | 579 | 1200_14135 | À rechercher |  |
 | Rue du Havet | résidentielle | 575 | 1201_14133 | À rechercher |  |
 | Rue des Aciéries | locale | 567 | 1199_14140 | À rechercher |  |
-| Rue Pasteur | résidentielle | 554 | 1200_14137 | À rechercher |  |
+| Rue Pasteur | résidentielle | 554 | 1200_14137 | Reconstituée | lot 14, SV juin 2025 (au 63) : enrobé à axe pointillé, stationnement, trottoirs ; jeu cohérent |
 | Rue des Tilleuls | résidentielle | 546 | 1200_14135 | À rechercher |  |
 | Boulevard Jean-Jacques Rousseau | secondaire | 543 | 1201_14138 | Reconstituée | lot 13, SV juin 2025 (D119) : deux voies, arrêt de bus, bande médiane rayée non reproduite ; jeu cohérent pour la chaussée |
 | Allée Salvador Dali | résidentielle | 536 | 1201_14134 | À rechercher |  |
@@ -211,7 +211,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Roger Farjon | résidentielle | 407 | 1201_14138 | À rechercher |  |
 | Quai de l'Europe | service | 398 | 1198_14141 | À rechercher |  |
 | Rue André Pantigny | résidentielle | 395 | 1200_14136 | À rechercher |  |
-| Rue d'Outreau | résidentielle | 392 | 1201_14138 | À rechercher |  |
+| Rue d'Outreau | résidentielle | 392 | 1201_14138 | Vérifiée en partie | lot 14, SV juin 2025 (au 17, Boulogne) : chaussée en enrobé rouge-brun délavé ; relevé « chaussee » rouge sur les tronçons 4 et 18, visible dans l'avant/après (teinte un peu plus soutenue que la réalité) ; autres tronçons non relevés |
 | Allée des Étoiles | locale | 392 | 1202_14135 | À rechercher |  |
 | Rue d'Isly | locale | 385 | 1201_14139 | À rechercher |  |
 | Rue de l'Aubépine | résidentielle | 384 | 1199_14135 | À rechercher |  |
@@ -223,7 +223,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Allée du Petit Caporal | service | 357 | 1203_14135 | À rechercher |  |
 | Boulevard de la Liane | primaire | 348 | 1203_14135 | Documentée | lot 11 puis mission 28, SV juin 2025 (panneau D901E3, Saint-Léonard) : traversée cyclable rouge ; le panorama ne porte pas le nom de la rue (D901E3), rattachement non confirmé : rien posé |
 | Boulevard d'Arras | tertiaire | 342 | 1199_14138 | À rechercher |  |
-| Boulevard Chanzy | tertiaire | 341 | 1202_14138 | À rechercher |  |
+| Boulevard Chanzy | tertiaire | 341 | 1202_14138 | Non comparable | lot 14, SV juin 2025 (« 7 boulevard industriel ») : le panorama obtenu porte une autre rue ; non comparée |
 | Résidence Albert Gambart | résidentielle | 337 | 1201_14133 | À rechercher |  |
 | Rue Saint-Vincent de Paul | service | 336 | 1201_14139 | À rechercher |  |
 | Rue des Dunes | locale | 333 | 1199_14140 | À rechercher |  |
@@ -233,7 +233,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rive de la Liane | résidentielle | 319 | 1203_14137 | À rechercher |  |
 | Rue du Régiment de la Chaudière | résidentielle | 317 | 1200_14137 | À rechercher |  |
 | Rue Rosa Luxembourg | résidentielle | 316 | 1200_14138 | À rechercher |  |
-| Rue Pierre Curie | tertiaire | 316 | 1202_14133 | À rechercher |  |
+| Rue Pierre Curie | tertiaire | 316 | 1202_14133 | Reconstituée | lot 14, SV avril 2023 (au 11, D52) : enrobé, trottoir droit ; jeu cohérent |
 | Rue Ampère | résidentielle | 313 | 1203_14138 | À rechercher |  |
 | Rue de la Tour du Renard | résidentielle | 306 | 1201_14135 | À rechercher |  |
 | Rue Sœur Renée Tack | résidentielle | 303 | 1199_14137 | À rechercher |  |
@@ -253,7 +253,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue de la Marne | résidentielle | 262 | 1200_14135 | À rechercher |  |
 | Rue Hénon | résidentielle | 262 | 1200_14136 | À rechercher |  |
 | Allée Francisco Goya | résidentielle | 262 | 1201_14134 | À rechercher |  |
-| Rue de l'Égalité | tertiaire | 260 | 1200_14136 | À rechercher |  |
+| Rue de l'Égalité | tertiaire | 260 | 1200_14136 | Reconstituée | lot 14, SV juin 2025 (au 7038) : grande chaussée avec stationnement ; jeu cohérent |
 | Rue Voltaire | résidentielle | 258 | 1203_14137 | À rechercher |  |
 | Rue Paul Fort | résidentielle | 255 | 1199_14137 | À rechercher |  |
 | Rue Victor Hugo | résidentielle | 255 | 1200_14137 | À rechercher |  |
@@ -265,7 +265,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue des Flobarts | locale | 245 | 1199_14140 | À rechercher |  |
 | Rue d'Alsace | service | 238 | 1201_14140 | À rechercher |  |
 | Rue Jean-Jacques Rousseau | résidentielle | 237 | 1200_14137 | À rechercher |  |
-| Rue Haffreingue | tertiaire | 231 | 1202_14132 | À rechercher |  |
+| Rue Haffreingue | tertiaire | 231 | 1202_14132 | Reconstituée | lot 14, SV octobre 2024 (au 272) : enrobé, mur de pierre à gauche ; jeu cohérent |
 | Rue Ernest Descleve | résidentielle | 230 | 1201_14138 | À rechercher |  |
 | Rue Karl Marx | résidentielle | 226 | 1201_14137 | À rechercher |  |
 | Allée Alfred Siabas | résidentielle | 224 | 1201_14136 | À rechercher |  |
@@ -441,7 +441,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Residence des Flandres | service | 22 | 1200_14137 | À rechercher |  |
 | Route Nationale | secondaire | 4 | 1203_14135 | À rechercher |  |
 
-## Boulogne : 483 rues nommées, 61 comparées à Street View
+## Boulogne : 483 rues nommées, 75 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -485,7 +485,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue des Moulins | résidentielle | 592 | 1205_14143 | Reconstituée | lot 12, SV juin 2025 (au 19) : enrobé, passage piéton oblique ; jeu cohérent |
 | Rue Gerhard Hansen | résidentielle | 588 | 1203_14138 | À rechercher |  |
 | Rue Jules Baudelocque | résidentielle | 576 | 1203_14142 | À rechercher |  |
-| Rue Pasteur | résidentielle | 575 | 1206_14142 | À rechercher |  |
+| Rue Pasteur | résidentielle | 575 | 1206_14142 | Reconstituée | lot 14, SV juin 2025 (au 75) : enrobé, lignes jaunes non reproduites, trottoir droit ; jeu cohérent |
 | Rue Albert Calmette | résidentielle | 556 | 1203_14143 | À rechercher |  |
 | Rue Hénot | résidentielle | 556 | 1206_14141 | À rechercher |  |
 | Boulevard Auguste Comte | résidentielle | 552 | 1203_14140 | À rechercher |  |
@@ -505,15 +505,15 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue André Leduc | locale | 445 | 1199_14142 | À rechercher |  |
 | Rue du Tir à l'Arc | résidentielle | 445 | 1204_14138 | À rechercher |  |
 | Quai Gambetta | service | 435 | 1201_14141 | Reconstituée | lot 6 : pavés de brique rouge en chevrons (SV août 2016), ponton de bois côté eau non rendu, sol blanc alentour (photo aérienne) |
-| Rue de la Porte Gayole | secondaire | 435 | 1204_14140 | À rechercher |  |
+| Rue de la Porte Gayole | secondaire | 435 | 1204_14140 | Reconstituée | lot 14, SV juin 2025 (au 99) : enrobé, mur de pierre à gauche, ligne jaune de bordure non reproduite ; jeu cohérent |
 | Rue Louis Duflos | résidentielle | 433 | 1203_14142 | Reconstituée | enrobé gris, passage piéton rendu, trottoir enrobé |
 | Rue Léon Calon | locale | 425 | 1200_14142 | À rechercher |  |
-| Boulevard Beaucerf | tertiaire | 418 | 1203_14139 | À rechercher |  |
-| Rue Aristide Briand | résidentielle | 418 | 1204_14143 | À rechercher |  |
+| Boulevard Beaucerf | tertiaire | 418 | 1203_14139 | Reconstituée | lot 14, SV juin 2025 (« 129 D96 », rattachement à confirmer) : enrobé, passage piéton, arrêt de bus ; jeu cohérent |
+| Rue Aristide Briand | résidentielle | 418 | 1204_14143 | Reconstituée | lot 14, SV juin 2025 (au 55) : enrobé étroit, passage piéton oblique, ligne jaune de bordure non reproduite ; jeu cohérent |
 | Rue Huret Lagache | locale | 417 | 1200_14141 | À rechercher |  |
 | Rue de Solférino | secondaire | 413 | 1201_14140 | Reconstituée | lot 13, SV juin 2025 : enrobé, bande centrale plantée, passage piéton ; jeu cohérent |
 | Rue Claude Chappe | résidentielle | 413 | 1203_14144 | À rechercher |  |
-| Rue Édouard Branly | tertiaire | 413 | 1204_14140 | À rechercher |  |
+| Rue Édouard Branly | tertiaire | 413 | 1204_14140 | Reconstituée | lot 14, SV juin 2025 (au 2) : enrobé, axe pointillé, trottoir droit ; jeu cohérent |
 | Rue Victor Hugo | résidentielle | 409 | 1202_14141 | Vérifiée en partie | mission 24, SV juin 2025 (au 84) : trottoir de gauche (côté place) en dalles rouge-brun posé (tronçon 56, ~2,2 m estimés), comparé en capture (pl-vh24.jpg) : côté et couleur conformes ; trottoir droit enrobé gris inchangé ; autres tronçons NON relevés |
 | Rue Georges Honoré | service | 408 | 1200_14141 | À rechercher |  |
 | Place Jean Moulin | résidentielle | 407 | 1206_14141 | À rechercher |  |
@@ -566,7 +566,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Jean-Jacques Rousseau | résidentielle | 278 | 1206_14142 | À rechercher |  |
 | Rue Marteau | résidentielle | 270 | 1206_14141 | À rechercher |  |
 | Allée de Bourgogne | résidentielle | 269 | 1204_14144 | À rechercher |  |
-| Rue Saint-Louis | résidentielle | 268 | 1202_14141 | À rechercher |  |
+| Rue Saint-Louis | résidentielle | 268 | 1202_14141 | Reconstituée | lot 14, SV juin 2025 (au 34) : enrobé, marquage jaune de stationnement non reproduit, trottoirs ; jeu cohérent |
 | Rue du Maréchal Ney | résidentielle | 266 | 1205_14144 | À rechercher |  |
 | Rue Aspirant Leuregans | résidentielle | 266 | 1203_14142 | Reconstituée | enrobé gris, trottoir enrobé, stationnement |
 | Sentier de Belle Isle | service | 264 | 1205_14139 | À rechercher |  |
@@ -603,7 +603,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Place de Bretagne | résidentielle | 238 | 1204_14143 | À rechercher |  |
 | Rue de Bertinghen | résidentielle | 237 | 1204_14138 | À rechercher |  |
 | Rue Bertulphe Gosselin | résidentielle | 236 | 1203_14142 | Reconstituée | enrobé gris, passages et plateau surélevé, trottoir enrobé |
-| Avenue Bressloff | résidentielle | 236 | 1205_14143 | À rechercher |  |
+| Avenue Bressloff | résidentielle | 236 | 1205_14143 | Reconstituée | lot 14, SV juin 2025 (au 5) : enrobé, stationnement, trottoir droit ; jeu cohérent |
 | Rue Charles de Montesquieu | résidentielle | 236 | 1206_14142 | À rechercher |  |
 | Rue d'Alprech | résidentielle | 235 | 1202_14143 | À rechercher |  |
 | Rue du Docteur Duchenne | service | 234 | 1201_14140 | À rechercher |  |
@@ -626,10 +626,10 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue de la Frégate | résidentielle | 219 | 1202_14142 | À rechercher |  |
 | Allée du Wimereux | service | 215 | 1201_14143 | À rechercher |  |
 | Rue de Rosny | résidentielle | 214 | 1204_14138 | À rechercher |  |
-| Rue Jean Jaurès | résidentielle | 214 | 1206_14142 | À rechercher |  |
+| Rue Jean Jaurès | résidentielle | 214 | 1206_14142 | Reconstituée | lot 14, SV juin 2025 (au 9) : enrobé étroit en virage, bordures jaunes non reproduites ; jeu cohérent |
 | Rue des Pipots | résidentielle | 213 | 1203_14140 | À rechercher |  |
 | Allée Boieldieu | service | 213 | 1203_14143 | À rechercher |  |
-| Avenue de Lattre de Tassigny | secondaire | 213 | 1205_14141 | À rechercher |  |
+| Avenue de Lattre de Tassigny | secondaire | 213 | 1205_14141 | Non comparable | lot 14, SV juin 2025 (« 59 route de Saint-Omer ») : le panorama obtenu porte une autre rue ; non comparée |
 | Rue de l'Ancien Rivage | résidentielle | 212 | 1203_14140 | À rechercher |  |
 | Rue du Révérend Père Halluin | résidentielle | 211 | 1204_14144 | À rechercher |  |
 | Rue Corneille | résidentielle | 210 | 1205_14143 | À rechercher |  |
@@ -637,10 +637,10 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue des Corsaires | résidentielle | 209 | 1202_14142 | À rechercher |  |
 | Allée des Peupliers | résidentielle | 209 | 1205_14140 | Documentée | le panorama tombe sur la rue de l'Hôpital : enrobé gris, ligne de rive, talus herbeux |
 | Résidence Auguste Comte | résidentielle | 209 | 1205_14143 | À rechercher |  |
-| Rue Roger Salengro | résidentielle | 209 | 1206_14141 | À rechercher |  |
+| Rue Roger Salengro | résidentielle | 209 | 1206_14141 | Reconstituée | lot 14, SV juin 2025 (au 18) : enrobé étroit, barrières, passage piéton ; jeu cohérent |
 | Rue Alexander Fleming | résidentielle | 206 | 1202_14143 | À rechercher |  |
 | Rue du Pot d'Etain | résidentielle | 205 | 1202_14140 | À rechercher |  |
-| Route de Desvres | tertiaire | 204 | 1206_14141 | À rechercher |  |
+| Route de Desvres | tertiaire | 204 | 1206_14141 | Vérifiée en partie | lot 14, SV juin 2025 (au 30) : trottoir rouge-brun à droite de la photo ; relevé brique 1,5 m sur le tronçon 18, visible dans l'avant/après ; autres tronçons non relevés |
 | Rue de Béthune | résidentielle | 203 | 1202_14142 | À rechercher |  |
 | Square Molière | résidentielle | 201 | 1202_14141 | À rechercher |  |
 | Rue Blanzy Pourre | résidentielle | 199 | 1204_14139 | À rechercher |  |
@@ -677,7 +677,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue du Parc Saint-Pierre | résidentielle | 173 | 1202_14142 | À rechercher |  |
 | Rue du Maréchal Berthier | résidentielle | 173 | 1202_14143 | À rechercher |  |
 | Rue du Colonel Dupuis | résidentielle | 172 | 1204_14140 | À rechercher |  |
-| Rue Léon Blum | résidentielle | 172 | 1205_14142 | À rechercher |  |
+| Rue Léon Blum | résidentielle | 172 | 1205_14142 | Reconstituée | lot 14, SV juin 2025 (au 4) : enrobé à lignes de rive, trottoirs enherbés ; jeu cohérent |
 | Rue de Strasbourg | résidentielle | 171 | 1202_14142 | À rechercher |  |
 | Résidence Beaurepaire | service | 171 | 1203_14143 | À rechercher |  |
 | Rue Auguste Renoir | résidentielle | 171 | 1205_14141 | À rechercher |  |
@@ -766,7 +766,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Square Cherubini | service | 121 | 1203_14143 | À rechercher |  |
 | Rue Pierre Bourdan | résidentielle | 121 | 1205_14140 | À rechercher |  |
 | Allée Gustave Flaubert | résidentielle | 120 | 1202_14139 | À rechercher |  |
-| Rue de l'Aiglon | secondaire | 120 | 1205_14144 | À rechercher |  |
+| Rue de l'Aiglon | secondaire | 120 | 1205_14144 | Reconstituée | lot 14, SV juin 2025 (au 2) : enrobé à lignes de rive, stationnement ; jeu cohérent |
 | Rue du Stade | résidentielle | 120 | 1207_14141 | À rechercher |  |
 | Sentier du Vieil Atre | piétonne | 118 | 1204_14140 | À rechercher |  |
 | Square Anita Conti | service | 116 | 1201_14143 | À rechercher |  |
@@ -910,7 +910,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue du Renard | résidentielle | 31 | 1202_14141 | À rechercher |  |
 | Cour des Potiers | service | 31 | 1202_14141 | À rechercher |  |
 | Impasse de la Redoute | service | 30 | 1202_14142 | À rechercher |  |
-| Boulevard Eurvin | secondaire | 30 | 1204_14140 | À rechercher |  |
+| Boulevard Eurvin | secondaire | 30 | 1204_14140 | Reconstituée | lot 14, SV juin 2025 (au 115) : rond-point à anneau en pavés rose et trottoir de pavés rose non reproduits ; chaussée cohérente |
 | Place Jean Febvay | piétonne | 29 | 1202_14140 | À rechercher |  |
 | Rue du Mont Jean Bart | résidentielle | 29 | 1202_14141 | À rechercher |  |
 | Cour Vion | service | 29 | 1203_14140 | À rechercher |  |
@@ -1011,7 +1011,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Place Lamartine | résidentielle | 16 | 1205_14145 | À rechercher |  |
 | Rue Raoul Lebeurre | tertiaire | 12 | 1206_14150 | À rechercher |  |
 
-## Wimereux : 207 rues nommées, 35 comparées à Street View
+## Wimereux : 207 rues nommées, 38 comparées à Street View
 
 | Rue | Type OSM | Long. (m) | Secteur | Statut | Constat |
 |---|---|---|---|---|---|
@@ -1122,7 +1122,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Alfred de Vigny | résidentielle | 187 | 1205_14154 | À rechercher |  |
 | Rue Georges Romain | résidentielle | 186 | 1203_14151 | Vérifiée visuellement | lot 6 : ligne jaune continue au pied du trottoir ajoutée (SV août 2017) ; coupée aux passages |
 | Sentier de la Gare | service | 183 | 1204_14150 | À rechercher |  |
-| Rue Notre-Dame | résidentielle | 179 | 1203_14150 | À rechercher |  |
+| Rue Notre-Dame | résidentielle | 179 | 1203_14150 | Vérifiée en partie | lot 14, SV juin 2019 (au 12) : trottoir de brique rose à gauche de la photo ; relevé brique 1,5 m sur le tronçon 15, visible dans l'avant/après ; trottoir de l'autre côté non relevé ; autres tronçons non relevés |
 | Rue Jean-François Pilâtre de Rozier | résidentielle | 179 | 1204_14150 | À rechercher |  |
 | Rue Fort de Croy | résidentielle | 172 | 1203_14150 | À rechercher |  |
 | Rue des Mauriciens | résidentielle | 171 | 1203_14150 | À rechercher |  |
@@ -1158,7 +1158,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Édouard Lalo | résidentielle | 114 | 1206_14154 | À rechercher |  |
 | Avenue Agrippa | résidentielle | 109 | 1203_14149 | À rechercher |  |
 | Allée des Saules | service | 108 | 1204_14153 | À rechercher |  |
-| Rue Pasteur | résidentielle | 103 | 1203_14149 | À rechercher |  |
+| Rue Pasteur | résidentielle | 103 | 1203_14149 | Non comparable | lot 14, SV juin 2021 (« 165 D940 », avenue de la Manche) : le panorama obtenu porte une autre rue ; non comparée |
 | Rue Victor Massé | résidentielle | 103 | 1206_14154 | À rechercher |  |
 | Rue de l'Aurore | zone de rencontre | 99 | 1203_14151 | À rechercher |  |
 | Rue de Walkyrie | résidentielle | 98 | 1203_14150 | À rechercher |  |
@@ -1179,7 +1179,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Place de la Gare | service | 81 | 1204_14150 | Reconstituée | lot 13, SV juin 2025 (place Emmanuel Vanhoutte, nom voisin) : grand espace enrobé avec stationnement ; jeu cohérent, rattachement à confirmer |
 | Allée des Rosiers | résidentielle | 79 | 1204_14154 | À rechercher |  |
 | Rue Michel Cépède | résidentielle | 76 | 1203_14150 | À rechercher |  |
-| Rue Saint-Louis | résidentielle | 72 | 1203_14150 | À rechercher |  |
+| Rue Saint-Louis | résidentielle | 72 | 1203_14150 | Non comparable | lot 14, SV oct. 2012 (« 30 D233E1 ») : le panorama obtenu porte une autre rue ; non comparée |
 | Rue du Commandant Ducuing | résidentielle | 72 | 1203_14153 | À rechercher |  |
 | Rue du Transvaal | résidentielle | 71 | 1203_14149 | À rechercher |  |
 | Rue Jacques Charles | résidentielle | 70 | 1205_14150 | À rechercher |  |

@@ -78,7 +78,7 @@ const big = run(wide, { chaussee: { largeur: wide.w + 3 } })
 assert.ok(lateral(big, wide, mid) > wide.w / 2 + 1.2, 'chaussée visuellement élargie')
 assert.ok(lateral(big, wide, 0.3) < lateral(big, wide, mid), 'raccord : retour vers la largeur physique au bout (carrefour)')
 const rouge = run(wide, { chaussee: { largeur: wide.w, matiere: 'rouge' } })
-assert.ok(pos(rouge, 'velo_rouge').length > 0 && pos(rouge, 'asphalte').length < pos(base, 'asphalte').length, 'revêtement rouge-brun')
+assert.ok(pos(rouge, 'enrobe_rouge').length > 0 && pos(rouge, 'asphalte').length < pos(base, 'asphalte').length, 'revêtement rouge-brun')
 const maxY = (m, name) => { const p = pos(m, name); let y = -1e9; for (let k = 1; k < p.length; k += 3) y = Math.max(y, p[k]); return y }
 assert.ok(maxY(run(wide, { chaussee: { sureleve: 0.05 } }), 'asphalte') > maxY(base, 'asphalte') + 0.04, 'surélévation visuelle')
 assert.ok(maxY(run(wide, { chaussee: { sureleve: 5 } }), 'asphalte') < maxY(base, 'asphalte') + 0.07, 'surélévation plafonnée')
