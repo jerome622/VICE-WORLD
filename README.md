@@ -10,6 +10,23 @@ Puis http://localhost:5173/boulogne.html?boulogne=1&jeu=1
 
 Attention : `npm run build` vide le dossier `dist`. Pour vérifier sans construire : `npx tsc --noEmit`, tests dans `tools/boulogne/test*.mjs`.
 
+# Où en est le projet (au 13/12/2026)
+
+Rien de ce qui suit n'a encore été jugé visuellement par le propriétaire du projet.
+
+## Fait depuis le 09/12
+- **Remparts** : 5 chaînes de courtines avec chemin de ronde, escaliers (estimés) et garde-corps. Le chemin de ronde est désormais caché par défaut ; `&ronde=oui` le remet.
+- **Place de la Résistance** : palais de justice à sept travées, bâtiment d'angle en brique, pavés, places en épi, jardin du beffroi, rue Saint-Jean (`&place=non` = avant).
+- **Façades de la Haute-Ville** (519 bâtiments) : 164 vérifiées sur Street View, 80 documentées, 247 reconstituées, 27 non rattachables, 1 à corriger. Suivi : `docs/FACADES-SUIVI.csv`, détails : `docs/NOTE-CHANTIER-FACADES-ROUTES.md`.
+- **Routes et chaussées** : asphalte, trottoirs, pavés, lignes de rive. 68 rues comparées sur 1 281 ; aucune commune terminée (`&routes=non` = avant). Suivi : `docs/ROUTES-SUIVI.md`.
+- **Éditeur d'objets** (`&editeur=1`) : on clique sur presque tout (arbres, bancs, voitures, pièces de façade, enseignes, bâtiments, voies, monuments, murs du rempart) pour le déplacer, le tourner (flèches et anneaux), l'agrandir, le dupliquer ou le masquer, et on peut poser ses propres objets et sols. Tout est noté à part dans `public/data/boulogne/mes-objets.json` (fichier personnel, non versionné). `&mesobjets=non` = jeu sans aucune modification. Mode d'emploi et limites : `docs/NOTE-EDITEUR.md`.
+
+## Non testé
+Vraie souris dans l'éditeur (essais faits par clics simulés), rotation d'un bâtiment ou d'une route déplacés, conduite réelle, FPS récents, nuit complète, iPad.
+
+## Question ouverte sur les routes
+Continuer toutes les rues une par une, seulement les axes principaux, ou arrêter.
+
 # Tout ce qui reste à faire (au 09/12/2026)
 
 - Place de la Résistance (09/12) : pavés, places en épi, pots, terrasse faits (docs/place-resistance/RAPPORT.md, `&place=non`), non validé ; reste : raccord nord dentelé, horodateurs/lampadaires non observés, Street View non vu.
