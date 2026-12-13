@@ -26,7 +26,7 @@ export function createCars(scene: THREE.Scene, district: District, ground: World
   }
   const posts = (box: CarBox) => ground.near(box.x, box.z, 4).filter(([x, z, r]) => carHitsSolid(box, { x, z, r, hx: r, hz: r })).length
 
-  const add = (x: number, z: number, heading: number) => {
+  const add = (x: number, z: number, heading: number, style: CarStyle = STYLES[cars.length % STYLES.length]!, paint = PAINTS[cars.length % PAINTS.length]!) => {
     const world = {
       // on roule partout (trottoirs, herbe) ; murs, eau, poteaux et voitures arrêtent.
       // bloqué si la nouvelle position touche plus de choses que l'ancienne : on peut toujours se dégager
@@ -35,14 +35,14 @@ export function createCars(scene: THREE.Scene, district: District, ground: World
       circleBlocked: (px: number, pz: number, radius: number) => ground.blocked(px, pz, radius) !== null
         || cars.some((other) => other !== car && Math.hypot(other.position.x - px, other.position.z - pz) < 1.6),
     }
-    const car: Vehicle = new Vehicle(scene, world, STYLES[cars.length % STYLES.length]!, PAINTS[cars.length % PAINTS.length]!)
+    const car: Vehicle = new Vehicle(scene, world, style, paint)
     car.bounds = bounds
     car.slide = true
     car.agile = true
     car.ground = ground.height
     car.surface = (px, pz) => ground.drivable(px, pz) ? 1 : 0.72
     // &conduite=ancienne dans l'adresse pour comparer avec l'ancienne conduite
-    if (!(globalThis.location?.search ?? '').includes('conduite=ancienne')) car.sim = createDrive(SPECS[baseStyle(STYLES[cars.length % STYLES.length]!)])
+    if (!(globalThis.location?.search ?? '').includes('conduite=ancienne')) car.sim = createDrive(SPECS[baseStyle(style)])
     car.place(x, z, heading)
     cars.push(car)
     return car
@@ -56,6 +56,13 @@ export function createCars(scene: THREE.Scene, district: District, ground: World
     if (road.kind.startsWith('Route à') && (!first || d < first.d)) first = { x: f.x, z: f.z, d, heading: Math.atan2(-f.dx, -f.dz) + (road.oneway < 0 ? Math.PI : 0) }
   }
   if (first) add(first.x, first.z, first.heading)
+  // la Dualtron Aminia est garée près du point d'apparition, sur le premier endroit libre
+  const right = { x: Math.cos(spawn.heading), z: -Math.sin(spawn.heading) }
+  // d'abord sur la chaussée, devant la première voiture (la Dualtron peut en repartir), sinon près du joueur
+  const spots: [number, number, number][] = first ? [[6, 0, first.heading], [8, 0, first.heading], [6, 1.5, first.heading], [6, -1.5, first.heading]].map(([d, side, h]) => [first.x - Math.sin(h!) * d! + Math.cos(h!) * side!, first.z - Math.cos(h!) * d! - Math.sin(h!) * side!, h!]) : []
+  for (const [d, side] of [[3, 2], [3, -2], [4, 3], [4, -3], [2, 2.5], [2, -2.5], [5, 2], [5, -2]] as const) spots.push([spawn.x - Math.sin(spawn.heading) * d + right.x * side, spawn.z - Math.cos(spawn.heading) * d + right.z * side, spawn.heading])
+  const spot = spots.find(([x, z]) => ground.blocked(x, z, 0.8) === null && !ground.water(x, z))
+  if (spot) add(spot[0], spot[1], spot[2], 'scooter', '#d9dcde')
   // les autres occupent de vraies places de stationnement (retirées du décor fixe)
   for (const spot of district.reserved) add(spot.x, spot.z, spot.angle - Math.PI / 2)
   return cars

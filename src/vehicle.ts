@@ -3,12 +3,14 @@ import type { OsmRoadNetwork } from './osm-network'
 import { CAR_SPECS, carBody, carModelWheels, carPaint, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
 import type { CarBox, CollisionWorld } from './collision'
 import { spring, type Drive } from './physique'
+import { createRider } from './pilote'
 
 export type DriveInput = { throttle: number; steer: number; handbrake?: boolean }
 
 export class Vehicle {
   readonly root = new THREE.Group()
   private readonly body = new THREE.Group()
+  rider: THREE.Group | null = null // pilote de la trottinette, visible seulement quand on la conduit
   private readonly world: Pick<CollisionWorld, 'carBlocked' | 'circleBlocked'>
   readonly style: CarStyle
   // limites et sol du monde où l'on roule ; par défaut, ceux du quartier d'origine (plat)
@@ -52,6 +54,7 @@ export class Vehicle {
   private buildCar() {
     const spec = CAR_SPECS[this.style]
     this.body.add(...partMeshes(carBody(this.style, true), this.paint))
+    if (this.style === 'scooter') this.body.add(this.rider = createRider())
     const seat = new THREE.MeshStandardMaterial({ color: '#6e4a34', roughness: 0.7 })
     if (this.style === 'sport') for (const side of [-1, 1]) {
       const back = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.5, 0.16), seat)

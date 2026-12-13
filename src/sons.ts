@@ -6,6 +6,7 @@ import { createEngineSamples } from './sons-moteur'
 
 // order : explosions par tour ; waves : harmoniques ; cut : brillance ; knock : claquement ; hiss : souffle
 const PROFILES: Record<BaseStyle, { order: number; waves: number[]; cut: number; gain: number; knock: number; hiss: number }> = {
+  scooter: { order: 8, waves: [1, 0.25, 0.1], cut: 2600, gain: 0.4, knock: 0, hiss: 0.04 },
   sport: { order: 4, waves: [1, 0.8, 0.55, 0.5, 0.35, 0.3, 0.2, 0.15], cut: 3200, gain: 1, knock: 0.1, hiss: 0.25 },
   sedan: { order: 2, waves: [1, 0.55, 0.3, 0.18, 0.1, 0.06], cut: 1500, gain: 0.7, knock: 0.05, hiss: 0.1 },
   compact: { order: 1.5, waves: [1, 0.3, 0.7, 0.2, 0.4, 0.1, 0.2], cut: 2300, gain: 0.65, knock: 0.2, hiss: 0.15 },
@@ -130,7 +131,7 @@ export function createSounds() {
     // vrais enregistrements pour la sportive : le moteur synthétique se tait
     if (car.style === 'sport' && sport?.ready) { set(n.engine.gain, 0, 0.025); sport.update(rpm, load, car.shifting, dt) } else sport?.stop()
     const base = baseStyle(car.style)
-    if (base !== 'sport' && engine?.ready && !cranking) { set(n.engine.gain, 0, 0.025); engine.update(rpm, load, (PITCH[base] ?? 1) * (car.shifting ? 0.97 : 1)) } else engine?.stop()
+    if (base !== 'sport' && base !== 'scooter' && engine?.ready && !cranking) { set(n.engine.gain, 0, 0.025); engine.update(rpm, load, (PITCH[base] ?? 1) * (car.shifting ? 0.97 : 1)) } else engine?.stop()
     if (car.gear !== gear) {
       gear = car.gear
       n.thud.gain.cancelScheduledValues(now)

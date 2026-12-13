@@ -1,8 +1,10 @@
 // Physique d'une voiture : masse, pneus avant et arrière, boîte automatique, transfert de masse et suspension.
 // Sans affichage ni Three.js. Repère voiture : u vers l'avant, w vers la droite, r > 0 = tourne à droite.
-export type Spec = { mass: number; a: number; b: number; cg: number; grip: number; torque: number; drive: 'arriere' | 'avant' | '4x4'; wheel: number; rear?: number }
+export type Spec = { mass: number; a: number; b: number; cg: number; grip: number; torque: number; drive: 'arriere' | 'avant' | '4x4'; wheel: number; rear?: number; gears?: number[] }
 export const SPORT: Spec = { mass: 1450, a: 1.35, b: 1.45, cg: 0.46, grip: 1.15, torque: 390, drive: 'arriere', wheel: 0.43 }
-export const SPECS: Record<'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van', Spec> = {
+export const SPECS: Record<'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter', Spec> = {
+  // trottinette électrique (scooter + pilote ≈ 100 kg), un seul rapport, vitesse de pointe autour de 60 km/h
+  scooter: { mass: 100, a: 0.42, b: 0.42, cg: 0.75, grip: 1.0, torque: 8, drive: 'arriere', wheel: 0.108, gears: [1] },
   sport: SPORT,
   sedan: { mass: 1500, a: 1.3, b: 1.42, cg: 0.54, grip: 1.05, torque: 280, drive: 'avant', wheel: 0.38, rear: 1.18 },
   compact: { mass: 1100, a: 1.1, b: 1.45, cg: 0.54, grip: 1.03, torque: 175, drive: 'avant', wheel: 0.35, rear: 1.18 },
@@ -35,11 +37,12 @@ export function createDrive(spec: Spec) {
     // moteur et boîte
     const reverse = s.u < 0.5 && throttle < 0
     const braking = (s.u > 0.5 && throttle < 0) || (s.u < -0.5 && throttle > 0)
-    const ratio = (reverse || s.u < -0.5 ? 3.3 : GEARS[s.gear - 1]!) * FINAL
+    const gears = spec.gears ?? GEARS
+    const ratio = (reverse || s.u < -0.5 ? 3.3 : gears[s.gear - 1]!) * FINAL
     s.rpm = clamp(Math.abs(s.u) / spec.wheel * ratio * 30 / Math.PI, 900, REDLINE)
     s.shift = Math.max(0, s.shift - dt)
     if (!s.shift && s.u > 1) {
-      if (s.rpm > 6500 && s.gear < GEARS.length) { s.gear++; s.shift = 0.25 } else if (s.rpm < 2600 && s.gear > 1) { s.gear--; s.shift = 0.2 }
+      if (s.rpm > 6500 && s.gear < gears.length) { s.gear++; s.shift = 0.25 } else if (s.rpm < 2600 && s.gear > 1) { s.gear--; s.shift = 0.2 }
     }
     if (s.u <= 1) s.gear = 1
     const torque = spec.torque * (0.72 + 0.28 * Math.sin(Math.PI * clamp(s.rpm / REDLINE, 0, 1))) * (s.rpm >= REDLINE ? 0 : 1)

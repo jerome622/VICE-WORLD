@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 // Voiture procédurale partagée : l'avant regarde -Z, le sol est à y = 0.
-export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van'
+export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter'
 // variantes : autres modèles (autre couleur d'origine) de la même carrosserie ; mêmes cotes, même physique, même son
 export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv' } as const satisfies Record<string, BaseStyle>
 export type CarStyle = BaseStyle | keyof typeof VARIANTS
@@ -26,6 +26,8 @@ const BASE_SPECS: Record<BaseStyle, Spec> = {
   compact: { width: 1.76, length: 4.05, wheel: 0.32, axle: 1.28, nose: 0.72, hood: 0.88, belt: 0.98, roof: 1.46, deck: 1.0, cabin: [-0.85, -0.1, 0.95, 1.7] },
   wagon: { width: 1.84, length: 4.65, wheel: 0.35, axle: 1.4, nose: 0.74, hood: 0.92, belt: 1.02, roof: 1.5, deck: 1.3, cabin: [-0.95, -0.25, 1.55, 2.2] },
   suv: { width: 1.86, length: 4.5, wheel: 0.37, axle: 1.35, nose: 0.9, hood: 1.08, belt: 1.12, roof: 1.65, deck: 1.15, cabin: [-0.9, -0.35, 1.4, 2.1] },
+  // trottinette électrique debout (Dualtron Aminia) : cotes du modèle 3D, 1,17 m de long, guidon 0,66 m
+  scooter: { width: 0.66, length: 1.17, wheel: 0.108, axle: 0.42, nose: 0.5, hood: 0.5, belt: 0.5, roof: 1.15, deck: 0.2, cabin: [0, 0, 0, 0] },
   van: { width: 2.05, length: 5.4, wheel: 0.36, axle: 1.7, nose: 0.9, hood: 1.05, belt: 1.3, roof: 2.3, deck: 2.25, cabin: [-1.6, -1.1, -0.2, 0.0] },
 }
 export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])) } as Record<CarStyle, Spec>
@@ -261,10 +263,38 @@ tameSpecular(carMaterials.chrome, 0.3)
 
 // Vrais modèles de véhicules (CC0, voir public/models/cars/LICENCES.md) : carrosserie et roues dans un seul maillage.
 // Les styles sans modèle gardent la carrosserie générée plus haut. yaw : le modèle regarde +Z, la voiture du jeu -Z.
-const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', sport: 'white-compact-coupe', sedan2: 'red-sedan-car', sedan3: 'navy-blue-sedan-car', compact2: 'burgundy-hatchback-car', compact3: 'beige-hatchback-car', suv2: 'red-crossover-suv', suv3: 'blue-crossover-suv', suv4: 'silver-crossover-suv' }
+const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', scooter: 'electric-stand-up-scooter-unfolded', sport: 'white-compact-coupe', sedan2: 'red-sedan-car', sedan3: 'navy-blue-sedan-car', compact2: 'burgundy-hatchback-car', compact3: 'beige-hatchback-car', suv2: 'red-crossover-suv', suv3: 'blue-crossover-suv', suv4: 'silver-crossover-suv' }
 type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number }
 const models = new Map<CarStyle, { geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; material: THREE.MeshStandardMaterial }>()
 export const carModelWheels = (style: CarStyle) => models.get(style)?.wheels ?? []
+
+// copie de g (sans index) limitée aux triangles retenus, recentrée sur shift
+function pickTriangles(g: THREE.BufferGeometry, pick: (t: number) => boolean, shift?: { x: number; y: number; z: number }) {
+  const count = g.attributes.position!.count / 3, out = new THREE.BufferGeometry()
+  for (const name of Object.keys(g.attributes)) {
+    const a = g.attributes[name]! as THREE.BufferAttribute, size = a.itemSize, list: number[] = []
+    for (let t = 0; t < count; t++) if (pick(t)) for (let k = 0; k < 3; k++) for (let c = 0; c < size; c++) list.push(a.array[(t * 3 + k) * size + c]!)
+    out.setAttribute(name, new THREE.BufferAttribute(new Float32Array(list), size))
+  }
+  if (shift) out.translate(-shift.x, -shift.y, -shift.z)
+  out.computeBoundingSphere()
+  return out
+}
+
+// trottinette : les triangles marqués « wheel » (pneus, jantes, moyeux) sont séparés en roue avant (z < 0) et roue arrière
+function splitScooter(source: THREE.BufferGeometry) {
+  const g = source.index ? source.toNonIndexed() : source.clone()
+  const pos = g.attributes.position!, flag = g.attributes.wheel!, count = pos.count / 3
+  const owner = new Int8Array(count).fill(-1)
+  for (let t = 0; t < count; t++) if (flag.getX(t * 3) > 0.5) owner[t] = (pos.getZ(t * 3) + pos.getZ(t * 3 + 1) + pos.getZ(t * 3 + 2)) / 3 < 0 ? 0 : 1
+  const wheels = [0, 1].map((id) => {
+    const box = new THREE.Box3()
+    for (let t = 0; t < count; t++) if (owner[t] === id) for (let k = 0; k < 3; k++) box.expandByPoint(new THREE.Vector3().fromBufferAttribute(pos, t * 3 + k))
+    const c = box.getCenter(new THREE.Vector3())
+    return { geometry: pickTriangles(g, (t) => owner[t] === id, c), x: c.x, y: c.y, z: c.z }
+  })
+  return { body: pickTriangles(g, (t) => owner[t] === -1), wheels }
+}
 
 // le modèle est un seul maillage : on en détache les roues pour qu'elles tournent et braquent.
 // Centre de chaque roue : milieu des points qui touchent le sol ; un triangle est une roue s'il est dans le disque de la roue, côté flanc
@@ -286,19 +316,31 @@ function splitWheels(source: THREE.BufferGeometry, radius: number) {
     for (let k = 0; k < 3; k++) { cx += pos.getX(t * 3 + k) / 3; cy += pos.getY(t * 3 + k) / 3; cz += pos.getZ(t * 3 + k) / 3 }
     wheels.forEach((w, i) => { if (Math.sign(cx) === Math.sign(w.x) && Math.abs(cx) > Math.abs(w.x) - 0.32 && Math.hypot(cy - w.y, cz - w.z) < reach) owner[t] = i })
   }
-  const names = Object.keys(g.attributes)
-  const build = (pick: (t: number) => boolean, shift?: { x: number; y: number; z: number }) => {
-    const out = new THREE.BufferGeometry()
-    for (const name of names) {
-      const a = g.attributes[name]! as THREE.BufferAttribute, size = a.itemSize, list: number[] = []
-      for (let t = 0; t < count; t++) if (pick(t)) for (let k = 0; k < 3; k++) for (let c = 0; c < size; c++) list.push(a.array[(t * 3 + k) * size + c]!)
-      out.setAttribute(name, new THREE.BufferAttribute(new Float32Array(list), size))
-    }
-    if (shift) out.translate(-shift.x, -shift.y, -shift.z)
-    out.computeBoundingSphere()
-    return out
-  }
+  const build = (pick: (t: number) => boolean, shift?: { x: number; y: number; z: number }) => pickTriangles(g, pick, shift)
   return { body: build((t) => owner[t] === -1), wheels: wheels.map((w, i) => ({ geometry: build((t) => owner[t] === i, w), x: w.x, y: w.y, z: w.z })) }
+}
+
+// le modèle de la trottinette est couché sur X (avant vers +X) : on le tourne pour que l'avant regarde +Z
+const TURN: Partial<Record<CarStyle, number>> = { scooter: -Math.PI / 2 }
+// modèle en plusieurs pièces : une seule géométrie, la couleur moyenne de chaque texture devient la couleur des sommets
+function mergeColoured(meshes: THREE.Mesh[]) {
+  const average = (m: THREE.MeshStandardMaterial) => {
+    const img = m.map?.image as (CanvasImageSource & { width: number; height: number }) | undefined
+    if (!img) return m.color.clone()
+    const c = document.createElement('canvas'); c.width = c.height = 1
+    const g = c.getContext('2d')!; g.drawImage(img, 0, 0, img.width, img.height, 0, 0, 1, 1)
+    const [r, gr, b] = g.getImageData(0, 0, 1, 1).data
+    return new THREE.Color().setRGB(r! / 255, gr! / 255, b! / 255, THREE.SRGBColorSpace)
+  }
+  const parts = meshes.map((mesh) => {
+    const g = mesh.geometry.clone(); g.applyMatrix4(mesh.matrixWorld); g.deleteAttribute('uv')
+    const c = average(mesh.material as THREE.MeshStandardMaterial), n = g.attributes.position!.count, colors = new Float32Array(n * 3)
+    for (let i = 0; i < n; i++) c.toArray(colors, i * 3)
+    g.setAttribute('color', new THREE.BufferAttribute(colors, 3))
+    g.setAttribute('wheel', new THREE.BufferAttribute(new Float32Array(n).fill(/^(Tyres|Rims|Rear hub)/.test(mesh.name) ? 1 : 0), 1))
+    return g
+  })
+  return mergeGeometries(parts, false)!
 }
 
 export const hasCarModel = (style: CarStyle) => models.has(style)
@@ -312,11 +354,16 @@ export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/mode
   await Promise.all(Object.entries(FILES).map(async ([style, file]) => {
     try {
       const gltf = await loader.loadAsync(`${base}${file}.glb`)
-      let mesh: THREE.Mesh | undefined
-      gltf.scene.traverse((o) => { if (!mesh && o instanceof THREE.Mesh) mesh = o })
+      const meshes: THREE.Mesh[] = []
+      gltf.scene.updateMatrixWorld(true)
+      gltf.scene.traverse((o) => { if (o instanceof THREE.Mesh) meshes.push(o) })
+      const mesh = meshes[0]
       if (!mesh) return
-      const geometry = mesh.geometry.clone()
-      geometry.applyMatrix4(mesh.matrixWorld)
+      const many = meshes.length > 1 // modèle en plusieurs pièces (trottinette)
+      let geometry: THREE.BufferGeometry
+      if (many) geometry = mergeColoured(meshes)
+      else { geometry = mesh.geometry.clone(); geometry.applyMatrix4(mesh.matrixWorld) }
+      geometry.rotateY(TURN[style as CarStyle] ?? 0)
       geometry.computeBoundingBox()
       const box = geometry.boundingBox!, spec = CAR_SPECS[style as CarStyle]
       const sz = spec.length / (box.max.z - box.min.z), sx = spec.width / (box.max.x - box.min.x)
@@ -325,11 +372,11 @@ export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/mode
       geometry.scale(sx, sz * 0.97, sz)
       geometry.rotateY(Math.PI)
       geometry.computeBoundingSphere()
-      const material = (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.MeshStandardMaterial
+      const material = many ? new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0.3 }) : (Array.isArray(mesh.material) ? mesh.material[0] : mesh.material) as THREE.MeshStandardMaterial
       material.side = THREE.FrontSide
       material.envMap = environment
       material.envMapIntensity = 1
-      const split = splitWheels(geometry, spec.wheel)
+      const split = many ? splitScooter(geometry) : splitWheels(geometry, spec.wheel)
       models.set(style as CarStyle, { geometry, body: split?.body ?? geometry, wheels: split?.wheels ?? [], material })
     } catch (error) { console.warn('modèle de véhicule indisponible, carrosserie générée conservée :', file, error) }
   }))
