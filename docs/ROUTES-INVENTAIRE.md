@@ -170,7 +170,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Antoine de Saint-Exupéry | résidentielle | 690 | 1201_14139 | À rechercher |  |
 | Rue Auguste Huguet | secondaire | 672 | 1200_14140 | Reconstituée | lot 11, SV juin 2025 : enrobé à lignes de rive, talus à gauche ; jeu cohérent |
 | Rue Hippolyte Adam | résidentielle | 671 | 1200_14138 | À rechercher |  |
-| Boulevard Montesquieu | secondaire | 665 | 1201_14139 | À corriger | lot 11, SV juin 2025 : chemin rose-brun d'environ 2 m à droite contre la bordure ; le jeu y met du stationnement et pas de chemin ; tronçons 35 (9 m) et 114 (4 m) en cause, non corrigé (relevé non confirmé) |
+| Boulevard Montesquieu | secondaire | 665 | 1201_14139 | Vérifiée en partie | lot 11 puis mission 28, SV juin 2025 : chemin rose-brun d'environ 1,8 m à droite ; piste séparée rouge sur le tronçon 35, visible dans l'avant/après ; couleur plus saturée que le rose-gris réel et stationnement générique du jeu posé dessus (non traité) ; tronçon 114 non relevé |
 | Boulevard d'Alembert | tertiaire | 664 | 1203_14137 | À rechercher |  |
 | Rue Louis Blériot | locale | 658 | 1202_14134 | À rechercher |  |
 | Rue de Verdun | service | 650 | 1201_14140 | À rechercher |  |
@@ -221,7 +221,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Allée Diego Velasquez | résidentielle | 366 | 1201_14134 | À rechercher |  |
 | Rue du Colonel de l'Espérance | résidentielle | 359 | 1202_14139 | À rechercher |  |
 | Allée du Petit Caporal | service | 357 | 1203_14135 | À rechercher |  |
-| Boulevard de la Liane | primaire | 348 | 1203_14135 | Documentée | lot 11, SV juin 2025 (panneau D901E3, Saint-Léonard) : traversée cyclable rouge et case jaune au sol, passage de 5 bandes ; non reproduits (pas d'option de zone rouge au sol) ; rattachement du panorama à la rue à confirmer |
+| Boulevard de la Liane | primaire | 348 | 1203_14135 | Documentée | lot 11 puis mission 28, SV juin 2025 (panneau D901E3, Saint-Léonard) : traversée cyclable rouge ; le panorama ne porte pas le nom de la rue (D901E3), rattachement non confirmé : rien posé |
 | Boulevard d'Arras | tertiaire | 342 | 1199_14138 | À rechercher |  |
 | Boulevard Chanzy | tertiaire | 341 | 1202_14138 | À rechercher |  |
 | Résidence Albert Gambart | résidentielle | 337 | 1201_14133 | À rechercher |  |
@@ -545,7 +545,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Alexandre Guilmant | résidentielle | 325 | 1203_14138 | À rechercher |  |
 | Rue Auguste Delacroix | résidentielle | 323 | 1202_14144 | À rechercher |  |
 | Rue Marcourt | résidentielle | 323 | 1204_14139 | À rechercher |  |
-| Boulevard de l'Europe | primaire | 320 | 1201_14140 | À corriger | lot 11, SV juin 2025 (au 4) : bande rouge-brun en bordure et trottoir large clair ; le jeu rend deux bandes grises sans le rouge-brun, non corrigé (piste bidirectionnelle non confirmée) |
+| Boulevard de l'Europe | primaire | 320 | 1201_14140 | À corriger | lot 11 puis mission 28, SV juin 2025 (au 4) : bande rouge-brun en bordure ; plusieurs tronçons voisins à largeur 0 ou 3 (chaussées séparées) : tracé exact non confirmable depuis un seul panorama, rien posé |
 | Rue des Prairies | service | 318 | 1206_14143 | À rechercher |  |
 | Rue des Deux Ponts | résidentielle | 317 | 1203_14139 | À rechercher |  |
 | Rue des Sorbiers | résidentielle | 316 | 1204_14138 | À rechercher |  |
@@ -940,7 +940,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Route de Souverain Moulin | tertiaire | 2111 | 1208_14149 | Reconstituée | mission 25, SV juin 2025 (D233) : enrobé, talus herbeux ; jeu cohérent pour la matière |
 | Chemin de Cuverville | locale | 1690 | 1211_14146 | À corriger | mission 25, SV mai 2023 : chemin d'environ 3 m en revêtement clair (béton ou gravier) entre champs ; le jeu rend un enrobé bleu-noir plus large |
 | Route d'Auvringhen | résidentielle | 1581 | 1205_14149 | Non comparable | chemin encaissé sous feuillage, masqué dans le jeu |
-| Chemin de Grisendal | tertiaire | 1429 | 1210_14148 | À corriger | lot 11, SV juin 2025 (au 1) : chemin d'environ 3 m entre haie et champ ; le tronçon fait déjà 3 m, l'écart vient du sol large et gris autour, non corrigé |
+| Chemin de Grisendal | tertiaire | 1429 | 1210_14148 | À corriger | lot 11 puis mission 28, SV juin 2025 (au 1) : chemin de 3 m ; surélévation de la chaussée essayée sans changement visible (relevé retiré) ; l'écart vient de la grande étendue de sol gris autour, non corrigé |
 | Rue de l'Aiglon | secondaire | 1301 | 1204_14144 | Reconstituée | SV juin 2025 (au 106) : enrobé gris, trottoir étroit, murets ; jeu cohérent |
 | Rue du Bon Secours | résidentielle | 1277 | 1205_14145 | Vérifiée en partie | lot 10 puis mission 26, SV juin 2025 (au 64) : voie d'environ 3,2 m ; relevé « chaussee » 3,2 m sur le tronçon 34 (4 m physiques), rétrécissement visible (4 % de pixels) ; bande plantée centrale non représentée ; autres tronçons non relevés |
 | Chemin d'Honvault | tertiaire | 1217 | 1203_14146 | Vérifiée en partie | lot 11, SV juin 2021 (au 10) : enrobé d'environ 3 m entre champ et haie ; relevé « chaussee » 3 m sur le tronçon 5 (4 m physiques), rétrécissement visible dans l'avant/après ; autres tronçons non relevés |
@@ -1031,7 +1031,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Chemin des Garennes | résidentielle | 1100 | 1206_14155 | À rechercher |  |
 | Rue André Messager | résidentielle | 943 | 1205_14154 | Reconstituée | lot 10, SV juin 2019 (au 46) : enrobé, caniveau, trottoir gauche enrobé, stationnement à gauche ; jeu cohérent |
 | Rue du Cimetière | tertiaire | 910 | 1206_14151 | À rechercher |  |
-| Rue du Bon Air | secondaire | 841 | 1204_14153 | À corriger | lot 11, SV juin 2025 (D242) : enrobé avec stationnement ; le jeu montre une grande surface claire sans chaussée nette à ce point, cause non cherchée |
+| Rue du Bon Air | secondaire | 841 | 1204_14153 | Vérifiée en partie | lot 11 puis mission 28, SV juin 2025 (D242) : enrobé d'environ 6,5 m ; relevé « chaussee » 6,5 m + surélévation 3 cm sur le tronçon 37 : chaussée désormais lisible au-dessus du sol clair, visible dans l'avant/après ; autres tronçons non relevés |
 | Rue Gutenberg | service | 809 | 1208_14152 | À rechercher |  |
 | Lotissement les Dunes du Golf | zone de rencontre | 803 | 1203_14154 | À rechercher |  |
 | Rue de la Gare | résidentielle | 785 | 1211_14154 | À rechercher |  |
@@ -1261,7 +1261,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Giraux Sannier | tertiaire | 522 | 1207_14140 | Reconstituée | enrobé, lignes de rive blanches non rendues, barrière |
 | Rue Ballin | résidentielle | 504 | 1210_14139 | À rechercher |  |
 | Rue de Bertinghen | résidentielle | 501 | 1206_14139 | À rechercher |  |
-| Route Nationale | tertiaire | 474 | 1214_14143 | À corriger | lot 11, SV mai 2025 (au 54 D237) : chaussée de 6 m environ à double sens et accotements ; le jeu trace une chaussée plus étroite ; pas d'option d'élargissement visuel, non corrigé |
+| Route Nationale | tertiaire | 474 | 1214_14143 | Vérifiée en partie | lot 11 puis mission 28, SV mai 2025 (au 54 D237) : chaussée d'environ 6 m ; relevé « chaussee » 6 m sur le tronçon 4 (4 m physiques) : chaussée visuellement élargie avec axe, visible dans l'avant/après ; autres tronçons non relevés |
 | Chemin Vert | locale | 430 | 1205_14136 | À rechercher |  |
 | Rue Gaugere | résidentielle | 403 | 1209_14142 | À rechercher |  |
 | Rue d'Echinghen | tertiaire | 381 | 1211_14138 | Reconstituée | enrobé fissuré, trottoir enrobé, bordure |

@@ -381,3 +381,27 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot11`. Rues choisies : les 
 - Après le lot : 172 rues comparées sur 1 281 : vérifiée visuellement 5, vérifiée en partie 16, reconstituée 113, documentée 11, à corriger 19, non comparable 8 ; 1 109 À RECHERCHER. Par commune : Le Portel 31/126, Outreau 34/303, Boulogne hors Haute-Ville 45/483, Wimille 19/77, Wimereux 23/207, Saint-Martin 20/85. Aucune commune terminée.
 - Lien de contrôle (visite libre, pas jeu=1) : chemin d'Honvault http://localhost:5173/boulogne.html?boulogne=1&x=309&z=-2510.5&cap=-0.14
 Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
+
+## 19. Mission 28 : options manquantes et corrections du lot 11 (13/12/2026)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-mission28`.
+
+### Causes étudiées dans le moteur
+- Chaussées trop étroites : la largeur visuelle était plafonnée à Road.w (physique) ; le jeu trace 4 m là où la réalité en a 6.
+- Chaussée noyée dans le sol : le sol clair du secteur est dessiné au même niveau que l'enrobé, sans surélévation possible.
+- Rouge-brun et chemins cyclables : la matière « velo_rouge » et les pistes séparées/peintes existaient ; il manquait un revêtement de chaussée rouge-brun et l'usage de la piste sur un tronçon sans trottoir.
+- Sol gris de Grisendal : grande étendue de terrain au même niveau ; une surélévation de la chaussée de 4 cm n'a rien changé de visible, cause non résolue.
+
+### Options ajoutées (releves-routes.ts, rues.ts), toutes purement visuelles
+`chaussee.largeur` peut dépasser Road.w (jusqu'à +6 m), un côté avec trottoir ou bande garde sa limite physique, raccord vers la largeur physique aux extrémités et carrefours non relevés ; `chaussee.matiere: 'rouge'` ; `chaussee.sureleve` (0 à 6 cm). Test étendu (`test-largeur-visuelle.mjs`) : élargissement, raccord, rouge-brun, surélévation et plafond, obstacles/Road.w/tracé identiques. 13 tests sur 13, tsc propre.
+
+### Corrections du lot 11 (captures avant/après aux mêmes points, planche pl-m28.jpg)
+- Route Nationale de La Capelle : chaussée élargie à 6 m, axe ajouté, tronçon 4. Visible.
+- Rue du Bon Air : chaussée de 6,5 m relevée de 3 cm, tronçon 37, lisible au-dessus du sol clair. Visible.
+- Boulevard Montesquieu : piste séparée rouge de 1,8 m à droite, tronçon 35. Visible ; couleur plus saturée que le rose-gris réel, stationnement générique du jeu posé dessus.
+- Chemin de Grisendal : non corrigé (surélévation sans effet, relevé retiré).
+- Boulevard de l'Europe : rien posé (plusieurs chaussées séparées, tracé non confirmable).
+- Boulevard de la Liane : rien posé (le panorama ne porte pas le nom de la rue).
+- Après : 172 rues comparées : vérifiée visuellement 5, vérifiée en partie 19, reconstituée 113, documentée 11, à corriger 16, non comparable 8 ; 1 109 À RECHERCHER.
+Liens (visite libre, pas jeu=1) : Route Nationale http://localhost:5173/boulogne.html?boulogne=1&x=6098&z=-813.5&cap=-1.78 ; Bon Air http://localhost:5173/boulogne.html?boulogne=1&x=1015.3&z=-5792&cap=-1.501 ; Montesquieu http://localhost:5173/boulogne.html?boulogne=1&x=-361&z=1122.9&cap=-2.164
+Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.

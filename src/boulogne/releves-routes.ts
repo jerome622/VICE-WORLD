@@ -162,3 +162,14 @@ for (const [secteur, index, chaussee] of [
 
 // Mission 27, lot 11 : chemin d'Honvault (Wimereux), SV juin 2021 (au 10) : enrobé d'environ 3 m entre champ et haie ; tronçon 5 seul (4 m physiques).
 ;((RELEVES['1203_14146'] ??= {})[5] = { ...RELEVES['1203_14146']?.[5], chaussee: { largeur: 3 } })
+
+// Mission 28 : corrections du lot 11 avec les nouvelles options (largeurs estimées à vue, ± 0,5 m ; un seul tronçon par rue, celui du point de la photo).
+// Route Nationale, La Capelle (SV mai 2025, au 54 D237) : chaussée d'environ 6 m, 4 m physiques → élargie visuellement.
+// Rue du Bon Air (SV juin 2025, D242) : enrobé d'environ 6,5 m avec stationnement ; chaussée relevée de 3 cm au-dessus du sol qui la masquait.
+// (Chemin de Grisendal essayé avec une surélévation de 4 cm : aucun changement visible, relevé retiré.)
+// Boulevard Montesquieu (SV juin 2025) : chemin rose-brun d'environ 1,8 m contre la bordure, côté droit (tronçon 35, même sens que la vue), séparé de la chaussée.
+for (const [secteur, index, rel] of [
+  ['1214_14143', 4, { chaussee: { largeur: 6 } }],
+  ['1204_14153', 37, { chaussee: { largeur: 6.5, sureleve: 0.03 } }],
+  ['1201_14139', 35, { piste: { cote: 'droite', type: 'separee', couleur: 'rouge', largeur: 1.8, force: true } }],
+] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
