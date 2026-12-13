@@ -265,4 +265,4 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot7` (src, ce suivi, invent
 
 ### Restant et suite
 Les 1 195 rues À RECHERCHER, dont Outreau (bourg : rue Carnot et Salengro à refaire avec un autre point de vue, Gournay, Danton, Cassin), le reste du front de mer du Portel (Splingard au sud, Peupliers, Tihen), le centre de Boulogne (Ambleteuse, Tour d'Odre, Wicardenne, Camp de Droite, Bomarsund, Curie) puis les quartiers résidentiels. Les « À corriger » ci-dessus supposent d'abord d'ajouter au moteur une option de piste cyclable et une largeur de chaussée par rue.
-Non testé : conduite, FPS, nuit, iPad, pluie. Rien n'est poussé sur GitHub (consigne de la mission). Lien de contrôle (ouvert dans le jeu, rue d'Outreau au Portel, trottoir rouge-brun) : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=-1892.7&z=2085.3&cap=-4.678
+Non testé : conduite, FPS, nuit, iPad, pluie. Rien n'est poussé sur GitHub (consigne de la mission). Lien de contrôle (rue d'Outreau au Portel, trottoir rouge-brun ; vu en capture de visite libre à 1,6 m, PAS ouvert en mode jeu=1 avec avatar) : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=-1892.7&z=2085.3&cap=-4.66
