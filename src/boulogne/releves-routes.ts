@@ -181,3 +181,14 @@ for (const [secteur, index, chaussee] of [
   ['1205_14155', 1, { largeur: 3, matiere: 'terre' }],
   ['1210_14141', 1, { largeur: 3, matiere: 'terre' }],
 ] as [string, number, Chaussee][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], chaussee })
+
+// Mission 30, lot 13 (centres et fronts de mer ; un seul tronçon par rue, celui du point de la photo ; largeurs estimées à vue) :
+// Quai Duguay-Trouin, Le Portel (SV avril 2023, au 28) : chaussée en pavés ; avenue John Kennedy, Boulogne (SV juin 2025, au 49) : bande rouge à gauche d'environ 1,5 m ;
+// boulevard Alfred Thiriez, Wimereux (SV juin 2019, au 9) : trottoir droit en brique rouge d'environ 1,8 m, tronçon 0 (même sens que la vue) ; (Prince Albert : bande rouge-brun essayée, aucun changement visible, retirée ; D233E1 : trottoir non confirmé, rien posé) ;
+// avenue de la Mer, Wimereux (SV juin 2019) : deux trottoirs de brique rouge d'environ 1,4 m.
+for (const [secteur, index, rel] of [
+  ['1197_14137', 81, { chaussee: { matiere: 'paves' } }],
+  ['1203_14138', 9, { piste: { cote: 'gauche', type: 'bande', couleur: 'rouge', largeur: 1.5 } }],
+  ['1202_14150', 0, { droite: { materiau: 'brique', largeur: 1.8, force: true } }],
+  ['1203_14150', 75, { gauche: { materiau: 'brique', largeur: 1.4, force: true }, droite: { materiau: 'brique', largeur: 1.4, force: true } }],
+] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })

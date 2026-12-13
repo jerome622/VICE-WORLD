@@ -415,3 +415,14 @@ Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot12`. 28 rues résidentiel
 - Anomalie conservée : Chemin de Grisendal (sol gris, voir section 19), non traité.
 Liens (visite libre, pas jeu=1) : chemin des Oies http://localhost:5173/boulogne.html?boulogne=1&x=1387.4&z=-6861.7&cap=-5.027 ; route de Peulinghen http://localhost:5173/boulogne.html?boulogne=1&x=4018.3&z=163.4&cap=-0.628
 Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
+
+## 21. Mission 30, lot 13 : centres, places, fronts de mer (13/12/2026)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot13`. 31 rues et places centrales ou commerçantes (Le Portel 6, Outreau 5, Boulogne 10, Wimereux 6, Wimille 2, Saint-Martin 2) + le boulevard Alfred Thiriez (panorama obtenu à la place de la digue). Photos sv22-c7_N.jpg, jeu avant zr30av-c7-N.jpg, planches pl-c7-*.jpg, avant/après pl-m30.jpg et pl-m30b.jpg.
+- Rues comparées : 32 lignes mises à jour ; 5 « non comparable » car le panorama obtenu portait une autre rue (place de la République du Portel, place Rouget de Lisle, rue de la République de Boulogne, digue promenade, quai Alfred Giard).
+- Corrigées réellement (« vérifiée en partie », un seul tronçon relevé) : 5 : quai Duguay-Trouin (chaussée en pavés), avenue John Kennedy (bande rouge à gauche), avenue de la Mer de Wimereux (trottoirs de brique rouge des deux côtés), boulevard Alfred Thiriez (trottoir droit en brique rouge), plus vérifiées visuellement par avant/après. Essayées sans changement visible et retirées : boulevard du Prince Albert (bande rouge-brun).
+- Reconstituées : 20 (jeu cohérent pour la chaussée ; les pavés de trottoir, hachures et îlots centraux ne sont pas reproduits). Documentée : 1 (terrasse rouge-brun du front de mer du Portel). À corriger : 2 (place Dalton à Boulogne, pavés non reproduits sur une place hors tronçon routier ; boulevard du Prince Albert).
+- Après le lot : 232 rues comparées sur 1 281 : vérifiée visuellement 5, vérifiée en partie 25, reconstituée 156, documentée 13, à corriger 20, non comparable 13 ; 1 049 À RECHERCHER. Par commune : Le Portel 41/126, Outreau 44/303, Boulogne hors Haute-Ville 61/483, Wimille 25/77, Wimereux 35/207, Saint-Martin 26/85. Aucune commune terminée.
+- Anomalies à traiter : chemin de Grisendal (sol gris), place Dalton, traversées cyclables rouges à confirmer (boulevard de la Liane), bandes cyclables rouges larges de l'avenue Kennedy.
+Liens (visite libre, pas jeu=1) : quai Duguay-Trouin http://localhost:5173/boulogne.html?boulogne=1&x=-2437.9&z=1961.2&cap=-6.266 ; avenue Kennedy http://localhost:5173/boulogne.html?boulogne=1&x=692.9&z=1385.6&cap=-0.07 ; boulevard Thiriez http://localhost:5173/boulogne.html?boulogne=1&x=235.4&z=-4369.4&cap=-0.192 ; avenue de la Mer http://localhost:5173/boulogne.html?boulogne=1&x=410.3&z=-4415.8&cap=-1.676
+Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
