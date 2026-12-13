@@ -381,16 +381,30 @@ async function start() {
     return null
   })
 
+  // Une route longue dépasse parfois les limites de son secteur (chemin de Cuverville : 330 m dans le secteur voisin) : le détail du secteur se construit aussi quand la caméra est près d'une de ses routes, sinon elle reste un aplat bleu sans relevé.
+  const roadsDistance = (entry: Loaded, d: number) => {
+    if (d > DETAIL() + 600) return d
+    const cx = camera.position.x, cz = camera.position.z
+    let best = d
+    for (const r of entry.data.roads) for (let i = 3; i < r.pts.length; i += 3) {
+      const ax = r.pts[i - 3]! / 10, az = r.pts[i - 1]! / 10, bx = r.pts[i]! / 10, bz = r.pts[i + 2]! / 10, dx = bx - ax, dz = bz - az
+      const t = Math.max(0, Math.min(1, ((cx - ax) * dx + (cz - az) * dz) / (dx * dx + dz * dz || 1)))
+      best = Math.min(best, Math.hypot(ax + dx * t - cx, az + dz * t - cz))
+    }
+    return best
+  }
+
   async function stream() {
     for (const tile of manifest.tiles) {
       const d = distanceTo(tile), entry = loaded.get(tile.id)
       if (entry) {
-        if (hd && d < DETAIL() && !entry.district && !loading) {
+        const de = d >= DETAIL() ? roadsDistance(entry, d) : d // de : distance au secteur ou à l'une de ses routes, pour construire et garder le détail
+        if (hd && de < DETAIL() && !entry.district && !loading) {
           loading = true
           try { await detail(tile, entry) } finally { loading = false }
           continue
         }
-        if (entry.district && d > DETAIL() + 150) simplify(entry)
+        if (entry.district && de > DETAIL() + 150) simplify(entry)
         if (entry.district && entry.plain) {
           const on = hd && d < MID_FAR
           if (on) entry.district.update(camera.position, speedNow, QUALITIES[level].hd)

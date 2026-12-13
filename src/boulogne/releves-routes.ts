@@ -211,3 +211,8 @@ for (const [secteur, index, rel] of [
   ['1202_14141', 126, { chaussee: { matiere: 'paves' } }],
   ['1200_14138', 39, { chaussee: { matiere: 'rouge' }, gauche: { materiau: 'paves' }, droite: { materiau: 'paves' } }],
 ] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
+
+// Mission 34 : chemin de Cuverville (Wimille), Street View mai 2023 : chemin d'environ 3 m en revêtement clair beige-gris entre champs. Le chemin sortait en aplat bleu-noir parce que le détail de son secteur ne se construisait pas (route débordant sur le secteur voisin, corrigé dans main.ts).
+for (const [secteur, index, rel] of [
+  ['1211_14147', 2, { chaussee: { matiere: 'gravier' } }],
+] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
