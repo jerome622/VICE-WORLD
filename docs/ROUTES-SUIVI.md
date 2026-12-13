@@ -478,3 +478,13 @@ Non testé : conduite, FPS (la boucle supplémentaire parcourt les routes des se
 Preuve : sur 7 routes de campagne (Street View 2019 à 2025), le bas-côté est de l'herbe, alors que le jeu rendait un aplat gris (sol aérien). Ajout de `bord: 'herbe'` dans `Chaussee` : accotement d'herbe de 1,8 m de chaque côté (jamais côté trottoir ou bande cyclable), matière « herbe » déjà existante ; seule la peinture change, ni `Road.w`, ni collisions. Posé sur un tronçon par rue : route de la Poterie, route du Chemin Vert, route d'Olincthun, rue Nationale (Wacquinghen), rue du Cap, rue du Petit Port, chemin de la Cluse : « vérifiée en partie » (avant/après pl-m49.jpg, pl-m50.jpg). Essayé sans changement visible, non posé : rue Danton, rue de la Capelle, chemin de Grisendal.
 - Après : 8 anomalies corrigées avec Cuverville (section 27) ; 12 « à corriger » restantes. Totaux : vérifiée en partie 38, à corriger 12, le reste inchangé (352 comparées).
 Limites : l'herbe s'arrête net à la limite du tronçon relevé ; teinte d'herbe un peu plus vive et plus uniforme que la photo. Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1 ; pas de test automatique pour `bord: 'herbe'`.
+
+## 29. Mission 35 : continuité des accotements en herbe
+
+- Avant : l'herbe (`bord: 'herbe'`) n'existait que sur 8 tronçons isolés, donc coupée net d'un tronçon à l'autre.
+- Contrôle : 37 panoramas Street View comparés aux captures du jeu (2 lots de relevé : 18 puis 19 points, mêmes positions avant/après).
+- Posé sur 24 tronçons voisins où les photos montrent un accotement enherbé : Poterie (2), Chemin Vert (3), Rue du Cap (2), Petit Port (6), Cluse (4), Cuverville (6), Olincthun (0).
+- Laissés sans herbe, faute de preuve : tronçons à mur de pierre ou haies denses (Poterie sud, Olincthun, Cuverville 1211_14148#1), urbains ou industriels (Rue du Cap bâtie, Petit Port 1198_14139#0).
+- Moteur : l'herbe est sautée d'un côté si un point de sa bande (0,3 ; 1,0 ; 1,8 m) tombe dans l'emprise d'un bâtiment. Jamais d'herbe côté trottoir ou piste.
+- Test automatique ajouté (`test-largeur-visuelle.mjs`, cas 13) : pas d'herbe sans relevé, herbe à 1,8 m de la chaussée, asphalte inchangé, aucune herbe sur un tronçon à trottoirs des deux côtés.
+- Limites : la teinte de l'herbe reste un peu plus vive que la photo ; l'herbe s'arrête net aux extrémités de la chaîne posée ; l'option est symétrique (les deux côtés), même quand une photo montre une haie d'un côté. Non testé : conduite, FPS (y compris le coût de la distance caméra→routes à chaque image), nuit, pluie, iPad, jeu=1.

@@ -85,4 +85,16 @@ assert.ok(maxY(run(wide, { chaussee: { sureleve: 5 } }), 'asphalte') < maxY(base
 const o2 = []; run(wide, { chaussee: { largeur: wide.w + 6, matiere: 'rouge', sureleve: 0.05 } }, o2)
 assert.equal(JSON.stringify(o2), JSON.stringify(o0), 'obstacles identiques avec élargissement')
 assert.equal(wide.w, wBefore); assert.equal(JSON.stringify(wide.pts), ptsBefore)
+// 13. accotement d'herbe (mission 35) : posé à 1,8 m contre la chaussée, jamais sur la chaussée, jamais côté trottoir, collisions inchangées
+assert.equal(matiereBord('herbe'), 'herbe')
+assert.equal(pos(base, 'herbe').length, 0, 'sans relevé : pas d\'herbe')
+const herbe = run(wide, { chaussee: { bord: 'herbe' } }), hp = pos(herbe, 'herbe')
+assert.ok(hp.length > 0, 'herbe posée')
+let hMin = 1e9, hMax = 0
+for (let k = 0; k < hp.length; k += 3) { const d = distAxe(wide, hp[k], hp[k + 2]); hMin = Math.min(hMin, d); hMax = Math.max(hMax, d) }
+assert.ok(hMin > wide.w / 2 - 0.1 && hMax < wide.w / 2 + 1.9, 'herbe entre le bord de chaussée et 1,8 m')
+assert.equal(JSON.stringify(pos(herbe, 'asphalte')), JSON.stringify(pos(base, 'asphalte')), 'chaussée inchangée par l\'herbe')
+const urbain = net.roads.find((r) => r.level <= 0 && r.kind === 'Route à 1 chaussée' && r.length > 30 && [-1, 1].every((sd) => walkWidth(net, r, r.length / 2, sd) > 0.7))
+assert.ok(urbain, 'tronçon à trottoirs des deux côtés')
+if (urbain) assert.equal(lateral(run(urbain, { chaussee: { bord: 'herbe' } }), urbain, urbain.length / 2, 'herbe'), 0, 'aucune herbe au droit des trottoirs')
 console.log('OK test-largeur-visuelle : étroite, grand axe, raccords, carrefour, piste, passage, collisions')

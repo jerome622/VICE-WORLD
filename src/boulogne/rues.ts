@@ -265,7 +265,12 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     // bord laissé libre par une chaussée visuelle plus étroite : le terrain reste visible (`bord: 'terre'` pour un bord de terre)
     const bordMat = matiereBord(ch?.bord)
     // `bord: 'herbe'` : accotement d'herbe de 1,8 m contre la chaussée, là où Street View montre de l'herbe et le sol aérien un aplat gris (routes de campagne) ; jamais d'un côté avec trottoir
-    if (ch?.bord === 'herbe') { if (!keepSide(0, i)) strip('herbe', a, b, -vl - 1.8, -vl, ROAD - 0.012); if (!keepSide(1, i)) strip('herbe', a, b, vr, vr + 1.8, ROAD - 0.012) }
+    if (ch?.bord === 'herbe') {
+      // jamais sur un bâtiment voisin : la bande est sautée si un point de son travers (0,3 ; 1,0 ; 1,8 m) tombe dans une emprise
+      const f = frame(road, m), free = (off: number, dir: number) => [0.3, 1, 1.8].every((k) => !net.inBuilding(f.x + f.nx * dir * (off + k), f.z + f.nz * dir * (off + k)))
+      if (!keepSide(0, i) && free(vl, -1)) strip('herbe', a, b, -vl - 1.8, -vl, ROAD - 0.012)
+      if (!keepSide(1, i) && free(vr, 1)) strip('herbe', a, b, vr, vr + 1.8, ROAD - 0.012)
+    }
     else if (bordMat) { if (vl < half - 0.05) strip(bordMat, a, b, -half, -vl, ROAD - 0.012); if (vr < half - 0.05) strip(bordMat, a, b, vr, half, ROAD - 0.012) }
     for (const [n, side] of [-1, 1].entries()) {
       let w1 = widths[n]![i]!, w2 = widths[n]![i + 1]!, from1 = a, to1 = b

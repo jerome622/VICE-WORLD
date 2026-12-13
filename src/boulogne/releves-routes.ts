@@ -218,6 +218,12 @@ for (const [secteur, index, rel] of [
 ] as [string, number, Releve][]) ((RELEVES[secteur] ??= {})[index] = { ...RELEVES[secteur]?.[index], ...rel })
 
 // Mission 34 : routes de campagne (Street View 2019 à 2025) : accotement d'herbe contre la chaussée, là où le sol aérien rendait un aplat gris. Un seul tronçon par rue (celui de la photo), le reste de chaque rue n'est pas relevé.
-for (const [secteur, index] of [['1205_14147', 0], ['1204_14145', 0], ['1209_14146', 1], ['1210_14153', 3], ['1197_14135', 0], ['1199_14141', 21], ['1209_14143', 0]] as [string, number][]) {
+for (const [secteur, index] of [['1205_14147', 0], ['1204_14145', 0], ['1209_14146', 1], ['1210_14153', 3], ['1197_14135', 0], ['1199_14141', 21], ['1209_14143', 0],
+  // mission 35 : tronçons voisins où les panoramas montrent un accotement enherbé (pas les tronçons à mur de pierre, haies denses, urbains ou industriels)
+  ['1204_14148', 0], ['1204_14147', 0], ['1204_14146', 1], ['1204_14146', 5], ['1204_14144', 4],
+  ['1197_14135', 8], ['1196_14135', 9], ['1196_14135', 0],
+  ['1199_14141', 14], ['1199_14141', 0], ['1198_14140', 2], ['1198_14140', 5], ['1199_14140', 38], ['1199_14140', 33],
+  ['1209_14143', 1], ['1211_14144', 11], ['1210_14144', 0], ['1210_14143', 0],
+  ['1211_14147', 2], ['1211_14147', 0], ['1211_14146', 3], ['1211_14146', 1], ['1210_14145', 3], ['1210_14145', 2]] as [string, number][]) {
   const sector = (RELEVES[secteur] ??= {}); sector[index] = { ...sector[index], chaussee: { ...sector[index]?.chaussee, bord: 'herbe' } }
 }
