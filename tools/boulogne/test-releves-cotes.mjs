@@ -32,6 +32,7 @@ const id = '1203_14144', index = 3
 const sector = JSON.parse(await readFile(new URL(`../../public/data/boulogne/${id}.json`, import.meta.url), 'utf8'))
 const prints = sector.buildings.map((b) => footprint(b.ring))
 const net = streetNetwork(sector, { sector, prints, neighbours: occupancy(prints) })
+if (RELEVES[id]?.[index]) delete RELEVES[id][index] // ce tronçon porte un vrai relevé (avenue Percier et Fontaine) : le test part d'un tronçon vierge, dans ce processus seulement
 const road = net.roads.find((r) => r.index === index)
 assert.ok(road, 'tronçon de test présent')
 const probe = []
