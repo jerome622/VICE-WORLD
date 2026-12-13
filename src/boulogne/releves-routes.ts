@@ -114,3 +114,7 @@ Object.assign(RELEVES['1205_14144'] ??= {}, { 25: { piste: { cote: 'gauche', typ
 Object.assign(RELEVES['1202_14143'] ??= {}, { 27: { droite: { materiau: 'brique', largeur: 1.8 } } })
 // Chemin d'Ecault (Le Portel), cap 211°, avril 2023 : chemin en enrobé gris abîmé (la donnée IGN dit « route empierrée », rendue en pierraille/pavés) ; tronçons 0 et 1 seulement (dans les 45 m du point vu).
 Object.assign(RELEVES['1200_14132'] ??= {}, { 0: { sol: 'enrobe' }, 1: { sol: 'enrobe' } })
+
+// Mission 25 : boulevard Gambetta (D940, Boulogne), SV juin 2025 au 48 D940, cap 334° (NNO). Le point vu est à ~126 m du rond-point tracé à la main (gambetta.ts) : cette partie relève du moteur de rues, pas du tracé manuel.
+// Piste cyclable en enrobé rouge-brun d'environ 2,4 m (ESTIMÉE) entre la chaussée et la glissière de la chaussée opposée, à gauche en regardant au NNO. Tronçon 97 : sens 155° (opposé à la vue) donc côté droit ; seule la partie vue est posée (de 15 à 150 m du début du tronçon).
+Object.assign(RELEVES['1202_14141'] ??= {}, { 97: { piste: { cote: 'droite', type: 'separee', couleur: 'rouge', largeur: 2.4, force: true, depuis: 15, jusqua: 150 } } })
