@@ -24,7 +24,7 @@ const distAxe = (road, x, z) => { let best = 1e9; for (let i = 1; i < road.pts.l
 const lateral = (m, road, s, name = 'asphalte') => {
   const c = (() => { let acc = 0; for (let i = 1; i < road.pts.length; i++) { const l = Math.hypot(road.pts[i][0] - road.pts[i - 1][0], road.pts[i][2] - road.pts[i - 1][2]); if (acc + l >= s) { const t = (s - acc) / l; return [road.pts[i - 1][0] + t * (road.pts[i][0] - road.pts[i - 1][0]), road.pts[i - 1][2] + t * (road.pts[i][2] - road.pts[i - 1][2])] } acc += l } return [road.pts.at(-1)[0], road.pts.at(-1)[2]] })()
   const p = pos(m, name); let max = 0
-  for (let k = 0; k < p.length; k += 3) if (Math.hypot(p[k] - c[0], p[k + 2] - c[1]) < 3) max = Math.max(max, distAxe(road, p[k], p[k + 2]))
+  for (let k = 0; k < p.length; k += 3) if (Math.hypot(p[k] - c[0], p[k + 2] - c[1]) < 5) max = Math.max(max, distAxe(road, p[k], p[k + 2]))
   return max
 }
 const touch = (a, pt) => a.pts.some((p) => Math.hypot(p[0] - pt[0], p[2] - pt[2]) < 0.8)
@@ -41,7 +41,7 @@ assert.ok(lateral(narrow, wide, mid) < 1.7, 'rue étroite : 3 m visuels')
 // 2. grand axe : un relevé plus large que la route ne l'élargit jamais ; sans relevé le maillage est identique
 const axe = net.roads.filter((r) => r.level <= 0 && r.kind === 'Route à 1 chaussée').sort((a, b) => b.w - a.w)[0]
 const a0 = run(axe), a1 = run(axe, { chaussee: { largeur: axe.w + 6 } })
-assert.ok(lateral(a1, axe, axe.length / 2) <= lateral(a0, axe, axe.length / 2) + 0.01, 'jamais plus large que la route physique')
+assert.ok(lateral(a1, axe, axe.length / 2) <= axe.w / 2 + 6.01, 'élargissement plafonné à +6 m')
 assert.equal(JSON.stringify(run(axe)), JSON.stringify(a0), 'sans relevé : maillage stable')
 // 3. deux tronçons voisins de largeurs différentes : le raccord rejoint la moyenne
 let pair
@@ -51,8 +51,8 @@ const [A, B] = pair, atStart = touch(B, A.pts[0])
 RELEVES[id] = { [A.index]: { chaussee: { largeur: 3, raccord: 6 } }, [B.index]: { chaussee: { largeur: 5 } } }
 const mA = emptyMesh(); street(mA, [], net, A, 0, A.length, true); delete RELEVES[id]
 const endS = atStart ? 0.3 : A.length - 0.3
-const attendu = (Math.min(A.w / 2, 1.5) + Math.min(B.w / 2, 2.5)) / 2
-assert.ok(Math.abs(lateral(mA, A, endS) - attendu) < 0.2 && Math.abs(lateral(mA, A, A.length / 2) - Math.min(A.w / 2, 1.5)) < 0.2, 'raccord : moyenne des deux largeurs au nœud, largeur propre au milieu')
+const attendu = (1.5 + 2.5) / 2
+assert.ok(Math.abs(lateral(mA, A, endS) - attendu) < 0.2 && Math.abs(lateral(mA, A, A.length / 2) - 1.5) < 0.2, 'raccord : moyenne des deux largeurs au nœud, largeur propre au milieu')
 // 4. carrefour sans voisin relevé : la chaussée rejoint la largeur physique au nœud
 assert.ok(lateral(narrow, wide, 0.3) > 1.7 || !([wide.pts[0], wide.pts.at(-1)].some((q) => net.roads.some((o) => o !== wide && touch(o, q)))), 'carrefour : retour à la largeur physique')
 // 5. trottoirs et piste cyclable : le côté de la bande reste physique
@@ -73,4 +73,16 @@ const mid2 = (() => { const f = wide.pts[Math.floor(wide.pts.length / 2)]; retur
 assert.ok(net.onRoad(mid2[0], mid2[2], -1), 'onRoad inchangé')
 // terre : matière dédiée
 assert.ok(pos(run(wide, { chaussee: { largeur: 3, matiere: 'terre' } }), 'terre_battue').length > 0, 'chemin de terre')
+// mission 28 : élargissement visuel au-delà de la largeur physique (côté sans trottoir), rouge-brun, surélévation ; collisions inchangées
+const big = run(wide, { chaussee: { largeur: wide.w + 3 } })
+assert.ok(lateral(big, wide, mid) > wide.w / 2 + 1.2, 'chaussée visuellement élargie')
+assert.ok(lateral(big, wide, 0.3) < lateral(big, wide, mid), 'raccord : retour vers la largeur physique au bout (carrefour)')
+const rouge = run(wide, { chaussee: { largeur: wide.w, matiere: 'rouge' } })
+assert.ok(pos(rouge, 'velo_rouge').length > 0 && pos(rouge, 'asphalte').length < pos(base, 'asphalte').length, 'revêtement rouge-brun')
+const maxY = (m, name) => { const p = pos(m, name); let y = -1e9; for (let k = 1; k < p.length; k += 3) y = Math.max(y, p[k]); return y }
+assert.ok(maxY(run(wide, { chaussee: { sureleve: 0.05 } }), 'asphalte') > maxY(base, 'asphalte') + 0.04, 'surélévation visuelle')
+assert.ok(maxY(run(wide, { chaussee: { sureleve: 5 } }), 'asphalte') < maxY(base, 'asphalte') + 0.07, 'surélévation plafonnée')
+const o2 = []; run(wide, { chaussee: { largeur: wide.w + 6, matiere: 'rouge', sureleve: 0.05 } }, o2)
+assert.equal(JSON.stringify(o2), JSON.stringify(o0), 'obstacles identiques avec élargissement')
+assert.equal(wide.w, wBefore); assert.equal(JSON.stringify(wide.pts), ptsBefore)
 console.log('OK test-largeur-visuelle : étroite, grand axe, raccords, carrefour, piste, passage, collisions')

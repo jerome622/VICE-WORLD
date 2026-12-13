@@ -217,14 +217,14 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const ch = releve?.chaussee
   const surfaceVisuelle = ch?.matiere ? matiereChaussee(ch.matiere) : surface
   // largeur VISUELLE (mission 26) : moitié peinte à l'abscisse s ; Road.w, collisions, trottoirs et obstacles restent physiques. Aux deux bouts : raccord vers le tronçon voisin relevé (moyenne) ou vers la largeur physique à un carrefour.
-  const baseV = ch?.largeur ? Math.min(half, ch.largeur / 2) : half
+  const baseV = ch?.largeur ? Math.min(half + 6, ch.largeur / 2) : half
   const endV = (pt: number[]) => {
     let touch = false, other: number | undefined
     for (const o of net.roads) {
       if (o === road || o.level > 0 || !o.pts.some((p) => Math.hypot(p[0] - pt[0]!, p[2] - pt[2]!) < 0.8)) continue
       touch = true
       const oc = ROUTES_OFF ? undefined : RELEVES[sector.id]?.[o.index]?.chaussee
-      if (oc?.largeur) other = Math.max(other ?? 0, Math.min(o.w / 2, oc.largeur / 2))
+      if (oc?.largeur) other = Math.max(other ?? 0, oc.largeur / 2)
     }
     return other !== undefined ? (baseV + other) / 2 : touch ? half : baseV
   }
@@ -261,7 +261,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       continue
     }
     const m = (a + b) / 2, vl = keepSide(0, i) ? half : vhalf(m), vr = keepSide(1, i) ? half : vhalf(m), cols = Math.max(1, Math.ceil((vl + vr) / 2.5))
-    for (let k = 0; k < cols; k++) strip(releve?.enrobeM && m < releve.enrobeM ? 'asphalte' : surfaceVisuelle, a, b, -vl + (vl + vr) * k / cols, -vl + (vl + vr) * (k + 1) / cols, path ? ROAD - 0.01 : ROAD)
+    for (let k = 0; k < cols; k++) strip(releve?.enrobeM && m < releve.enrobeM ? 'asphalte' : surfaceVisuelle, a, b, -vl + (vl + vr) * k / cols, -vl + (vl + vr) * (k + 1) / cols, path ? ROAD - 0.01 : ROAD + Math.min(0.06, Math.max(0, ch?.sureleve ?? 0)))
     // bord laissé libre par une chaussée visuelle plus étroite : le terrain reste visible (`bord: 'terre'` pour un bord de terre)
     const bordMat = matiereBord(ch?.bord)
     if (bordMat) { if (vl < half - 0.05) strip(bordMat, a, b, -half, -vl, ROAD - 0.012); if (vr < half - 0.05) strip(bordMat, a, b, vr, half, ROAD - 0.012) }
