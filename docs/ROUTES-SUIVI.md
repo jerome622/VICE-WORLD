@@ -248,3 +248,21 @@ Commune par commune (rues nouvellement étudiées dans ce lot, hors les 8 défau
 1 213 rues sur 1 281 À RECHERCHER (Boulogne 467, Outreau 291, Le Portel 115, Wimereux 197, Wimille 67, Saint-Martin 76). AUCUNE COMMUNE N'EST TERMINÉE. Non fait : bourg d'Outreau (rues Carnot, Gournay, Salengro...), reste du front de mer du Portel, artères de Wimereux et Wimille au-delà de l'échantillon, port, zones industrielles, quartiers résidentiels, couleur rose de la brique du quai, épis de stationnement, ligne centrale continue, hachures.
 Dernière rue traitée : boulevard Sainte-Beuve (Wimille/Boulogne, D940) ; suivante : bourg d'Outreau (rue Carnot 1199_14138), puis Wimereux rue Nationale 1210_14153, Wimille route de Souverain Moulin.
 Non testé : conduite, FPS, nuit, iPad, pluie sur les nouveaux marquages. Lien de contrôle (ouvert pour de vrai, capture zr22lien-0.jpg) : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=-2586.8&z=2185.8&cap=-3.857
+
+## 12. Lot 7 (mission 23, 13/12/2026) : centre de Boulogne, Outreau, Le Portel, Mont Joie
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-routes-lot7` (src, ce suivi, inventaire). Sources : Street View ouvert pour de vrai (outils zr\sel22.mjs, sv22.mjs, vj22.mjs, vues.mjs ; position réelle du panorama, cap du jeu = -cap compas, jeu à sec `&pluie=0`), 13/12/2026, images juin 2025 sauf mention (Le Portel et Outreau : avril 2023 pour trois points, juin 2019 rue du Cap). Captures (non versionnées, F:\VICE-WORLD-tests\zr) : photos sv22-c1_N.jpg, jeu avant zr23av-c1-N.jpg, après zr23ap-c1-N.jpg (3 points modifiés), planches pl-c1-*.jpg. Aucune façade ni monument touché.
+
+### Résultat : 20 rues visées, 18 comparées
+- 2 panoramas inutilisables : Outreau rue Carnot (page de cookies) et rue Roger Salengro (écran noir) : restent À RECHERCHER.
+- Corrigées dans le jeu : Le Portel rue d'Outreau (trottoir rouge-brun côté gauche, vérifié en capture), boulevard du Maréchal Lyautey (trottoir rouge-brun, posé mais NON visible au point de contrôle, donc non vérifié), rue Carnot (pavés gris sombre, le jeu en rendait déjà : relevé posé pour le fixer). Un seul point par rue ayant été vu, les autres tronçons de ces trois rues sont ESTIMÉS. Code : fin de `releves-routes.ts`.
+- Comparées sans correction (jeu cohérent avec la photo pour la chaussée) : boulevard du 8 Mai, rue Auguste Comte, boulevard Voltaire, boulevard Chanzy, rue de l'Hôpital, rue de la Colonne, rue Jules Ferry, rue de Marlborough, rue Saint-Michel, boulevard du Général de Gaulle, rue du Mont Joie (autre point que le lot 6).
+- À corriger, non corrigées : boulevard de l'Europe (ligne de rive blanche contre bande vert pâle dans le jeu), boulevard du Bassin Napoléon (piste rouge-brun et chaussée rapiécée, grande surface claire dans le jeu), boulevard Raymond Splingard (piste cyclable rouge-brun à gauche), rue du Cap (chemin de ~3 m, le jeu trace une chaussée plus large et sombre). Cause : le relevé n'a pas d'option « piste cyclable » ni de largeur par rue.
+- Écarts vus sur toutes les rues et non traités : marquages jaunes de bordure et places handicapées, passages piétons à 5 bandes (le jeu en trace 3), trottoirs en texture de sol (sols4) plus grenus que la photo, ombres plus contrastées que le ciel couvert.
+
+### Comptes après le lot (inventaire 1 281 rues)
+86 rues comparées (Vérifiée visuellement 5, Reconstituée 57, Documentée 10, À corriger 7, Non comparable 7), 1 195 À RECHERCHER. Par commune : Le Portel 18/126, Outreau 15/303, Boulogne hors Haute-Ville 24/483, Wimille 10/77, Wimereux 10/207, Saint-Martin 9/85. AUCUNE COMMUNE N'EST TERMINÉE.
+
+### Restant et suite
+Les 1 195 rues À RECHERCHER, dont Outreau (bourg : rue Carnot et Salengro à refaire avec un autre point de vue, Gournay, Danton, Cassin), le reste du front de mer du Portel (Splingard au sud, Peupliers, Tihen), le centre de Boulogne (Ambleteuse, Tour d'Odre, Wicardenne, Camp de Droite, Bomarsund, Curie) puis les quartiers résidentiels. Les « À corriger » ci-dessus supposent d'abord d'ajouter au moteur une option de piste cyclable et une largeur de chaussée par rue.
+Non testé : conduite, FPS, nuit, iPad, pluie. Rien n'est poussé sur GitHub (consigne de la mission). Lien de contrôle (ouvert dans le jeu, rue d'Outreau au Portel, trottoir rouge-brun) : http://localhost:5173/boulogne.html?boulogne=1&jeu=1&x=-1892.7&z=2085.3&cap=-4.678

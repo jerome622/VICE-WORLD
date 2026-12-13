@@ -55,3 +55,7 @@ Object.assign(RELEVES['1201_14141'] ??= {}, {
 for (const [id, list] of Object.entries({ '1202_14140': [0, 25, 56, 59], '1203_14140': [9, 15, 19, 28, 40, 49, 50, 53, 55, 59, 60, 62, 68, 70], '1204_14140': [21, 28, 44] })) for (const i of list) { const sector = (RELEVES[id] ??= {}); sector[i] = { ...sector[i], axe: false } }
 // Le Portel, quai de la Vierge (front de mer) : trottoir côté immeubles en enrobé/dalles rouge-brun, chaussée enrobé, stationnement en épi côté mer (SV avril 2023, au 41) ; côté exact ESTIMÉ, autres tronçons de la rue non vus
 for (const i of [36, 47, 56, 63, 78]) { const sector = (RELEVES['1197_14137'] ??= {}); sector[i] = { ...sector[i], trottoir: 'brique' } }
+
+// Lot 7 (mission 23, 13/12/2026) : Le Portel, Street View juin 2025 (rue d'Outreau au 53 D235, boulevard du Maréchal Lyautey au 55 D236, rue Carnot au 51).
+// Un seul point par rue a été vu : les autres tronçons de la même rue (trouvés par zr\gen22.mjs) sont ESTIMÉS.
+for (const [list, trottoir] of [[[12, 13, 35, 36], 'brique'], [[5, 6, 66, 67, 88, 95, 99], 'brique'], [[25, 37, 56, 59, 62, 63, 69, 72, 95], 'paves']] as const) for (const i of list) { const sector = (RELEVES['1198_14137'] ??= {}); sector[i] = { ...sector[i], trottoir } }
