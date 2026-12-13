@@ -5,7 +5,11 @@
 export type Cote = { aucun?: true; largeur?: number; force?: true; materiau?: 'paves' | 'brique' | 'enrobe' | 'dalles' }
 // Piste cyclable d'UN côté. `force` : la piste séparée est posée même sans trottoir naturel (sur la place libre, seulement entre `depuis` et `jusqua`). `depuis` / `jusqua` : la piste n'est relevée qu'entre ces distances (mètres depuis le début du tronçon). 'bande' : peinte sur la chaussée contre la bordure (largeur = bande peinte). 'separee' : surface propre au niveau du trottoir, entre la bordure et le trottoir, prise sur la largeur de trottoir libre (rien si ce côté n'a pas de trottoir).
 export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; largeur?: number; jusqua?: number; depuis?: number; force?: true; materiau?: 'enrobe' | 'beton'; couleur?: 'rouge' | 'vert' | 'bleu' | 'naturel' }
-export type Releve = { enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
+// Largeur VISUELLE de la chaussée d'un tronçon (mission 26) : seule la peinture change (enrobé, bords, marquages), jamais Road.w ni les collisions, ni les obstacles, ni les trottoirs (restent à la limite physique).
+// `largeur` : mètres ; appliquée seulement du côté sans trottoir (un côté avec trottoir garde son bord physique). Raccord : sur `raccord` mètres (6 par défaut) à chaque bout, la largeur rejoint celle du tronçon voisin (moyenne) quand un voisin touche ce bout.
+// `matiere` : revêtement ('terre' = terre battue). `bord` : matière du bord laissé libre quand la chaussée est plus étroite que la donnée (rien par défaut : le terrain reste visible). `bandes` : nombre réel de bandes des passages piétons de ce tronçon.
+export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enrobe' | 'paves'; bord?: 'terre' | 'aucun'; raccord?: number; bandes?: number }
+export type Releve = { chaussee?: Chaussee; enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
   '1203_14141': {
     101: { sol: 'paves', trottoir: 'paves' }, // rue Guyale : pavés de grès de mur à mur, trottoir surélevé en pavés (SV avril 2023)
@@ -33,6 +37,8 @@ Object.assign(RELEVES, {
 export const ROUTES_OFF = typeof location !== 'undefined' && location.search.includes('routes=non')
 
 // Résolution par côté (side = -1 gauche, +1 droite). Les relevés anciens (trottoir = un matériau pour les deux côtés) restent valables ; gauche/droite les précisent côté par côté.
+export const matiereChaussee = (m: NonNullable<Chaussee['matiere']>) => ({ terre: 'terre_battue', gravier: 'allee', enrobe: 'asphalte', paves: 'pave_gres' } as const)[m]
+export const matiereBord = (b: Chaussee['bord']) => (b === 'terre' ? 'terre_battue' as const : undefined)
 export const coteDe = (r: Releve | undefined, side: number): Cote => (side < 0 ? r?.gauche : r?.droite) ?? {}
 export const sansTrottoir = (r: Releve | undefined, side: number) => Boolean(coteDe(r, side).aucun) || (r?.trottoir === 'aucun' && !coteDe(r, side).materiau && !coteDe(r, side).largeur)
 export const pisteDe = (r: Releve | undefined, side: number): Piste | undefined => (r?.piste && (r.piste.cote === 'gauche' ? -1 : 1) === side ? r.piste : undefined)

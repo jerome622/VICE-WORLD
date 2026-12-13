@@ -210,6 +210,8 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     velo_bleu: [() => texture(256, flat('#3f5f8f', 60), 1.2), 2, 0.92],
     piste_enrobe: [() => texture(256, flat('#6e6c69', 90), 1.4), 2.5, 0.9],
     piste_beton: [() => texture(256, flat('#a6a39b', 90), 1.4), 2.5, 0.88],
+    // chemins de terre relevés (releves-routes.ts, `chaussee.matiere: 'terre'`) : terre battue beige-brun
+    terre_battue: [() => texture(256, flat('#9a8362', 160), 2.2), 3, 1],
     pave_rouge: [() => texture(512, (c, h, r) => courses(c, h, r, { rows: 14, cols: 10, joint: '#8a7a72', gap: 3, colors: ['#a97a70', '#9d7066', '#b3857a', '#97716a'] }), 1.8), 2, 0.9],
     herbe: [() => texture(256, (c, h, r) => { c.fillStyle = '#6f8446'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 5000; i++) { c.fillStyle = ['#5f7539', '#7c9150', '#8a9a5c', '#667c40'][r() * 4 | 0]!; c.fillRect(r() * 256, r() * 256, 2, 4); h.fillStyle = '#c0c0c0'; h.fillRect(r() * 256, r() * 256, 2, 3) } }, 1), 2, 0.98],
     bordure: [() => texture(256, (c, h, r) => courses(c, h, r, { rows: 4, cols: 2, joint: '#6f6c66', gap: 3, colors: ['#c1beb5', '#b3b0a8', '#cac7bd'] }), 1.6), 2, 0.85],
@@ -398,7 +400,7 @@ function signBoards(signs: Sign[]) {
 const unit = new THREE.BoxGeometry(1, 1, 1)
 const disc = new THREE.CylinderGeometry(0.5, 0.5, 1, 16)
 const ball = new THREE.SphereGeometry(0.5, 10, 7)
-const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'trottoir_brique', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'velo_vert', 'velo_bleu', 'piste_enrobe', 'piste_beton', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'peinture_jaune', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
+const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'trottoir_brique', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'velo_vert', 'velo_bleu', 'piste_enrobe', 'piste_beton', 'terre_battue', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'peinture_jaune', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
 function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
   const group = new THREE.Group()
   for (const [name, s] of mesh.surfaces) {

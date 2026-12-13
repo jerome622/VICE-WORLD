@@ -2,7 +2,7 @@
 // Alternance automatique de temps sec et de pluie ; touche P pour forcer ; &pluie=1 (ou 0) fixe le temps.
 import * as THREE from 'three'
 
-const WET = ['asphalte', 'trottoir', 'paves', 'pave_gres', 'pave_lille', 'pave_rouge', 'dalle_sombre', 'caniveau', 'bande_brique', 'velo_rouge', 'velo_vert', 'velo_bleu', 'piste_enrobe', 'piste_beton', 'trottoir_enrobe']
+const WET = ['asphalte', 'trottoir', 'paves', 'pave_gres', 'pave_lille', 'pave_rouge', 'dalle_sombre', 'caniveau', 'bande_brique', 'velo_rouge', 'velo_vert', 'velo_bleu', 'piste_enrobe', 'piste_beton', 'terre_battue', 'trottoir_enrobe']
 const DROPS = 3500, BOX = 34, HEIGHT = 22
 
 export function createWeather(scene: THREE.Scene, camera: THREE.Camera, renderer: THREE.WebGLRenderer, maps: Array<Map<string, THREE.Material>>, onLevel: (level: number) => void) {

@@ -7,7 +7,7 @@ import { drape, soilAt, terrainOf } from './sol.ts'
 import { seeded, surfaceOf, type Context, type Mesh } from './batiments.ts'
 import { rondeRoads } from './ronde.ts'
 import { inPlace, placeNear, placeRaised, saintJean } from './place.ts'
-import { RELEVES, ROUTES_OFF, coteDe, dansPortee, largeurCote, largeurPiste, matierePiste, pisteDe } from './releves-routes.ts'
+import { RELEVES, ROUTES_OFF, coteDe, dansPortee, largeurCote, largeurPiste, matiereBord, matiereChaussee, matierePiste, pisteDe } from './releves-routes.ts'
 
 export const ROAD = 0.05, KERB = 0.12 // hauteur de la chaussée au-dessus du relief, hauteur de bordure
 const STEP = 1.25, WALK = 2.2, FILL = 4 // pas d'échantillon, trottoir courant, largeur maximale jusqu'à la façade
@@ -214,7 +214,24 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const releve = ROUTES_OFF ? undefined : RELEVES[sector.id]?.[road.index]
   const surface = (path || stony) && !releve?.sol ? 'allee' : // un relevé `sol` l'emporte sur « route empierrée » (IGN) quand Street View montre un enrobé
      releve?.sol === 'brique' ? 'pave_rouge' : (releve?.sol ?? road.sol) === 'paves' ? 'pave_gres' : 'asphalte'
-  const columns = Math.max(1, Math.ceil(road.w / 2.5))
+  const ch = releve?.chaussee
+  const surfaceVisuelle = ch?.matiere ? matiereChaussee(ch.matiere) : surface
+  // largeur VISUELLE (mission 26) : moitié peinte à l'abscisse s ; Road.w, collisions, trottoirs et obstacles restent physiques. Aux deux bouts : raccord vers le tronçon voisin relevé (moyenne) ou vers la largeur physique à un carrefour.
+  const baseV = ch?.largeur ? Math.min(half, ch.largeur / 2) : half
+  const endV = (pt: number[]) => {
+    let touch = false, other: number | undefined
+    for (const o of net.roads) {
+      if (o === road || o.level > 0 || !o.pts.some((p) => Math.hypot(p[0] - pt[0]!, p[2] - pt[2]!) < 0.8)) continue
+      touch = true
+      const oc = ROUTES_OFF ? undefined : RELEVES[sector.id]?.[o.index]?.chaussee
+      if (oc?.largeur) other = Math.max(other ?? 0, Math.min(o.w / 2, oc.largeur / 2))
+    }
+    return other !== undefined ? (baseV + other) / 2 : touch ? half : baseV
+  }
+  const ramp = ch?.largeur ? Math.max(0.5, ch.raccord ?? 6) : 0
+  const e0 = ramp ? endV(road.pts[0]!) : half, e1 = ramp ? endV(road.pts[road.pts.length - 1]!) : half
+  const vhalf = (s: number) => ramp ? baseV + (e0 - baseV) * Math.max(0, 1 - s / ramp) + (e1 - baseV) * Math.max(0, 1 - (road.length - s) / ramp) : half
+  const keepSide = (n: number, i: number) => !!widths[n]![i] || !!widths[n]![i + 1] || (releve?.piste?.type === 'bande' && releve.piste.cote === (n ? 'droite' : 'gauche'))
   const steps = Math.max(1, Math.ceil((to - from) / STEP))
   const crossings = net.crossings.get(road.id) ?? [], junctions = net.junctions.get(road.id) ?? []
   const clearOf = (s: number, d: number) => junctions.every((j) => Math.abs(j - s) > d) && crossings.every((c) => Math.abs(c.at - s) > d)
@@ -243,7 +260,11 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       }
       continue
     }
-    for (let k = 0; k < columns; k++) strip(releve?.enrobeM && (a + b) / 2 < releve.enrobeM ? 'asphalte' : surface, a, b, -half + road.w * k / columns, -half + road.w * (k + 1) / columns, path ? ROAD - 0.01 : ROAD)
+    const m = (a + b) / 2, vl = keepSide(0, i) ? half : vhalf(m), vr = keepSide(1, i) ? half : vhalf(m), cols = Math.max(1, Math.ceil((vl + vr) / 2.5))
+    for (let k = 0; k < cols; k++) strip(releve?.enrobeM && m < releve.enrobeM ? 'asphalte' : surfaceVisuelle, a, b, -vl + (vl + vr) * k / cols, -vl + (vl + vr) * (k + 1) / cols, path ? ROAD - 0.01 : ROAD)
+    // bord laissé libre par une chaussée visuelle plus étroite : le terrain reste visible (`bord: 'terre'` pour un bord de terre)
+    const bordMat = matiereBord(ch?.bord)
+    if (bordMat) { if (vl < half - 0.05) strip(bordMat, a, b, -half, -vl, ROAD - 0.012); if (vr < half - 0.05) strip(bordMat, a, b, vr, half, ROAD - 0.012) }
     for (const [n, side] of [-1, 1].entries()) {
       let w1 = widths[n]![i]!, w2 = widths[n]![i + 1]!, from1 = a, to1 = b
       if (!w1 && !w2) continue
@@ -286,8 +307,8 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     if (s < from || s > to || manual(s, 0)) continue
     const f = frame(road, s), lift = path ? ROAD - 0.012 : ROAD - (drapeAt(sector.id, f.x, f.z) ? 0.01 : 0.003)
     const centre: Corner = [f.x, soilAt(sector, f.x, f.z) + lift, f.z]
-    const rim = (angle: number): Corner => { const x = f.x + Math.cos(angle) * half, z = f.z + Math.sin(angle) * half; return [x, soilAt(sector, x, z) + lift, z] }
-    for (let k = 0; k < 10; k++) quad(mesh, pave22(sector.id, f.x, f.z) ? 'pave_lille' : surface, centre, rim(k * Math.PI / 5), rim((k + 1) * Math.PI / 5), centre)
+    const hv = vhalf(s), rim = (angle: number): Corner => { const x = f.x + Math.cos(angle) * hv, z = f.z + Math.sin(angle) * hv; return [x, soilAt(sector, x, z) + lift, z] }
+    for (let k = 0; k < 10; k++) quad(mesh, pave22(sector.id, f.x, f.z) ? 'pave_lille' : surfaceVisuelle, centre, rim(k * Math.PI / 5), rim((k + 1) * Math.PI / 5), centre)
   }
   // carrefours des secteurs pilotes : un fond de chaussée comble les encoches entre les branches (forme estimée)
   if (sector.releves && road.level === 0) for (const s of net.junctions.get(road.id) ?? []) {
@@ -336,28 +357,35 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     for (const side of [-1, 1]) {
       const walk = walkWidth(net, road, c, side) > 0
       if (releve.rive === 'blanche' ? walk : !walk) continue
-      if (releve.rive === 'blanche') strip('peinture', s, end, side * (half - 0.45), side * (half - 0.33), ROAD + 0.012)
-      else strip('peinture_jaune', s, end, side * (half - 0.42), side * (half - 0.28), ROAD + 0.012)
+      const hh = walk ? half : vhalf(c)
+      if (releve.rive === 'blanche') strip('peinture', s, end, side * (hh - 0.45), side * (hh - 0.33), ROAD + 0.012)
+      else strip('peinture_jaune', s, end, side * (hh - 0.42), side * (hh - 0.28), ROAD + 0.012)
     }
   }
   const main = road.kind === 'Route à 1 chaussée' || road.kind === 'Route à 2 chaussées'
   // stationnement : du côté droit, seulement si la voie restante suffit
   const lane = road.oneway ? 3.5 : 5.5
-  const parkingSide = !sector.releves && road.kind === 'Route à 1 chaussée' && road.w - 2 >= lane ? (road.oneway < 0 ? -1 : 1) : 0
+  const parkingSide = !sector.releves && road.kind === 'Route à 1 chaussée' && road.w - 2 >= lane && !ch?.largeur ? (road.oneway < 0 ? -1 : 1) : 0
   // axe central (voies à double sens assez larges) ou files (grands sens uniques)
   const axis = parkingSide ? -parkingSide : 0
   const lanes = releve?.axe !== false && (!sector.releves || sector.releves.axes.includes(road.index))
-  if (lanes && main && road.w >= 5.5 && (road.oneway === 0 || road.w >= 7.5)) for (let s = Math.ceil(from / 6) * 6; s < to; s += 6) if (s + 3 <= road.length && clearOf(s + 1.5, 7)) mark(s, s + 3, axis - 0.06, axis + 0.06)
+  if (lanes && main && (ch?.largeur ?? road.w) >= 5.5 && (road.oneway === 0 || road.w >= 7.5)) for (let s = Math.ceil(from / 6) * 6; s < to; s += 6) if (s + 3 <= road.length && clearOf(s + 1.5, 7)) mark(s, s + 3, axis - 0.06, axis + 0.06)
   if (parkingSide) for (let s = Math.ceil(from / 5.2) * 5.2; s < to; s += 5.2) {
     if (s + 5.2 > road.length || !clearOf(s + 2.6, 9)) continue
     mark(s, s + 0.1, parkingSide * (half - 2), parkingSide * (half - 0.32))
     mark(s + 0.1, s + 3.1, parkingSide * (half - 2), parkingSide * (half - 1.9))
   }
   for (const c of crossings.filter((x) => x.at >= from && x.at < to)) {
-    if (c.zebra !== false) for (let o = -half + 0.45; o + 0.5 <= half - 0.35; o += 1) mark(c.at - 1.5, c.at + 1.5, o, o + 0.5)
+    const cl = ch?.largeur ? vhalf(c.at) : half, cr = cl
+    if (c.zebra !== false) {
+      // nombre réel de bandes relevé (`chaussee.bandes`) : réparties sur toute la largeur ; sinon une bande par mètre
+      const n = ch?.bandes
+      if (n && n > 1) for (let k = 0; k < n; k++) { const o = -cl + 0.45 + (2 * cl - 0.8 - 0.5) * k / (n - 1); mark(c.at - 1.5, c.at + 1.5, o, o + 0.5) }
+      else for (let o = -cl + 0.45; o + 0.5 <= cr - 0.35; o += 1) mark(c.at - 1.5, c.at + 1.5, o, o + 0.5)
+    }
     if (c.stop) {
       const s = c.zebra === false ? c.at : c.at - c.toward * 2.4
-      const left = road.oneway || c.toward < 0 ? -half + 0.35 : 0, right = road.oneway || c.toward > 0 ? half - 0.35 : 0
+      const left = road.oneway || c.toward < 0 ? -cl + 0.35 : 0, right = road.oneway || c.toward > 0 ? cr - 0.35 : 0
       // cédez-le-passage : ligne en pointillés
       if (c.yield) for (let o = left; o + 0.5 <= right; o += 1) mark(s - 0.15, s + 0.15, o, o + 0.5)
       else mark(s - 0.2, s + 0.2, left, right)
