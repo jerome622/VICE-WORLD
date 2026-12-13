@@ -118,3 +118,10 @@ Object.assign(RELEVES['1200_14132'] ??= {}, { 0: { sol: 'enrobe' }, 1: { sol: 'e
 // Mission 25 : boulevard Gambetta (D940, Boulogne), SV juin 2025 au 48 D940, cap 334° (NNO). Le point vu est à ~126 m du rond-point tracé à la main (gambetta.ts) : cette partie relève du moteur de rues, pas du tracé manuel.
 // Piste cyclable en enrobé rouge-brun d'environ 2,4 m (ESTIMÉE) entre la chaussée et la glissière de la chaussée opposée, à gauche en regardant au NNO. Tronçon 97 : sens 155° (opposé à la vue) donc côté droit ; seule la partie vue est posée (de 15 à 150 m du début du tronçon).
 Object.assign(RELEVES['1202_14141'] ??= {}, { 97: { piste: { cote: 'droite', type: 'separee', couleur: 'rouge', largeur: 2.4, force: true, depuis: 15, jusqua: 150 } } })
+
+// Mission 25, lot 10 : rue Jean-François Pilâtre de Rozier (Wimille), SV mai 2023 au 5, cap 137° (SE) : trottoir de gauche en pavés autobloquants gris foncé d'environ 2,8 m (largeur ESTIMÉE) contre la bordure, côté habitations ; trottoir de droite non visible, inchangé.
+// Tronçon 62 : sens 137° (même sens que la vue) = gauche ; tronçon 13 : sens 316° (opposé) = droite. Les autres tronçons de la rue ne sont pas relevés. Pavés rendus avec la matière « pave_gres » (gris-ocre, approchante).
+Object.assign(RELEVES['1205_14149'] ??= {}, {
+  62: { gauche: { materiau: 'paves', largeur: 2.8 } },
+  13: { droite: { materiau: 'paves', largeur: 2.8 } },
+})
