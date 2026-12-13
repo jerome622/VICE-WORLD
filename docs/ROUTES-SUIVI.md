@@ -488,3 +488,13 @@ Limites : l'herbe s'arrête net à la limite du tronçon relevé ; teinte d'herb
 - Moteur : l'herbe est sautée d'un côté si un point de sa bande (0,3 ; 1,0 ; 1,8 m) tombe dans l'emprise d'un bâtiment. Jamais d'herbe côté trottoir ou piste.
 - Test automatique ajouté (`test-largeur-visuelle.mjs`, cas 13) : pas d'herbe sans relevé, herbe à 1,8 m de la chaussée, asphalte inchangé, aucune herbe sur un tronçon à trottoirs des deux côtés.
 - Limites : la teinte de l'herbe reste un peu plus vive que la photo ; l'herbe s'arrête net aux extrémités de la chaîne posée ; l'option est symétrique (les deux côtés), même quand une photo montre une haie d'un côté. Non testé : conduite, FPS (y compris le coût de la distance caméra→routes à chaque image), nuit, pluie, iPad, jeu=1.
+
+## 30. Lot 18 : 20 axes importants encore à rechercher (5 communes)
+
+- Méthode : 20 panoramas Street View comparés aux captures du jeu (planches pl-c18-0 à pl-c18-4).
+- Corrigées avec changement visible (avant/après ab18.jpg) : Route de la Vallée (tronçon 1206_14144#0, herbe des deux côtés) et Rue du Denacre (1207_14144#6, chemin étroit entre herbes) : « vérifiée en partie ».
+- Comparées sans correction nécessaire (rendu proche) : 12 rues « reconstituées ».
+- À corriger (écart constaté, pas encore corrigé) : Route de Calais (bande gravillonnée), Chemin Vert de Saint-Martin (sol bleu-noir ; herbe essayée sans changement visible, retirée), Boulevard d'Arras et Boulevard Raymond Splingard (piste rouge absente ; tronçon exact à confirmer), Rue des Dunes (asphalte sombre en photo, gris clair en jeu).
+- Non comparable : Rue des Aciéries (le panorama tombe sur la rue du Petit Port).
+- Totaux : 372 rues comparées sur 1 281 ; 17 « à corriger » ; 909 à rechercher.
+- Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
