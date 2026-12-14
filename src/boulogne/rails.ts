@@ -14,7 +14,9 @@ type Dense = { x: number; z: number; s: number }
 type Vo = { v: Voie; d: Dense[]; raw: number[]; dpn: number[]; long: number }
 type Seg = { vo: Vo; a: number; e: number }
 type Tampons = Record<string, Maillage>
-type Case = { segs: Seg[]; ponct: ((M: Tampons) => boolean)[]; fait: boolean; meshes: THREE.Mesh[]; traverses: THREE.InstancedMesh | null; centre: [number, number]; audit: number[] }
+type Br = { vo: Vo; i0: number; dir: 1 | -1 } // branche d'un appareil : voie, station du nœud, sens de marche depuis le nœud
+type Appareil = { fx?: number; fz?: number; id: number; x: number; z: number; genre: string; etat: string; cote: number; angle: number; rf: number; br: Br[]; entree?: Br; droite?: Br; devie?: Br; lames?: [number, number]; zone: Record<number, [number, number]> }
+type Case = { app: Appareil[]; segs: Seg[]; ponct: ((M: Tampons) => boolean)[]; fait: boolean; meshes: THREE.Mesh[]; traverses: THREE.InstancedMesh | null; centre: [number, number]; audit: number[] }
 
 const PAS = 2.5 // espacement des stations (m)
 const CASE = 250 // taille d'une case (alignée sur les secteurs, qui commencent à -3250, multiple de 250)
@@ -41,6 +43,19 @@ class Maillage {
     for (const p of st) for (let j = 0; j < k; j++) { const [u, h] = profil[j]!; this.pos.push(p.x + p.nx * (u + decal), p.y + hBase + h, p.z + p.nz * (u + decal)); if (uvLong) this.uv.push((u + 3) / 3, p.s / uvLong) }
     const segs = ferme ? k : k - 1
     for (let i = 0; i + 1 < st.length; i++) for (let j = 0; j < segs; j++) { const a = b0 + i * k + j, b = b0 + i * k + ((j + 1) % k), c = a + k, d = b + k; this.idx.push(a, c, b, b, c, d) }
+  }
+  // comme balayer, avec un facteur de largeur et de hauteur propre à chaque station (lames d'aiguille effilées)
+  balayerEffile(st: Station[], profil: [number, number][], decal: number, hBase: number, f: (i: number) => [number, number], uvLong = 0) {
+    const k = profil.length, b0 = this.pos.length / 3
+    st.forEach((p, i) => { const [su, sh] = f(i); for (const [u, h] of profil) { this.pos.push(p.x + p.nx * (u * su + decal), p.y + hBase + h * sh, p.z + p.nz * (u * su + decal)); if (uvLong) this.uv.push((u + 3) / 3, p.s / uvLong) } })
+    for (let i = 0; i + 1 < st.length; i++) for (let j = 0; j < k; j++) { const a = b0 + i * k + j, b = b0 + i * k + ((j + 1) % k), c = a + k, d = b + k; this.idx.push(a, c, b, b, c, d) }
+  }
+  // prisme vertical sur un polygone convexe (cœurs d'aiguillage)
+  prisme(pts: [number, number][], y0: number, y1: number) {
+    const b0 = this.pos.length / 3, n = pts.length
+    for (const [x, z] of pts) this.pos.push(x, y0, z, x, y1, z)
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n, a = b0 + 2 * i, b = b0 + 2 * j; this.idx.push(a, a + 1, b, b, a + 1, b + 1) }
+    for (let i = 1; i + 1 < n; i++) this.idx.push(b0 + 1, b0 + 2 * i + 1, b0 + 2 * i + 3)
   }
   // boîte dont l'axe x local est tourné de yaw (même convention que les traverses : yaw = atan2(-nz, nx) donne l'axe x selon la normale latérale)
   boite(cx: number, cy: number, cz: number, lx: number, ly: number, lz: number, yaw: number) {
@@ -96,8 +111,10 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     ballast: std({ color: 0xffffff, roughness: 1, envMapIntensity: 0.25, map: texBallast() }),
     rail: std({ color: 0x7a6f68, roughness: 0.45, metalness: 0.7, envMapIntensity: 0.6 }),
     beton: std({ color: 0xaaa69d, roughness: 0.9, envMapIntensity: 0.25 }),
+    coeur: std({ color: 0x7c7f83, roughness: 0.4, metalness: 0.8, envMapIntensity: 0.6 }),
     acier: std({ color: 0x474b50, roughness: 0.6, metalness: 0.5, envMapIntensity: 0.4 }),
     pierre: std({ color: 0x8a7f72, roughness: 0.95, envMapIntensity: 0.2 }),
+    lame: std({ color: 0xb4b6b8, roughness: 0.3, metalness: 0.85, envMapIntensity: 0.7 }),
     noir: std({ color: 0x0c0c0e, roughness: 1 }),
     rouge: std({ color: 0xb02020, roughness: 0.7 }),
     feuRouge: std({ color: 0x300000, emissive: 0xff2010, emissiveIntensity: 1.4 }),
@@ -111,7 +128,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
   const caseDe = (x: number, z: number) => {
     const cx = Math.floor((x - ORIGINE_CASE) / CASE), cz = Math.floor((z - ORIGINE_CASE) / CASE), k = `${cx},${cz}`
     let c = cases.get(k)
-    if (!c) { c = { segs: [], ponct: [], fait: false, meshes: [], traverses: null, centre: [ORIGINE_CASE + (cx + 0.5) * CASE, ORIGINE_CASE + (cz + 0.5) * CASE], audit: [] }; cases.set(k, c) }
+    if (!c) { c = { app: [], segs: [], ponct: [], fait: false, meshes: [], traverses: null, centre: [ORIGINE_CASE + (cx + 0.5) * CASE, ORIGINE_CASE + (cz + 0.5) * CASE], audit: [] }; cases.set(k, c) }
     return c
   }
   const vos: Vo[] = []
@@ -155,6 +172,145 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     return { dx: (b.x - a.x) / l, dz: (b.z - a.z) / l, i: bi }
   }
   const avecNoeud = (id: number) => vos.find((q) => q.v.ns.includes(id))
+
+  // ===== APPAREILS DE VOIE (aiguillages) =====
+  // OpenStreetMap ne donne ni le type, ni le côté, ni la position des lames : tout est déduit de la géométrie des voies (nombre de branches, angles).
+  // On ne modifie aucun tracé : les 4 rails des deux voies existent déjà ; on retire seulement les rails ordinaires de la zone des lames (remplacés par des lames effilées)
+  // et les traverses ordinaires de la zone de l'appareil (remplacées par des traverses longues), puis on ajoute cœur, ailes, contre-rails et plaques.
+  // Rien n'est animé et aucune commande n'est dessinée : la position des lames et le mécanisme ne sont pas documentés (lames dessinées en position « directe », par convention).
+  const detail = new URLSearchParams(location.search).get('aiguilles') !== 'non' // &aiguilles=non : sans le détail des appareils (comparaisons avant/après)
+  const LAME = 6.5 // longueur des lames (m)
+  const ECART_VOIE = 2 * ECART // distance entre axes de deux voies dont les rails intérieurs se croisent au cœur
+  const nrm = (a: number) => ((a + 3 * Math.PI) % (2 * Math.PI)) - Math.PI
+  const echant = (b: Br, r: number) => { // point et direction à la distance r (m) du nœud, le long de la branche
+    const d = b.vo.d, s0 = d[b.i0]!.s
+    let i = b.i0
+    while (i + b.dir >= 0 && i + b.dir < d.length && Math.abs(d[i + b.dir]!.s - s0) < r) i += b.dir
+    const a = d[i]!, c = d[Math.max(0, Math.min(d.length - 1, i + b.dir))]!, sa = Math.abs(a.s - s0), sc = Math.abs(c.s - s0), L = Math.hypot(c.x - a.x, c.z - a.z) || 1
+    const t = sc > sa ? Math.min(1, Math.max(0, (r - sa) / (sc - sa))) : 0
+    return { x: a.x + (c.x - a.x) * t, z: a.z + (c.z - a.z) * t, dx: (c.x - a.x) / L, dz: (c.z - a.z) / L }
+  }
+  const longBr = (b: Br) => Math.abs(b.vo.d[b.dir > 0 ? b.vo.d.length - 1 : 0]!.s - b.vo.d[b.i0]!.s)
+  const idxA = (b: Br, r: number) => { // dernière station à au plus r du nœud
+    const d = b.vo.d, s0 = d[b.i0]!.s; let i = b.i0
+    while (i + b.dir >= 0 && i + b.dir < d.length && Math.abs(d[i + b.dir]!.s - s0) <= r) i += b.dir
+    return i
+  }
+  const plageBr = (b: Br, r: number): [number, number] => { const i = idxA(b, r); return [Math.min(b.i0, i), Math.max(b.i0, i)] }
+  const zoneLames = new Map<number, [number, number][]>(), zoneTrav = new Map<number, [number, number][]>()
+  const ajoute = (m: Map<number, [number, number][]>, id: number, r: [number, number]) => { const l = m.get(id) ?? []; l.push(r); m.set(id, l) }
+  const profils = new Map<number, { r: number; rho: number; dl: number }[]>()
+  const appareils: Appareil[] = [], faits = new Set<number>()
+  for (const a of data.aig) {
+    const br: Br[] = []
+    for (const vo of vos) {
+      if (vo.v.tn || !vo.v.ns.includes(a.id)) continue
+      let i0 = 0, bd = 1e9; for (let i = 0; i < vo.d.length; i++) { const e = Math.hypot(vo.d[i]!.x - a.x, vo.d[i]!.z - a.z); if (e < bd) { bd = e; i0 = i } }
+      if (bd > 0.5) continue
+      for (const dir of [-1, 1] as const) if (i0 + dir >= 0 && i0 + dir < vo.d.length) { const b = { vo, i0, dir }; if (longBr(b) > 3) br.push(b) }
+    }
+    const ap: Appareil = { id: a.id, x: a.x, z: a.z, genre: '', etat: '', cote: 0, angle: 0, rf: 0, br, zone: {} }
+    const ang = br.map((b) => { const t = echant(b, 12); return Math.atan2(t.dz, t.dx) })
+    if (br.length === 3) {
+      let best = 0, bs = 1e9
+      for (let i = 0; i < 3; i++) { const sep = Math.abs(nrm(ang[(i + 1) % 3]! - ang[(i + 2) % 3]!)); if (sep < bs) { bs = sep; best = i } }
+      const b1 = br[(best + 1) % 3]!, b2 = br[(best + 2) % 3]!, dev = (b: Br) => Math.abs(nrm(ang[br.indexOf(b)]! - ang[best]! - Math.PI))
+      const [droite, devie] = dev(b1) <= dev(b2) ? [b1, b2] : [b2, b1]
+      ap.entree = br[best]; ap.droite = droite; ap.devie = devie; ap.angle = Math.round(Math.abs(nrm(ang[br.indexOf(devie)]! - ang[br.indexOf(droite)]!)) * 1800 / Math.PI) / 10
+      if (dev(b1) > 1.2 || dev(b2) > 1.2) { ap.genre = 'aiguillage simple (3 branches)'; ap.etat = 'Non reconstruit : branches incohérentes (aucune ne prolonge l\'entrée)'; appareils.push(ap); caseDe(a.x, a.z).app.push(ap); continue }
+      // décalage latéral de la voie déviée par rapport à la voie directe, jusqu'au point où les rails intérieurs se croisent (décalage = 1,435 m) : c'est la position du cœur
+      const R = 100, Ls = Math.min(longBr(droite), R), Ld = Math.min(longBr(devie), R), S: ReturnType<typeof echant>[] = []
+      for (let r = 0; r <= Ls; r += 0.25) S.push(echant(droite, r))
+      const prof: { r: number; rho: number; dl: number }[] = []
+      for (let r = 1; r <= Ld; r += 1) { const P = echant(devie, r); let bi = 0, bd2 = 1e9; S.forEach((q, i) => { const e = (q.x - P.x) ** 2 + (q.z - P.z) ** 2; if (e < bd2) { bd2 = e; bi = i } }); const q = S[bi]!; prof.push({ r, rho: bi * 0.25, dl: (P.x - q.x) * -q.dz + (P.z - q.z) * q.dx }) }
+      profils.set(a.id, prof)
+      const ref = prof[Math.min(prof.length - 1, 11)]
+      ap.genre = 'aiguillage simple (3 branches)'
+      if (!ref || Math.abs(ref.dl) < 0.05) { ap.etat = 'Non reconstruit : voie déviée trop courte pour situer le cœur'; appareils.push(ap); caseDe(a.x, a.z).app.push(ap); continue }
+      ap.cote = Math.sign(ref.dl)
+      let k = prof.findIndex((q) => Math.abs(q.dl) >= ECART_VOIE)
+      if (k < 1) { ap.etat = 'Non reconstruit : divergence trop lente dans les données (cœur au-delà de ' + Math.round(Ld) + ' m)'; appareils.push(ap); caseDe(a.x, a.z).app.push(ap); continue }
+      const p0 = prof[k - 1]!, p1 = prof[k]!, f = (ECART_VOIE - Math.abs(p0.dl)) / ((Math.abs(p1.dl) - Math.abs(p0.dl)) || 1)
+      ap.rf = Math.round((p0.r + (p1.r - p0.r) * f) * 10) / 10
+      { const F0 = echant(devie, ap.rf); ap.fx = F0.x + F0.dz * ap.cote * ECART; ap.fz = F0.z - F0.dx * ap.cote * ECART }
+      if (ap.rf > 45) { ap.etat = 'Non reconstruit : divergence trop lente dans les données (cœur à ' + ap.rf + ' m, géométrie OpenStreetMap probablement imprécise)'; appareils.push(ap); caseDe(a.x, a.z).app.push(ap); continue }
+      ap.etat = 'Reconstruit : lames, cœur, contre-rails, traverses longues (lames en position directe, mécanisme non documenté)'
+      ap.lames = plageBr(devie, LAME)
+      if (detail) ajoute(zoneLames, devie.vo.v.id, ap.lames)
+      const rhoF = p0.rho + (p1.rho - p0.rho) * f
+      ap.zone[1] = plageBr(droite, rhoF + 3.6); if (detail) ajoute(zoneTrav, droite.vo.v.id, ap.zone[1])
+      ap.zone[2] = plageBr(devie, ap.rf + 3.6); if (detail) ajoute(zoneTrav, devie.vo.v.id, ap.zone[2])
+      ;(ap as Appareil & { rho: number }).rho = rhoF
+    } else if (br.length === 4) {
+      // 4 branches : un croisement ou une traversée-jonction aurait deux paires de branches alignées ; ici ce n'est le cas d'aucun nœud, ni les lames ni les cœurs ne sont documentés
+      ap.genre = 'appareil complexe (4 branches)'; ap.etat = 'Non reconstruit : 4 branches non alignées deux à deux (traversée-jonction ou bretelle ; configuration non documentée)'
+    } else {
+      ap.genre = br.length === 0 ? 'hors des voies retenues' : br.length === 2 ? 'nœud à 2 branches (une seule voie visible)' : `appareil à ${br.length} branche(s)`
+      ap.etat = 'Non reconstruit : ' + (br.length === 0 ? 'les voies de cet appareil ne sont pas dans le réseau reconstruit' : br.length === 2 ? 'la deuxième voie n\'existe pas dans les données retenues' : 'configuration non documentée')
+    }
+    appareils.push(ap); caseDe(a.x, a.z).app.push(ap)
+  }
+  const stationsDe = (vo: Vo, a: number, e: number, ys: number[]): Station[] => { // stations sans effet de passage à niveau (appareils)
+    const st: Station[] = []
+    for (let i = a; i <= e; i++) {
+      const p = vo.d[i]!, q0 = vo.d[Math.max(0, i - 1)]!, q1 = vo.d[Math.min(vo.d.length - 1, i + 1)]!, dx = q1.x - q0.x, dz = q1.z - q0.z, l = Math.hypot(dx, dz) || 1
+      st.push({ x: p.x, z: p.z, y: ys[i - a]! + H_BALLAST, nx: -dz / l, nz: dx / l, s: p.s })
+    }
+    return st
+  }
+  const batirAppareil = (ap: Appareil, M: Tampons, trav: number[], vu: Set<string>): boolean => {
+    if (!detail || !ap.etat.startsWith('Reconstruit')) return true
+    const hBase = H_TRAVERSE - H_BALLAST, tete = 0.172
+    const S = ap.droite!, D = ap.devie!, rho = (ap as Appareil & { rho: number }).rho, side = ap.cote
+    const [sl, sh] = plageBr(S, rho + 8), [dl, dh] = plageBr(D, ap.rf + 8)
+    const ysS = hauteurs(S.vo, sl, sh), ysD = hauteurs(D.vo, dl, dh); if (!ysS || !ysD) return false
+    const yAt = (b: Br, ys: number[], lo: number, r: number) => {
+      const d = b.vo.d, s0 = d[b.i0]!.s; let i = b.i0
+      while (i + b.dir >= 0 && i + b.dir < d.length && Math.abs(d[i + b.dir]!.s - s0) < r) i += b.dir
+      const j = Math.max(0, Math.min(d.length - 1, i + b.dir)), sa = Math.abs(d[i]!.s - s0), sj = Math.abs(d[j]!.s - s0), t = sj > sa ? Math.min(1, Math.max(0, (r - sa) / (sj - sa))) : 0
+      return ys[i - lo]! + (ys[Math.max(lo, Math.min(lo + ys.length - 1, j)) - lo]! - ys[i - lo]!) * t
+    }
+    // 1. lames effilées à la place des rails ordinaires de la voie déviée, plaques de glissement
+    const [a0, a1] = ap.lames!, ysL = hauteurs(D.vo, a0, a1); if (!ysL) return false
+    const stL = stationsDe(D.vo, a0, a1, ysL), s0 = D.vo.d[D.i0]!.s, Lb = Math.max(1, Math.abs(D.vo.d[a0 === D.i0 ? a1 : a0]!.s - s0))
+    for (const sg of [-1, 1]) M.lame!.balayerEffile(stL, RAIL, sg * ECART, hBase, (i) => { const f = Math.min(1, Math.abs(stL[i]!.s - s0) / Lb); return [0.18 + 0.82 * f, 0.5 + 0.5 * f] })
+    for (let r = 1.2; r < Lb; r += 1.6) { const q = echant(D, r), yy = yAt(D, ysD, dl, r) + H_TRAVERSE, nx = -q.dz, nz = q.dx; for (const sg of [-1, 1]) M.coeur!.boite(q.x + nx * sg * ECART, yy + 0.012, q.z + nz * sg * ECART, 0.46, 0.024, 0.34, yawDe(q.dx, q.dz)) }
+    // 2. cœur en V, ailes, contre-rails
+    const F = echant(D, ap.rf), tS = echant(S, rho), tD = echant(D, ap.rf), yF = yAt(S, ysS, sl, rho) + H_TRAVERSE
+    const N = { x: F.x + tD.dz * side * ECART, z: F.z - tD.dx * side * ECART } // nez de cœur : croisement du rail intérieur de la voie déviée et du rail voisin de la voie directe (0,72 m de l'axe de la déviée vers la directe)
+    let bx = tS.dx + tD.dx, bz = tS.dz + tD.dz; const lb = Math.hypot(bx, bz) || 1; bx /= lb; bz /= lb; const mx = -bz, mz = bx
+    M.coeur!.prisme([[N.x, N.z], [N.x + bx * 2.4 + mx * 0.3, N.z + bz * 2.4 + mz * 0.3], [N.x + bx * 2.4 - mx * 0.3, N.z + bz * 2.4 - mz * 0.3]], yF, yF + tete)
+    for (const sg of [-1, 1]) M.coeur!.boite(N.x + bx * 0.6 + mx * sg * 0.2, yF + tete / 2, N.z + bz * 0.6 + mz * sg * 0.2, 0.08, tete, 3.2, yawDe(bx, bz))
+    const nS = { x: -tS.dz, z: tS.dx }, nD = { x: -tD.dz, z: tD.dx }
+    M.rail!.boite(tS.x - nS.x * side * (ECART - 0.12), yF + 0.07, tS.z - nS.z * side * (ECART - 0.12), 0.085, 0.14, 3.4, yawDe(tS.dx, tS.dz)) // contre-rail de la voie directe, face au cœur
+    M.rail!.boite(F.x + nD.x * side * (ECART - 0.12), yAt(D, ysD, dl, ap.rf) + H_TRAVERSE + 0.07, F.z + nD.z * side * (ECART - 0.12), 0.085, 0.14, 3.4, yawDe(tD.dx, tD.dz)) // contre-rail de la voie déviée
+    // 3. traverses longues, de la pointe jusqu'après le cœur
+    const prof = (profils.get(ap.id) ?? []).slice().sort((a, b) => a.rho - b.rho)
+    const dlAt = (r: number) => { if (!prof.length) return 0; if (r <= prof[0]!.rho) return prof[0]!.dl * (prof[0]!.rho > 0 ? r / prof[0]!.rho : 1); for (let i = 1; i < prof.length; i++) if (r <= prof[i]!.rho) { const a = prof[i - 1]!, b = prof[i]!; return a.dl + (b.dl - a.dl) * ((r - a.rho) / ((b.rho - a.rho) || 1)) } return prof[prof.length - 1]!.dl }
+    const hautB = (x: number, z: number, y0: number) => Math.min(Math.max(y0, (groundAt(x, z) ?? -1e9) + 0.03), y0 + 0.06) // dessus du ballast de l'appareil : suit le relief, relevé de 6 cm au plus
+    for (let r = 0.3; r < rho + 3.4; r += 0.6) {
+      const q = echant(S, r), d = dlAt(r), nx = -q.dz, nz = q.dx, cx = q.x + nx * d / 2, cz = q.z + nz * d / 2, key = Math.round(cx * 2) + ',' + Math.round(cz * 2)
+      if (vu.has(key)) continue; vu.add(key)
+      const yb = yAt(S, ysS, sl, r) + H_BALLAST
+      trav.push(cx, Math.max(yb, hautB(cx, cz, yb - 0.012)) + (H_TRAVERSE - H_BALLAST) - 0.1, cz, Math.atan2(-nz, nx), (2.6 + Math.abs(d)) / 2.6)
+    }
+    // 4. ballast continu sous l'appareil : bande centrée entre les deux voies, 1 cm sous le ballast ordinaire (qu'elle ne remplace pas)
+    const stB: Station[] = []
+    for (let r = 0; r <= rho + 3.6; r += 1.5) { const q = echant(S, r), d = dlAt(r); stB.push({ x: q.x - q.dz * d / 2, z: q.z + q.dx * d / 2, y: yAt(S, ysS, sl, r) + H_BALLAST - 0.012, nx: -q.dz, nz: q.dx, s: r }) }
+    { // la bande suit le relief : jamais plus basse que le sol (le terrain entre deux voies d'un faisceau est souvent plus haut que le ballast)
+      const m = M.ballast!, b0 = m.pos.length / 3
+      stB.forEach((p, i) => {
+        const su = (1.9 + Math.abs(dlAt(p.s)) / 2) / 1.9, haut: number[] = []
+        BALLAST.forEach(([u, h], j) => { const x = p.x + p.nx * u * su, z = p.z + p.nz * u * su; const y = h === 0 ? hautB(x, z, p.y) : NaN; haut[j] = y; m.pos.push(x, y, z); m.uv.push((u + 3) / 3, p.s / 3.2) })
+        const k = BALLAST.length, o = (b0 + i * k) * 3 + 1
+        m.pos[o] = m.pos[o + 3 * 1]!; m.pos[o + 3 * 3] = m.pos[o + 3 * 2]! // bords : même hauteur que le haut voisin, abaissé de 0,4 m
+        m.pos[o] = m.pos[o + 3]! - 0.4; m.pos[o + 9] = m.pos[o + 6]! - 0.4
+      })
+      for (let i = 0; i + 1 < stB.length; i++) for (let j = 0; j < BALLAST.length - 1; j++) { const a = b0 + i * BALLAST.length + j, b2 = a + 1, c = a + BALLAST.length, d = b2 + BALLAST.length; m.idx.push(a, c, b2, b2, c, d) }
+    }
+    faits.add(ap.id)
+    return true
+  }
 
   // heurtoirs : à l'extrémité d'une voie, dans l'axe de la voie
   for (const h of data.heur) {
@@ -231,16 +387,20 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
         st.push({ x: p.x, z: p.z, y: ys[i - sg.a]! - 0.17 * f + H_BALLAST, nx: -dz / l, nz: dx / l, s: p.s })
       }
       M.ballast!.balayer(st, BALLAST, false, 0, 0, 3.2)
-      for (const sgn of [-1, 1]) M.rail!.balayer(st, RAIL, true, sgn * ECART, H_TRAVERSE - H_BALLAST)
+      const zl = zoneLames.get(sg.vo.v.id) ?? [], zt = zoneTrav.get(sg.vo.v.id) ?? []
+      const sansRails = (i: number) => zl.some(([lo, hi]) => sg.a + i >= lo && sg.a + i + 1 <= hi) // segment i→i+1 couvert par des lames d'aiguille
+      let deb = 0
+      for (let i = 0; i < st.length; i++) if (i === st.length - 1 || sansRails(i)) { if (i > deb) for (const sgn of [-1, 1]) M.rail!.balayer(st.slice(deb, i + 1), RAIL, true, sgn * ECART, H_TRAVERSE - H_BALLAST); deb = i + 1 }
       for (let i = 0; i < st.length; i += 4) audit.push(sg.vo.v.id, st[i]!.x, st[i]!.y, st[i]!.z, st[i]!.nx, st[i]!.nz, sg.vo.v.b)
       for (let i = 0; i + 1 < st.length; i++) { // traverses tous les 0,6 m, sauf dans les passages à niveau
+        if (zt.some(([lo, hi]) => sg.a + i >= lo && sg.a + i + 1 <= hi)) continue // traverses remplacées par celles d'un appareil de voie
         const A = st[i]!, B = st[i + 1]!, L = Math.hypot(B.x - A.x, B.z - A.z), k = Math.max(1, Math.round(L / 0.6))
         for (let j = 0; j < k; j++) {
           const t = j / k, x = A.x + (B.x - A.x) * t, z = A.z + (B.z - A.z) * t, y = A.y + (B.y - A.y) * t
           let nx = A.nx + (B.nx - A.nx) * t, nz = A.nz + (B.nz - A.nz) * t; const nl = Math.hypot(nx, nz) || 1; nx /= nl; nz /= nl
           let proche = 99; for (const q of data.pn) { const e = Math.hypot(x - q.x, z - q.z); if (e < proche) proche = e }
           if (proche < R_PN - 0.4) continue
-          trav.push(x, y + H_TRAVERSE - H_BALLAST - 0.1, z, Math.atan2(-nz, nx))
+          trav.push(x, y + H_TRAVERSE - H_BALLAST - 0.1, z, Math.atan2(-nz, nx), 1)
         }
       }
       if (sg.vo.v.b) { // pont : longerons, tablier, piles
@@ -253,6 +413,8 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
         }
       }
     }
+    const vu = new Set<string>()
+    for (const ap of c.app) if (!batirAppareil(ap, M, trav, vu)) return false
     for (const f of c.ponct) if (!f(M)) return false
     for (const [cle, m] of Object.entries(M)) {
       if (m.vide) continue
@@ -260,8 +422,8 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
       scene.add(mesh); c.meshes.push(mesh)
     }
     if (trav.length) {
-      const im = new THREE.InstancedMesh(traverseGeo, traverseMat, trav.length / 4), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), sc = new THREE.Vector3(1, 1, 1), pos = new THREE.Vector3()
-      for (let i = 0; i < trav.length; i += 4) { q.setFromAxisAngle(up, trav[i + 3]!); m4.compose(pos.set(trav[i]!, trav[i + 1]!, trav[i + 2]!), q, sc); im.setMatrixAt(i / 4, m4) }
+      const im = new THREE.InstancedMesh(traverseGeo, traverseMat, trav.length / 5), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), sc = new THREE.Vector3(1, 1, 1), pos = new THREE.Vector3()
+      for (let i = 0; i < trav.length; i += 5) { q.setFromAxisAngle(up, trav[i + 3]!); m4.compose(pos.set(trav[i]!, trav[i + 1]!, trav[i + 2]!), q, sc.set(trav[i + 4]!, 1, 1)); im.setMatrixAt(i / 5, m4) }
       im.instanceMatrix.needsUpdate = true; im.receiveShadow = true; im.userData.rail = true; im.computeBoundingSphere(); im.visible = false
       scene.add(im); c.traverses = im
     }
@@ -287,7 +449,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     let reste = 0, fait = 0
     for (const c of cases.values()) {
       if (c.fait) continue
-      if (!c.segs.length && !c.ponct.length) { c.fait = true; continue }
+      if (!c.segs.length && !c.ponct.length && !c.app.length) { c.fait = true; continue }
       if (!tuileExiste(c.centre[0], c.centre[1])) { c.fait = true; continue } // secteur absent du jeu
       if (fait >= 3) { reste++; continue }
       if (batirCase(c)) { c.fait = true; fait++; nbCases++ } else reste++
@@ -300,6 +462,8 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
   // CONTRÔLES (essais) : état de la construction, et écart entre le ballast et la surface réellement dessinée dans un rayon donné
   const w = window as unknown as Record<string, unknown>
   w.__railsEtat = () => ({ cases: cases.size, faites: [...cases.values()].filter((c) => c.fait).length, traverses: [...cases.values()].reduce((a, c) => a + (c.traverses?.count ?? 0), 0), voies: vos.length })
+  w.__aiguillages = () => appareils.map((a) => ({ id: a.id, x: a.x, z: a.z, genre: a.genre, etat: a.etat, cote: a.cote, angle: a.angle, rf: a.rf, fx: a.fx, fz: a.fz, branches: a.br.length, voies: [...new Set(a.br.map((b) => b.vo.v.id))], fait: faits.has(a.id), entree: a.entree?.vo.v.id, droite: a.droite?.vo.v.id, devie: a.devie?.vo.v.id, ldev: a.devie ? Math.round(longBr(a.devie)) : 0, ldroite: a.droite ? Math.round(longBr(a.droite)) : 0, nfin: a.devie ? a.devie.vo.v.ns[a.devie.dir > 0 ? a.devie.vo.v.ns.length - 1 : 0] : 0 }))
+  w.__railsStats = () => { let m = 0, t = 0, im = 0; for (const c of cases.values()) { for (const me of c.meshes) { m++; t += (me.geometry.index?.count ?? 0) / 3 } im += c.traverses?.count ?? 0 } return { maillesRails: m, trianglesRails: Math.round(t), traversesInstanciees: im } }
   w.__rails = (rayon = 200) => {
     const cam = (w.__pos as () => number[])(), meshes: THREE.Mesh[] = []
     scene.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && !(m as unknown as THREE.InstancedMesh).isInstancedMesh && m.visible && !m.userData.rail && m.geometry) { if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); meshes.push(m) } })

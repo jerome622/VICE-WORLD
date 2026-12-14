@@ -354,3 +354,35 @@ Pour chaque vue, test en jeu : tout caché, statut non confirmé seul, avec les 
 ### 15.3 Non testé
 
 Une seule intensité essayée (0,5) ; pas de test sur écran très lumineux ou sombre autre que celui de la machine ; pas de mesure d'images par seconde ; la nuit est prise à 23 h et 20 h 30 seulement ; le jour n'a été comparé qu'à l'œil et par la luminance, pas image à image.
+
+## 16. Mission 9 : modélisation des aiguillages (15/12/2026)
+
+### 16.1 Ce que donnent les données
+
+Les 105 nœuds `railway=switch` retenus (106 dans le CSV, un est hors des voies) ne portent ni type, ni côté, ni position des lames dans OpenStreetMap (étiquettes : opérateur, source, ref, électrification, « position:exact »). Tout est déduit de la géométrie : nombre de branches au nœud, angle de divergence, longueur de la voie déviée. Le nœud OSM est pris comme pointe des lames (hypothèse, non vérifiée au mètre). Détail appareil par appareil : `docs/rails-aiguillages.csv` (généré par `tools/boulogne/aiguillages-inventaire.py` depuis `window.__aiguillages()`), et colonne « jeu » de `rails-elements.csv`.
+
+| Classe déduite | Nombre | Reconstruit |
+|---|---|---|
+| Aiguillage simple (3 branches) | 91 | 89 (60 visibles dans le jeu, 29 modélisés mais dans des secteurs absents du jeu) ; 2 non : divergence trop lente (1), branches incohérentes (1) |
+| Nœud à 2 branches (la deuxième voie n'existe pas dans les données retenues) | 8 | 0 |
+| 4 branches non alignées deux à deux (traversée-jonction ou bretelle ?) | 3 | 0 |
+| Hors des voies retenues | 3 | 0 |
+
+Usage déduit de la voie déviée (colonne « usage déduit », indicatif, orientation de circulation inconnue) : bifurcation 49, garage ou impasse 16, liaison entre voies 15, embranchement court 11, sans objet 14. Aucun appareil n'est classé « croisement » : aucun nœud n'a deux paires de branches alignées. La distinction bifurcation / convergence n'est pas faisable sans le sens de circulation.
+
+### 16.2 Le modèle (aiguillage simple)
+
+Pour chaque appareil reconstruit : deux lames effilées (6,5 m, en métal clair) sur la voie déviée avec plaques de glissement ; cœur en V à pointe (nez) placé au croisement du rail intérieur de la déviée et du rail voisin de la directe, avec deux ailes ; deux contre-rails ; traverses longues tous les 0,6 m couvrant les deux voies ; bande de ballast continue sous l'appareil qui suit le relief (relevée de 6 cm au plus). Les rails ordinaires sont coupés sous les lames pour éviter tout doublon ; l'écartement reste de 1,435 m. Tout est regroupé par case de 250 m dans les maillages existants (une mesh par matériau, traverses instanciées) : pas d'objet par appareil. Option d'adresse `&aiguilles=non` : sans le détail (comparaisons avant/après).
+
+### 16.3 Contrôles faits
+
+- Captures vue verticale et oblique de 3 appareils à Boulogne-Ville et Saint-Martin (côté gauche, côté droit, 3,8° à 4,7°) et 4 autres angles (1,6° à 8,4°), avant/après, à côté de la photo aérienne IGN (`rails-annexes/aiguillages-photo-avant-apres.png`, `aiguillages-oblique-avant-apres.png`).
+- Mesure : 3 passages de 4 s, images par seconde 231, 226, 236 sans le détail contre 234, 236, 240 avec (machine de développement, vue à Boulogne-Ville) ; triangles des rails 319 008 → 327 886 (+2,8 %) ; traverses visibles 23 460 → 22 078 (les traverses ordinaires sous les appareils sont retirées) ; hauteur des rails par rapport au sol (2 061 points) : médiane 0,10 m, 5 % à −0,02 m, 95 % à 0,22 m dans les deux cas.
+- Les trois couches (réseau actuel, anciennes emprises, statut non confirmé) restent indépendantes : test refait sur 3 vues, réseau actuel identique, console sans erreur. Compilation sans erreur.
+
+### 16.4 Limites et non testé
+
+- Les appareils sont tous de la même famille (aiguillage simple) ; ils ne sont pas tous adaptés à leur configuration réelle : aucune comparaison à une photo de chacun, et la photo aérienne IGN est trop floue à cette échelle (20 m) pour confirmer cœur ou lames. Seuls 7 appareils ont été regardés de près.
+- Les lames sont dessinées en position « directe » par convention ; rien n'est animé, aucune commande (moteur, tringlerie, boîtier) n'est dessinée : non documentée.
+- Les 3 appareils à 4 branches, les 8 nœuds à 2 branches, 3 hors réseau, 1 divergence trop lente (2954481532, 54 m) et 1 incohérence ne sont pas reconstruits. Les 29 appareils de la zone Wimille / Pont de Briques sont modélisés mais ce secteur n'existe pas dans le jeu : non vérifiés en image.
+- Pas de test des limites de secteur et des appareils proches d'un pont ou d'un passage à niveau ; les images par seconde ne sont mesurées qu'à un endroit. Les bords de ballast montrent encore de petits défauts à quelques endroits.
