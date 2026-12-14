@@ -498,3 +498,12 @@ Limites : l'herbe s'arrête net à la limite du tronçon relevé ; teinte d'herb
 - Non comparable : Rue des Aciéries (le panorama tombe sur la rue du Petit Port).
 - Totaux : 372 rues comparées sur 1 281 ; 17 « à corriger » ; 909 à rechercher.
 - Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
+
+## 31. Lot 19 : 20 rues (axes et grandes résidentielles, 5 communes)
+
+- Méthode : 20 panoramas comparés aux captures du jeu (planches pl-c19-0 à pl-c19-4).
+- Aucune correction visible dans ce lot : 13 rues « reconstituées » (rendu proche), 5 « non comparables » (panorama sur une autre rue ou absent : Ferme du Lucquet, Allée des Étoiles, Place de Capécure, Place Poincaré, Grimpette), 2 « à corriger » (Chemin de la Watine et Rue de Patin : chemin étroit enherbé en photo, grande surface grise en jeu).
+- Essayé puis retiré, sans changement visible (ab19.jpg) : herbe de bord sur 1211_14143#5 et 1205_14137#1. Cause probable : le gris vient de l'orthophoto autour de la route, pas de la chaussée ; à traiter par une autre piste (sol du secteur).
+- À noter : piste cyclable rouge vue rue d'Alsace (près de la Place de Capécure) et au Boulevard Splingard, absente en jeu ; tronçons exacts à confirmer.
+- Totaux : 392 rues comparées sur 1 281 ; 19 « à corriger » ; 889 à rechercher.
+- Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
