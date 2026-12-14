@@ -4,6 +4,7 @@
 // Chaque voie devient une bande de terre et de ballast envahie d'herbe, posée sur le relief (hauteur prise à 5 largeurs de la bande, donc pas de flottement sur les talus) ;
 // un pont désaffecté garde son tablier sans rails. Rien n'est construit pour les ouvrages et aiguillages non localisés.
 import * as THREE from 'three'
+import { night } from './graphismes'
 
 type VoieH = { id: number; s: string; b: number; u?: number; t?: number; ns: number[]; pts: number[]; cert: string; commune: string }
 type Dense = { x: number; z: number; s: number }
@@ -75,6 +76,8 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
     const matTrace = new THREE.MeshStandardMaterial({ color: 0x77736b, roughness: 1, metalness: 0, envMapIntensity: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })
     const matIncertain = new THREE.MeshBasicMaterial({ map: texIncertain(), transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })
     const matIncertainTunnel = matIncertain.clone(); matIncertainTunnel.color = new THREE.Color(0x8fb0e8) // tunnel : même pointillé, teinté de bleu
+    const base = new Map([[matIncertain, matIncertain.color.clone()], [matIncertainTunnel, matIncertainTunnel.color.clone()]]) // couleurs de jour
+    const NUIT_MIN = 0.5 // le matériau n'est pas éclairé : de nuit on baisse sa couleur de moitié au plus, sans ajouter de lumière ; le jour (night = 0) rien ne change
     const matPont = new THREE.MeshStandardMaterial({ color: 0x8c8981, roughness: 0.95, side: THREE.DoubleSide, envMapIntensity: 0.2 })
     // tronçons de 60 stations (180 m), coupés là où le jeu n'a pas de sol : chacun se construit dès que son propre sol est chargé
     const fac = (v: VoieH) => (v.u ? 0.18 : inc ? 0.7 : 1) // largeur relative de la bande
@@ -124,7 +127,7 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
       for (let i = 0; i < n; i++) { const p = e.d[i]!; LARGEUR.forEach((u, k) => { const w = u * fac(e.v); pos.push(p.x + nx[i]! * w, y[i]![k]! + (inc ? 0.3 : e.v.u ? 0.08 : H), p.z + nz[i]! * w); uv.push(k / (K - 1), p.s / (inc ? 8 : 4)) }) }
       for (let i = 0; i + 1 < n; i++) for (let k = 0; k + 1 < K; k++) { const a = i * K + k, b = a + K; idx.push(a, b, a + 1, a + 1, b, b + 1) }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere()
-      const m = new THREE.Mesh(g, inc ? (e.v.t ? matIncertainTunnel : matIncertain) : e.v.u ? matTrace : matEmprise); m.receiveShadow = true; m.userData.railHistorique = true; m.userData.voie = e.v.id; if (inc) m.renderOrder = 5; groupe.add(m)
+      const m = new THREE.Mesh(g, inc ? (e.v.t ? matIncertainTunnel : matIncertain) : e.v.u ? matTrace : matEmprise); m.receiveShadow = true; m.userData.railHistorique = true; m.userData.voie = e.v.id; if (inc) { m.renderOrder = 5; const mat = m.material as THREE.MeshBasicMaterial; m.onBeforeRender = () => { mat.color.copy(base.get(mat)!).multiplyScalar(1 - (1 - NUIT_MIN) * night.value) } } groupe.add(m)
       return true
     }
     const boucle = () => {

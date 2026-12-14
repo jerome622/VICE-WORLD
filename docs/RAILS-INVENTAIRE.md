@@ -1,6 +1,6 @@
 # Réseau ferroviaire des six communes : inventaire et enquête historique
 
-Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), mission 5 (couche historique), mission 6 (couche « statut non confirmé »), mission 7 (validation visuelle), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
+Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), mission 5 (couche historique), mission 6 (couche « statut non confirmé »), mission 7 (validation visuelle), mission 8 (pointillé nocturne), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
 
 Statuts utilisés : Confirmé par plusieurs sources ; Documenté par une seule source ; Tracé historique probable ; À vérifier ; Information contradictoire. Règle : aucun nom, aucune date, aucune fonction n'est donné ici sans source écrite ; ce qui ne vient que d'une hypothèse est écrit comme hypothèse.
 
@@ -334,3 +334,23 @@ Paramètres du jeu `&heure=23` et `&pluie=1` (4 vues pour le statut non confirm�
 ### 14.5 Non testé
 
 Pas de mesure d'images par seconde ; qualité « moyen » seulement ; pas d'inspection de chacune des 76 extrémités sur le terrain du jeu (seuls 7 points ont été vus) ; les captures n'ont pas été comparées à une carte ancienne. Les tests en jeu utilisent des scripts hors dépôt (`F:\VICE-WORLD-tests\rails-incertain-test.mjs`, `rails-histo-test.mjs`).
+
+## 15. Mission 8 : atténuation du pointillé « statut non confirmé » de nuit
+
+Sauvegarde avant modification : `F:\VICE-WORLD-sauvegarde-avant-pointille-nuit`. Une seule modification, dans `src/boulogne/rails-historique.ts` : la couleur du pointillé (gris et bleu du tunnel) est multipliée à chaque image par `1 − 0,5 × night`, où `night` est la valeur du jeu (0 le jour, 1 la nuit, déjà utilisée pour les fenêtres et les lampadaires). Le jour (`night = 0`) le facteur vaut exactement 1 ; à la pleine nuit la couleur est réduite de moitié ; au crépuscule la transition suit celle du jeu. Aucune lumière ni effet ajoutés. Tracés, positions, largeur de 3,1 m, hauteur de 30 cm, liseré : inchangés. Réseau actuel et anciennes emprises : non touchés.
+
+### 15.1 Mesures avant/après (4 vues, mêmes caméras, captures `rails-annexes/pointille-nuit-avant-apres-*.png`, script `tools/boulogne/comparer-pointille.py`)
+
+Luminance moyenne (0 à 255) des pixels du pointillé, avant → après, à côté de celle du terrain voisin :
+- Nuit (23 h) : 84 → 50 (terrain 5), 144 → 92 (terrain 16), 138 → 88 (terrain 25), 125 → 77 (terrain 17). Baisse de 33 à 40 %, le pointillé reste 4 à 10 fois plus clair que le sol.
+- Crépuscule (20 h 30, le jeu est déjà en « nuit ») : mêmes valeurs qu'à 23 h (84 → 50, 144 → 92, 128 → 87, 126 → 84).
+- Jour : 72 → 72, 83 → 84, 90 → 90 ; la vue du faisceau d'Outreau passe de 74 à 80, mais la scène y varie d'elle-même d'une capture à l'autre (écart de 29 en moyenne entre deux captures sans la couche), ce n'est pas le pointillé. Le jour est inchangé par construction (facteur 1).
+- Pluie (de jour) : 66 → 63, 78 → 78, 68 → 67, 80 → 80 : inchangé aux fluctuations de capture près.
+
+### 15.2 Contrôles
+
+Pour chaque vue, test en jeu : tout caché, statut non confirmé seul, avec les anciennes emprises, puis anciennes emprises seules : chaque couche s'affiche et se cache sans toucher les autres, réseau actuel identique (état interne et points mesurés), console sans erreur ; refait à 4 moments (jour, 23 h, pluie, 20 h 30). Compilation sans erreur.
+
+### 15.3 Non testé
+
+Une seule intensité essayée (0,5) ; pas de test sur écran très lumineux ou sombre autre que celui de la machine ; pas de mesure d'images par seconde ; la nuit est prise à 23 h et 20 h 30 seulement ; le jour n'a été comparé qu'à l'œil et par la luminance, pas image à image.
