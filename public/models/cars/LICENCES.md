@@ -43,3 +43,11 @@ Deux fichiers, `angwatt-cadre.glb` (cadre, guidon, bras de roue) et `angwatt-rou
 ## Trottinette « Langfeite GT3 » (ajoutée le 14/12/2026)
 
 `langfeite-gt3-cadre.glb` : cadre fourni par le propriétaire du projet (`electric_scooter.glb`, 1 million de faces, compressé en Draco). Forme simplifiée à 120 000 faces, puis dépliée et recuite (couleur d'origine reportée sur une texture 3072 px) avec Blender. `langfeite-gt3-roue.glb` : roue « Splach 90/65-6.5 » fournie par le propriétaire du projet, allégée à 60 000 faces (textures 2048 / 1024 / 2048 px) ; elle sert trois fois (deux devant, une derrière). Ce n'est pas un modèle officiel Langfeite ni Splach. Source et droits des fichiers d'origine non vérifiés : à confirmer avant tout usage hors de ce projet.
+
+## Monoroue électrique « Begode Future 14 » (ajouté le 14/12/2026)
+
+`begode-future14-corps.glb` : coque, jambes et repose-pieds fournis par le propriétaire du projet (`bike_tail_light.glb`, 1 million de faces, compressé en Draco). `begode-future14-roue.glb` : roue à moteur intégré fournie par le propriétaire du projet (`hub_motor_wheel.glb`, 1 million de faces, compressé en Draco). Les deux ont été simplifiés (120 000 et 60 000 faces) puis dépliés et recuits avec Blender (textures 3072 et 2048 px). Ce n'est pas un modèle officiel Begode. Source et droits des fichiers d'origine non vérifiés : à confirmer avant tout usage hors de ce projet.
+
+## Cyclomoteur « Motobécane AV88 » (ajouté le 14/12/2026)
+
+`motobecane-av88-cadre.glb` (cadre, selle, guidon, moteur, garde-boue, béquille), `motobecane-av88-roue-arriere.glb` (roue avec pignon) et `motobecane-av88-roue-avant.glb` (roue avant) : fichiers fournis par le propriétaire du projet (`scooter.glb`, `bicycle_wheel.glb`, `bicycle_wheel(1).glb`, 1 million de faces chacun, compressés en Draco). Simplifiés (120 000 et 80 000 faces) puis dépliés et recuits avec Blender (textures 3072 et 2048 px). Ce ne sont pas des modèles officiels Motobécane. Source et droits des fichiers d'origine non vérifiés : à confirmer avant tout usage hors de ce projet.

@@ -51,8 +51,16 @@ export const PLACE3 = { ...PLACE2, y: 0.25 }
 export const POSE4: Record<string, [number, number, number]> = { ...POSE, Bip01_Spine: [36, 0, 0], Bip01_L_UpperArm: [-24, 13.5, -38], Bip01_R_UpperArm: [-24, -13.5, 38], Bip01_L_Forearm: [0, 0, 0], Bip01_R_Forearm: [0, 0, 0], Bip01_L_Thigh: [-36, 0, -4], Bip01_R_Thigh: [-36, 0, 4] }
 export const PLACE4 = { ...PLACE2, y: 0.275 }
 
+// Begode Future 14 (monoroue, sans guidon) : debout sur les repose-pieds à ±0,22 m, bras le long du corps ; pose de départ, à régler à l'image
+export const POSE5: Record<string, [number, number, number]> = { ...POSE, Bip01_Spine: [0, 0, 0], Bip01_L_UpperArm: [-5, 0, -62], Bip01_R_UpperArm: [-5, 0, 62], Bip01_L_Forearm: [-8, -14, -25], Bip01_R_Forearm: [-8, 14, 25], Bip01_L_Thigh: [0, 0, 15], Bip01_R_Thigh: [0, 0, -15], Bip01_L_Calf: [0, 0, -12], Bip01_R_Calf: [0, 0, 12] }
+export const PLACE5 = { x: 0, y: 0.15, z: 0, yaw: 0 }
+
+// Motobécane AV88 : pilote assis (bassin sur la selle à 0,93 m, pieds sur les pédales, mains aux poignées) ; angles trouvés par recherche dans le jeu, erreur 1 mm
+export const POSE6: Record<string, [number, number, number]> = { ...POSE, Bip01_Spine: [28, 0, 0], Bip01_L_UpperArm: [-14.5, 0, -38.1], Bip01_R_UpperArm: [-14.5, 0, 38.1], Bip01_L_Forearm: [-31.7, 0, 0], Bip01_R_Forearm: [-31.7, 0, 0], Bip01_L_Thigh: [-84.8, 0, 8.4], Bip01_R_Thigh: [-84.8, 0, -8.4], Bip01_L_Calf: [57.7, 0, 0], Bip01_R_Calf: [57.7, 0, 0] }
+export const PLACE6 = { x: 0, y: 0.035, z: 0.15, yaw: 0 }
+
 export function createRider(style = 'scooter') {
-  const [pose, place] = style === 'scooter4' ? [POSE4, PLACE4] : style === 'scooter3' ? [POSE3, PLACE3] : style === 'scooter2' ? [POSE2, PLACE2] : [POSE, PLACE]
+  const [pose, place] = style === 'scooter6' ? [POSE6, PLACE6] : style === 'scooter5' ? [POSE5, PLACE5] : style === 'scooter4' ? [POSE4, PLACE4] : style === 'scooter3' ? [POSE3, PLACE3] : style === 'scooter2' ? [POSE2, PLACE2] : [POSE, PLACE]
   const group = new THREE.Group()
   group.visible = false // seulement quand on la conduit
   void loader.loadAsync(`/characters/${PLAYER_AVATAR}.glb`).then((gltf) => {
