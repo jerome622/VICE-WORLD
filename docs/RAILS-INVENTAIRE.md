@@ -1,6 +1,6 @@
 # Réseau ferroviaire des six communes : inventaire et enquête historique
 
-Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), toutes le 14/12/2026. Rien n'est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
+Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
 
 Statuts utilisés : Confirmé par plusieurs sources ; Documenté par une seule source ; Tracé historique probable ; À vérifier ; Information contradictoire. Règle : aucun nom, aucune date, aucune fonction n'est donné ici sans source écrite ; ce qui ne vient que d'une hypothèse est écrit comme hypothèse.
 
@@ -210,3 +210,32 @@ Résultat : la photo confirme les passages à niveau et la présence des voies ;
 - https://inventaire.hautsdefrance.fr/dossier/pdf/032f595b-d59a-4fee-8eb8-420035a9db56/tunnels-de-la-citadelle-ou-hauteville-et-tunnel-d-odre.pdf (via résumé de recherche, non ouvert)
 - https://inventaire.hautsdefrance.fr/dossier/pdf/39def744-18ea-4fa6-a7e1-f57a8095dba9/ponts-de-la-voie-ferree-paris-calais-dits-ponts-sur-la-liane-pont-de-pierre-et-pont-metallique-dit-viaduc-detruits.pdf (via résumé de recherche, non ouvert)
 - http://www.tunnels-ferroviaires.org/tu62/62643.1.pdf (téléchargée, image non lisible)
+
+## 11. Mission 4 : reconstruction, phase 1 (réseau actuel)
+
+### 11.1 Ce qui est dans le jeu
+
+Code : `src/boulogne/rails.ts`. Données : `public/data/boulogne/rails-actuel.json`, produit par `tools/boulogne/rails-actuel.mjs` à partir de `tools/boulogne/rails-osm.json` (données OpenStreetMap, licence ODbL : © contributeurs OpenStreetMap) et du tableau des certitudes. Le jeu l'appelle par `chargerRails` (ligne dans `main.ts` ; `&rails=non` le cache). Sauvegarde avant travail : `F:\VICE-WORLD-sauvegarde-avant-rails-phase1`.
+
+Sont reconstruites les voies OpenStreetMap « en service » (railway=rail), sauf celles classées « Information contradictoire » ou « À vérifier » (9 voies, section 7.2 et 10.3) : 134 voies, 68,9 km de voie. Seuls 44,4 km (64 %) sont dans des secteurs qui existent dans le jeu ; le reste (sud, vers Pont-de-Briques, et est) n'a pas de sol dans le jeu et n'est pas construit.
+- Géométrie : chaque voie passe exactement par les points OpenStreetMap, courbée par interpolation (stations tous les 2,5 m). Les doubles voies et les faisceaux viennent des voies séparées d'OpenStreetMap, pas d'un décalage artificiel. Les jonctions utilisent les mêmes nœuds : les voies sont raccordées (9 extrémités libres sur 268, toutes des voies d'évitement ou de service sans heurtoir dans les données).
+- Relief : la hauteur vient du sol du jeu à chaque station, lissée sur environ 9 m, avec les extrémités fixées sur le sol réel (deux voies qui se rejoignent ont la même hauteur au nœud). Mesure sur la surface réellement dessinée (rayon de 260 m) : écart médian de 9 à 10 cm entre le haut du ballast et le sol (valeur voulue) à Boulogne-Ville, Outreau, Wimille, Odre et Tintelleries ; aucun rail flottant de plus de 30 cm ni enterré de plus de 15 cm à Boulogne-Ville, Outreau, Wimille ; 4 points flottants et 4 enterrés aux Tintelleries (tranchée raide, écarts de 40 à 60 cm).
+- Éléments : ballast, deux rails de profil UIC60 simplifié (écartement 1,435 m), traverses béton en 3D (visibles à moins d'environ 300 m de la caméra), ponts (tablier à altitude interpolée entre les deux culées, longerons, piles si le vide dépasse 2 m ; 27 voies sur pont), quais fermés (10 polygones, dalle à 0,72 m au-dessus du sol), heurtoirs (19), signaux (17, mât à 2,7 m de la voie), passages à niveau (21 nœuds, rails affleurants à la chaussée, sans traverses ni barrières), portails de tunnel (tunnels d'Odre et de Hauteville).
+- Non faits : tunnels (sous terre), caténaires, lames et cœurs d'aiguillage (les 105 aiguillages sont reproduits seulement par la divergence des voies), barrières et feux de passage à niveau, signaux avec leur vrai aspect, bâtiments de gare (ils viennent des façades du jeu), voies non « en service » dans les données.
+- Limites connues : le côté où se trouve chaque signal n'est pas documenté (dessiné à droite de la voie) ; les quais sont plats à une hauteur moyenne ; dans les tranchées profondes (Odre, Tintelleries) le terrain recouvre par endroits les bords du ballast. Le raccordement et le tunnel de l'Ave-Maria, les voies d'Outreau classées contradictoires et le quai d'Aéroglisseurs ne sont pas construits en phase 1 (voir 11.3).
+
+### 11.2 Comparaison avec des références
+
+Captures du jeu (navigateur sans fenêtre) dans `rails-annexes/jeu-*.jpg` ; vue verticale du faisceau de Boulogne-Ville comparée à la photo aérienne IGN : `rails-annexes/comparaison-boulogne-ville-jeu-et-photo.jpg`. Les voies, les quais, la friche à l'est du faisceau et le pont sur la Liane sont aux mêmes endroits. Comparaison faite à l'œil, sans mesure de superposition. Le nombre exact de voies dans le faisceau n'a pas été compté sur la photo.
+
+### 11.3 Phase 2 : règle de classement des tracés historiques
+
+- Géométrie documentée (position connue par une source cartographique) : peut être reconstruite et marquée « documentée ».
+- Voie décrite seulement par des noms de rues (ligne de Bonningues, tramways, tramway du Portel) : ne pas la placer. Elle ne sera dessinée qu'après obtention d'une carte ancienne, ou alors marquée « hypothétique » dans une couche séparée, désactivée par défaut.
+- Voies OpenStreetMap désaffectées ou abandonnées (Outreau, Le Portel, Wimereux) : géométrie documentée par OpenStreetMap, fonction inconnue pour le Y de Wimereux ; à construire dans une couche « historique » séparée.
+- Raccordement de l'Ave-Maria et tunnel : à construire seulement après décision sur son statut (section 10.3).
+- Séparation actuel / historique : le code actuel ne lit que `rails-actuel.json` ; le réseau historique aura son propre fichier et son propre interrupteur.
+
+### 11.4 Ce qui n'est pas testé
+
+Pas de test de conduite ni de mesure de images par seconde (non demandés). Pas de test sur tablette ou autre qualité graphique que « moyen ». Les captures ne couvrent que 13 endroits ; les 134 voies n'ont pas toutes été regardées une par une. Les traverses et rails n'ont pas de collision (les véhicules les traversent comme avant).
