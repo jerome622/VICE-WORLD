@@ -97,4 +97,10 @@ assert.equal(JSON.stringify(pos(herbe, 'asphalte')), JSON.stringify(pos(base, 'a
 const urbain = net.roads.find((r) => r.level <= 0 && r.kind === 'Route à 1 chaussée' && r.length > 30 && [-1, 1].every((sd) => walkWidth(net, r, r.length / 2, sd) > 0.7))
 assert.ok(urbain, 'tronçon à trottoirs des deux côtés')
 if (urbain) assert.equal(lateral(run(urbain, { chaussee: { bord: 'herbe' } }), urbain, urbain.length / 2, 'herbe'), 0, 'aucune herbe au droit des trottoirs')
+// 14. bande de gravillons d'UN côté (mission 37) : rien sans relevé, entre le bord de chaussée et 3 m, côtés gauche et droite différents, chaussée inchangée
+assert.equal(pos(base, 'gravillon').length, 0, 'sans relevé : pas de gravillons')
+const gd = pos(run(wide, { chaussee: { bord: 'gravillon', bordCote: 'droite' } }), 'gravillon'), gg = pos(run(wide, { chaussee: { bord: 'gravillon', bordCote: 'gauche' } }), 'gravillon')
+assert.ok(gd.length > 0 || gg.length > 0, 'gravillons posés d\'au moins un côté')
+assert.notEqual(JSON.stringify(gd), JSON.stringify(gg), 'les deux côtés ne donnent pas la même bande')
+for (const g of [gd, gg]) for (let k = 0; k < g.length; k += 3) { const d = distAxe(wide, g[k], g[k + 2]); assert.ok(d > wide.w / 2 - 0.1 && d < wide.w / 2 + 3.1, 'gravillons entre le bord de chaussée et 3 m') }
 console.log('OK test-largeur-visuelle : étroite, grand axe, raccords, carrefour, piste, passage, collisions')

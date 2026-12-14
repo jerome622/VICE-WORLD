@@ -219,6 +219,7 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
     bordure: [() => texture(256, (c, h, r) => courses(c, h, r, { rows: 4, cols: 2, joint: '#6f6c66', gap: 3, colors: ['#c1beb5', '#b3b0a8', '#cac7bd'] }), 1.6), 2, 0.85],
     caniveau: [() => texture(256, flat('#6a6862', 90), 1.4), 2, 0.8],
     allee: [() => texture(256, flat('#9b8f7a', 190), 2.4), 3, 1],
+    gravillon: [() => texture(256, flat('#6a6865', 230), 1.6), 2, 1], // bande de gravillons gris foncé (mission 37, route de Calais)
     peinture: [() => texture(256, (c, _h, r) => { c.fillStyle = '#e6e4da'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(70,70,70,${r() * 0.5})`; c.fillRect(r() * 256, r() * 256, 1 + r() * 6, 1 + r() * 3) } }, 0.4), 2, 0.7],
     peinture_jaune: [() => texture(256, (c, _h, r) => { c.fillStyle = '#d8b32a'; c.fillRect(0, 0, 256, 256); for (let i = 0; i < 900; i++) { c.fillStyle = `rgba(70,70,70,${r() * 0.5})`; c.fillRect(r() * 256, r() * 256, 1 + r() * 6, 1 + r() * 3) } }, 0.4), 2, 0.7],
   } as const
@@ -402,7 +403,7 @@ function signBoards(signs: Sign[]) {
 const unit = new THREE.BoxGeometry(1, 1, 1)
 const disc = new THREE.CylinderGeometry(0.5, 0.5, 1, 16)
 const ball = new THREE.SphereGeometry(0.5, 10, 7)
-const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'trottoir_brique', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'velo_vert', 'velo_bleu', 'piste_enrobe', 'piste_beton', 'terre_battue', 'enrobe_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'peinture', 'peinture_jaune', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
+const STREET = ['asphalte', 'trottoir', 'trottoir_chaud', 'trottoir_brique', 'paves', 'pave_gres', 'trottoir_enrobe', 'velo_rouge', 'velo_vert', 'velo_bleu', 'piste_enrobe', 'piste_beton', 'terre_battue', 'enrobe_rouge', 'pave_rouge', 'herbe', 'caniveau', 'allee', 'gravillon', 'peinture', 'peinture_jaune', 'bande_brique', 'dalle_sombre', 'pave_lille', 'vitrage', 'interieur']
 function toGroup(mesh: Mesh, materials: Materials, level: 'near' | 'far') {
   const group = new THREE.Group()
   for (const [name, s] of mesh.surfaces) {

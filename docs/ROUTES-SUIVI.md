@@ -507,3 +507,21 @@ Limites : l'herbe s'arrête net à la limite du tronçon relevé ; teinte d'herb
 - À noter : piste cyclable rouge vue rue d'Alsace (près de la Place de Capécure) et au Boulevard Splingard, absente en jeu ; tronçons exacts à confirmer.
 - Totaux : 392 rues comparées sur 1 281 ; 19 « à corriger » ; 889 à rechercher.
 - Non testé : conduite, FPS, nuit, pluie, iPad, jeu=1.
+
+## 32. Mission 37 : correction des défauts visibles connus (14/12/2026)
+
+Sauvegarde : `F:\VICE-WORLD-sauvegarde-avant-mission37` (src, tools, docs). Départ : 392 rues comparées, 19 « à corriger », 889 à rechercher. Aucune nouvelle rue comparée ; aucun lot 20 commencé. Street View ouvert dans un navigateur sans fenêtre (outil `sv37.mjs`, copie de `sv22.mjs` qui refuse aussi les cookies en anglais). Captures non versionnées dans `F:\VICE-WORLD-tests\zr` (m37*.jpg) ; planche avant / après / Street View : `docs/mission37-avant-apres.jpg`. Pour chaque rue : tronçon et côté contrôlés avec `troncons-proches.mjs` (sens du tronçon), même point et même cap avant et après.
+
+Corrigées avec changement visible (6 sur 7) :
+- Boulevard d'Arras (D236, 1199_14138) : ce que le lot 18 appelait « piste rouge » est en réalité un trottoir surélevé en dalles rouge-brun (~2 m estimés). Posé sur le tronçon 10, côté « droite » (sens inverse de la vue). Le trottoir de la chaussée de droite n'est vu que de loin : non posé. Le vrai défaut (« piste ») n'existait pas ; la photo prouve un trottoir.
+- Boulevard Raymond Splingard (D119, Outreau, 1200_14136) : la piste rouge est le tronçon 72, voie de 3 m parallèle à la chaussée, côté gauche de la vue ; elle était rendue en enrobé gris. Revêtement rouge posé (`chaussee.matiere: 'rouge'`), confirmé par une vue arrière (cap 73°) sur ~70 m. Autre portion du boulevard déjà relevée en mission 24 (secteur 1198_14134).
+- Rue des Dunes (1199_14140) : cause = photo aérienne éclairée par le soleil du jeu (gris clair uniforme), pas la chaussée. Nouveau mécanisme `ASSOMBRIR_SOL` (releves-routes.ts) appliqué dans `orthoImage` (main.ts) : les pixels gris peu saturés d'un disque (70 m, facteur 0,6, bord adouci) sont assombris. Aucun autre secteur touché.
+- Route de Calais (D233E3, 1207_14150) : nouvelle option `bord: 'gravillon'` (un côté `bordCote`, `bordLargeur` 3 m par défaut, portée `bordJusqua`), matière `gravillon` ajoutée (hd.ts), test automatique (cas 14 de `test-largeur-visuelle.mjs`). Posée sur le tronçon 7 seulement (double chaussée : sens inverse de la vue, donc côté « gauche »). Première tentative sur le mauvais tronçon (11, côté opposé) abandonnée après capture. Limite : le tas de la photo peut être temporaire (travaux) ; la suite de la route (tronçon 29) n'a pas pu être contrôlée à l'écran (la caméra sort de la route dans le jeu), donc non relevée.
+- Chemin Vert (Saint-Léonard, 1205_14136) : cause du bleu-noir trouvée : la végétation à l'ombre de la photo aérienne (pixels très sombres), pas le détail de secteur ni l'herbe de bord. Mode 1 de `ASSOMBRIR_SOL` : pixels sombres rendus en herbe verte dans un disque de 45 m. Talus verts comme sur la photo ; l'eau stagnante de la photo n'est pas reproduite.
+- Chemin de la Watine (1211_14143) : même cause et même mode (disque de 40 m) : le sol gris devient vert. Les haies et l'étroitesse du chemin ne sont pas reproduites ; image Street View de 2013.
+
+Non corrigée : Rue de Patin (1205_14137) : retouche verte essayée, aucun changement visible (le sol y était déjà vert) ; la différence réelle (mur de haie vert en boîtes, chemin étroit) demande un autre travail. Reste « à corriger ».
+
+Code : `releves-routes.ts` (relevés, `ASSOMBRIR_SOL`, options de `Chaussee`), `rues.ts` (accotement de gravillons), `hd.ts` (matière), `main.ts` (retouche de la photo aérienne). tsc propre, 13 fichiers de test sur 13.
+Totaux après la mission : 392 rues comparées sur 1 281 ; 13 « à corriger » (19 − 6) ; 889 à rechercher ; « vérifiée en partie » 46 (40 + 6). Chaque rue corrigée l'est sur la portion documentée seulement, jamais sur toute sa longueur.
+Non testé : conduite, FPS (la retouche de la photo aérienne parcourt les pixels des disques au chargement de 3 secteurs : coût non mesuré), nuit, pluie, iPad, jeu=1, autres secteurs.

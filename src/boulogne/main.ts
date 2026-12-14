@@ -14,7 +14,7 @@ import { createMonuments, type Monuments } from './monuments'
 import { createHorizon, quayEdges, type Horizon } from './bords'
 import type { Osm } from './urbain'
 import { rempartsOff, REMPARTS_SECTORS } from './remparts'
-import { ZONES_PAVES } from './releves-routes'
+import { ASSOMBRIR_SOL, ZONES_PAVES } from './releves-routes'
 import { chargerMesObjets, constructions, correctionsMonuments, editeurOn, inclines } from './mes-objets'
 import { batir, batirInclines } from './constructions'
 import { createEditeur } from './editeur'
@@ -289,7 +289,37 @@ async function start() {
   const orthoImage = async (id: string) => {
     if (new URLSearchParams(location.search).get('ortho') === 'non') return null
     const r = await fetch(`/data/boulogne/ortho/${id}.jpg`)
-    return r.ok && r.headers.get('content-type')?.startsWith('image/') ? createImageBitmap(await r.blob()) : null
+    if (!r.ok || !r.headers.get('content-type')?.startsWith('image/')) return null
+    const bitmap = await createImageBitmap(await r.blob())
+    const dark = ASSOMBRIR_SOL[id]
+    if (!dark) return bitmap
+    // assombrit l'enrobé (gris peu saturé) dans des disques relevés sur Street View, bord adouci
+    const canvas = document.createElement('canvas'); canvas.width = bitmap.width; canvas.height = bitmap.height
+    const c = canvas.getContext('2d')!; c.drawImage(bitmap, 0, 0); bitmap.close()
+    const k = canvas.width / dark.size
+    for (const [zx, zz, rad, f, mode] of dark.zones) {
+      const px = (zx! - dark.x) * k, py = (zz! - dark.z) * k, r = rad! * k, x0 = Math.max(0, Math.floor(px - r)), y0 = Math.max(0, Math.floor(py - r))
+      const w = Math.min(canvas.width, Math.ceil(px + r)) - x0, h = Math.min(canvas.height, Math.ceil(py + r)) - y0
+      if (w <= 0 || h <= 0) continue
+      const img = c.getImageData(x0, y0, w, h), d = img.data
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const o = (j * w + i) * 4, R = d[o]!, G = d[o + 1]!, B = d[o + 2]!, hi = Math.max(R, G, B), lo = Math.min(R, G, B)
+        const t = Math.hypot(x0 + i - px, y0 + j - py) / r
+        if (t >= 1) continue
+        const edge = Math.min(1, (1 - t) * 3)
+        if (mode) { // mode 1 : végétation à l'ombre (bleu-noir sur la photo aérienne) → herbe verte
+          if (hi >= 100) continue
+          const g = 0.55 + hi / 160, k2 = edge * Math.min(1, (100 - hi) / 40 + 0.4)
+          d[o] = R + (110 * g - R) * k2; d[o + 1] = G + (132 * g - G) * k2; d[o + 2] = B + (68 * g - B) * k2
+          continue
+        }
+        if (hi - lo > 40 || hi < 70) continue
+        const m = 1 - (1 - f!) * edge
+        d[o] = R * m; d[o + 1] = G * m; d[o + 2] = B * m
+      }
+      c.putImageData(img, x0, y0)
+    }
+    return createImageBitmap(canvas)
   }
   const materialMap = async (id: string) => {
     const bitmap = await createImageBitmap(await (await fetch(`/data/boulogne/${id}.mat4.png`)).blob(), { colorSpaceConversion: 'none' })

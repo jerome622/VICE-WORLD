@@ -222,14 +222,14 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue du Colonel de l'Espérance | résidentielle | 359 | 1202_14139 | À rechercher |  |
 | Allée du Petit Caporal | service | 357 | 1203_14135 | À rechercher |  |
 | Boulevard de la Liane | primaire | 348 | 1203_14135 | Documentée | lot 11 puis mission 28, SV juin 2025 (panneau D901E3, Saint-Léonard) : traversée cyclable rouge ; le panorama ne porte pas le nom de la rue (D901E3), rattachement non confirmé : rien posé |
-| Boulevard d'Arras | tertiaire | 342 | 1199_14138 | À corriger | piste rouge à gauche en photo (D236), absente en jeu (lot 18) |
+| Boulevard d'Arras | tertiaire | 342 | 1199_14138 | Vérifiée en partie | mission 37, SV juin 2025 (D236 au carrefour giratoire) : le défaut « piste rouge » était en réalité un trottoir surélevé en dalles rouge-brun (~2 m estimés) du bord extérieur de la chaussée de gauche ; posé sur le tronçon 10 (côté droite), avant/après conforme (docs/mission37-avant-apres.jpg) ; trottoir de la chaussée de droite vu de loin seulement, NON posé ; reste du boulevard NON relevé |
 | Boulevard Chanzy | tertiaire | 341 | 1202_14138 | Non comparable | lot 14, SV juin 2025 (« 7 boulevard industriel ») : le panorama obtenu porte une autre rue ; non comparée |
 | Résidence Albert Gambart | résidentielle | 337 | 1201_14133 | Reconstituée | lot 17, SV avril 2023 (au 15) : enrobé, trottoir droit en enrobé, pelouse ; jeu cohérent |
 | Rue Saint-Vincent de Paul | service | 336 | 1201_14139 | À rechercher |  |
-| Rue des Dunes | locale | 333 | 1199_14140 | À corriger | asphalte sombre en photo, gris clair en jeu (lot 18) |
+| Rue des Dunes | locale | 333 | 1199_14140 | Vérifiée en partie | mission 37, SV juin 2025 (au 20) : l'enrobé était gris clair uniforme (photo aérienne éclairée par le soleil du jeu), il est maintenant gris sombre granuleux dans un disque de 70 m autour du point vu (assombrissement local de la photo aérienne, bord adouci) ; avant/après conforme ; reste de la rue NON retouché ; photo plus sombre/brunâtre que le jeu |
 | Avenue du Général San Martin | résidentielle | 330 | 1199_14137 | À rechercher |  |
 | Rue Jean Mermoz | résidentielle | 324 | 1199_14139 | Reconstituée | enrobé gris, trottoir enrobé |
-| Boulevard Raymond Splingard | secondaire | 321 | 1200_14136 | À corriger | piste rouge-brique à gauche en photo, bande grise en jeu ; tronçon exact à confirmer (lot 18) |
+| Boulevard Raymond Splingard | secondaire | 321 | 1200_14136 | Vérifiée en partie | mission 37, SV juin 2025 (9 D119, Outreau, cap 253° et vue arrière 73°) : piste cyclable rouge-brun bordée d'une ligne blanche à gauche ; c'est le tronçon 72 (voie de 3 m parallèle, côté gauche de la vue) qui était rendu en enrobé gris : revêtement rouge posé (chaussee.matiere rouge), ~105 m dont ~70 m vus sur les deux photos ; avant/après conforme ; reste du boulevard NON relevé |
 | Rive de la Liane | résidentielle | 319 | 1203_14137 | À rechercher |  |
 | Rue du Régiment de la Chaudière | résidentielle | 317 | 1200_14137 | À rechercher |  |
 | Rue Rosa Luxembourg | résidentielle | 316 | 1200_14138 | À rechercher |  |
@@ -957,7 +957,7 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Victor Clément | résidentielle | 538 | 1206_14148 | Reconstituée | enrobé gris, caniveau, trottoir enrobé à gauche, champ à droite |
 | Chemin de Terlincthun | locale | 532 | 1204_14146 | Reconstituée | lot 16, SV juin 2025 (au 1) : chemin d'enrobé étroit entre haies ; essai de largeur 3 m sans changement visible, relevé non posé |
 | Chemin de Biauville | service | 526 | 1206_14146 | À rechercher |  |
-| Route de Calais | tertiaire | 506 | 1207_14150 | À corriger | D233E3 vue : voie rapide à bande gravillonnée, jeu en route simple (lot 18) |
+| Route de Calais | tertiaire | 506 | 1207_14150 | Vérifiée en partie | mission 37, SV juin 2025 (D233E3, cap 37°) : tas de gravillons gris d'environ 3 m (largeur estimée) le long du bord droit ; nouvelle option bord « gravillon » (un côté, largeur, portée) posée sur le tronçon 7 seulement (côté gauche car sens inverse de la vue) ; visible à l'écran près du point vu ; la suite vers le nord-est (tronçon 29) n'a pas pu être contrôlée (caméra hors de la route dans le jeu) : NON relevée ; photo : tas temporaire possible (travaux) |
 | Rue du Lieutenant Dely | tertiaire | 496 | 1207_14150 | Reconstituée | lot 10, SV juin 2025 (D233 à l'entrée de Wimille) : enrobé gris, accotement herbeux ; jeu cohérent |
 | Rue des Carrières | locale | 479 | 1206_14149 | Non comparable | sous feuillage, masqué dans le jeu |
 | Rue Jean-François Pilâtre de Rozier | résidentielle | 431 | 1205_14149 | Vérifiée en partie | lot 10, SV mai 2023 (au 5) : trottoir de gauche en pavés autobloquants gris foncé, ~2,8 m estimés ; relevé posé sur les tronçons 62 et 13 (côté gauche de la vue), changement visible à gauche dans la capture avant/après ; trottoir droit non visible, inchangé ; autres tronçons NON relevés ; pavés rendus avec « pave_gres » (approchant) |
@@ -1254,15 +1254,15 @@ Source : lignes nommées OSM des secteurs du jeu (public/data/boulogne/*.osm.jso
 | Rue Charles Gide | résidentielle | 702 | 1205_14139 | Reconstituée | rue étroite à maisons de ville proche (lot 19) |
 | Rue de l'Epissotte | résidentielle | 603 | 1210_14139 | Reconstituée | enrobé gris clair, bordure, haie |
 | Rue Fontaine du Bourreau | locale | 598 | 1206_14138 | Reconstituée | lot 17, SV juin 2025 (au 21) : enrobé, accotement herbeux, haie ; jeu cohérent |
-| Chemin de la Watine | résidentielle | 588 | 1211_14143 | À corriger | chemin étroit sous haies en photo, grande surface grise en jeu ; herbe essayée sans changement visible (lot 19) |
-| Rue de Patin | résidentielle | 580 | 1205_14137 | À corriger | chemin enherbé en photo, grande dalle grise et mur vert en jeu ; herbe sans changement visible (lot 19) |
+| Chemin de la Watine | résidentielle | 588 | 1211_14143 | Vérifiée en partie | mission 37, SV août 2013 : chemin étroit sous haies ; le sol gris autour du point vu venait de la végétation à l'ombre de la photo aérienne : pixels sombres rendus en herbe verte dans un disque de 40 m, avant/après conforme ; les haies et l'étroitesse du chemin ne sont PAS reproduites ; image Street View ancienne (2013) |
+| Rue de Patin | résidentielle | 580 | 1205_14137 | À corriger | chemin enherbé en photo, grande dalle grise et mur vert en jeu ; herbe sans changement visible (lot 19) ; mission 37 : retouche verte essayée, aucun changement visible, non posée |
 | Rue du Boudoir | résidentielle | 579 | 1212_14138 | Reconstituée | maisons et muret proches, talus à droite approximatif (lot 19) |
 | Résidence du Maréchal Leclerc | résidentielle | 550 | 1205_14137 | À rechercher |  |
 | Rue Giraux Sannier | tertiaire | 522 | 1207_14140 | Reconstituée | enrobé, lignes de rive blanches non rendues, barrière |
 | Rue Ballin | résidentielle | 504 | 1210_14139 | À rechercher |  |
 | Rue de Bertinghen | résidentielle | 501 | 1206_14139 | À rechercher |  |
 | Route Nationale | tertiaire | 474 | 1214_14143 | Vérifiée en partie | lot 11 puis mission 28, SV mai 2025 (au 54 D237) : chaussée d'environ 6 m ; relevé « chaussee » 6 m sur le tronçon 4 (4 m physiques) : chaussée visuellement élargie avec axe, visible dans l'avant/après ; autres tronçons non relevés |
-| Chemin Vert | locale | 430 | 1205_14136 | À corriger | chemin enherbé en photo, sol bleu-noir en jeu ; herbe sans changement visible (lot 18) |
+| Chemin Vert | locale | 430 | 1205_14136 | Vérifiée en partie | mission 37, SV juin 2025 : le bleu-noir venait de la végétation à l'ombre de la photo aérienne (pas du détail de secteur) : pixels sombres rendus en herbe verte dans un disque de 45 m autour du point vu, talus verts comme sur la photo ; avant/après conforme ; l'eau stagnante de la photo n'est pas reproduite ; reste du chemin NON retouché |
 | Rue Gaugere | résidentielle | 403 | 1209_14142 | À rechercher |  |
 | Rue d'Echinghen | tertiaire | 381 | 1211_14138 | Reconstituée | enrobé fissuré, trottoir enrobé, bordure |
 | Allée des Fougères | résidentielle | 380 | 1212_14138 | À rechercher |  |

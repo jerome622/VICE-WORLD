@@ -8,7 +8,7 @@ export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; larg
 // Largeur VISUELLE de la chaussée d'un tronçon (mission 26) : seule la peinture change (enrobé, bords, marquages), jamais Road.w ni les collisions, ni les obstacles, ni les trottoirs (restent à la limite physique).
 // `largeur` : mètres ; appliquée seulement du côté sans trottoir (un côté avec trottoir garde son bord physique). Raccord : sur `raccord` mètres (6 par défaut) à chaque bout, la largeur rejoint celle du tronçon voisin (moyenne) quand un voisin touche ce bout.
 // `matiere` : revêtement ('terre' = terre battue). `bord` : matière du bord laissé libre quand la chaussée est plus étroite que la donnée (rien par défaut : le terrain reste visible). `bandes` : nombre réel de bandes des passages piétons de ce tronçon.
-export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enrobe' | 'paves' | 'rouge'; bord?: 'terre' | 'herbe' | 'aucun'; raccord?: number; bandes?: number; sureleve?: number }
+export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enrobe' | 'paves' | 'rouge'; bord?: 'terre' | 'herbe' | 'gravillon' | 'aucun'; bordCote?: 'gauche' | 'droite'; bordLargeur?: number; bordJusqua?: number; raccord?: number; bandes?: number; sureleve?: number }
 // Mission 28 : `largeur` peut dépasser la largeur physique (jusqu'à +6 m) : seule la peinture s'élargit, jamais Road.w ni les collisions ; un côté avec trottoir ou bande cyclable garde sa limite physique. `matiere: 'rouge'` = revêtement rouge-brun délavé (enrobe_rouge). `sureleve` (m, 0 à 0,06) : relève la chaussée peinte au-dessus d'un sol qui la masque.
 export type Releve = { chaussee?: Chaussee; enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
@@ -229,3 +229,21 @@ for (const [secteur, index] of [['1205_14147', 0], ['1204_14145', 0], ['1209_141
   ['1206_14144', 0], ['1207_14144', 6]] as [string, number][]) {
   const sector = (RELEVES[secteur] ??= {}); sector[index] = { ...sector[index], chaussee: { ...sector[index]?.chaussee, bord: 'herbe' } }
 }
+
+// Mission 37 : Boulevard d'Arras (D236, Le Portel), SV juin 2025 au carrefour giratoire : trottoir surélevé en dalles rouge-brun (~2 m, estimé) sur le bord extérieur de la chaussée de gauche (tronçon 10, côté « droite » car il va en sens inverse de la vue). Reste du boulevard NON relevé ; le trottoir de la chaussée de droite (tronçon 13) n'est vu que de loin : non posé.
+Object.assign(RELEVES['1199_14138'] ??= {}, { 10: { droite: { materiau: 'brique', largeur: 2, force: true } } })
+
+// Mission 37 : boulevard Raymond Splingard (D119, Outreau), SV juin 2025 au 9 D119, cap 253° : le tronçon 72 (3 m, parallèle à la chaussée, côté gauche de la vue, même sens) est la piste cyclable en revêtement rouge-brun bordée d'une ligne blanche, rendue jusque-là en enrobé gris. Seule la partie vue est relevée ; le reste du boulevard n'est pas relevé.
+Object.assign(RELEVES['1200_14136'] ??= {}, { 72: { chaussee: { matiere: 'rouge' } } })
+
+// Mission 37 : assombrissement local de la photo aérienne servant de sol. Rue des Dunes (Le Portel), SV juin 2025 au 20 : enrobé gris sombre, alors que la photo aérienne éclairée par le soleil du jeu le rend gris clair uniforme. Seuls les pixels gris peu saturés (enrobé) du disque [x, z, rayon en m, facteur, mode 1 = verdir l'ombre] sont retouchés, bord adouci ; le reste du secteur n'est pas relevé. &routes=non : sans.
+export const ASSOMBRIR_SOL: Record<string, { x: number; z: number; size: number; zones: number[][] }> = ROUTES_OFF ? {} : {
+  '1199_14140': { x: -1750, z: 250, size: 500, zones: [[-1564.8, 580.2, 70, 0.6]] },
+  // rue du Chemin Vert (Saint-Léonard), SV juin 2025 : chemin creux entre talus d'herbe ; la végétation à l'ombre sort bleu-noir sur la photo aérienne (mode 1 : pixels sombres → herbe verte)
+  '1205_14136': { x: 1250, z: 2250, size: 500, zones: [[1518.8, 2595.9, 45, 1, 1]] },
+  // chemin de la Watine (Saint-Martin, SV août 2013) : chemin étroit entre haies, végétation à l'ombre rendue en sol gris sur la photo aérienne (rue de Patin essayée : aucun changement visible, non posée)
+  '1211_14143': { x: 4250, z: -1250, size: 500, zones: [[4492.1, -1124.3, 40, 1, 1]] },
+}
+
+// Mission 37 : route de Calais (D233E3, Wimille), SV juin 2025, cap 37° : tas de gravillons gris d'environ 3 m (largeur ESTIMÉE) le long du bord droit de la chaussée. Seul le tronçon 7 est relevé (double chaussée, sens opposé à la vue, donc côté « gauche » ; ~85 m dont ~25 m devant le point vu). Le tronçon 29 (suite vers le nord-est) n'a pas pu être contrôlé à l'écran : non relevé.
+Object.assign(RELEVES['1207_14150'] ??= {}, { 7: { chaussee: { bord: 'gravillon', bordCote: 'gauche', bordLargeur: 3 } } })
