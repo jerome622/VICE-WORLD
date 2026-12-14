@@ -51,7 +51,8 @@ function texEmprise() {
 function texIncertain() {
   const c = document.createElement('canvas'); c.width = 32; c.height = 64
   const g = c.getContext('2d')!
-  g.fillStyle = 'rgba(150,150,150,0.75)'; g.fillRect(4, 0, 24, 36) // tiret de 36/64 de la période
+  g.fillStyle = 'rgba(40,40,40,0.8)'; g.fillRect(2, 2, 28, 40) // liseré sombre : lisible sur un sol gris
+  g.fillStyle = 'rgba(190,190,190,0.8)'; g.fillRect(6, 6, 20, 32) // tiret clair, 40/64 de la période
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace
   return t
 }
@@ -76,7 +77,7 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
     const matIncertainTunnel = matIncertain.clone(); matIncertainTunnel.color = new THREE.Color(0x8fb0e8) // tunnel : même pointillé, teinté de bleu
     const matPont = new THREE.MeshStandardMaterial({ color: 0x8c8981, roughness: 0.95, side: THREE.DoubleSide, envMapIntensity: 0.2 })
     // tronçons de 60 stations (180 m), coupés là où le jeu n'a pas de sol : chacun se construit dès que son propre sol est chargé
-    const fac = (v: VoieH) => (v.u ? 0.18 : inc ? 0.5 : 1) // largeur relative de la bande
+    const fac = (v: VoieH) => (v.u ? 0.18 : inc ? 0.7 : 1) // largeur relative de la bande
     const voies: { v: VoieH; d: Dense[]; fait: boolean }[] = []
     for (const v of data.voies) {
       let suite: Dense[] = []
@@ -120,7 +121,7 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
         const m = new THREE.Mesh(g, matPont); m.frustumCulled = false; m.userData.railHistorique = true; groupe.add(m)
         return true
       }
-      for (let i = 0; i < n; i++) { const p = e.d[i]!; LARGEUR.forEach((u, k) => { const w = u * fac(e.v); pos.push(p.x + nx[i]! * w, y[i]![k]! + (e.v.u || inc ? 0.08 : H), p.z + nz[i]! * w); uv.push(k / (K - 1), p.s / (inc ? 8 : 4)) }) }
+      for (let i = 0; i < n; i++) { const p = e.d[i]!; LARGEUR.forEach((u, k) => { const w = u * fac(e.v); pos.push(p.x + nx[i]! * w, y[i]![k]! + (inc ? 0.3 : e.v.u ? 0.08 : H), p.z + nz[i]! * w); uv.push(k / (K - 1), p.s / (inc ? 8 : 4)) }) }
       for (let i = 0; i + 1 < n; i++) for (let k = 0; k + 1 < K; k++) { const a = i * K + k, b = a + K; idx.push(a, b, a + 1, a + 1, b, b + 1) }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere()
       const m = new THREE.Mesh(g, inc ? (e.v.t ? matIncertainTunnel : matIncertain) : e.v.u ? matTrace : matEmprise); m.receiveShadow = true; m.userData.railHistorique = true; m.userData.voie = e.v.id; if (inc) m.renderOrder = 5; groupe.add(m)
@@ -139,6 +140,7 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
   mention.textContent = 'Statut ferroviaire non confirmé'
   mention.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 12px;border-radius:6px;background:rgba(10,25,35,.8);color:#fff;font:600 14px sans-serif;display:none;pointer-events:none'
   if (inc) document.body.append(mention)
+  w[inc ? '__incertainGroupe' : '__histoGroupe'] = groupe // lecture seule, pour les contrôles
   w[inc ? '__incertainEtat' : '__histoEtat'] = () => ({ actif, visible: groupe.visible, voies: total, construites: faites, objets: groupe.children.length })
   return {
     activer(on: boolean) { actif = on; groupe.visible = on; mention.style.display = on ? 'block' : 'none'; if (on && !demarre) { demarre = true; demarrer().catch((e) => console.error('rails historiques', e)) } },

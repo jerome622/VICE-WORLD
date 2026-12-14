@@ -1,6 +1,6 @@
 # Réseau ferroviaire des six communes : inventaire et enquête historique
 
-Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), mission 5 (couche historique), mission 6 (couche « statut non confirmé »), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
+Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), mission 5 (couche historique), mission 6 (couche « statut non confirmé »), mission 7 (validation visuelle), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
 
 Statuts utilisés : Confirmé par plusieurs sources ; Documenté par une seule source ; Tracé historique probable ; À vérifier ; Information contradictoire. Règle : aucun nom, aucune date, aucune fonction n'est donné ici sans source écrite ; ce qui ne vient que d'une hypothèse est écrit comme hypothèse.
 
@@ -280,7 +280,7 @@ Voies OpenStreetMap « désaffectée » ou « abandonnée », en dehors du compl
 
 Troisième couche, indépendante des deux autres : réseau actuel (`rails.ts`), anciennes emprises (`rails-historique.json`) et « statut non confirmé » (`public/data/boulogne/rails-incertain.json`, produit par `tools/boulogne/rails-historique.mjs`, même module de rendu `rails-historique.ts` avec l'option `incertain`). Sauvegarde avant travail : `F:\VICE-WORLD-sauvegarde-avant-rails-incertain`.
 - Contenu : les 51 voies OpenStreetMap du complexe (25,1 km, tous dans des secteurs existants du jeu) : Le Portel 26 voies, Outreau 23, Boulogne 2 ; états OSM : 41 « désaffectée », 1 « abandonnée », 9 « rail » (classées contradictoires). Certitudes de l'inventaire conservées dans les données (`cert`, `commune`, `s`).
-- Représentation : tracé en pointillés gris translucide (tiret de 2,6 m sur 4,5 m), 2,2 m de large, posé sur le relief (+8 cm), sans rail, sans traverse, sans équipement. Les tunnels (2 : le tunnel de 1 851 m et un tronçon de 53 m à Outreau) sont les mêmes pointillés teintés de bleu : c'est la projection du tracé OpenStreetMap sur le sol au-dessus du tunnel, rien n'est dessiné sous terre ni aux portails. Ce n'est ni une voie en service ni une voie abandonnée.
+- Représentation : tracé en pointillés gris translucide (version mission 6 : 2,2 m de large, posé à +8 cm ; modifié en mission 7, voir 14.2), sans rail, sans traverse, sans équipement. Les tunnels (2 : le tunnel de 1 851 m et un tronçon de 53 m à Outreau) sont les mêmes pointillés teintés de bleu : c'est la projection du tracé OpenStreetMap sur le sol au-dessus du tunnel, rien n'est dessiné sous terre ni aux portails. Ce n'est ni une voie en service ni une voie abandonnée.
 - Indication dans le jeu : le message « Statut ferroviaire non confirmé » s'affiche en bas de l'écran tant que la couche est affichée.
 - Commandes : liste « Statut non confirmé : caché / affiché » (en haut à droite, sous « Anciennes voies »), mémorisée, ou `&incertain=oui` dans l'adresse. Cachée par défaut, données non chargées tant qu'elle n'est pas activée. Indépendante de « Anciennes voies » (section 12).
 
@@ -295,6 +295,42 @@ Troisième couche, indépendante des deux autres : réseau actuel (`rails.ts`), 
 
 ### 13.3 Non testé et limites
 
-- Raccordements vérifiés dans les données, pas en suivant chaque voie dans le jeu ; sur la capture du portail sud du tunnel (`incertain-tun-sud-on.jpg`) le pointillé n'est pas visible à côté des rails actuels (non élucidé : sous les arbres ou masqué par les rails).
+- Raccordements vérifiés dans les données, pas en suivant chaque voie dans le jeu ; sur la capture du portail sud du tunnel (`incertain-tun-sud-on.jpg`) le pointillé n'était pas visible : expliqué en mission 7 (section 14.1).
 - L'état actuel du tunnel et des voies n'est pas affirmé : le jeu n'indique que « non confirmé ». Rien n'est présenté comme abandonné ni comme en service.
 - Pas de mesure de hauteur par calcul pour cette couche (à l'œil sur captures), pas de mesure d'images par seconde (170 tronçons de 180 m), pas de vue de nuit ou de pluie.
+
+## 14. Mission 7 : validation visuelle des trois couches
+
+Sauvegarde avant intervention : `F:\VICE-WORLD-sauvegarde-avant-rails-validation`. Aucun tracé modifié : seuls le dessin du pointillé (largeur, hauteur, liseré) et un crochet de lecture ont changé dans `rails-historique.ts`. Aucune voie incertaine n'est devenue abandonnée ou active.
+
+### 14.1 Portail sud du tunnel de l'Ave-Maria : pourquoi le pointillé bleu ne se voyait pas
+
+Le tracé existe bien : mesure dans le jeu, le sommet du tracé est à 12,06 m pour un sol à 11,98 m exactement au nœud du portail (400,2071). Trois causes cumulées :
+- Le tunnel (1 851 m) n'a que 11 nœuds OpenStreetMap ; à partir du portail sa première portion file en ligne droite vers le nord-ouest (1,4 km) en montant sur le flanc de la tranchée. Vu de côté, depuis la voie actuelle, le pointillé est de profil sur une pente (`portail-sud-vue-rasante.jpg`).
+- Le portail est dans un bois : le feuillage des arbres masque le sol en vue oblique ; en vue verticale à 30 m les tirets bleus sont nets (`portail-sud-vue-verticale.jpg`).
+- Quand un tracé incertain suit une voie actuelle (voies 1474856675 et 1474856676 le long de la voie 96811604, au sud d'Outreau), les 8 cm au-dessus du sol étaient sous le ballast et les rails : invisible. Corrigé en posant le pointillé à 30 cm du sol (au-dessus des rails actuels), 3,1 m de large (au lieu de 2,2) avec un liseré sombre autour de chaque tiret, car le tiret gris se confondait avec un sol gris de jour (`validation-incertain-liseré-jour.png`). Conséquence connue : le pointillé flotte jusqu'à 30 cm au-dessus du sol (c'est un marqueur de statut, pas un rail ; il n'a ni ballast ni rail).
+
+### 14.2 Raccordements et extrémités libres : vérification automatique
+
+Nouveau : `tools/boulogne/verifier-raccords.mjs` (`node tools/boulogne/verifier-raccords.mjs`, code de sortie 1 en cas d'anomalie) ; il écrit `docs/rails-raccords.csv`. Il contrôle les 204 voies des 3 couches : voies dégénérées, nombre de nœuds incohérent, nœud à deux positions, voie présente dans deux couches, jonction manquante (une extrémité posée sur une autre voie sans nœud commun, seuil 1,5 m), cassure (deux bouts face à face dans l'axe à moins de 5 m sans nœud commun). Résultat : aucune anomalie, 332 extrémités reliées par un nœud, 76 extrémités libres classées :
+- Réseau actuel (30) : 19 impasses confirmées (heurtoir OSM), 6 limites du jeu (secteur absent), 3 lacunes possibles, 2 voies parallèles voisines.
+- Anciennes emprises (18) : 1 impasse confirmée, 8 impasses non étiquetées, 1 lacune possible, 1 limite des données OSM, 7 limites du jeu.
+- Statut non confirmé (28) : 8 impasses confirmées, 6 impasses non étiquetées, 10 lacunes possibles, 4 voies parallèles voisines. Aucune limite de données ni de jeu : le complexe est entièrement dans la zone.
+- « Lacune possible » : le bout d'une autre voie est à moins de 30 m sans nœud commun (par exemple 95918640 et 95918645 au Portel, 17 m ; 630767404 et 632135314 à Outreau, 10 m ; 95941545 et 942590657 à Boulogne, 26 m). Rien n'est ajouté : OpenStreetMap ne dit pas s'il s'agit d'une impasse ou d'une voie coupée. « Impasse non étiquetée » : aucun heurtoir OSM et aucun autre bout proche ; une impasse réelle ou une voie non prolongée dans les données, indiscernable sans source.
+- Raccord avec le réseau actuel : 4 nœuds communs, tous avec des voies de service actuelles : le tunnel de 1 851 m au portail d'Outreau (voie 772889692, nœud 1110364509), la voie 772889693 (même voie, 298 m plus loin), les voies 1474856675 et 1474856676 (voie 96811604, sud d'Outreau). Aucun nœud commun entre les emprises historiques (couche 2) et les voies incertaines (couche 3) : les deux couches ne se touchent qu'en proximité, pas en jonction.
+- Contrôle visuel de ces points : jonction du spur d'Outreau, jonction sud, lacunes du Portel, d'Outreau nord et de Boulogne, faisceau d'Outreau, vue entre couches (`validation-raccords-jour-1.png` et `-2.png`). Sur ces vues, les tronçons se rejoignent bien aux nœuds communs ; les lacunes apparaissent comme de petits intervalles entre deux pointillés, sans rien d'ajouté.
+
+### 14.3 Les trois couches, indépendamment
+
+Test automatisé en jeu (navigateur sans fenêtre) à 11 endroits : pour chacun, tout caché, statut non confirmé seul, puis avec les anciennes emprises, puis statut non confirmé caché (emprises seules). Chaque couche s'affiche et se cache sans toucher les autres ; réseau actuel identique (état interne et positions/hauteurs des 13 à 202 points mesurés) ; console sans erreur. Nuance de méthode : la mesure « écart ballast/surface » touchait les surcouches (écart passé de 0,10 à 0,02 m en un point sur 13) ; ce champ est exclu de la comparaison, l'état du réseau actuel est resté identique. Les mesures de la mission 5 et 6 avaient eu lieu sans pointillé sur les points mesurés.
+
+### 14.4 Nuit et pluie
+
+Paramètres du jeu `&heure=23` et `&pluie=1` (4 vues pour le statut non confirmé, 2 pour les emprises) :
+- Statut non confirmé : de nuit les tirets sont très visibles, presque lumineux, car le matériau n'est pas éclairé (voulu : c'est un marqueur, mais il ressort plus que la scène) ; sous la pluie ils restent visibles, un peu plus pâles. De jour le liseré sombre les rend lisibles sur sol gris.
+- Anciennes emprises : de nuit elles sont presque invisibles (bande sombre sur sol sombre) ; sous la pluie visibles. Je ne les ai pas rendues lumineuses : une emprise abandonnée n'est pas censée l'être (`validation-emprises-nuit-pluie.png`).
+- Non vérifié : vent, brouillard dense, neige ; les captures de nuit sont prises à 23 h seulement.
+
+### 14.5 Non testé
+
+Pas de mesure d'images par seconde ; qualité « moyen » seulement ; pas d'inspection de chacune des 76 extrémités sur le terrain du jeu (seuls 7 points ont été vus) ; les 20 captures n'ont pas été comparées à une carte ancienne. Les tests en jeu utilisent des scripts hors dépôt (`F:\VICE-WORLD-tests\rails-incertain-test.mjs`, `rails-histo-test.mjs`).
