@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 import type { OsmRoadNetwork } from './osm-network'
-import { CAR_SPECS, carBody, carModelWheels, carPaint, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
+import { CAR_SPECS, baseStyle, carBody, carModelStand, carModelWheels, carPaint, carWheelMaterial, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
 import type { CarBox, CollisionWorld } from './collision'
 import { spring, type Drive } from './physique'
 import { createRider } from './pilote'
@@ -10,6 +10,7 @@ export type DriveInput = { throttle: number; steer: number; handbrake?: boolean 
 export class Vehicle {
   readonly root = new THREE.Group()
   private readonly body = new THREE.Group()
+  stand: THREE.Mesh | null = null // béquille, cachée quand on conduit
   rider: THREE.Group | null = null // pilote de la trottinette, visible seulement quand on la conduit
   private readonly world: Pick<CollisionWorld, 'carBlocked' | 'circleBlocked'>
   readonly style: CarStyle
@@ -54,7 +55,9 @@ export class Vehicle {
   private buildCar() {
     const spec = CAR_SPECS[this.style]
     this.body.add(...partMeshes(carBody(this.style, true), this.paint))
-    if (this.style === 'scooter') this.body.add(this.rider = createRider())
+    const standGeometry = carModelStand(this.style)
+    if (standGeometry) { this.stand = partMeshes([[`model:${this.style}`, standGeometry]], this.paint)[0]!; this.body.add(this.stand) }
+    if (baseStyle(this.style) === 'scooter') this.body.add(this.rider = createRider(this.style))
     const seat = new THREE.MeshStandardMaterial({ color: '#6e4a34', roughness: 0.7 })
     if (this.style === 'sport') for (const side of [-1, 1]) {
       const back = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.5, 0.16), seat)
@@ -78,6 +81,8 @@ export class Vehicle {
       axle.add(spin)
       this.spinningWheels.push(spin)
       const mesh = partMeshes([[`model:${this.style}`, w.geometry]], this.paint)[0]!
+      const tyre = carWheelMaterial(this.style)
+      if (tyre) mesh.material = tyre // la roue a sa propre texture
       mesh.rotation.z = -Math.PI / 2 // remet le maillage (défini dans le repère de la voiture) dans le repère de l'axe
       spin.add(mesh)
     }
@@ -135,9 +140,11 @@ export class Vehicle {
     // suspension : roulis, tangage, et la caisse qui suit les bosses avec retard
     const k = Math.min(dt, 1 / 30)
     this.heave.x = THREE.MathUtils.clamp(this.heave.x - (this.root.position.y - before), -0.12, 0.12)
-    this.body.position.y = this.heave.step(0, k)
-    this.body.rotation.z = this.roll.step(THREE.MathUtils.clamp(s.ay * 0.0065 * sim.cg / 0.46, -0.08, 0.08), k)
-    this.body.rotation.x = this.pitch.step(THREE.MathUtils.clamp(s.ax * 0.0045, -0.05, 0.05), k)
+    // une trottinette n'a pas de suspension de voiture : la caisse reste collée aux roues
+    const soft = baseStyle(this.style) === 'scooter' ? 0.1 : 1
+    this.body.position.y = this.heave.step(0, k) * soft
+    this.body.rotation.z = soft * this.roll.step(THREE.MathUtils.clamp(s.ay * 0.0065 * sim.cg / 0.46, -0.08, 0.08), k)
+    this.body.rotation.x = soft * this.pitch.step(THREE.MathUtils.clamp(s.ax * 0.0045, -0.05, 0.05), k)
   }
 
   update(input: DriveInput, dt: number) {

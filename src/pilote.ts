@@ -22,25 +22,33 @@ export const POSE: Record<string, [number, number, number]> = {
 }
 // position du pilote sur le plateau (repère de la trottinette : avant -Z, plateau à y = 0,155)
 export const PLACE = { x: 0, y: 0.155, z: 0.1, yaw: 0 }
+// Angwatt F1 Max : plateau à 0,266, poignées en (±0,296 ; 1,067 ; -0,246) ; bras réglés à la mesure
+export const POSE2: Record<string, [number, number, number]> = { ...POSE, Bip01_Spine: [44, 0, 0], Bip01_L_UpperArm: [-42, 0, -39], Bip01_R_UpperArm: [-42, 0, 39], Bip01_L_Forearm: [40, 0, 0], Bip01_R_Forearm: [40, 0, 0], Bip01_L_Thigh: [-44, 0, -4], Bip01_R_Thigh: [-44, 0, 4] }
+export const PLACE2 = { x: 0, y: 0.266, z: 0.06, yaw: 0 }
 
 // les os ont une rotation d'origine propre : chaque réglage est une rotation dans les axes du modèle, ajoutée à la position
 // que l'os aurait avec la pose actuelle de son parent (on traite les parents avant les enfants)
 const ORDER = ['Bip01_Spine', 'Bip01_L_UpperArm', 'Bip01_R_UpperArm', 'Bip01_L_Forearm', 'Bip01_R_Forearm', 'Bip01_L_Thigh', 'Bip01_R_Thigh', 'Bip01_L_Calf', 'Bip01_R_Calf']
-export function applyPose(model: THREE.Object3D) {
+export function applyPose(model: THREE.Object3D, pose: Record<string, [number, number, number]> = POSE) {
   model.updateMatrixWorld(true)
   const m = model.getWorldQuaternion(new THREE.Quaternion()), mInv = m.clone().invert(), parent = new THREE.Quaternion()
   for (const name of ORDER) {
-    const bone = model.getObjectByName(name), pose = POSE[name]
-    if (!bone || !pose) continue
+    const bone = model.getObjectByName(name), angles = pose[name]
+    if (!bone || !angles) continue
     bone.userData.rest ??= bone.quaternion.clone()
     bone.parent!.getWorldQuaternion(parent)
-    const world = m.clone().multiply(q(...pose)).multiply(mInv).multiply(parent.clone().multiply(bone.userData.rest as THREE.Quaternion))
+    const world = m.clone().multiply(q(...angles)).multiply(mInv).multiply(parent.clone().multiply(bone.userData.rest as THREE.Quaternion))
     bone.quaternion.copy(parent.clone().invert().multiply(world))
     bone.updateMatrixWorld(true)
   }
 }
 
-export function createRider() {
+// OOTD T30 : même pose de départ que l'Angwatt, à régler à la mesure (plateau à 0,254, poignées en (±0,294 ; 1,081 ; -0,172))
+export const POSE3: Record<string, [number, number, number]> = { ...POSE, Bip01_Spine: [32, 0, 0], Bip01_L_UpperArm: [-24, 22, -30], Bip01_R_UpperArm: [-24, -22, 30], Bip01_L_Forearm: [7.5, 0, 0], Bip01_R_Forearm: [7.5, 0, 0], Bip01_L_Thigh: [-32, 0, -4], Bip01_R_Thigh: [-32, 0, 4] }
+export const PLACE3 = { ...PLACE2, y: 0.25 }
+
+export function createRider(style = 'scooter') {
+  const [pose, place] = style === 'scooter3' ? [POSE3, PLACE3] : style === 'scooter2' ? [POSE2, PLACE2] : [POSE, PLACE]
   const group = new THREE.Group()
   group.visible = false // seulement quand on la conduit
   void loader.loadAsync(`/characters/${PLAYER_AVATAR}.glb`).then((gltf) => {
@@ -49,10 +57,11 @@ export function createRider() {
     const holder = new THREE.Group()
     holder.rotation.y = Math.PI // le modèle regarde +Z, la trottinette avance vers -Z
     holder.add(model)
-    holder.position.set(PLACE.x, PLACE.y, PLACE.z)
+    holder.position.set(place.x, place.y, place.z)
     group.add(holder)
-    applyPose(model)
-    Object.assign(window, { __pilote: { POSE, PLACE, apply: () => { applyPose(model); holder.position.set(PLACE.x, PLACE.y, PLACE.z); holder.rotation.y = Math.PI + rad(PLACE.yaw) }, model } })
+    applyPose(model, pose)
+    const w = window as unknown as { __pilotes?: Record<string, unknown> }
+    ;(w.__pilotes ??= {})[style] = { POSE: pose, PLACE: place, apply: () => { applyPose(model, pose); holder.position.set(place.x, place.y, place.z); holder.rotation.y = Math.PI + rad(place.yaw) }, model }
   }).catch((error: unknown) => console.error('pilote non chargé', error))
   return group
 }

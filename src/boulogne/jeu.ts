@@ -131,7 +131,7 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
     // seulement s'il n'y a vraiment aucune place, pour ne pas voir l'intérieur du personnage
     for (const child of player.root.children) child.visible = rig.arm > 0.6
     if (driven) player.root.visible = false
-    for (const car of cars) if (car.rider) car.rider.visible = car === driven
+    for (const car of cars) { if (car.rider) car.rider.visible = car === driven; if (car.stand) car.stand.visible = car !== driven }
   }
   // ce que le moteur sonore doit savoir de la voiture conduite
   function listen(car: (typeof cars)[number], ground: World) {

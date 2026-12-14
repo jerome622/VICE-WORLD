@@ -58,11 +58,17 @@ export function createCars(scene: THREE.Scene, district: District, ground: World
   if (first) add(first.x, first.z, first.heading)
   // la Dualtron Aminia est garée près du point d'apparition, sur le premier endroit libre
   const right = { x: Math.cos(spawn.heading), z: -Math.sin(spawn.heading) }
-  // d'abord sur la chaussée, devant la première voiture (la Dualtron peut en repartir), sinon près du joueur
-  const spots: [number, number, number][] = first ? [[6, 0, first.heading], [8, 0, first.heading], [6, 1.5, first.heading], [6, -1.5, first.heading]].map(([d, side, h]) => [first.x - Math.sin(h!) * d! + Math.cos(h!) * side!, first.z - Math.cos(h!) * d! - Math.sin(h!) * side!, h!]) : []
+  // d'abord sur la chaussée, derrière la première voiture (la place devant reste libre), sinon près du joueur
+  const spots: [number, number, number][] = first ? [[-4.5, 0, first.heading], [-5.5, 0, first.heading], [-4.5, 1.5, first.heading], [-4.5, -1.5, first.heading]].map(([d, side, h]) => [first.x - Math.sin(h!) * d! + Math.cos(h!) * side!, first.z - Math.cos(h!) * d! - Math.sin(h!) * side!, h!]) : []
   for (const [d, side] of [[3, 2], [3, -2], [4, 3], [4, -3], [2, 2.5], [2, -2.5], [5, 2], [5, -2]] as const) spots.push([spawn.x - Math.sin(spawn.heading) * d + right.x * side, spawn.z - Math.cos(spawn.heading) * d + right.z * side, spawn.heading])
   const spot = spots.find(([x, z]) => ground.blocked(x, z, 0.8) === null && !ground.water(x, z))
   if (spot) add(spot[0], spot[1], spot[2], 'scooter', '#d9dcde')
+  // l'Angwatt F1 Max est garée derrière la première voiture, après la Dualtron
+  const bike = first && ([[-7.5, 0], [-7.5, 1.5], [-7.5, -1.5], [-9, 0]] as const).map(([d, side]) => [first.x - Math.sin(first.heading) * d + Math.cos(first.heading) * side, first.z - Math.cos(first.heading) * d - Math.sin(first.heading) * side] as const).find(([x, z]) => ground.blocked(x, z, 0.8) === null && !ground.water(x, z))
+  if (first && bike) add(bike[0], bike[1], first.heading, 'scooter2', '#d9dcde')
+  // l'OOTD T30 (3 roues) est garée derrière l'Angwatt
+  const t30 = first && ([[-10.5, 0], [-10.5, 1.5], [-10.5, -1.5], [-12, 0]] as const).map(([d, side]) => [first.x - Math.sin(first.heading) * d + Math.cos(first.heading) * side, first.z - Math.cos(first.heading) * d - Math.sin(first.heading) * side] as const).find(([x, z]) => ground.blocked(x, z, 0.8) === null && !ground.water(x, z))
+  if (first && t30) add(t30[0], t30[1], first.heading, 'scooter3', '#d9dcde')
   // les autres occupent de vraies places de stationnement (retirées du décor fixe)
   for (const spot of district.reserved) add(spot.x, spot.z, spot.angle - Math.PI / 2)
   return cars

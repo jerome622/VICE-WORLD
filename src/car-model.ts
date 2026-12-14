@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 // Voiture procédurale partagée : l'avant regarde -Z, le sol est à y = 0.
 export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter'
 // variantes : autres modèles (autre couleur d'origine) de la même carrosserie ; mêmes cotes, même physique, même son
-export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv' } as const satisfies Record<string, BaseStyle>
+export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv', scooter2: 'scooter', scooter3: 'scooter' } as const satisfies Record<string, BaseStyle>
 export type CarStyle = BaseStyle | keyof typeof VARIANTS
 export const baseStyle = (style: CarStyle): BaseStyle => (VARIANTS as Record<string, BaseStyle>)[style] ?? (style as BaseStyle)
 export type Part = 'paint' | 'glass' | 'dark' | 'chrome' | 'tire' | 'head' | 'tail' | `model:${CarStyle}`
@@ -30,7 +30,7 @@ const BASE_SPECS: Record<BaseStyle, Spec> = {
   scooter: { width: 0.66, length: 1.17, wheel: 0.108, axle: 0.42, nose: 0.5, hood: 0.5, belt: 0.5, roof: 1.15, deck: 0.2, cabin: [0, 0, 0, 0] },
   van: { width: 2.05, length: 5.4, wheel: 0.36, axle: 1.7, nose: 0.9, hood: 1.05, belt: 1.3, roof: 2.3, deck: 2.25, cabin: [-1.6, -1.1, -0.2, 0.0] },
 }
-export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])) } as Record<CarStyle, Spec>
+export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])), scooter2: { ...BASE_SPECS.scooter, width: 0.7, length: 1.16, wheel: 0.116, axle: 0.46, roof: 1.12, deck: 0.27 }, scooter3: { ...BASE_SPECS.scooter, width: 0.64, length: 1.18, wheel: 0.11, axle: 0.482, roof: 1.12, deck: 0.254 } } as Record<CarStyle, Spec>
 
 export const carMaterials = {
   glass: new THREE.MeshPhysicalMaterial({ color: '#0b151b', roughness: 0.03, metalness: 0.55, clearcoat: 1, transparent: true, opacity: 0.9, envMapIntensity: 1.6, side: THREE.DoubleSide }),
@@ -263,10 +263,14 @@ tameSpecular(carMaterials.chrome, 0.3)
 
 // Vrais modèles de véhicules (CC0, voir public/models/cars/LICENCES.md) : carrosserie et roues dans un seul maillage.
 // Les styles sans modèle gardent la carrosserie générée plus haut. yaw : le modèle regarde +Z, la voiture du jeu -Z.
-const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', scooter: 'electric-stand-up-scooter-unfolded', sport: 'white-compact-coupe', sedan2: 'red-sedan-car', sedan3: 'navy-blue-sedan-car', compact2: 'burgundy-hatchback-car', compact3: 'beige-hatchback-car', suv2: 'red-crossover-suv', suv3: 'blue-crossover-suv', suv4: 'silver-crossover-suv' }
+const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', scooter: 'electric-stand-up-scooter-unfolded',  sport: 'white-compact-coupe', sedan2: 'red-sedan-car', sedan3: 'navy-blue-sedan-car', compact2: 'burgundy-hatchback-car', compact3: 'beige-hatchback-car', suv2: 'red-crossover-suv', suv3: 'blue-crossover-suv', suv4: 'silver-crossover-suv' }
 type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number }
-const models = new Map<CarStyle, { geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; material: THREE.MeshStandardMaterial }>()
+const models = new Map<CarStyle, { geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; stand?: THREE.BufferGeometry; material: THREE.MeshStandardMaterial; wheelMaterial?: THREE.MeshStandardMaterial }>()
 export const carModelWheels = (style: CarStyle) => models.get(style)?.wheels ?? []
+// béquille séparée du modèle (trottinette à béquille), cachée quand on conduit
+export const carModelStand = (style: CarStyle) => models.get(style)?.stand
+// matière de la roue quand elle a sa propre texture (Angwatt)
+export const carWheelMaterial = (style: CarStyle) => models.get(style)?.wheelMaterial
 
 // copie de g (sans index) limitée aux triangles retenus, recentrée sur shift
 function pickTriangles(g: THREE.BufferGeometry, pick: (t: number) => boolean, shift?: { x: number; y: number; z: number }) {
@@ -343,6 +347,54 @@ function mergeColoured(meshes: THREE.Mesh[]) {
   return mergeGeometries(parts, false)!
 }
 
+// Trottinettes en deux fichiers (cadre + roue), la roue sert autant de fois qu'il y a de roues.
+// Mesures (en mètres) dans le repère du fichier du cadre : avant vers -x, sol à y = 0 pour le bas du cadre, largeur sur z, axes aux bouts des bras.
+// wheel : rayon voulu pour la roue (la roue du fichier fait 0,085 de rayon, wheelFile) ; top : haut du guidon ; at : [x, z] de chaque roue dans le fichier du cadre.
+type StandBox = { x0: number; x1: number; y1: number; zmin: number } // zone (repère du fichier) où se trouve la béquille
+const SCOOTERS: Record<string, { files: readonly string[]; axleY: number; front: number; rear: number; side: number; wheel: number; top: number; wheelFile: number; at: readonly (readonly [number, number])[]; stand?: StandBox }> = {
+  scooter2: { files: ['angwatt-cadre', 'angwatt-roue'], axleY: 0.018, front: -0.48, rear: 0.333, side: 0, wheel: 0.102, top: 0.9, wheelFile: 0.085, at: [[-0.48, 0], [0.333, 0]] },
+  scooter3: { files: ['ootd-t30-cadre', 'angwatt-roue'], axleY: 0.072, front: -0.412, rear: 0.379, side: 0, wheel: 0.09, top: 0.9, wheelFile: 0.085, at: [[-0.412, 0], [0.379, 0.165], [0.379, -0.165]], stand: { x0: -0.02, x1: 0.045, y1: 0.13, zmin: 0.075 } },
+}
+async function loadScooter(style: CarStyle, loader: GLTFLoader, base: string, environment: THREE.Texture) {
+  const a = SCOOTERS[style]!
+  const [frame, wheel] = await Promise.all(a.files.map((name) => loader.loadAsync(`${base}${name}.glb`)))
+  if (!frame || !wheel) return
+  const first = (scene: THREE.Object3D) => { const list: THREE.Mesh[] = []; scene.updateMatrixWorld(true); scene.traverse((o) => { if (o instanceof THREE.Mesh) list.push(o) }); return list[0]! }
+  const frameMesh = first(frame.scene), wheelMesh = first(wheel.scene)
+  const ground = a.axleY - a.wheel, centre = (a.front + a.rear) / 2, k = CAR_SPECS[style].roof / (a.top - ground)
+  const place = (g: THREE.BufferGeometry) => {
+    g.translate(-centre, -ground, -a.side)
+    g.rotateY(-Math.PI / 2) // le cadre regarde -x dans son fichier, la trottinette du jeu regarde -z
+    g.scale(k, k, k)
+    g.computeBoundingSphere()
+    return g
+  }
+  let frameGeometry = frameMesh.geometry.clone()
+  frameGeometry.applyMatrix4(frameMesh.matrixWorld)
+  let stand: THREE.BufferGeometry | undefined
+  if (a.stand) { // la béquille est dans le même maillage : on la sépare pour pouvoir la cacher quand on monte
+    const loose = frameGeometry.toNonIndexed(), p = loose.attributes.position!, s = a.stand, isStand: boolean[] = []
+    for (let t = 0; t < p.count / 3; t++) {
+      const cx = (p.getX(3 * t) + p.getX(3 * t + 1) + p.getX(3 * t + 2)) / 3, cy = (p.getY(3 * t) + p.getY(3 * t + 1) + p.getY(3 * t + 2)) / 3, cz = (p.getZ(3 * t) + p.getZ(3 * t + 1) + p.getZ(3 * t + 2)) / 3
+      isStand.push(cx > s.x0 && cx < s.x1 && cy < s.y1 && Math.abs(cz) > s.zmin)
+    }
+    stand = place(pickTriangles(loose, (t) => isStand[t]!))
+    frameGeometry = pickTriangles(loose, (t) => !isStand[t]!)
+  }
+  const body = place(frameGeometry)
+  const tyre = wheelMesh.geometry.clone()
+  tyre.applyMatrix4(wheelMesh.matrixWorld)
+  tyre.center() // dans son fichier la roue pose sur le sol : on la centre sur son axe
+  tyre.rotateY(-Math.PI / 2) // l'axe de la roue (z dans son fichier) passe sur x ; la face propre (+z) regarde à gauche
+  const size = a.wheel / a.wheelFile * k
+  tyre.scale(size, size, size)
+  tyre.computeBoundingSphere()
+  const tyreRight = tyre.clone().rotateY(Math.PI) // la roue de droite montre sa belle face vers l'extérieur
+  const paint = (m: THREE.Material) => { const s = m as THREE.MeshStandardMaterial; s.side = THREE.FrontSide; s.envMap = environment; s.envMapIntensity = 0.35; return s }
+  const wheels = a.at.map(([x, z]) => ({ geometry: z < 0 ? tyreRight : tyre, x: -(z - a.side) * k, y: a.wheel * k, z: (x - centre) * k }))
+  models.set(style as CarStyle, { geometry: body, body, stand, wheels, material: paint(Array.isArray(frameMesh.material) ? frameMesh.material[0]! : frameMesh.material), wheelMaterial: paint(Array.isArray(wheelMesh.material) ? wheelMesh.material[0]! : wheelMesh.material) })
+}
+
 export const hasCarModel = (style: CarStyle) => models.has(style)
 
 export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/models/cars/') {
@@ -351,7 +403,7 @@ export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/mode
   const pmrem = new THREE.PMREMGenerator(renderer)
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   pmrem.dispose()
-  await Promise.all(Object.entries(FILES).map(async ([style, file]) => {
+  await Promise.all([...(Object.keys(SCOOTERS) as CarStyle[]).map((style) => loadScooter(style, loader, base, environment).catch((error: unknown) => console.warn(style, 'indisponible, carrosserie générée conservée :', error))), ...Object.entries(FILES).map(async ([style, file]) => {
     try {
       const gltf = await loader.loadAsync(`${base}${file}.glb`)
       const meshes: THREE.Mesh[] = []
@@ -379,7 +431,7 @@ export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/mode
       const split = many ? splitScooter(geometry) : splitWheels(geometry, spec.wheel)
       models.set(style as CarStyle, { geometry, body: split?.body ?? geometry, wheels: split?.wheels ?? [], material })
     } catch (error) { console.warn('modèle de véhicule indisponible, carrosserie générée conservée :', file, error) }
-  }))
+  })])
 }
 
 // couleurs d'origine du modèle : aucune teinte (une teinte par-dessus la texture donnait des bruns boueux)

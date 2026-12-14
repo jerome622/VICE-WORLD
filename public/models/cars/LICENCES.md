@@ -30,3 +30,12 @@ Limites : maillage unique, roues détachées au chargement (elles tournent et br
 | electric-stand-up-scooter-unfolded.glb | Innerscene Corp (innerscene.com), « Electric stand-up scooter, unfolded » | CC0 1.0 (indiqué dans le fichier) | scooter |
 
 Ce n'est pas un modèle officiel Dualtron : c'est une trottinette électrique générique libre, utilisée comme Dualtron Aminia. Limites : pièces fusionnées en un seul maillage (couleur moyenne de chaque texture, sans les textures d'origine). Les deux roues (pneus, jantes, moyeux) sont détachées et tournent. Le pilote est le personnage Rocketbox du joueur (licence MIT, voir public/characters/LICENCE.md), figé dans une pose debout sur le plateau, visible seulement quand on conduit la trottinette.
+
+
+## Trottinette « Angwatt F1 Max » (version améliorée du 14/12/2026)
+
+Deux fichiers, `angwatt-cadre.glb` (cadre, guidon, bras de roue) et `angwatt-roue.glb` (une roue, utilisée deux fois), fournis par le propriétaire du projet (`ElectricScooter.glb` et `ScooterWheel.glb`), puis allégés pour le jeu (70 000 et 80 000 faces, textures couleur 2048 px, métal/rugosité 1024 px et relief 2048 px). Ce n'est pas un modèle officiel Angwatt. Source et licence des deux fichiers d'origine non vérifiées : à confirmer avant tout usage hors de ce projet. Pilote : même personnage Rocketbox que la Dualtron, pose propre à ce modèle.
+
+## Trottinette « OOTD T30 » (ajoutée le 14/12/2026)
+
+`ootd-t30-cadre.glb` : cadre à trois roues fourni par le propriétaire du projet (`Meshy_AI_electric_scooter_frame_20261213_image-to-3d-texture.glb`, généré par Meshy à partir d'une image), allégé à 70 000 faces (textures couleur 2048 px, métal/rugosité 1024 px, relief 2048 px). La roue est la même que celle de l'Angwatt (`angwatt-roue.glb`), utilisée trois fois : une à l'avant, deux à l'arrière. Ce n'est pas un modèle officiel OOTD. Source et droits des fichiers d'origine non vérifiés : à confirmer avant tout usage hors de ce projet.
