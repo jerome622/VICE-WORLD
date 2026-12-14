@@ -1,6 +1,6 @@
 # Réseau ferroviaire des six communes : inventaire et enquête historique
 
-Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), mission 5 (couche historique), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
+Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), mission 5 (couche historique), mission 6 (couche « statut non confirmé »), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
 
 Statuts utilisés : Confirmé par plusieurs sources ; Documenté par une seule source ; Tracé historique probable ; À vérifier ; Information contradictoire. Règle : aucun nom, aucune date, aucune fonction n'est donné ici sans source écrite ; ce qui ne vient que d'une hypothèse est écrit comme hypothèse.
 
@@ -273,3 +273,28 @@ Voies OpenStreetMap « désaffectée » ou « abandonnée », en dehors du compl
 - Pas de mesure de hauteur par raycast pour la couche historique elle-même, seulement à l'œil sur les captures ; pas de test de conduite ni d'images par seconde ; qualité « moyen » seulement ; pas de vue de nuit ni de pluie.
 - La bande est un décor homogène : elle ne reproduit ni le vrai ballast restant, ni l'état réel de chaque tronçon (remblai, déblai, chemin). L'état « déposée » est déduit de l'absence de rails sur la photo actuelle, pas d'un relevé de terrain. Sous des arbres denses (nord de Wimereux), la photo ne permet pas de confirmer la voie.
 - Le pont désaffecté est un simple tablier plat, jamais vu dans le jeu (secteur absent).
+
+## 13. Mission 6 : intégration provisoire du complexe de l'Ave-Maria (statut non tranché)
+
+### 13.1 Ce qui est dans le jeu
+
+Troisième couche, indépendante des deux autres : réseau actuel (`rails.ts`), anciennes emprises (`rails-historique.json`) et « statut non confirmé » (`public/data/boulogne/rails-incertain.json`, produit par `tools/boulogne/rails-historique.mjs`, même module de rendu `rails-historique.ts` avec l'option `incertain`). Sauvegarde avant travail : `F:\VICE-WORLD-sauvegarde-avant-rails-incertain`.
+- Contenu : les 51 voies OpenStreetMap du complexe (25,1 km, tous dans des secteurs existants du jeu) : Le Portel 26 voies, Outreau 23, Boulogne 2 ; états OSM : 41 « désaffectée », 1 « abandonnée », 9 « rail » (classées contradictoires). Certitudes de l'inventaire conservées dans les données (`cert`, `commune`, `s`).
+- Représentation : tracé en pointillés gris translucide (tiret de 2,6 m sur 4,5 m), 2,2 m de large, posé sur le relief (+8 cm), sans rail, sans traverse, sans équipement. Les tunnels (2 : le tunnel de 1 851 m et un tronçon de 53 m à Outreau) sont les mêmes pointillés teintés de bleu : c'est la projection du tracé OpenStreetMap sur le sol au-dessus du tunnel, rien n'est dessiné sous terre ni aux portails. Ce n'est ni une voie en service ni une voie abandonnée.
+- Indication dans le jeu : le message « Statut ferroviaire non confirmé » s'affiche en bas de l'écran tant que la couche est affichée.
+- Commandes : liste « Statut non confirmé : caché / affiché » (en haut à droite, sous « Anciennes voies »), mémorisée, ou `&incertain=oui` dans l'adresse. Cachée par défaut, données non chargées tant qu'elle n'est pas activée. Indépendante de « Anciennes voies » (section 12).
+
+### 13.2 Contrôles faits
+
+- Départ : couche cachée, message absent (constaté).
+- Indépendance : à 5 endroits (Le Portel, Outreau, deux extrémités du tunnel, milieu du tunnel), statut non confirmé seul, puis avec les anciennes emprises, puis seulement les anciennes emprises : chaque couche s'affiche et se cache sans toucher l'autre.
+- Réseau actuel strictement inchangé : mesure des écarts ballast/surface par raycast (rayon 300 m) et état interne du réseau actuel (cases, traverses, voies) identiques couche cachée, avec statut non confirmé, et avec les deux couches. Console sans erreur.
+- Captures avant/après (`rails-annexes/incertain-*-off.jpg` et `-on.jpg`) : le pointillé gris suit le relief à Le Portel et Outreau ; le pointillé bleu du tunnel est visible au-dessus de son tracé (`incertain-tun-mid-on.jpg`).
+- Raccordements (`tools/boulogne/raccords-incertain.py`) : les 51 voies forment 3 groupes connexes (27, 19 et 5 voies). Le tunnel de 1 851 m partage un nœud avec le réseau actuel à Outreau et un nœud avec 2 voies à son autre bout, au Portel. Au total 4 voies ont un nœud en commun avec le réseau actuel ; aucune avec les anciennes emprises confirmées (section 12). 28 extrémités ne sont reliées à rien (voies de service, impasses ou limites des données OpenStreetMap) ; elles ne sont pas prolongées.
+- Carte `rails-carte.png` (gris pointillé, tunnel en bleu), tableau `rails-elements.csv` (colonne « jeu » mise à jour pour les 51 voies).
+
+### 13.3 Non testé et limites
+
+- Raccordements vérifiés dans les données, pas en suivant chaque voie dans le jeu ; sur la capture du portail sud du tunnel (`incertain-tun-sud-on.jpg`) le pointillé n'est pas visible à côté des rails actuels (non élucidé : sous les arbres ou masqué par les rails).
+- L'état actuel du tunnel et des voies n'est pas affirmé : le jeu n'indique que « non confirmé ». Rien n'est présenté comme abandonné ni comme en service.
+- Pas de mesure de hauteur par calcul pour cette couche (à l'œil sur captures), pas de mesure d'images par seconde (170 tronçons de 180 m), pas de vue de nuit ou de pluie.

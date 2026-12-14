@@ -5,7 +5,7 @@
 // un pont désaffecté garde son tablier sans rails. Rien n'est construit pour les ouvrages et aiguillages non localisés.
 import * as THREE from 'three'
 
-type VoieH = { id: number; s: 'disused' | 'abandoned'; b: number; u: number; ns: number[]; pts: number[]; cert: string; commune: string }
+type VoieH = { id: number; s: string; b: number; u?: number; t?: number; ns: number[]; pts: number[]; cert: string; commune: string }
 type Dense = { x: number; z: number; s: number }
 const PAS = 3 // espacement des stations (m)
 const LARGEUR = [-2.2, -1.1, 0, 1.1, 2.2] // largeur de la bande : 4,4 m, hauteur du sol relevée en 5 points
@@ -47,21 +47,36 @@ function texEmprise() {
   return t
 }
 
-export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number, z: number) => number | null) {
-  const groupe = new THREE.Group(); groupe.name = 'rails-historiques'; groupe.visible = false
+// tracé en pointillés gris translucide : voies dont le statut ferroviaire n'est PAS confirmé (aucune emprise, aucun rail)
+function texIncertain() {
+  const c = document.createElement('canvas'); c.width = 32; c.height = 64
+  const g = c.getContext('2d')!
+  g.fillStyle = 'rgba(150,150,150,0.75)'; g.fillRect(4, 0, 24, 36) // tiret de 36/64 de la période
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace
+  return t
+}
+
+type Option = { incertain?: boolean }
+// incertain = true : couche « statut ferroviaire non confirmé » (rails-incertain.json), indépendante de la couche des anciennes emprises
+export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number, z: number) => number | null, opt: Option = {}) {
+  const inc = Boolean(opt.incertain)
+  const groupe = new THREE.Group(); groupe.name = inc ? 'rails-statut-non-confirme' : 'rails-historiques'; groupe.visible = false
   scene.add(groupe)
   let demarre = false, actif = false, total = 0, faites = 0
   const w = window as unknown as Record<string, unknown>
 
   async function demarrer() {
-    const data = (await (await fetch('/data/boulogne/rails-historique.json')).json()) as { voies: VoieH[] }
+    const data = (await (await fetch(inc ? '/data/boulogne/rails-incertain.json' : '/data/boulogne/rails-historique.json')).json()) as { voies: VoieH[] }
     const manifeste = (await (await fetch('/data/boulogne/manifest.json')).json()) as { tiles: { x: number; z: number }[] }
     const tuiles = new Set(manifeste.tiles.map((t) => `${t.x},${t.z}`))
     const existe = (x: number, z: number) => tuiles.has(`${Math.floor((x + 3250) / 500) * 500 - 3250},${Math.floor((z + 3250) / 500) * 500 - 3250}`)
     const matEmprise = new THREE.MeshStandardMaterial({ map: texEmprise(), transparent: true, alphaTest: 0.4, side: THREE.DoubleSide, roughness: 1, metalness: 0, envMapIntensity: 0.2, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })
     const matTrace = new THREE.MeshStandardMaterial({ color: 0x77736b, roughness: 1, metalness: 0, envMapIntensity: 0.1, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })
+    const matIncertain = new THREE.MeshBasicMaterial({ map: texIncertain(), transparent: true, depthWrite: false, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 })
+    const matIncertainTunnel = matIncertain.clone(); matIncertainTunnel.color = new THREE.Color(0x8fb0e8) // tunnel : même pointillé, teinté de bleu
     const matPont = new THREE.MeshStandardMaterial({ color: 0x8c8981, roughness: 0.95, side: THREE.DoubleSide, envMapIntensity: 0.2 })
     // tronçons de 60 stations (180 m), coupés là où le jeu n'a pas de sol : chacun se construit dès que son propre sol est chargé
+    const fac = (v: VoieH) => (v.u ? 0.18 : inc ? 0.5 : 1) // largeur relative de la bande
     const voies: { v: VoieH; d: Dense[]; fait: boolean }[] = []
     for (const v of data.voies) {
       let suite: Dense[] = []
@@ -84,12 +99,12 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
       for (let i = 0; i < n; i++) {
         const p = e.d[i]!
         const ligne: number[] = []
-        for (const u of LARGEUR) { const g = groundAt(p.x + nx[i]! * u * (e.v.u ? 0.18 : 1), p.z + nz[i]! * u * (e.v.u ? 0.18 : 1)); if (g === null) return false; ligne.push(g) }
+        for (const u of LARGEUR) { const g = groundAt(p.x + nx[i]! * u * fac(e.v), p.z + nz[i]! * u * fac(e.v)); if (g === null) return false; ligne.push(g) }
         h.push(ligne)
       }
       // lissage le long de la voie (±3 stations), extrémités conservées ; pont : plan incliné entre les deux culées
       const y: number[][] = h.map((l, i) => l.map((_, k) => {
-        if (e.v.b) return h[0]![2]! + (h[n - 1]![2]! - h[0]![2]!) * ((e.d[i]!.s - e.d[0]!.s) / long)
+        if (e.v.b && !inc) return h[0]![2]! + (h[n - 1]![2]! - h[0]![2]!) * ((e.d[i]!.s - e.d[0]!.s) / long)
         const w0 = Math.min(1, Math.min(e.d[i]!.s - e.d[0]!.s, e.d[n - 1]!.s - e.d[i]!.s) / 9)
         let t = 0, c = 0
         for (let j = Math.max(0, i - 3); j <= Math.min(n - 1, i + 3); j++) { const q = 1 - Math.abs(j - i) / 4; t += h[j]![k]! * q; c += q }
@@ -97,7 +112,7 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
       }))
       const pos: number[] = [], uv: number[] = [], idx: number[] = []
       const K = LARGEUR.length
-      if (e.v.b) { // pont : dalle plane (4,4 m) avec rebords, sans rails
+      if (e.v.b && !inc) { // pont : dalle plane (4,4 m) avec rebords, sans rails
         const haut = (i: number) => y[i]![2]! + 0.2
         for (let i = 0; i < n; i++) { const p = e.d[i]!; for (const u of [-2.2, 2.2]) { pos.push(p.x + nx[i]! * u, haut(i), p.z + nz[i]! * u, p.x + nx[i]! * u, haut(i) - 0.9, p.z + nz[i]! * u, p.x + nx[i]! * u, haut(i) + 0.9, p.z + nz[i]! * u) } }
         for (let i = 0; i + 1 < n; i++) { const a = i * 6, b = a + 6; idx.push(a, a + 3, b, b, a + 3, b + 3, a + 1, a + 4, b + 1, b + 1, a + 4, b + 4, a, a + 1, b, b, a + 1, b + 1, a + 3, a + 4, b + 3, b + 3, a + 4, b + 4) }
@@ -105,10 +120,10 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
         const m = new THREE.Mesh(g, matPont); m.frustumCulled = false; m.userData.railHistorique = true; groupe.add(m)
         return true
       }
-      for (let i = 0; i < n; i++) { const p = e.d[i]!; LARGEUR.forEach((u, k) => { const w = e.v.u ? u * 0.18 : u; pos.push(p.x + nx[i]! * w, y[i]![k]! + (e.v.u ? 0.06 : H), p.z + nz[i]! * w); uv.push(k / (K - 1), p.s / 4) }) }
+      for (let i = 0; i < n; i++) { const p = e.d[i]!; LARGEUR.forEach((u, k) => { const w = u * fac(e.v); pos.push(p.x + nx[i]! * w, y[i]![k]! + (e.v.u || inc ? 0.08 : H), p.z + nz[i]! * w); uv.push(k / (K - 1), p.s / (inc ? 8 : 4)) }) }
       for (let i = 0; i + 1 < n; i++) for (let k = 0; k + 1 < K; k++) { const a = i * K + k, b = a + K; idx.push(a, b, a + 1, a + 1, b, b + 1) }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals(); g.computeBoundingSphere()
-      const m = new THREE.Mesh(g, e.v.u ? matTrace : matEmprise); m.receiveShadow = true; m.userData.railHistorique = true; m.userData.voie = e.v.id; groupe.add(m)
+      const m = new THREE.Mesh(g, inc ? (e.v.t ? matIncertainTunnel : matIncertain) : e.v.u ? matTrace : matEmprise); m.receiveShadow = true; m.userData.railHistorique = true; m.userData.voie = e.v.id; if (inc) m.renderOrder = 5; groupe.add(m)
       return true
     }
     const boucle = () => {
@@ -119,9 +134,14 @@ export function chargerRailsHistoriques(scene: THREE.Scene, groundAt: (x: number
     boucle()
   }
 
-  w.__histoEtat = () => ({ actif, visible: groupe.visible, voies: total, construites: faites, objets: groupe.children.length })
+  // indication dans le jeu tant que la couche est affichée
+  const mention = document.createElement('div')
+  mention.textContent = 'Statut ferroviaire non confirmé'
+  mention.style.cssText = 'position:fixed;left:50%;bottom:14px;transform:translateX(-50%);padding:6px 12px;border-radius:6px;background:rgba(10,25,35,.8);color:#fff;font:600 14px sans-serif;display:none;pointer-events:none'
+  if (inc) document.body.append(mention)
+  w[inc ? '__incertainEtat' : '__histoEtat'] = () => ({ actif, visible: groupe.visible, voies: total, construites: faites, objets: groupe.children.length })
   return {
-    activer(on: boolean) { actif = on; groupe.visible = on; if (on && !demarre) { demarre = true; demarrer().catch((e) => console.error('rails historiques', e)) } },
+    activer(on: boolean) { actif = on; groupe.visible = on; mention.style.display = on ? 'block' : 'none'; if (on && !demarre) { demarre = true; demarrer().catch((e) => console.error('rails historiques', e)) } },
     actif: () => actif,
   }
 }

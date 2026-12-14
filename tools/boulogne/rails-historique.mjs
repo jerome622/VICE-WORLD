@@ -31,10 +31,15 @@ const exclues = new Set(ways.filter((w) => w.tags.tunnel).map(comp))
 for (const w of ways) if (w.tags.railway === 'rail' && cert.get(String(w.id))?.certitude === 'Information contradictoire') exclues.add(comp(w))
 const X = { min: -3250, max: 6250 }, Z = { min: -9250, max: 5250 }
 const dedans = (p) => p[0] >= X.min && p[0] <= X.max && p[1] >= Z.min && p[1] <= Z.max
-const voies = [], exclus = { ave_maria: [], en_mer: [], hors_zone: [] }
+const voies = [], incertain = [], exclus = { ave_maria: [], en_mer: [], hors_zone: [] }
 for (const w of ways) {
   const r = w.tags.railway
-  if (exclues.has(comp(w))) { exclus.ave_maria.push(w.id); continue }
+  if (exclues.has(comp(w))) {
+    exclus.ave_maria.push(w.id)
+    // couche « statut non confirmé » : tracé OSM conservé tel quel, avec l'état OSM et la certitude de l'inventaire
+    incertain.push({ id: w.id, s: r, t: w.tags.tunnel ? 1 : 0, b: w.tags.bridge ? 1 : 0, ns: w.nodes, pts: w.geometry.map(g).flat(), cert: cert.get(String(w.id))?.certitude ?? '', commune: cert.get(String(w.id))?.commune ?? '' })
+    continue
+  }
   if (r !== 'disused' && r !== 'abandoned') continue // voies « rail » hors zone du jeu : réseau actuel, pas historique
   if (EN_MER.has(w.id)) { exclus.en_mer.push(w.id); continue }
   const pts = w.geometry.map(g)
@@ -43,4 +48,6 @@ for (const w of ways) {
 }
 const longueur = (p) => p.reduce((a, _, i) => (i % 2 === 0 && i > 1 ? a + Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]) : a), 0)
 await writeFile(new URL('../../public/data/boulogne/rails-historique.json', import.meta.url), JSON.stringify({ voies, exclus }))
+await writeFile(new URL('../../public/data/boulogne/rails-incertain.json', import.meta.url), JSON.stringify({ voies: incertain }))
+console.log(incertain.length, 'voies au statut non confirmé,', Math.round(incertain.reduce((a, v) => a + longueur(v.pts), 0)), 'm, dont tunnels', incertain.filter((v) => v.t).length, ', états', JSON.stringify(incertain.reduce((a, v) => (a[v.s] = (a[v.s] ?? 0) + 1, a), {})))
 console.log(voies.length, 'voies', Math.round(voies.reduce((a, v) => a + longueur(v.pts), 0)), 'm ; ponts', voies.filter((v) => v.b).length, '; exclus', JSON.stringify(Object.fromEntries(Object.entries(exclus).map(([k, v]) => [k, v.length]))))
