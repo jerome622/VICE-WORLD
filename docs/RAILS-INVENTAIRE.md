@@ -1,6 +1,6 @@
 # Réseau ferroviaire des six communes : inventaire et enquête historique
 
-Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
+Mission ferroviaire 1 (inventaire), mission 2 (enquête historique et validation), mission 3 (cartographie historique approfondie), mission 4 (reconstruction, phase 1 : réseau actuel), mission 5 (couche historique), toutes le 14/12/2026. La section 11 décrit ce qui est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (536 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note, et depuis la mission 4 la colonne « jeu » qui dit si l'élément est reconstruit) : `docs/rails-elements.csv`. Images d'appui : `docs/rails-annexes/`. La section 10 résume la mission 3 et prime sur les sections 1 à 9 en cas de différence.
 
 Statuts utilisés : Confirmé par plusieurs sources ; Documenté par une seule source ; Tracé historique probable ; À vérifier ; Information contradictoire. Règle : aucun nom, aucune date, aucune fonction n'est donné ici sans source écrite ; ce qui ne vient que d'une hypothèse est écrit comme hypothèse.
 
@@ -239,3 +239,37 @@ Captures du jeu (navigateur sans fenêtre) dans `rails-annexes/jeu-*.jpg` ; vue 
 ### 11.4 Ce qui n'est pas testé
 
 Pas de test de conduite ni de mesure de images par seconde (non demandés). Pas de test sur tablette ou autre qualité graphique que « moyen ». Les captures ne couvrent que 13 endroits ; les 134 voies n'ont pas toutes été regardées une par une. Les traverses et rails n'ont pas de collision (les véhicules les traversent comme avant).
+
+## 12. Mission 5 : couche historique (anciennes voies)
+
+### 12.1 Fonctionnement
+
+Code : `src/boulogne/rails-historique.ts` ; données : `public/data/boulogne/rails-historique.json`, produit par `tools/boulogne/rails-historique.mjs` à partir de `rails-osm.json` (OpenStreetMap, ODbL). Elle est indépendante du réseau actuel : autre module, autre fichier, autre groupe d'objets. Elle est cachée par défaut ; on l'affiche avec le réglage « Anciennes voies : cachées / affichées » (liste en haut à droite du jeu, mémorisé) ou avec `&histo=oui` dans l'adresse. Les données ne sont même pas chargées tant qu'elle n'est pas activée. Sauvegarde avant travail : `F:\VICE-WORLD-sauvegarde-avant-rails-historique`.
+
+### 12.2 Ce qui est dessiné (19 voies, 9.9 km, dont 7.3 km dans des secteurs qui existent dans le jeu)
+
+Voies OpenStreetMap « désaffectée » ou « abandonnée », en dehors du complexe de l'Ave-Maria. Chacune est une ancienne emprise : une bande de terre, graviers et herbe de 4,4 m aux bords irréguliers, posée sur le relief (hauteur relevée en 5 points de la largeur, lissée, tronçons de 180 m construits dès que leur sol est chargé). Aucun rail, aucune traverse : sur 12 emplacements regardés sur la photo aérienne IGN actuelle (`rails-annexes/histo-photos-ign-12-emplacements.png`), aucun rail n'est visible.
+- Wimereux, nord : les 3 voies abandonnées (3,3 km + 2,2 km + 0,3 km), nom inconnu, fonction incertaine (statut « Tracé historique probable » conservé). Sur la photo elles sont sous les arbres ou dans les champs ; la plate-forme est visible en 1950-65 seulement.
+- Outreau : 4 voies désaffectées au bord du faisceau actuel (761 m en tout). Boulogne : une voie désaffectée de 278 m au centre-ville, qui traverse une place pavée : la photo n'y montre ni rail ni terre, elle est donc dessinée comme une simple trace grise étroite (0,4 m) et non comme une bande d'herbe.
+- Hors des 6 communes : une emprise de 93 m près de la digue (524963608, dans le jeu) ; 10 autres voies (estran 524963609 et groupe au sud d'Outreau 815396660 à 815396672, dont un pont désaffecté de 24 m) sont dans des secteurs absents du jeu : elles sont dans le fichier mais ne sont pas construites. Une voie abandonnée à l'est (780661637) est hors de la zone du jeu.
+
+### 12.3 Ce qui n'est PAS dessiné, et pourquoi
+
+- Complexe de l'Ave-Maria : 51 voies OpenStreetMap reliées au tunnel désaffecté ou classées contradictoires (dont le tunnel désaffecté, Le Portel et le raccordement d'Outreau-port). Le statut n'est pas tranché, donc rien n'est dessiné. À cause de cela, le Portel n'a aucune ancienne emprise dans la couche pour l'instant, et le tunnel désaffecté non plus.
+- Saint-Martin-Boulogne, lignes métriques (tramways de Boulogne, Boulogne–Le Portel, Aubengue–Wimereux, Boulogne–Bonningues) : décrites seulement par des noms de rues, aucune carte ancienne assez précise. Elles restent dans l'inventaire (section 9 et 10) sans géométrie.
+- Aiguillages, gares et ouvrages anciens non localisés. Une voie en mer (525026368) et la voie 780661637 (hors zone) sont écartées.
+- Les emprises situées dans des secteurs absents du jeu (sud d'Outreau, estran) ne sont pas construites ; la construction coupe aux limites des secteurs existants.
+
+### 12.4 Contrôles faits
+
+- Couche cachée au démarrage : constaté (`actif:false`, aucun objet, données non chargées).
+- Réseau actuel inchangé : à 8 endroits, mesure de l'écart ballast/surface par raycast (plusieurs centaines de points) et état du réseau actuel (cases, traverses, voies) identiques avec et sans la couche ; désactivation : la couche redevient invisible, le réseau actuel reste complet (134 voies). Aucune erreur dans la console.
+- Captures du jeu avec et sans la couche (`rails-annexes/histo-*-off.jpg` et `-on.jpg`) : Outreau, Boulogne (place), nord et est de Wimereux. La bande suit le relief sans flotter ni s'enfoncer sur ces vues.
+- Raccordement : les voies historiques n'ont pas d'aiguillage inventé ; les extrémités se rejoignent par les mêmes nœuds OpenStreetMap quand elles se touchent (les coupures aux limites de secteur ne sont pas des extrémités réelles).
+- Carte `rails-carte.png` : ancienne emprise en orange. Tableau : colonne « jeu » mise à jour pour les 72 voies concernées.
+
+### 12.5 Non testé et limites
+
+- Pas de mesure de hauteur par raycast pour la couche historique elle-même, seulement à l'œil sur les captures ; pas de test de conduite ni d'images par seconde ; qualité « moyen » seulement ; pas de vue de nuit ni de pluie.
+- La bande est un décor homogène : elle ne reproduit ni le vrai ballast restant, ni l'état réel de chaque tronçon (remblai, déblai, chemin). L'état « déposée » est déduit de l'absence de rails sur la photo actuelle, pas d'un relevé de terrain. Sous des arbres denses (nord de Wimereux), la photo ne permet pas de confirmer la voie.
+- Le pont désaffecté est un simple tablier plat, jamais vu dans le jeu (secteur absent).
