@@ -1,140 +1,142 @@
-# Réseau ferroviaire des six communes : inventaire (mission 38, 14/12/2026)
+# Réseau ferroviaire des six communes : inventaire et enquête historique
 
-Étape 1 du grand chantier ferroviaire : inventaire et carte, rien n'est encore reconstruit dans le jeu. Carte générale : `docs/rails-carte.png` (noir = en service, orange = désaffectée, rouge = abandonnée, bleu fin = « non exploité » IGN, vert = quais, rose = passages à niveau, rond vert = gares).
+Mission ferroviaire 1 (inventaire, 14/12/2026) puis mission ferroviaire 2 (enquête historique et validation, 14/12/2026). Rien n'est reconstruit dans le jeu. Carte : `docs/rails-carte.png`. Tableau complet, un enregistrement par élément (525 lignes : identifiant, commune, position dans le jeu, état, source, certitude, note) : `docs/rails-elements.csv`.
 
-Sources utilisées à ce stade : OpenStreetMap (téléchargé le 14/12/2026, requête sur la zone), IGN BD TOPO (déjà dans `tools/boulogne/rails-brut.json`, 94 tronçons), limites communales OpenStreetMap. NON encore consultées : Street View, cartes IGN anciennes (Cassini, état-major, 1950), archives locales, SNCF. Tout ce qui n'est confirmé que par une seule source est marqué « documenté », pas « vérifié ».
+Statuts utilisés : Confirmé par plusieurs sources ; Documenté par une seule source ; Tracé historique probable ; À vérifier ; Information contradictoire. Règle : aucun nom, aucune date, aucune fonction n'est donné ici sans source écrite ; ce qui ne vient que d'une hypothèse est écrit comme hypothèse.
 
-Légende des statuts : à rechercher, documenté (une source), confirmé (deux sources concordantes), reconstruit (dans le jeu), vérifié (comparé à une photo), incertain.
+## 1. Sources
 
-## Résumé par commune (longueurs OpenStreetMap, quais exclus)
+Consultées et utilisées :
+- OpenStreetMap, requête du 14/12/2026 sur la zone (voies, aiguillages, signaux, quais, ouvrages, limites communales).
+- IGN BD TOPO, tronçons de voie ferrée et équipements de transport (fichier du dépôt `tools/boulogne/rails-brut.json`, 94 tronçons).
+- Photographie aérienne IGN du jeu (`public/data/boulogne/ortho/`), superposée aux tracés.
+- Wikipédia en français, articles lus en entier : Ligne de Boulogne-Ville à Calais-Maritime ; Ligne de Longueau à Boulogne-Ville ; Tunnel de l'Ave-Maria ; Gare de Boulogne-Aéroglisseurs ; Gare d'Outreau ; Gare de Boulogne-Ville ; Gare de Boulogne-Maritime ; Gare de Boulogne-Tintelleries ; Gare de Wimille - Wimereux ; Hoverport de Boulogne-sur-Mer ; Chemin de fer Boulogne - Bonningues ; Ligne de tramway de Boulogne-sur-Mer au Portel ; Tramway de Boulogne-sur-Mer ; Tramway d'Aubengue à Wimereux ; articles de communes (Wimereux, Wimille, Le Portel, Outreau, Boulogne-sur-Mer).
+- Nominatim (OpenStreetMap), pour situer la route d'Aubengue (50,779 N, 1,625 E).
+- Une recherche web : sa seule contribution retenue est une page d'un site d'histoire ferroviaire britannique (kentrail.org.uk) sur la gare maritime, non relue en entier.
 
-| Commune | En service | Désaffectée | Abandonnée | IGN « non exploité » |
-|---|---|---|---|---|
-| Boulogne-sur-Mer | 16,95 km | 1,25 km | 1,48 km | 1,63 km |
-| Saint-Martin-Boulogne | 0,00 km | 0,00 km | 0,00 km | 0,00 km |
-| Outreau | 15,21 km | 3,68 km | 0,00 km | 2,75 km |
-| Le Portel | 0,00 km | 17,90 km | 0,00 km | 6,72 km |
-| Wimille | 11,98 km | 0,00 km | 0,00 km | 0,00 km |
-| Wimereux | 1,87 km | 0,00 km | 5,77 km | 0,00 km |
+Non consultées (pas d'accès utile obtenu dans cette session, ou non faites) : cartes IGN anciennes (carte d'état-major, cartes de 1950), photographies aériennes historiques, archives départementales ou locales, documents SNCF Réseau, cartes postales et photographies d'époque, Street View. Les sources du jeu sont donc modernes (OSM, IGN récent) et Wikipédia ; aucune ne remplace une carte ancienne pour dater un tracé.
 
-Saint-Martin-Boulogne : aucune voie dans OpenStreetMap ni dans l'IGN (à confirmer par les cartes anciennes). Wimereux : une seule voie en service (la ligne Boulogne–Calais) et des voies abandonnées au nord, sans nom dans OpenStreetMap.
+## 2. Lignes actuelles
 
-## Ce que le jeu contient aujourd'hui
-
-`public/data/boulogne/rails.json` : 60 voies IGN « en service » (29,5 km, ballast + 2 rails, double voie dessinée deux fois, tunnels non dessinés), 8 emprises de gares. Les 34 tronçons IGN « non exploité » (10,6 km, surtout Le Portel et Outreau) sont écartés par `tools/boulogne/rails-convertir.mjs`. Aucun aiguillage, quai, signal, passage à niveau ni pont ferroviaire n'est dessiné.
-
-## Lignes nommées (OpenStreetMap)
-
-| Ligne | Longueur dans la zone | Communes | Statut |
+| Ligne | Faits sourcés | Dans les six communes | Statut |
 |---|---|---|---|
-| Ligne de Boulogne-Ville à Calais-Maritime | 30,23 km | Boulogne-sur-Mer, Wimille, Wimereux, hors des six communes | confirmé (OSM + IGN) |
-| Ligne de Longueau à Boulogne-Ville | 35,13 km | Boulogne-sur-Mer, hors des six communes, Outreau | confirmé (OSM + IGN) |
-| Ligne de Saint-Omer à Hesdigneul | 3,41 km | hors des six communes | confirmé (OSM + IGN) |
-| Raccordement d'Outreau-poste 1 à l'hoverport | 1,23 km | Outreau | confirmé (OSM + IGN) |
-| Ligne de Boulogne à Calais | 0,02 km | Boulogne-sur-Mer | confirmé (OSM + IGN) |
+| Longueau – Boulogne-Ville | Neufchâtel – Boulogne ouvert le 17 avril 1848 (Compagnie d'Amiens à Boulogne, absorbée par le Nord le 19 février 1852). Électrification Boulogne – Rang-du-Fliers : 10 décembre 2010. | Outreau, Boulogne-sur-Mer | Confirmé par plusieurs sources (Wikipédia, OSM, IGN) |
+| Boulogne-Ville – Calais-Maritime | Ouverte le 7 janvier 1867 (Marquise – Calais : marchandises seulement dès le 22 avril 1866). Électrifiée en mai 1994. Viaduc de Wimille détruit en 1944 (circulation interrompue). Talus de Wimereux conforté après affaissement du 7 novembre 2022 (ligne fermée du 21 novembre 2022 au 3 février 2023). | Boulogne-sur-Mer, Wimille, Wimereux | Confirmé par plusieurs sources |
+| Raccordement d'Outreau-Poste 1 à l'hoverport (n° 312 300), dit « de l'Ave-Maria » | Mis en service le 29 janvier 1929, double voie, tunnel de 1 891 m ; relie le triage d'Outreau au faisceau Loubet. Wikipédia : « toujours en service pour le fret » ; tunnel utilisé pour le fret « jusqu'en 2011 ». | Outreau, Le Portel | Information contradictoire (voir § 8) |
 
-Les noms de ligne OpenStreetMap sont repris tels quels ; leur historique (dates d'ouverture, fermeture) reste à rechercher.
+## 3. Anciennes lignes et réseaux disparus
 
-## Gares et arrêts
+| Ancienne ligne | Dates et fonction (source Wikipédia sauf mention) | Tracé dans nos données | Statut |
+|---|---|---|---|
+| Boulogne-Maritime (embranchement ferroviaire de 3 km depuis la bifurcation d'Outreau) | Voyageurs fermés le 21 janvier 1995 ; gare maritime desservie par le train depuis 1875 ; voies « démontées dans les années qui suivent ». | Non retrouvé dans OSM ni IGN | Documenté par une seule source (tracé : à vérifier) |
+| Raccordement de la gare Boulogne-Aéroglisseurs | Voyageurs Paris-Nord – hoverport de 1970 à 1991 (correspondance avec les aéroglisseurs). | Tunnel et voie principale présents ; quai désaffecté présent (OSM, `779285999`) | Confirmé par plusieurs sources pour le quai |
+| Boulogne – Le Portel (tramway CEN/TEB, voie métrique, électrifiée) | Mis en service le 16 août 1900 ; fermé en 1940 (article de la ligne). Utilise 1 500 m des voies du tramway de Boulogne jusqu'à la gare de Boulogne-Ville (quai Chanzy), puis site propre jusqu'à la gare du Portel. Arrêts avec bâtiment : Le Portel (gare type 1a) et Outreau Ave-Maria (aubette). | Aucun tracé dans OSM ni IGN | Documenté par une seule source ; date de fermeture : Information contradictoire (l'article « Tramway de Boulogne-sur-Mer » écrit que la ligne du Portel est abandonnée « dans l'entre-deux-guerres ») |
+| Boulogne – Saint-Martin – Colembert – Bonningues-lès-Ardres (CEN, voie métrique, 43,2 km) | Concession du Portel à Bonningues le 20 mars 1890 ; Saint-Martin – Bonningues ouvert le 22 avril 1900 ; Boulogne (quai Chanzy) – Saint-Martin ouvert le 1er mai 1902 ; fermée le 31 décembre 1935 (fret conservé de Colembert à Bonningues jusqu'en 1947). Le centre du réseau est la gare de Saint-Martin-Boulogne, avec le dépôt et les ateliers. | Aucun tracé dans OSM ni IGN | Documenté par une seule source. Contredit l'idée du premier inventaire : Saint-Martin-Boulogne avait bien un réseau (métrique) aujourd'hui absent de nos données |
+| Tramway de Boulogne-sur-Mer, lignes urbaines et ligne de Wimereux | Réseau de 1879 à 1951 ; ligne « Corps-de-Garde – Wimereux (église) » déclarée d'utilité publique le 8 octobre 1901 ; ligne de Wimereux abandonnée, concurrencée par les autocars (date non donnée). | Aucun | Documenté par une seule source |
+| Tramway d'Aubengue à Wimereux | Concédé le 29 juin 1906 ; fonctionne de 1909 à 1914 ; saisonnier (17 mai – 15 octobre) ; 4,6 km, voie métrique, électrifié, du pont de Wimereux à l'hippodrome d'Aubengue ; raccordé en 1913 à la ligne de Wimereux du tramway de Boulogne. | Voir ci-dessous | Voir ci-dessous |
+| Voies abandonnées au nord de Wimereux (OSM `268318056`, `268465455`, `268465465`, 5,8 km au total) | Aucun nom ni date dans OSM. Hypothèse seulement : un lien avec le tramway d'Aubengue, car la route d'Aubengue passe tout près. La géométrie ne coïncide pas clairement (le tramway partait du pont de Wimereux, ces voies partent d'un point plus au nord), donc non démontré. | Oui (OSM seul) ; sur la photo aérienne, le tracé suit une courbe régulière à travers champs, compatible avec une ancienne plate-forme, sans preuve de sa nature | À vérifier |
+| Réseau désaffecté du Portel et d'Outreau (OSM, 17,6 km au Portel, 4,9 km à Outreau ; sources OSM : cadastre 2011) | Secteur décrit par Wikipédia : faisceau Loubet déplacé en 1929, nouvelle darse, hauts fourneaux des aciéries de Paris et Outreau (APO) ; avant 1929 ils n'étaient accessibles que par une boucle au nord depuis la gare maritime. Rattachement de chaque voie OSM précise à ces usages : non établi. | Oui | Les voies existent dans deux sources (OSM + IGN « non exploité ») : Confirmé par plusieurs sources ; leur fonction exacte : À vérifier |
+| Ligne Boulogne-Ville – Saint-Omer (embranchement à Hesdigneul) | Mentionnée par l'article de Boulogne-Ville ; OSM nomme « Ligne de Saint-Omer à Hesdigneul ». | Hors des six communes | Documenté par une seule source |
+| Boulogne – Pont-de-Briques – Hardelot (Tramways du Boulonnais) | Citée par l'article « Tramway de Boulogne-sur-Mer ». | Pas de tracé | Documenté par une seule source |
 
-| Élément | Commune | Position jeu (x, z) | Source | Statut |
-|---|---|---|---|---|
-| Boulogne-Ville | Boulogne-sur-Mer | 417.6, 1127.8 | OSM + IGN | confirmé (emprise dans le jeu, bâtiment non dessiné) |
-| Boulogne-Tintelleries | Boulogne-sur-Mer | 381.2, -187.7 | OSM + IGN | confirmé (emprise dans le jeu, bâtiment non dessiné) |
-| Wimille – Wimereux (halte) | Wimille | 761.2, -4310 | OSM + IGN | confirmé (emprise dans le jeu, bâtiment non dessiné) |
-| Pont de Briques | hors des six communes | 1538.9, 4802 | OSM + IGN | confirmé (emprise dans le jeu, bâtiment non dessiné) |
-| Aire de triage (IGN, sans nom) | au sud de Boulogne, à localiser | voir rails.json | IGN | documenté |
-| Gare fret sans nom (IGN) | à localiser | rails.json | IGN | à rechercher |
-| Terminal Hub Port (gare maritime) | Boulogne-sur-Mer | rails.json | IGN | à rechercher |
-| Anciennes gares (Le Portel, Wimereux-Ville, Boulogne-Saint-Martin…) | — | — | aucune source encore | à rechercher |
+## 4. Gares, haltes et arrêts
 
-Quais OpenStreetMap : 14 (voir carte, en vert). Entrées de gare : 3 à Boulogne-Ville.
+| Gare | Faits sourcés | État | Statut |
+|---|---|---|---|
+| Boulogne-Ville (actuelle, rive droite de la Liane, Bréquerecque) | Inaugurée en 1962 ; cinq voies à quai de 400 m, plateau de remisage de neuf voies, halle marchandises ; poste d'aiguillage n° 5. | En service | Confirmé par plusieurs sources ; date exacte : Information contradictoire (27 mai 1962 dans l'article de la ligne, 28 juin 1962 dans l'article de la gare) |
+| Première gare de Boulogne (« gare de Capécure », rive gauche, en impasse) | Projet de 1845 ; l'article la dit construite en 1855 alors que la ligne ouvre en 1848 ; détruite pendant la Seconde Guerre mondiale ; emplacement dit occupé par le casino et la tour Damrémont. | Disparue | Documenté par une seule source ; date : Information contradictoire |
+| Boulogne-Maritime (gare maritime) | Première gare en 1875 sur le site de l'Éperon, détruite pendant la guerre (le site kentrail.org.uk parle d'un incendie le 27 janvier 1876, non recoupé) ; seconde gare inaugurée en 1962 (architecte Pierre Vivien) ; train fermé le 21 janvier 1995 ; fermeture totale en 2009 ; bâtiment encore debout. | Bâtiment en place, voies déposées | Documenté (Wikipédia) ; position exacte dans le jeu : à rechercher |
+| Ancien dépôt vapeur de Boulogne | Situé à l'origine du raccordement maritime ; démoli après 1962 (voies de débord de la nouvelle gare). | Disparu | Documenté par une seule source ; position : à rechercher |
+| Boulogne-Tintelleries | Arrêt pour trains légers en 1888 (desserte confirmée le 3 janvier 1889), halte en 1892, gare mise en service le 1er mai 1893 ; bâtiment d'origine encore en service ; passerelle métallique détruite en 1982 ; souterrain actuel. | En service | Confirmé par plusieurs sources (OSM, IGN, Wikipédia) |
+| Wimille – Wimereux | Halte, bâtiment de type standard du Nord ; bâtiment racheté par Wimille en 2010. | En service | Confirmé par plusieurs sources |
+| Pont de Briques | Arrêt voyageurs (OSM et IGN). | En service, hors des six communes | Confirmé par OSM et IGN |
+| Outreau | Gare fret ; « en 1950, une halte voyageurs jouxtait le passage à niveau au nord du triage ». | Fret ; halte disparue | Documenté par une seule source |
+| Boulogne-Aéroglisseurs | Ouverte en 1970, fermée le 1er juin 1991 ; deux voies de passage, quai central couvert ; sur le territoire du Portel ; installations disparues sauf la voie principale et le quai désaffecté. | Quai désaffecté présent | Confirmé par plusieurs sources (Wikipédia, OSM) |
+| Hoverport | Mis en service en 1968, fermé en 1991, sur la commune du Portel ; bâtiments encore debout en 2019 (entreprises installées en 2018). | Bâtiments en place | Documenté par une seule source |
+| Aire de triage IGN (sans nom) ; gare fret IGN (sans nom) ; Terminal Hub Port | Citées par l'IGN. Pour le triage d'Outreau, Wikipédia : sert de garage de trains de fret. | — | À vérifier (positions à relire) |
+| Gares du tramway ou des CEN : Le Portel, Outreau Ave-Maria, Saint-Martin-Boulogne, quai Chanzy | Citées par Wikipédia (voir § 3). | Disparues | Documenté par une seule source ; positions : à rechercher |
 
-## Ouvrages et équipements (OpenStreetMap)
+## 5. Tunnels, ponts, ouvrages
 
-| Type | Boulogne | Outreau | Le Portel | Wimille | Wimereux | Hors des six |
-|---|---|---|---|---|---|---|
-| Aiguillages | 46 | 12 | 0 | 0 | 0 | 48 |
-| Passages à niveau | 1 | 7 | 0 | 3 | 2 | 15 |
-| Signaux | 1 | 8 | 0 | 2 | 0 | 14 |
-| Heurtoirs | 17 | 2 | 7 | 0 | 0 | 2 |
-| Traversées piétonnes | 0 | 6 | 0 | 0 | 0 | 8 |
-| Croisements de voies | 0 | 3 | 0 | 0 | 0 | 0 |
+| Ouvrage | Faits | Statut |
+|---|---|---|
+| Tunnel de l'Ave-Maria | 1 891 m, percé 1926 – 29 janvier 1929, double voie, diamètre 10,6 m ; renforcé en 2009-2010 ; Wikipédia : abri pour un canon ferroviaire pendant la guerre. OSM : 1 892 m, « désaffecté ». IGN : tunnel « non exploité » de 1 904 m, décalé de 41 m en moyenne (85 m au maximum) par rapport au tracé OSM. | Information contradictoire (statut) ; existence : confirmé |
+| Tunnel de Hauteville (ou de la Citadelle, ou de Boulogne) | 511 m (article de la ligne), 500 m (article de Tintelleries), 514 m (OSM). | Confirmé ; longueur : Information contradictoire mineure |
+| Tunnel d'Odre | 960 m (Wikipédia), 966 et 968 m (OSM). | Confirmé par plusieurs sources |
+| Viaduc de Wimereux | 54 m, trois arches, 20 m de hauteur (Wikipédia) ; deux ouvrages de 55 m côté Wimille et Wimereux (OSM, un par voie). Viaduc détruit en 1944. | Confirmé par plusieurs sources |
+| Viaduc de la Liane (ligne de Calais) | 148 m (Wikipédia). Non localisé : OSM ne contient aucun pont de cette longueur sur la ligne de Calais ; un pont OSM de 200 et 201 m existe sur la ligne de Longueau. | À vérifier |
+| Pont en pierre sur la Liane | Cité par l'article de la ligne (travaux 1863-1866). | Documenté par une seule source ; à rechercher |
+| Pont-viaduc métallique des Tintelleries (1866) et passage à niveau de la rue Basse-des-Tintelleries | Cités par l'article de Tintelleries ; état actuel inconnu. | Documenté par une seule source ; à vérifier |
+| Passerelle métallique de Tintelleries | Détruite en 1982. | Documenté par une seule source |
+| Tunnel de Neufchâtel (184 m) | « Désormais détruit » (article de la ligne de Longueau), hors des six communes. | Documenté par une seule source |
 
-Ponts : 50 tronçons, tunnels : 6 tronçons dans OpenStreetMap. Principaux tunnels : deux de 514 et 968 m et un de 966 m sur Boulogne-Ville – Calais (Boulogne), un tunnel désaffecté de 1,85 km au Portel (identifiant OSM 95918616). Viaducs, murs de soutènement, talus, tranchées, caténaires et poteaux : pas de donnée dans les sources actuelles, à rechercher sur photos (Street View) et IGN.
+OSM compte 50 tronçons marqués pont et 6 marqués tunnel dans la zone ; murs de soutènement, tranchées (10 « cutting » dans OSM, non localisés ici), caténaires et poteaux ne sont pas inventoriés ligne par ligne.
 
-## Voies désaffectées et abandonnées dans les six communes (OpenStreetMap)
+## 6. Installations industrielles et portuaires
 
-Statut de toutes les lignes ci-dessous : documenté (OpenStreetMap seul, plus l'IGN « non exploité » là où il coïncide). Aucune n'est dans le jeu. Rien n'est identifié historiquement tant que les cartes anciennes ne sont pas consultées.
+- Faisceau Loubet : déplacé en 1929 (Wikipédia) ; desservi par le raccordement de l'Ave-Maria. Position exacte : non établie.
+- Aciéries de Paris et Outreau (APO) et darse : voir § 3.
+- Trafic marchandises du milieu des années 1970 : 676 000 t à Boulogne (triage d'Outreau, faisceau Loubet, Boulogne-Ville) (Wikipédia).
+- Carrières et embranchements particuliers : sur la ligne de Calais après Wimille – Wimereux (Haut-Banc, Marquise – Rinxent, Caffiers, hors des six communes).
 
-| Commune | Identifiant OSM | Statut | Type | Longueur | Départ (x, z) | Note |
-|---|---|---|---|---|---|---|
-| Boulogne-sur-Mer | 942590657 | abandonnée | voie | 1477 m | -1826.9, 612.5 |  |
-| Boulogne-sur-Mer | 95941545 | désaffectée | voie | 967 m | -67.9, 1468.6 |  |
-| Boulogne-sur-Mer | 1191944525 | désaffectée | voie | 278 m | -401.8, 559 |  |
-| Le Portel | 95918616 | désaffectée | tunnel | 1851 m | -400.2, 2071.2 |  |
-| Le Portel | 95918634 | désaffectée | spur | 1102 m | -1315.3, -194.9 |  |
-| Le Portel | 630760874 | désaffectée | voie | 1091 m | -2268.2, 788.2 |  |
-| Le Portel | 630760869 | désaffectée | voie | 1066 m | -2288.3, 766.3 |  |
-| Le Portel | 630760870 | désaffectée | voie | 1040 m | -2098.1, -245.1 |  |
-| Le Portel | 95918617 | désaffectée | voie | 1024 m | -2325.9, 724.5 |  |
-| Le Portel | 95918641 | désaffectée | spur | 878 m | -1857.1, 691.9 |  |
-| Le Portel | 403309590 | désaffectée | voie | 834 m | -2262.9, 794 |  |
-| Le Portel | 95918636 | désaffectée | spur | 791 m | -1856.2, 762.6 |  |
-| Le Portel | 95918619 | désaffectée | voie | 787 m | -2355, 98.4 |  |
-| Le Portel | 95918638 | désaffectée | spur | 784 m | -1842.6, 641 |  |
-| Le Portel | 95918621 | désaffectée | spur | 766 m | -1633.3, -24.2 |  |
-| Le Portel | 95918637 | désaffectée | spur | 752 m | -1859.6, 726 |  |
-| Le Portel | 95918627 | désaffectée | spur | 691 m | -1862.8, 661.7 |  |
-| Le Portel | 95918633 | désaffectée | spur | 649 m | -1628.8, -7.4 |  |
-| Le Portel | 711096858 | désaffectée | spur | 622 m | -1826.9, 612.5 |  |
-| Le Portel | 95918626 | désaffectée | spur | 619 m | -1661.6, 74.3 |  |
-| Le Portel | 630637891 | désaffectée | voie | 612 m | -2397, 645.7 |  |
-| Le Portel | 815400258 | désaffectée | spur | 473 m | -1828.8, 885.5 | Raccordement d'Outreau-poste 1 à l'hoverport |
-| Le Portel | 95918623 | désaffectée | spur | 401 m | -1807.5, 391.6 |  |
-| Le Portel | 779285999 | désaffectée | voie | 283 m | -2027.3, 1213.4 | Ancien quai ferroviaire |
-| Le Portel | 95918625 | désaffectée | voie | 219 m | -2350, 697.7 |  |
-| Le Portel | 630637888 | désaffectée | voie | 211 m | -2365.8, 680.4 |  |
-| Le Portel | 1461846117 | désaffectée | voie | 168 m | -1851.7, 782.2 |  |
-| Le Portel | 95918612 | désaffectée | voie | 89 m | -1656.9, 63.3 |  |
-| Le Portel | 95918645 | désaffectée | voie | 60 m | -1517.9, -108.1 |  |
-| Le Portel | 95918640 | désaffectée | voie | 38 m | -1532.9, -101.1 |  |
-| Outreau | 630767404 | désaffectée | voie | 674 m | -107.9, 1688.3 |  |
-| Outreau | 95941671 | désaffectée | voie | 607 m | -67.9, 1468.6 |  |
-| Outreau | 96811605 | désaffectée | voie | 602 m | -46.8, 2072.4 |  |
-| Outreau | 290642898 | désaffectée | voie | 501 m | 21.3, 2066.7 |  |
-| Outreau | 632135315 | désaffectée | yard | 426 m | -66.7, 2198.9 |  |
-| Outreau | 1555057750 | désaffectée | voie | 158 m | 18.6, 2384 |  |
-| Outreau | 632135318 | désaffectée | voie | 155 m | -164.6, 1986.2 |  |
-| Outreau | 632135309 | désaffectée | voie | 121 m | -71.9, 2142.9 |  |
-| Outreau | 632135304 | désaffectée | voie | 118 m | -134.1, 1626.3 |  |
-| Outreau | 632135325 | désaffectée | yard | 74 m | 17.8, 2105.6 |  |
-| Outreau | 632135311 | désaffectée | tunnel | 53 m | -68.4, 2263.9 |  |
-| Outreau | 630767405 | désaffectée | voie | 37 m | -47.4, 2031.9 |  |
-| Outreau | 632135314 | désaffectée | voie | 37 m | -76, 2316.8 |  |
-| Outreau | 1079819720 | désaffectée | voie | 30 m | -63.7, 1541.2 |  |
-| Outreau | 1555057749 | désaffectée | voie | 28 m | 18.6, 2384 |  |
-| Outreau | 632135322 | désaffectée | voie | 26 m | -71.6, 2174.6 |  |
-| Outreau | 632135320 | désaffectée | voie | 23 m | -78, 2172.4 |  |
-| Outreau | 632135323 | désaffectée | voie | 14 m | -70.8, 2157.3 |  |
-| Wimereux | 268318056 | abandonnée | voie | 3270 m | 2469.4, -8995.7 |  |
-| Wimereux | 268465465 | abandonnée | voie | 2215 m | 414.1, -6884.5 |  |
-| Wimereux | 268465455 | abandonnée | voie | 286 m | 1846.2, -6354.6 |  |
+## 7. Vérifications chiffrées
 
-## Zones à rechercher en priorité
+### 7.1 Limites communales et attribution
+Les limites OpenStreetMap forment six anneaux fermés. Surfaces calculées à partir d'elles, comparées à Wikipédia : Outreau 7,10 km² (7,09), Le Portel 3,89 (3,85), Wimille 22,13 (22,24), Boulogne-sur-Mer 7,85 (8,42, écart de 7 % : l'anneau OSM exclut probablement des surfaces maritimes ou portuaires), Wimereux 8,11 (7,71, écart de 5 %). Saint-Martin-Boulogne 12,97 : non comparée (valeur Wikipédia non relevée). Les longueurs par commune sont maintenant calculées segment par segment, et non plus au milieu de chaque voie : 21 voies chevauchent plusieurs communes. Aucun contrôle visuel de la frontière n'a été fait.
 
-- Le Portel : réseau désaffecté de 18 km environ (faisceau d'embranchements, tunnel de 1,85 km) : identifier la ligne d'origine, la date de fermeture et ce qui est encore visible.
-- Outreau : faisceau désaffecté et voies de service ; un tronçon OSM porte le nom « Raccordement d'Outreau-poste 1 à l'hoverport » (nom repris d'OpenStreetMap, non vérifié ailleurs).
-- Wimereux : trois voies abandonnées de 3,3 km, 2,2 km et 0,3 km au nord (hors de la ligne Boulogne–Calais), sans nom : ancienne ligne à identifier.
-- Boulogne-sur-Mer : voie abandonnée de 1,5 km à l'ouest de la gare, installations de la gare (faisceau de 46 aiguillages).
-- Saint-Martin-Boulogne : confirmer l'absence de voie (cartes anciennes).
-- Port de Boulogne : voies portuaires et usines (presque rien dans les sources actuelles, à chercher dans les cartes anciennes).
+Longueurs cumulées de toutes les voies, une double voie comptant deux fois :
 
-## Plan de reconstruction proposé (rien commencé)
+| Commune | En service | Désaffectée | Abandonnée |
+|---|---|---|---|
+| Boulogne-sur-Mer | 18,71 km | 1,69 km | 0,71 km |
+| Outreau | 9,88 km | 4,92 km | 0 |
+| Le Portel | 0 | 15,94 km | 0,77 km |
+| Wimille | 10,71 km | 0 | 0,20 km |
+| Wimereux | 4,22 km | 0 | 5,08 km |
+| Saint-Martin-Boulogne | 0 | 0 | 0 (réseau métrique historique, voir § 3) |
+| Hors des six communes (dans la zone) | 55,75 km | 2,35 km | 2,28 km |
 
-1. Ligne principale en service : poser les aiguillages, quais, passages à niveau, ponts et gares de la ligne Boulogne–Calais et Boulogne–Longueau (données déjà disponibles).
-2. Faisceau de Boulogne-Ville et aire de triage (voies de service et de garage).
-3. Voies désaffectées du Portel et d'Outreau, dessinées comme « traces » (ballast envahi, pas de rails actifs), après comparaison aux photos.
-4. Anciennes lignes de Wimereux, après identification.
+(Ces chiffres remplacent ceux du premier inventaire, qui attribuaient chaque voie à une seule commune.)
 
-À valider avec toi avant de modifier le jeu.
+### 7.2 Les 34 tronçons IGN « non exploités »
+- 26 coïncident (à moins de 20 m) avec une voie OSM désaffectée ou abandonnée : existence confirmée par deux sources, mais « non exploité » n'est pas « disparu » : ces voies sont encore au sol.
+- 7 coïncident avec une voie OSM « en service » (tous à Outreau : 480 m, 514 m, 510 m, 245 m et trois courts ponts) : Information contradictoire.
+- 1 est le tunnel de l'Ave-Maria, décalé par rapport à OSM (voir § 5) : Information contradictoire.
+Le jeu écarte ces 34 tronçons ; ils restent à classer un par un, ce qui est fait dans `rails-elements.csv`.
+
+### 7.3 Aiguillages, passages à niveau, signaux, heurtoirs, quais
+Vérification de cohérence des données seulement (position sur une voie OSM), sans contrôle visuel :
+- 106 aiguillages (58 dans les six communes) : tous situés sur une voie OSM ; 98 relient exactement deux voies, 7 en relient trois ou quatre, 1 est sur une seule voie. Aucun n'a d'identifiant ni de type précisé. Documenté par une seule source.
+- 28 passages à niveau (13 dans les six communes) : tous sur une voie ; leur existence routière n'a pas été croisée avec les routes du jeu. Documenté par une seule source.
+- 25 signaux (11 dans les six communes) : 24 sur une voie, 1 isolé ; aucun n'a de nom ; un seul type d'étiquette. Documenté par une seule source.
+- 28 heurtoirs (26 dans les six communes) : tous placés à l'extrémité exacte d'une voie, ce qui est cohérent. Documenté par une seule source.
+- 14 quais (8 dans les six communes : 5 à Boulogne, 1 à Wimille, 1 à Wimereux, 1 ancien quai au Portel) : ce sont des polygones, leur « longueur » OSM est un périmètre (800 m pour environ 400 m de quai). Les 400 m de Boulogne-Ville sont compatibles avec Wikipédia (voies à quai de 400 m). Le quai désaffecté du Portel est confirmé par Wikipédia.
+Un contrôle par Street View de ces équipements n'a pas été fait : le statut maximal pour eux reste « documenté par une seule source ».
+
+### 7.4 Comparaison avec la photo aérienne IGN
+Superposition (trois zones) des voies sur la photo du jeu. Limites : résolution d'environ 1 m par pixel, un seul millésime récent.
+- Le Portel / port : les voies désaffectées longent la digue ouest et le quai de la darse ; la bande orange épaisse correspond à un faisceau de voies parallèles. On ne peut pas confirmer à cette échelle si des rails sont encore posés.
+- Outreau : les voies désaffectées passent entre des entrepôts, à l'ouest du faisceau principal.
+- Wimereux (nord) : le tracé abandonné suit une courbe régulière le long de limites de champs et d'une haie : compatible avec une ancienne plate-forme, nature non prouvée.
+Aucune trace de voie du réseau métrique de Saint-Martin-Boulogne n'a été cherchée sur la photo (tracé inconnu).
+
+## 8. Contradictions et incertitudes
+
+1. Tunnel de l'Ave-Maria et raccordement à l'hoverport : OSM et IGN disent hors service ; Wikipédia dit fret jusqu'en 2011 et voie « toujours en service pour le fret » ; les 7 tronçons d'Outreau confirment que les sources ne s'accordent pas. À trancher sur une source récente (SNCF Réseau) ou sur photo.
+2. Date de mise en service de Boulogne-Ville (1962) : 27 mai ou 28 juin selon l'article.
+3. Date de construction de la première gare (1855 ou 1848).
+4. Longueur du tunnel de Hauteville (500, 511 ou 514 m).
+5. Fermeture du tramway du Portel : 1940 ou « entre-deux-guerres ».
+6. Voies abandonnées de Wimereux : nom, date et fonction inconnus ; hypothèse du tramway d'Aubengue non démontrée.
+7. Viaduc de la Liane (148 m) non localisé.
+8. Aucun tracé disponible pour les lignes métriques (CEN, tramways) : à chercher dans des cartes anciennes.
+9. Les 106 aiguillages, 28 passages à niveau, 25 signaux, 28 heurtoirs et 14 quais ne sont documentés que par OSM.
+
+## 9. Reste à faire (avant toute reconstruction)
+
+- Cartes anciennes (carte d'état-major, cartes IGN de 1950, plans de Boulogne) pour dater et localiser les lignes métriques et le réseau du port.
+- Photographies aériennes historiques (1947 et suivantes) pour la plate-forme des voies disparues.
+- Consulter un document SNCF Réseau ou un site local pour l'état des voies d'Outreau et du Portel.
+- Street View sur un échantillon d'aiguillages, de passages à niveau et de signaux.
+- Localiser la gare maritime, l'ancien dépôt vapeur, le faisceau Loubet et le viaduc de la Liane.
+- Valider avec toi l'ordre de la reconstruction (plan de la mission 1 : ligne principale, faisceau de Boulogne-Ville, voies désaffectées du Portel et d'Outreau, anciennes lignes de Wimereux).
