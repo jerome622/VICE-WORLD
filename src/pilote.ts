@@ -47,8 +47,12 @@ export function applyPose(model: THREE.Object3D, pose: Record<string, [number, n
 export const POSE3: Record<string, [number, number, number]> = { ...POSE, Bip01_Spine: [32, 0, 0], Bip01_L_UpperArm: [-24, 22, -30], Bip01_R_UpperArm: [-24, -22, 30], Bip01_L_Forearm: [7.5, 0, 0], Bip01_R_Forearm: [7.5, 0, 0], Bip01_L_Thigh: [-32, 0, -4], Bip01_R_Thigh: [-32, 0, 4] }
 export const PLACE3 = { ...PLACE2, y: 0.25 }
 
+// Langfeite GT3 : poignées en (±0,244 ; 1,10 ; -0,237), plateau à 0,28 ; pose de départ de l'Angwatt, à régler à la mesure
+export const POSE4: Record<string, [number, number, number]> = { ...POSE, Bip01_Spine: [36, 0, 0], Bip01_L_UpperArm: [-24, 13.5, -38], Bip01_R_UpperArm: [-24, -13.5, 38], Bip01_L_Forearm: [0, 0, 0], Bip01_R_Forearm: [0, 0, 0], Bip01_L_Thigh: [-36, 0, -4], Bip01_R_Thigh: [-36, 0, 4] }
+export const PLACE4 = { ...PLACE2, y: 0.275 }
+
 export function createRider(style = 'scooter') {
-  const [pose, place] = style === 'scooter3' ? [POSE3, PLACE3] : style === 'scooter2' ? [POSE2, PLACE2] : [POSE, PLACE]
+  const [pose, place] = style === 'scooter4' ? [POSE4, PLACE4] : style === 'scooter3' ? [POSE3, PLACE3] : style === 'scooter2' ? [POSE2, PLACE2] : [POSE, PLACE]
   const group = new THREE.Group()
   group.visible = false // seulement quand on la conduit
   void loader.loadAsync(`/characters/${PLAYER_AVATAR}.glb`).then((gltf) => {

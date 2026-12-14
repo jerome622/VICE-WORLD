@@ -69,6 +69,9 @@ export function createCars(scene: THREE.Scene, district: District, ground: World
   // l'OOTD T30 (3 roues) est garée derrière l'Angwatt
   const t30 = first && ([[-10.5, 0], [-10.5, 1.5], [-10.5, -1.5], [-12, 0]] as const).map(([d, side]) => [first.x - Math.sin(first.heading) * d + Math.cos(first.heading) * side, first.z - Math.cos(first.heading) * d - Math.sin(first.heading) * side] as const).find(([x, z]) => ground.blocked(x, z, 0.8) === null && !ground.water(x, z))
   if (first && t30) add(t30[0], t30[1], first.heading, 'scooter3', '#d9dcde')
+  // la Langfeite GT3 (4 roues) est garée derrière la T30
+  const gt3 = first && ([[-13.5, 0], [-13.5, 1.5], [-13.5, -1.5], [-15, 0]] as const).map(([d, side]) => [first.x - Math.sin(first.heading) * d + Math.cos(first.heading) * side, first.z - Math.cos(first.heading) * d - Math.sin(first.heading) * side] as const).find(([x, z]) => ground.blocked(x, z, 0.8) === null && !ground.water(x, z))
+  if (first && gt3) add(gt3[0], gt3[1], first.heading, 'scooter4', '#d9dcde')
   // les autres occupent de vraies places de stationnement (retirées du décor fixe)
   for (const spot of district.reserved) add(spot.x, spot.z, spot.angle - Math.PI / 2)
   return cars

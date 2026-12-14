@@ -39,3 +39,7 @@ Deux fichiers, `angwatt-cadre.glb` (cadre, guidon, bras de roue) et `angwatt-rou
 ## Trottinette « OOTD T30 » (ajoutée le 14/12/2026)
 
 `ootd-t30-cadre.glb` : cadre à trois roues fourni par le propriétaire du projet (`Meshy_AI_electric_scooter_frame_20261213_image-to-3d-texture.glb`, généré par Meshy à partir d'une image), allégé à 70 000 faces (textures couleur 2048 px, métal/rugosité 1024 px, relief 2048 px). La roue est la même que celle de l'Angwatt (`angwatt-roue.glb`), utilisée trois fois : une à l'avant, deux à l'arrière. Ce n'est pas un modèle officiel OOTD. Source et droits des fichiers d'origine non vérifiés : à confirmer avant tout usage hors de ce projet.
+
+## Trottinette « Langfeite GT3 » (ajoutée le 14/12/2026)
+
+`langfeite-gt3-cadre.glb` : cadre fourni par le propriétaire du projet (`electric_scooter.glb`, 1 million de faces, compressé en Draco). Forme simplifiée à 120 000 faces, puis dépliée et recuite (couleur d'origine reportée sur une texture 3072 px) avec Blender. `langfeite-gt3-roue.glb` : roue « Splach 90/65-6.5 » fournie par le propriétaire du projet, allégée à 60 000 faces (textures 2048 / 1024 / 2048 px) ; elle sert trois fois (deux devant, une derrière). Ce n'est pas un modèle officiel Langfeite ni Splach. Source et droits des fichiers d'origine non vérifiés : à confirmer avant tout usage hors de ce projet.

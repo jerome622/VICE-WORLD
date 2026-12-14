@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 // Voiture procédurale partagée : l'avant regarde -Z, le sol est à y = 0.
 export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter'
 // variantes : autres modèles (autre couleur d'origine) de la même carrosserie ; mêmes cotes, même physique, même son
-export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv', scooter2: 'scooter', scooter3: 'scooter' } as const satisfies Record<string, BaseStyle>
+export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv', scooter2: 'scooter', scooter3: 'scooter', scooter4: 'scooter' } as const satisfies Record<string, BaseStyle>
 export type CarStyle = BaseStyle | keyof typeof VARIANTS
 export const baseStyle = (style: CarStyle): BaseStyle => (VARIANTS as Record<string, BaseStyle>)[style] ?? (style as BaseStyle)
 export type Part = 'paint' | 'glass' | 'dark' | 'chrome' | 'tire' | 'head' | 'tail' | `model:${CarStyle}`
@@ -30,7 +30,7 @@ const BASE_SPECS: Record<BaseStyle, Spec> = {
   scooter: { width: 0.66, length: 1.17, wheel: 0.108, axle: 0.42, nose: 0.5, hood: 0.5, belt: 0.5, roof: 1.15, deck: 0.2, cabin: [0, 0, 0, 0] },
   van: { width: 2.05, length: 5.4, wheel: 0.36, axle: 1.7, nose: 0.9, hood: 1.05, belt: 1.3, roof: 2.3, deck: 2.25, cabin: [-1.6, -1.1, -0.2, 0.0] },
 }
-export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])), scooter2: { ...BASE_SPECS.scooter, width: 0.7, length: 1.16, wheel: 0.116, axle: 0.46, roof: 1.12, deck: 0.27 }, scooter3: { ...BASE_SPECS.scooter, width: 0.64, length: 1.18, wheel: 0.11, axle: 0.482, roof: 1.12, deck: 0.254 } } as Record<CarStyle, Spec>
+export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])), scooter2: { ...BASE_SPECS.scooter, width: 0.7, length: 1.16, wheel: 0.116, axle: 0.46, roof: 1.12, deck: 0.27 }, scooter4: { ...BASE_SPECS.scooter, width: 0.56, length: 1.1, wheel: 0.14, axle: 0.395, roof: 1.15, deck: 0.28 }, scooter3: { ...BASE_SPECS.scooter, width: 0.64, length: 1.18, wheel: 0.11, axle: 0.482, roof: 1.12, deck: 0.254 } } as Record<CarStyle, Spec>
 
 export const carMaterials = {
   glass: new THREE.MeshPhysicalMaterial({ color: '#0b151b', roughness: 0.03, metalness: 0.55, clearcoat: 1, transparent: true, opacity: 0.9, envMapIntensity: 1.6, side: THREE.DoubleSide }),
@@ -351,9 +351,11 @@ function mergeColoured(meshes: THREE.Mesh[]) {
 // Mesures (en mètres) dans le repère du fichier du cadre : avant vers -x, sol à y = 0 pour le bas du cadre, largeur sur z, axes aux bouts des bras.
 // wheel : rayon voulu pour la roue (la roue du fichier fait 0,085 de rayon, wheelFile) ; top : haut du guidon ; at : [x, z] de chaque roue dans le fichier du cadre.
 type StandBox = { x0: number; x1: number; y1: number; zmin: number } // zone (repère du fichier) où se trouve la béquille
-const SCOOTERS: Record<string, { files: readonly string[]; axleY: number; front: number; rear: number; side: number; wheel: number; top: number; wheelFile: number; at: readonly (readonly [number, number])[]; stand?: StandBox }> = {
-  scooter2: { files: ['angwatt-cadre', 'angwatt-roue'], axleY: 0.018, front: -0.48, rear: 0.333, side: 0, wheel: 0.102, top: 0.9, wheelFile: 0.085, at: [[-0.48, 0], [0.333, 0]] },
-  scooter3: { files: ['ootd-t30-cadre', 'angwatt-roue'], axleY: 0.072, front: -0.412, rear: 0.379, side: 0, wheel: 0.09, top: 0.9, wheelFile: 0.085, at: [[-0.412, 0], [0.379, 0.165], [0.379, -0.165]], stand: { x0: -0.02, x1: 0.045, y1: 0.13, zmin: 0.075 } },
+const SCOOTERS: Record<string, { files: readonly string[]; axleY: number; front: number; rear: number; side: number; wheel: number; top: number; wheelFile: number; at: readonly (readonly [number, number, number?])[]; stand?: StandBox; turn?: number; inward?: boolean }> = {
+  scooter2: { files: ['angwatt-cadre', 'angwatt-roue'], axleY: 0.018, front: -0.48, rear: 0.333, side: 0, wheel: 0.102, top: 0.9, wheelFile: 0.085, at: [[-0.48, 0, 1.3], [0.333, 0, 2.4]] },
+  // Langfeite GT3 : trois roues (deux devant sous les ailes, une seule derrière entre les bras) ; le fichier a l'avant sur +z, d'où turn
+  scooter4: { files: ['langfeite-gt3-cadre', 'langfeite-gt3-roue'], turn: -Math.PI / 2, axleY: -0.945, front: -0.78, rear: 0.74, side: 0, wheel: 0.27, top: 0.999, wheelFile: 0.951, at: [[-0.78, -0.335], [-0.78, 0.335], [0.74, 0, 0.9]], inward: true },
+  scooter3: { files: ['ootd-t30-cadre', 'angwatt-roue'], axleY: 0.072, front: -0.412, rear: 0.379, side: 0, wheel: 0.09, top: 0.9, wheelFile: 0.085, at: [[-0.412, 0, 2.1], [0.379, 0.147], [0.379, -0.147]], stand: { x0: -0.02, x1: 0.045, y1: 0.13, zmin: 0.075 } },
 }
 async function loadScooter(style: CarStyle, loader: GLTFLoader, base: string, environment: THREE.Texture) {
   const a = SCOOTERS[style]!
@@ -371,6 +373,7 @@ async function loadScooter(style: CarStyle, loader: GLTFLoader, base: string, en
   }
   let frameGeometry = frameMesh.geometry.clone()
   frameGeometry.applyMatrix4(frameMesh.matrixWorld)
+  if (a.turn) frameGeometry.rotateY(a.turn)
   let stand: THREE.BufferGeometry | undefined
   if (a.stand) { // la béquille est dans le même maillage : on la sépare pour pouvoir la cacher quand on monte
     const loose = frameGeometry.toNonIndexed(), p = loose.attributes.position!, s = a.stand, isStand: boolean[] = []
@@ -391,7 +394,7 @@ async function loadScooter(style: CarStyle, loader: GLTFLoader, base: string, en
   tyre.computeBoundingSphere()
   const tyreRight = tyre.clone().rotateY(Math.PI) // la roue de droite montre sa belle face vers l'extérieur
   const paint = (m: THREE.Material) => { const s = m as THREE.MeshStandardMaterial; s.side = THREE.FrontSide; s.envMap = environment; s.envMapIntensity = 0.35; return s }
-  const wheels = a.at.map(([x, z]) => ({ geometry: z < 0 ? tyreRight : tyre, x: -(z - a.side) * k, y: a.wheel * k, z: (x - centre) * k }))
+  const wheels = a.at.map(([x, z, wide = 1]) => ({ geometry: wide === 1 ? ((z < 0) !== !!a.inward ? tyreRight : tyre) : tyre.clone().scale(wide, 1, 1), x: -(z - a.side) * k, y: a.wheel * k, z: (x - centre) * k }))
   models.set(style as CarStyle, { geometry: body, body, stand, wheels, material: paint(Array.isArray(frameMesh.material) ? frameMesh.material[0]! : frameMesh.material), wheelMaterial: paint(Array.isArray(wheelMesh.material) ? wheelMesh.material[0]! : wheelMesh.material) })
 }
 
