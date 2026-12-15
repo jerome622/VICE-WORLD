@@ -139,6 +139,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     noir: std({ color: 0x0c0c0e, roughness: 1 }),
     rouge: std({ color: 0xb02020, roughness: 0.7 }),
     blanc: std({ color: 0xe6e6e2, roughness: 0.7 }),
+    bois: std({ color: 0x7a5a3a, roughness: 0.85 }),
     feuRouge: std({ color: 0x300000, emissive: 0xff2010, emissiveIntensity: 1.4 }),
     feuVert: std({ color: 0x002a10, emissive: 0x10ff60, emissiveIntensity: 1.0 }),
   }
@@ -476,6 +477,39 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
       return true
     })
   }
+
+  // mobilier de quai : seulement ce que les étiquettes OSM du quai annoncent (bench, lit ; tools/boulogne/rails-quais-mobilier.py). Un quai sans étiquette n'a rien (inconnu, pas vide).
+  // Banc tous les 24 m au milieu du quai, lampadaire tous les 18 m ; formes génériques (banc en bois sur piètement acier, mât de 4,5 m à crosse). Escaliers : aucune donnée, rien dessiné.
+  try {
+    const mob = (await (await fetch('/data/boulogne/rails-quais-mobilier.json')).json()) as { id: number; bench?: boolean; lit?: boolean }[]
+    for (const m of mob) {
+      const qu = data.quais.find((q) => q.id === m.id); if (!qu || !qu.ferme || qu.pts.length < 8) continue
+      const ring: [number, number][] = []; for (let i = 0; i + 1 < qu.pts.length - 2; i += 2) ring.push([qu.pts[i]!, qu.pts[i + 1]!])
+      const cx = ring.reduce((a, q) => a + q[0], 0) / ring.length, cz = ring.reduce((a, q) => a + q[1], 0) / ring.length
+      let sxx = 0, sxz = 0, szz = 0; for (const [x, z] of ring) { sxx += (x - cx) ** 2; sxz += (x - cx) * (z - cz); szz += (z - cz) ** 2 }
+      const ang = 0.5 * Math.atan2(2 * sxz, sxx - szz), tx = Math.cos(ang), tz = Math.sin(ang), nx = -tz, nz = tx
+      const ss = ring.map(([x, z]) => (x - cx) * tx + (z - cz) * tz), us = ring.map(([x, z]) => (x - cx) * nx + (z - cz) * nz)
+      const dedans = (x: number, z: number) => { let c = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, zi] = ring[i]!, [xj, zj] = ring[j]!; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c } return c }
+      const smin = Math.min(...ss), smax = Math.max(...ss), uc = (Math.min(...us) + Math.max(...us)) / 2, yaw = yawDe(tx, tz)
+      caseDe(ring[0]![0], ring[0]![1]).ponct.push((M) => {
+        const gs: number[] = []; for (const [x, z] of ring) { const g = groundAt(x, z); if (g === null) return false; gs.push(g) }
+        const haut = gs.reduce((a, b) => a + b, 0) / gs.length + 0.72
+        const P = (s: number, u: number) => [cx + tx * s + nx * u, cz + tz * s + nz * u] as const
+        if (m.bench) for (let s = smin + 12; s < smax - 6; s += 24) {
+          const [x, z] = P(s, uc - 0.5); if (!dedans(x, z)) continue
+          const [bx, bz] = P(s, uc - 0.72); M.bois!.boite(x, haut + 0.45, z, 0.5, 0.06, 1.7, yaw); M.bois!.boite(bx, haut + 0.7, bz, 0.06, 0.4, 1.7, yaw)
+          for (const d of [-0.7, 0.7]) { const [lx, lz] = P(s + d, uc - 0.5); M.acier!.boite(lx, haut + 0.22, lz, 0.4, 0.44, 0.06, yaw) }
+        }
+        if (m.lit) for (let s = smin + 6; s < smax - 3; s += 18) {
+          const [x, z] = P(s, uc + 0.8); if (!dedans(x, z)) continue
+          const [bx, bz] = P(s, uc + 0.5), [fx, fz] = P(s, uc + 0.15)
+          M.acier!.boite(x, haut + 2.25, z, 0.12, 4.5, 0.12, yaw); M.acier!.boite(bx, haut + 4.5, bz, 0.9, 0.08, 0.2, yaw)
+          M.blanc!.boite(fx, haut + 4.44, fz, 0.3, 0.05, 0.5, yaw)
+        }
+        return true
+      })
+    }
+  } catch { /* fichier absent : pas de mobilier */ }
 
   // auvents de quai : bâtiments IGN « Indifférencié » / « Annexe » posés sur un quai (tools/boulogne/rails-auvents.py). Le jeu les dessinait en blocs pleins de 10 m ; ici : toit mince sur poteaux,
   // rangées de poteaux tous les 12 m. Hauteur d'après Street View non mesurée : 5,6 m au-dessus du quai pour les grands auvents, 2,6 m pour les petits abris (valeurs supposées). &rails=non = blocs d'origine.
