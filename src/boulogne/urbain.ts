@@ -111,6 +111,21 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
   }
 
   // murets, murs, clôtures et haies suivant leur tracé réel
+  // alignements d'arbres (natural=tree_row d'OSM) : un arbre tous les 7 m le long du tracé relevé
+  for (const line of osm.lines) {
+    if (line.natural !== 'tree_row' || (typeof location !== 'undefined' && location.search.includes('alignements=non'))) continue // shortcut: espacement fixe de 7 m (OSM ne donne pas l'écart réel)
+    let used = false
+    for (const [ax, az, bx, bz] of line.segments as Array<[number, number, number, number]>) {
+      const length = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(length / 7))
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t
+        if (!inside(x, z) || net.onRoad(x, z, -1, 0.3) || net.inBuilding(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 5)) continue
+        trees.push({ x, z, y: y(x, z), size: 0.85 + Math.abs(x * 3 % 0.4), kind: Math.abs(Math.floor(z)) % 3, turn: Math.abs(x * 7 % 6.28) })
+        obstacles.push([x, z, 0.18]); used = true
+      }
+    }
+    if (used) add('arbres d\'alignement')
+  }
   for (const line of osm.lines) {
     const kind = line.barrier
     if (kind !== 'wall' && kind !== 'fence' && kind !== 'hedge' && kind !== 'retaining_wall' && kind !== 'guard_rail') continue

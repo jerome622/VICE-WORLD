@@ -75,3 +75,7 @@ Observe (Street View aout 2017, meme photosphere depuis la plage) : mur bas cont
 2. Quais : arbres isoles en fosses de granit + bornes noires + piste rouge (quai Gambetta, observe) a transposer sur les quais du jeu (les coordonnees de test du jeu etaient dans le bassin, a recaler).
 3. Parcs/jardins/haies des six communes : donnees IGN sans distinction parc/jardin ; envisager arbres d'alignement le long des rues relevees sur Street View.
 4. Plages : relief (barres, rides plus marquees), bord du sol en escaliers de 5 m (main.ts protege).
+
+## Alignements d'arbres OSM (fait, 15/12 nuit)
+Constat : les donnees OSM des secteurs contiennent 79 `natural=tree_row` (218 segments) que le jeu ne dessinait pas (seuls les 161 arbres isoles `natural=tree` etaient places). `urbanise()` de urbain.ts pose maintenant un arbre tous les 7 m le long de chaque tracé (hors chaussee, hors batiment, pas a moins de 5 m d'un arbre deja la). Interrupteur d'adresse : `&alignements=non` (= avant). Captures : v-alg-av/ap-b.jpg (campagne, -298/4505), v-alg-ap-c.jpg (place a 16/-1110) dans F:\VICE-WORLD-tests\rails-vues. Sauvegarde : urbain.ts.avant-alignements.
+Suppose : l'espacement de 7 m (OSM ne le donne pas), essence/taille au hasard deterministe. Non verifie sur Street View rue par rue. Capture a (1887/2057) : secteur non charge a la prise de vue, pas vu.
