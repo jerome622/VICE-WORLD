@@ -960,14 +960,46 @@ export function createMonuments(data: Monuments) {
     make((l) => { l.cyl('metal', 0, 0, 0, 0.2, 0.16, 0.45, 10); l.cyl('metal', 0, 0.45, 0, 0.28, 0.24, 0.16, 10) }), // borne d'amarrage
     make((l) => { l.add('metal', new THREE.TorusGeometry(0.55, 0.22, 6, 12).translate(0, -0.8, 0)) }), // défense : pneu contre le quai
     make((l) => { l.cyl('metal', 0, 0, 0, 0.14, 0.09, 8, 8); l.box('metal', 0.5, 7.9, 0, 1.2, 0.12, 0.16); l.box('verre', 1, 7.75, 0, 0.6, 0.18, 0.36) }), // lampadaire de quai
+    // petit chalutier côtier (~11 m) : timonerie à l'avant, portique en A à l'arrière, tambour de filet, caisses
+    make((l) => {
+      l.add(coque, hull(11, 3.6, 1.6).translate(0, -0.3, 0))
+      l.add('metal', hull(11.1, 3.7, 0.15).translate(0, 1.2, 0))
+      l.box('blanc', 1.6, 2.1, 0, 2.2, 1.6, 2.4)
+      l.box('verre', 2.2, 2.35, 0, 1.2, 0.5, 2.45)
+      l.box('blanc', 1.7, 3.0, 0, 2.6, 0.1, 2.7)
+      l.cyl('metal', 1.2, 3.1, 0, 0.05, 0.04, 2.6, 6)
+      l.box('bleu', 1.6, 1.45, 0, 2.25, 0.18, 2.45)
+      for (const side of [-1.35, 1.35]) l.box('rouge', -3.9, 2.2, side, 0.2, 2.1, 0.2)
+      l.box('rouge', -3.9, 3.3, 0, 0.2, 0.2, 2.9)
+      l.add('metal', new THREE.CylinderGeometry(0.6, 0.6, 1.9, 10).rotateX(Math.PI / 2).translate(-2.2, 1.9, 0), true)
+      l.box('bois', -0.6, 1.55, 0.9, 1.4, 0.45, 0.9, 0, true)
+      l.box('bois', -0.6, 1.55, -0.9, 1.4, 0.45, 0.9, 0, true)
+    }),
+    // bateau d'excursion (~14 m) : cabine vitrée sur toute la longueur, étage de timonerie, pont arrière ouvert
+    make((l) => {
+      l.add(coque, hull(14, 4.2, 1.8).translate(0, -0.35, 0))
+      l.add('metal', hull(14.1, 4.3, 0.15).translate(0, 1.4, 0))
+      l.box('blanc', 0.8, 2.05, 0, 8.6, 1.2, 3.6)
+      for (const sz of [-1.82, 1.82]) l.box('verre', 0.8, 2.2, sz, 8.0, 0.5, 0.03, 0, true)
+      l.box('blanc', 0.8, 2.75, 0, 8.9, 0.12, 3.9)
+      l.box('blanc', 2.8, 3.3, 0, 2.6, 0.9, 2.6)
+      l.box('verre', 3.5, 3.4, 0, 1.2, 0.5, 2.65, 0, true)
+      l.box('blanc', 2.9, 3.8, 0, 3.0, 0.1, 3.0, 0, true)
+      l.cyl('metal', 1.5, 3.9, 0, 0.04, 0.04, 2.2, 6, true)
+      for (const sz of [-1.9, 1.9]) l.box('metal', -4.2, 1.9, sz, 2.2, 0.04, 0.04, 0, true)
+      l.box('bleu', 0.8, 1.45, 0, 8.65, 0.18, 3.65)
+    }),
   ]
+  // 2 chalutiers sur 4 gardent le grand modèle, 1 est côtier, 1 est un bateau d'excursion (tirage fixé par la position)
+  const silhouette = (b: number[]) => Math.abs(Math.floor(b[0]! * 0.37 + b[2]! * 0.73)) % 4
   type Item = { x: number; y: number; z: number; angle: number; color: string }
   const COLORS = [['#f2f2ee', '#f2f2ee', '#f2f2ee', '#1f4d7a', '#8c2f2a'], ['#f2f2ee', '#f2f2ee', '#dfe6ea', '#27466b', '#f2f2ee'], ['#f2f2ee', '#f2f2ee', '#f2f2ee', '#1d4f8c', '#2a7fb8']]
   const groups: Item[][] = [
-    ...[0, 1, 2].map((type) => port.boats.filter((b) => b[4] === type).map((b) => ({ x: b[0]!, y: Math.max(0.2, b[1]!), z: b[2]!, angle: b[3]!, color: COLORS[type]![b[5]!]! }))),
+    ...[0, 1, 2].map((type) => port.boats.filter((b) => b[4] === type && (type !== 2 || silhouette(b) < 2)).map((b) => ({ x: b[0]!, y: Math.max(0.2, b[1]!), z: b[2]!, angle: b[3]!, color: COLORS[type]![b[5]!]! }))),
     port.bollards.map((b) => ({ x: b[0]!, y: b[1]!, z: b[2]!, angle: 0, color: '#fff' })),
     port.fenders.map((b) => ({ x: b[0]!, y: b[1]!, z: b[2]!, angle: b[3]!, color: '#fff' })),
     port.lamps.map((b) => ({ x: b[0]!, y: b[1]!, z: b[2]!, angle: 0, color: '#fff' })),
+    ...[2, 3].map((v) => port.boats.filter((b) => b[4] === 2 && silhouette(b) === v).map((b) => ({ x: b[0]!, y: Math.max(0.2, b[1]!), z: b[2]!, angle: b[3]!, color: v === 3 ? '#27466b' : COLORS[2]![b[5]!]! }))),
   ]
   for (const p of [...port.bollards, ...port.lamps]) obstacles.push([p[0]!, p[2]!, 0.22])
   const cells = new Map<string, Array<{ kind: number; items: Item[] }>>()
@@ -994,7 +1026,7 @@ export function createMonuments(data: Monuments) {
         if (part.material === 'coque') mesh.setColorAt(i, new THREE.Color(item.color))
       })
       mesh.computeBoundingSphere()
-      mesh.castShadow = kind < 3 && !part.fine
+      mesh.castShadow = (kind < 3 || kind > 5) && !part.fine
       // pneus et bornes : trop petits pour être vus de loin
       ;(part.fine || kind === 3 || kind === 4 ? fine : group).add(mesh)
     }
