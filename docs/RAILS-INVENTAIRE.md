@@ -386,3 +386,10 @@ Pour chaque appareil reconstruit : deux lames effilées (6,5 m, en métal clair)
 - Les lames sont dessinées en position « directe » par convention ; rien n'est animé, aucune commande (moteur, tringlerie, boîtier) n'est dessinée : non documentée.
 - Les 3 appareils à 4 branches, les 8 nœuds à 2 branches, 3 hors réseau, 1 divergence trop lente (2954481532, 54 m) et 1 incohérence ne sont pas reconstruits. Les 29 appareils de la zone Wimille / Pont de Briques sont modélisés mais ce secteur n'existe pas dans le jeu : non vérifiés en image.
 - Pas de test des limites de secteur et des appareils proches d'un pont ou d'un passage à niveau ; les images par seconde ne sont mesurées qu'à un endroit. Les bords de ballast montrent encore de petits défauts à quelques endroits.
+
+## 17. Grand chantier, étape 1 : secteurs étendus (15/12/2026)
+
+- 15 secteurs ajoutés au jeu, hors des 6 communes, parce que des voies du réseau actuel y entraient : 10 vers Pont-de-Briques et le sud d'Outreau (x 250 à 2750, z 3750 à 5750) et 5 au nord-est de Wimereux (x 4750 à 6250, z −8250 à −7750). Données IGN (BD TOPO et RGE ALTI, Licence Ouverte 2.0) par `tools/boulogne/import.mjs --tout --extra=…`, sans échec ; manifeste de 314 à 329 secteurs. Les secteurs sont étiquetés « extension ferroviaire ».
+- Résultat : les 29 appareils de Wimille / Pont-de-Briques sont maintenant construits (89 visibles sur 105, aucun modélisé en secteur absent). Vérification des raccordements : aucune anomalie. Vue vérifiée : gare de Pont-de-Briques (bâtiment, faisceau, signaux).
+- Limites : `horizon.json` (lointain) n'a pas été recalculé pour ces secteurs ; pas de .bati / .decor / .osm / sol photo pour ces 15 secteurs (le jeu les traite comme facultatifs) ; le nord-est, la vue montre un terrain nu avec une route, aucune voie vérifiée à cet endroit.
+- Rien d'autre du chantier (équipements, ouvrages, historique) n'est commencé : voir `docs/REPRISE-RAILS.md`.

@@ -216,6 +216,8 @@ async function main() {
       wanted.push({ zone: communes.join(', '), i, j })
     }
   }
+  // --extra=i_j,i_j : secteurs hors des 6 communes, nécessaires aux voies ferrées qui en sortent (Pont-de-Briques, sud d'Outreau…)
+  for (const a of process.argv.filter((a) => a.startsWith('--extra='))) for (const id of a.slice(8).split(',')) { const [i, j] = id.split('_').map(Number); wanted.push({ zone: 'extension ferroviaire (hors des 6 communes)', i, j }) }
   const state = await readJson(STATE, {})
   const tiles = new Map(), failed = []
   let kept = 0, imported = 0

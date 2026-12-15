@@ -2,7 +2,7 @@
   "name": "Boulogne-sur-Mer et communes voisines",
   "source": "IGN BD TOPO® et RGE ALTI® (service Géoplateforme)",
   "license": "Licence Ouverte 2.0 (Etalab)",
-  "fetched": "2026-12-06",
+  "fetched": "2026-12-15",
   "crs": "EPSG:2154",
   "origin": {
     "e": 601250,
@@ -3149,6 +3149,156 @@
       "withHeight": 116,
       "roads": 12,
       "zone": "Wimereux"
+    },
+    {
+      "id": "1203_14133",
+      "x": 250,
+      "z": 3750,
+      "bytes": 34928,
+      "buildings": 29,
+      "withHeight": 29,
+      "roads": 2,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1203_14132",
+      "x": 250,
+      "z": 4250,
+      "bytes": 55356,
+      "buildings": 75,
+      "withHeight": 75,
+      "roads": 31,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1204_14132",
+      "x": 750,
+      "z": 4250,
+      "bytes": 58233,
+      "buildings": 130,
+      "withHeight": 128,
+      "roads": 23,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1205_14132",
+      "x": 1250,
+      "z": 4250,
+      "bytes": 74000,
+      "buildings": 260,
+      "withHeight": 260,
+      "roads": 62,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1205_14131",
+      "x": 1250,
+      "z": 4750,
+      "bytes": 98310,
+      "buildings": 461,
+      "withHeight": 458,
+      "roads": 63,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1206_14131",
+      "x": 1750,
+      "z": 4750,
+      "bytes": 54585,
+      "buildings": 137,
+      "withHeight": 137,
+      "roads": 44,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1206_14130",
+      "x": 1750,
+      "z": 5250,
+      "bytes": 107548,
+      "buildings": 526,
+      "withHeight": 526,
+      "roads": 63,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1207_14130",
+      "x": 2250,
+      "z": 5250,
+      "bytes": 62725,
+      "buildings": 208,
+      "withHeight": 208,
+      "roads": 37,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1207_14129",
+      "x": 2250,
+      "z": 5750,
+      "bytes": 54473,
+      "buildings": 109,
+      "withHeight": 109,
+      "roads": 9,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1208_14129",
+      "x": 2750,
+      "z": 5750,
+      "bytes": 46168,
+      "buildings": 88,
+      "withHeight": 88,
+      "roads": 8,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1212_14157",
+      "x": 4750,
+      "z": -8250,
+      "bytes": 41556,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 1,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1212_14156",
+      "x": 4750,
+      "z": -7750,
+      "bytes": 41659,
+      "buildings": 2,
+      "withHeight": 2,
+      "roads": 3,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1213_14157",
+      "x": 5250,
+      "z": -8250,
+      "bytes": 43110,
+      "buildings": 13,
+      "withHeight": 13,
+      "roads": 2,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1214_14157",
+      "x": 5750,
+      "z": -8250,
+      "bytes": 41614,
+      "buildings": 0,
+      "withHeight": 0,
+      "roads": 5,
+      "zone": "extension ferroviaire (hors des 6 communes)"
+    },
+    {
+      "id": "1215_14157",
+      "x": 6250,
+      "z": -8250,
+      "bytes": 46166,
+      "buildings": 23,
+      "withHeight": 22,
+      "roads": 12,
+      "zone": "extension ferroviaire (hors des 6 communes)"
     }
   ]
 }
