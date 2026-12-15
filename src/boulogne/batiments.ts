@@ -126,6 +126,8 @@ export type Context = {
 
 // halles dont le toit a été relevé sur la vue satellite
 import { TOITS_PORT } from './halles-releves.ts'
+// halles de mareyeurs à l'ouest de la rue Albert Lavocat (Capécure) : bardage bleu nervuré vu sur Street View (juin 2025) ; relevé par bloc, pas bâtiment par bâtiment
+const MURS_PORT: Record<string, string> = Object.fromEntries([58, 59, 60, 61, 62].map((i) => [`1200_14140:${i}`, '#7a93ae']))
 const TOITS_RELEVES: Record<string, number[]> = { '1201_14141': [3] } // halle du quai Thurot (ActiROUTE / L'Embarcadère)
 
 export function plan(context: Context, index: number) {
@@ -149,7 +151,7 @@ export function plan(context: Context, index: number) {
   const side = (p: P) => -uy * p.x + ux * p.y - middle
   const eave = ground + height
   const top = (p: P) => eave + rise * Math.max(0, 1 - Math.abs(side(p)) / half)
-  const tint = pick(random, TINTS[m.wall]), seen = lilleFacade(sector.id, index) // matière relevée sur photo
+  const tint = (MURS_PORT[`${sector.id}:${index}`] && !(typeof location !== 'undefined' && location.search.includes('releves=non'))) ? MURS_PORT[`${sector.id}:${index}`]! : pick(random, TINTS[m.wall]), seen = lilleFacade(sector.id, index) // matière relevée sur photo
   const dressed = seen && (f === 'brique' || f === 'boulonnaise') ? 'ancien' : f // ni chaînages ni bandeaux rouges inventés
   return { key: `${sector.id}:${index}`, building, a, points, random, ground, height, eave, rise, ux, uy, middle, half, side, top, ...m, tint, ...seen, f: dressed as Family, seen: Boolean(seen) }
 }
