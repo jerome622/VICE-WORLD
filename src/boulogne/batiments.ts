@@ -128,20 +128,17 @@ export type Context = {
 import { TOITS_PORT } from './halles-releves.ts'
 // façades relevées sur Street View (juin 2025, rue Albert Lavocat, Capécure), UN bâtiment à la fois ; style 0 = soubassement + bande de fenêtres, 1 = portes multiples, 3 = soubassement + bandeau + fenêtres
 // attention : bâtiment identifié par sa position face au point de vue (±5 m), pas par adresse
-type FacadePort = { wall: string; mat?: WallMaterial; style?: number; base?: string; door?: string; stripe?: string; doorW?: number; doorH?: number }
+type FacadePort = { floors?: number; frame?: string; bay?: number; win?: [number, number]; wall: string; exact?: boolean; mat?: WallMaterial; style?: number; base?: string; door?: string; stripe?: string; doorW?: number; doorH?: number }
 const FACADES_PORT: Record<string, FacadePort> = {
   '1200_14140:62': { wall: '#2f4666', style: 3, base: '#2c63b8', door: '#7a5a46', stripe: '#d9dde0', doorW: 5, doorH: 4.2 }, // Alprech Filets : bardage bleu marine, bande de fenêtres à l'étage, rideaux rouille, soubassement bleu
   '1200_14140:58': { wall: '#4f78ad', style: 1, base: '#8e9193', door: '#8d8f90', doorW: 6.5, doorH: 5 }, // grande halle à bardage bleu, deux grands rideaux gris/rouille
   '1201_14140:73': { wall: '#a2a29b', style: 0, base: '#8d8d88' }, // bâtiment de béton usé à deux niveaux, bande de fenêtres
   '1201_14140:80': { wall: '#d9d2b4', style: 3, base: '#c9c2a4', door: '#7a4a35', stripe: '#2b5fb0' }, // Régal Marée : bardage crème, haut bleu, rideau rouille
   '1200_14140:70': { wall: '#8f949a', style: 0, base: '#6f7378', door: '#3d4144' }, // bâtiment gris peint, portail sombre
-  // rue Nationale (Boulogne), Street View juillet 2021 depuis le pano exact 50,7198752 ; 1,61471 (jeu 749,7 ; 650,7) : bâtiments identifiés par cap, distance et hauteur (écart <= 5 deg, 3 étages ~10 m)
-  '1203_14140:731': { wall: '#e2a794', mat: 'enduit' }, // immeuble rose, trois garages au rez-de-chaussée
-  '1203_14140:726': { wall: '#efe2a2', mat: 'enduit' }, // immeuble jaune pâle, magasin au rez-de-chaussée
-  '1203_14140:725': { wall: '#a89a88', mat: 'enduit' }, // immeuble gris-brun, restauration rapide
-  '1203_14140:639': { wall: '#9a8f7d', mat: 'enduit' }, // face nord : crépi gris-brun, encadrements blancs
-  '1204_14140:19': { wall: '#8f8a7a', mat: 'enduit' }, // face nord : crépi gris, étroit
-  '1204_14140:56': { wall: '#f0eee8', mat: 'enduit' }, // face nord : façade blanche, auto-école au rez-de-chaussée
+  // rue Nationale (Boulogne), Street View juillet 2021 depuis le pano exact 50,7198752 ; 1,61471 (jeu 749,7 ; 650,7) : bâtiments identifiés par cap, distance et hauteur (écart <= 5 deg, 3 étages ~10 m) ; seuls les trois immeubles du sud sont retenus, ceux du nord (639, 1204:19, 1204:56) n'ont pas pu être confirmés sur capture et ont été retirés
+  '1203_14140:731': { floors: 3, wall: '#ffac87', exact: true, mat: 'enduit', frame: '#2f3338', bay: 4.6, win: [2.4, 1.3] }, // immeuble rose saumon poussiéreux, trois garages au rez-de-chaussée ; teinte = valeur de jeu calée sur la mesure photo (150,123,112)
+  '1203_14140:726': { floors: 3, wall: '#ffcd73', exact: true, mat: 'enduit', bay: 6, win: [2.2, 1.4] }, // immeuble jaune pâle, magasin au rez-de-chaussée
+  '1203_14140:725': { floors: 3, wall: '#d8ab77', exact: true, mat: 'enduit', bay: 4.6, win: [2.0, 1.4] }, // immeuble gris-brun, restauration rapide
   '1200_14140:49': { wall: '#d6d3cb', style: 0, base: '#b9b6ad' }, // béton blanc peint
   '1200_14140:52': { wall: '#d6d3cb', style: 0, base: '#b9b6ad' },
 }
@@ -174,7 +171,7 @@ export function plan(context: Context, index: number) {
   const side = (p: P) => -uy * p.x + ux * p.y - middle
   const eave = ground + height
   const top = (p: P) => eave + rise * Math.max(0, 1 - Math.abs(side(p)) / half)
-  const tint = (fp?.mat ? lightComp(fp.wall) : fp?.wall) ?? pick(random, TINTS[m.wall]), seen = lilleFacade(sector.id, index) // matière relevée sur photo
+  const tint = (fp?.mat && !fp.exact ? lightComp(fp.wall) : fp?.wall) ?? pick(random, TINTS[m.wall]), seen = lilleFacade(sector.id, index) // matière relevée sur photo
   const dressed = seen && (f === 'brique' || f === 'boulonnaise') ? 'ancien' : f // ni chaînages ni bandeaux rouges inventés
   return { key: `${sector.id}:${index}`, building, a, points, random, ground, height, eave, rise, ux, uy, middle, half, side, top, ...m, tint, ...seen, f: dressed as Family, seen: Boolean(seen) }
 }
@@ -247,13 +244,14 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
   const house = f === 'boulonnaise' || f === 'brique'
   const industrial = f === 'industriel' || f === 'portuaire'
   const trim = f === 'contemporain' ? '#c8ccce' : p.wall === 'brique' ? pick(random, ['#e9e2d0', '#d8d0bc', '#f2efe8']) : '#f1ede2'
-  const frame = f === 'contemporain' || industrial ? '#4a4f55' : '#f4f3ee'
+  const fpo = facadePort(p.key)
+  const frame = fpo?.frame ?? (f === 'contemporain' || industrial ? '#4a4f55' : '#f4f3ee')
   const shutters = (f === 'boulonnaise' && random() < 0.75) || (f === 'brique' && random() < 0.3) ? pick(random, SHUTTERS) : null
   const balconies = !p.seen && ((f === 'contemporain' && random() < 0.7) || (f === 'ancien' && random() < 0.35))
   const hall0 = { style: Math.floor(random() * 4), base: pick(random, ['#7b8186', '#5f6a70', '#9a948a']), door: pick(random, ['#5d6b73', '#8a3c30', '#cfcdc6', '#2f5d3a', '#c9a227']), stripe: pick(random, ['#b5382c', '#1f5aa6', '#d8a90c', '#2f7d5a']) }
   const hall = { ...hall0, ...facadePort(p.key), style: facadePort(p.key)?.style ?? hall0.style }
   const door = pick(random, DOORS), gutter = pick(random, ['#6d7377', '#8b8f8e', '#4f4a45'])
-  const floors = Math.max(1, p.a?.etages || Math.round(p.height / 2.9)), storey = p.height / floors
+  const floors = Math.max(1, facadePort(p.key)?.floors ?? (p.a?.etages || Math.round(p.height / 2.9))), storey = p.height / floors
 
   const edges = points.map((from, i) => {
     const to = points[(i + 1) % points.length]!, length = Math.hypot(to.x - from.x, to.y - from.y)
@@ -327,7 +325,7 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
       }
       return
     }
-    const bays = Math.floor((length - 0.5) / (f === 'contemporain' ? 2.9 : 2.2))
+    const bays = Math.floor((length - 0.5) / (fpo?.bay ?? (f === 'contemporain' ? 2.9 : 2.2)))
     if (bays < 1) return
     const spacing = length / bays
     const shop = f === 'commerce' && e.street < 25
@@ -359,8 +357,8 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
         add(mesh.boxes, u, base + h + 0.55, 0.1, spacing, 0.38, 0.18, pick(seeded(index, 7), ['#203b57', '#6b2430', '#2e4b3b', '#d8d3c6']))
         continue
       }
-      const w = Math.min(f === 'contemporain' ? 1.6 : f === 'ancien' ? 1.15 : 1.05, spacing - (shutters ? 1.15 : 0.55))
-      const h = Math.min(f === 'ancien' ? 1.85 : 1.45, storey - 1.05)
+      const w = Math.min(fpo?.win?.[0] ?? (f === 'contemporain' ? 1.6 : f === 'ancien' ? 1.15 : 1.05), spacing - (shutters ? 1.15 : 0.55))
+      const h = Math.min(fpo?.win?.[1] ?? (f === 'ancien' ? 1.85 : 1.45), storey - 1.05)
       if (w < 0.5 || h < 0.7) continue
       const y = level + 0.9 + h / 2
       if (y - h / 2 < Math.max(base + 0.25, (taken.get(bay) ?? -Infinity) + 0.1) || y + h / 2 > p.eave - 0.25) continue // enterrée par la pente ou plus haute que le mur
