@@ -25,3 +25,6 @@ Voilier : rouf bas, pare-brise incliné, hublots, capot, haubans, bôme, filièr
 
 ## Toits plats des entrepôts et commerces (fait)
 `detailed()` de batiments.ts : bandes d'éclairement zénithal, exutoires de fumée, centrales de ventilation sur les toits plats industriels/portuaires/commerces (génériques, aucune source par bâtiment). Sauvegarde : batiments.ts.avant-toits-plats. Captures : entrepot-toit-avant/apres.jpg.
+
+## Plages (fait en partie)
+Shader du sol (`ground()` de graphismes.ts) : estran détecté par l'altitude (< 2,6 m, clair, hors herbe) : teinte sable chaud, rides, variations, humidité et écume selon l'altitude, exclu du gris neutre des routes. Avant : sable presque blanc uni. Reste : haut de plage encore pâle (au-dessus de 3 m), l'écume et la bande mouillée ne se voient pas encore au trait de côte (la carte d'eau ne coïncide pas avec le bord du sol), pas de relief réel (dunes, barres). Sauvegarde : graphismes.ts.avant-sable.

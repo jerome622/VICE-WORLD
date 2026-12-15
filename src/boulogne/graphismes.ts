@@ -132,6 +132,7 @@ export function ground(material: THREE.Material) {
     float gFine = 1.0 - smoothstep(0.03, 0.2, gpx), gMid = 1.0 - smoothstep(0.3, 1.5, gpx);
     float gWater = step(diffuseColor.r + 0.02, diffuseColor.b);
     float gGrass = smoothstep(0.0, 0.06, diffuseColor.g - max(diffuseColor.r, diffuseColor.b) * 0.97);
+    float gSand = (1.0 - gWater) * (1.0 - gGrass) * (1.0 - smoothstep(2.6, 3.4, viceWorld.y)) * step(0.35, dot(diffuseColor.rgb, vec3(0.33))); // estran : bas, clair, hors herbe et eau (la photo aérienne rend le sable presque blanc)
     float blade = viceNoise(gp * 55.0) * 0.6 + viceNoise(gp * 23.0 + 7.0) * 0.4;
     float tuft = viceNoise(gp * 5.5), patchy = viceNoise(gp * 0.7), dry = smoothstep(0.55, 0.78, viceNoise(gp * 0.11 + 3.0));
     vec3 gc = diffuseColor.rgb;
@@ -141,6 +142,17 @@ export function ground(material: THREE.Material) {
     gc = mix(gc, vec3(0.2, 0.38, 0.045) * (0.8 + blade * 0.35 + tuft * 0.25), lawn * 0.7); // pelouse d'un vert vif (couleur en espace linéaire)
     gc *= vec3(1.08, 1.0, 0.9); // la lumière du jeu est bleutée : la photo aérienne retrouve ses gris chauds d'enrobé et de gravier
     diffuseColor.rgb = mix(gc, diffuseColor.rgb, gWater);
+    if (gSand > 0.5) {
+      // sable : rides, estran mouillé (selon l'altitude : le fond de mer est écrêté à -3,5 m), lisière d'écume
+      float rip = sin((gp.x * 0.8 + gp.y * 1.1) * 7.0 + viceNoise(gp * 0.5) * 16.0) * 0.5 + 0.5;
+      diffuseColor.rgb *= 1.0 + (rip - 0.5) * 0.22 * gMid + (viceNoise(gp * 0.25) - 0.5) * 0.18 + (viceNoise(gp * 9.0) - 0.5) * 0.12 * gFine;
+      float wetSand = 1.0 - smoothstep(-3.2, -0.6, viceWorld.y + (viceNoise(gp * 0.35) - 0.5) * 1.2);
+      diffuseColor.rgb *= vec3(0.86, 0.72, 0.5);
+      diffuseColor.rgb *= 1.0 - 0.45 * wetSand;
+      float foam = 1.0 - smoothstep(-3.3, -2.4, viceWorld.y);
+      float lace = smoothstep(0.4, 0.65, viceNoise(gp * 1.6 + vec2(viceTime * 0.12, 0.0)));
+      diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.9, 0.93, 0.95), foam * lace * 0.8);
+    }
     ${ROUTES_OFF ? '' : 'float gMax = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), gLum = dot(diffuseColor.rgb, vec3(0.299, 0.587, 0.114)); diffuseColor.rgb *= mix(1.0, 0.2 / max(gLum, 0.2), (1.0 - smoothstep(0.2, 0.4, (gMax - min(diffuseColor.r, min(diffuseColor.g, diffuseColor.b))) / max(gMax, 0.001))) * (1.0 - lawn)); // gravier, béton, terre-plein de la photo aérienne sortaient blancs (Street View : gris 130-170) ; plafonné à 0,2 ; le sable, plus saturé, est épargné'}`], ['#include <normal_fragment_maps>', WAVES + `
     // relief : micro-bosses de l'herbe et grain de l'enrobé, lus par la lumière (s'estompent avec la distance)
     if (gWater < 0.5) {
@@ -156,7 +168,7 @@ export function ground(material: THREE.Material) {
     }`], ...(!ROUTES_OFF ? [['#include <opaque_fragment>', `#include <opaque_fragment>
     { // routes : à l'ombre, enrobé et gravier de la photo sortaient bleu-lilas ; ni l'herbe ni l'eau ne sont touchées (&routes=non : sans)
       float vl = dot(gl_FragColor.rgb, vec3(0.299, 0.587, 0.114));
-      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(vl * 1.05, vl, vl * 0.94), 0.7 * (1.0 - lawn) * smoothstep(0.25, 0.35, roughnessFactor)); // l'eau réelle = rugosité basse (la teinte bleue seule ne suffit pas : l'ombre de l'enrobé est bleue)
+      gl_FragColor.rgb = mix(gl_FragColor.rgb, vec3(vl * 1.05, vl, vl * 0.94), 0.7 * (1.0 - lawn) * (1.0 - gSand * 0.85) * smoothstep(0.25, 0.35, roughnessFactor)); // l'eau réelle = rugosité basse (la teinte bleue seule ne suffit pas : l'ombre de l'enrobé est bleue)
     }`] as [string, string]] : [])])
 }
 
