@@ -36,6 +36,7 @@ export const ARBRES_PARCS: Array<[number, number]> = [
   // Vallee du Denacre (Wimille)
   // Ruisseau d Honvault (Wimille)
   // Bois de l avenue de la Colonne (parc de jeux)
+  // Coteau du hameau de la Source (Wimereux)
 ]
 export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vides: Array<Array<[number, number]>> }> = [
   { nom: "Square Bucciali (vallon Notre-Dame)", ring: [[729.7, -327.5], [752.2, -334.0], [776.3, -330.1], [783.0, -317.9], [796.8, -316.0], [810.7, -322.6], [820.9, -310.4], [815.3, -284.6], [802.9, -269.4], [751.1, -270.3], [723.8, -289.7], [720.8, -313.8]], vides: [] },
@@ -64,6 +65,9 @@ export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vid
   { nom: "Ruisseau d Honvault (Wimille)", ring: [[488.1, -3682.2], [526.5, -3685.3], [564.6, -3669.3], [564.1, -3638.7], [525.9, -3650.9], [491.6, -3663.0]], vides: [] },
   { nom: "Ruisseau d Honvault (Wimille)", ring: [[647.7, -3702.3], [676.7, -3713.3], [687.5, -3674.8], [675.1, -3621.5], [651.7, -3598.9], [637.0, -3637.4], [641.5, -3675.6]], vides: [] },
   { nom: "Bois de l avenue de la Colonne (parc de jeux)", ring: [[1038.7, -1695.7], [1087.2, -1697.0], [1116.8, -1698.6], [1180.0, -1693.3], [1249.6, -1689.9], [1248.7, -1637.3], [1210.8, -1642.2], [1179.4, -1657.5], [1174.7, -1630.2], [1153.6, -1630.6], [1151.9, -1655.9], [1137.0, -1647.7], [1124.4, -1652.1], [1103.2, -1646.2], [1094.4, -1623.2], [1077.5, -1623.5], [1073.6, -1644.6], [1060.9, -1638.5], [1048.5, -1655.6], [1038.4, -1678.9]], vides: [[[1092.3, -1625.3], [1115.7, -1637.6], [1132.5, -1633.1], [1134.2, -1605.7], [1119.3, -1597.5], [1093.9, -1595.8]]] },
+  { nom: "Coteau du hameau de la Source (Wimereux)", ring: [[862.0, -5160.9], [921.2, -5166.2], [920.3, -5117.8], [902.8, -5080.2], [881.1, -5046.9], [863.7, -5017.7], [851.7, -5055.8], [856.7, -5102.0]], vides: [] },
+  { nom: "Coteau du hameau de la Source (Wimereux)", ring: [[730.7, -5133.7], [773.1, -5145.6], [802.2, -5119.8], [818.5, -5090.1], [809.5, -5056.6], [772.0, -5082.5], [738.5, -5099.9]], vides: [] },
+  { nom: "Coteau du hameau de la Source (Wimereux)", ring: [[795.7, -5233.6], [888.6, -5236.2], [896.6, -5206.6], [866.7, -5186.1], [828.8, -5195.2], [799.4, -5204.1]], vides: [] },
 ]
 export const HAIES_PARCS: Array<[number, number, number, number]> = [
   [534.7, -38.6, 547.9, -49.6], // Square Mariette-Pacha

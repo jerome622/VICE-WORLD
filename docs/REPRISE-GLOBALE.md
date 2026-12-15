@@ -129,3 +129,6 @@ Restent a traiter : Saint-Martin-Boulogne (parc de jeux et jardins ouvriers : ar
 
 ## Corrections 16/12 : sentiers et eau (fait)
 urbanise() recoit maintenant une fonction « eau » (polygones de ground.water, passee par hd.ts) : les bois, rangees OSM et arbres releves evitent l'eau a 2 m pres, et les bois evitent les sentiers (marge 2,4 m + demi-largeur). hd.ts retire aussi du jeu tout arbre (meme ancien, IGN) dont le pied est dans l'eau. Verifie : Houlouve (riviere et etang degages, 1 arbre au bord de l'etang), Bois Farjon (boucle du chemin du milieu visible ; clairieres nord-ouest et sable est intactes). Captures v-w3/w4-ap-f/h.jpg. Sauvegardes : urbain.ts.avant-eau-chemins, hd.ts.avant-eau. Limite : les houppiers debordent encore un peu sur le chemin vu d'en haut.
+
+## Wimereux : alignements urbains et coteau (16/12)
+Satellite 100 a 420 m : les quais Hazebrouck / Alfred Giard et les rues du centre n'ont AUCUN arbre d'alignement visible (quai = stationnement et trottoir) : rien ajoute, rien invente. La vegetation de Wimereux est surtout le coteau boise entre le hameau de la Source et la voie ferree : 3 contours de bois ajoutes (parcs-releves.ts). Capture v-wim-av/ap-w.jpg (la bande sombre a droite de la voie est ancienne). Street View non consulte pour ce coteau (non accessible a pied).
