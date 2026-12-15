@@ -943,6 +943,8 @@ export function createMonuments(data: Monuments) {
       l.box('blanc', 2.6, 1.8, 0, 4.2, 2.6, 3.7)
       l.box('verre', 3.2, 3.45, 0, 3.0, 0.75, 3.8)
       l.box('blanc', 2.9, 4.0, 0, 3.6, 0.15, 4.0)
+      l.box('bleu', 2.6, 2.75, 0, 4.25, 0.22, 3.75)
+      l.box('bleu', 3.6, 4.45, 0, 0.5, 0.4, 0.9, 0, true)
       l.box('blanc', 1.2, 4.3, 0, 1.6, 0.8, 2.2)
       l.cyl('metal', 1.6, 4.7, 0, 0.07, 0.05, 3.2, 6)
       l.box('metal', 1.6, 7.6, 0, 0.1, 0.1, 1.4, 0, true)
@@ -960,7 +962,7 @@ export function createMonuments(data: Monuments) {
     make((l) => { l.cyl('metal', 0, 0, 0, 0.14, 0.09, 8, 8); l.box('metal', 0.5, 7.9, 0, 1.2, 0.12, 0.16); l.box('verre', 1, 7.75, 0, 0.6, 0.18, 0.36) }), // lampadaire de quai
   ]
   type Item = { x: number; y: number; z: number; angle: number; color: string }
-  const COLORS = [['#f2f2ee', '#f2f2ee', '#f2f2ee', '#1f4d7a', '#8c2f2a'], ['#f2f2ee', '#f2f2ee', '#dfe6ea', '#27466b', '#f2f2ee'], ['#1d4f8c', '#9c2d24', '#1f6b4f', '#2b2f36', '#2a7fb8']]
+  const COLORS = [['#f2f2ee', '#f2f2ee', '#f2f2ee', '#1f4d7a', '#8c2f2a'], ['#f2f2ee', '#f2f2ee', '#dfe6ea', '#27466b', '#f2f2ee'], ['#f2f2ee', '#f2f2ee', '#f2f2ee', '#1d4f8c', '#2a7fb8']]
   const groups: Item[][] = [
     ...[0, 1, 2].map((type) => port.boats.filter((b) => b[4] === type).map((b) => ({ x: b[0]!, y: Math.max(0.2, b[1]!), z: b[2]!, angle: b[3]!, color: COLORS[type]![b[5]!]! }))),
     port.bollards.map((b) => ({ x: b[0]!, y: b[1]!, z: b[2]!, angle: 0, color: '#fff' })),
