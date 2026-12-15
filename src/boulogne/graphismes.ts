@@ -132,7 +132,7 @@ export function ground(material: THREE.Material) {
     float gFine = 1.0 - smoothstep(0.03, 0.2, gpx), gMid = 1.0 - smoothstep(0.3, 1.5, gpx);
     float gWater = step(diffuseColor.r + 0.02, diffuseColor.b);
     float gGrass = smoothstep(0.0, 0.06, diffuseColor.g - max(diffuseColor.r, diffuseColor.b) * 0.97);
-    float gSand = (1.0 - gWater) * (1.0 - gGrass) * (1.0 - smoothstep(2.6, 3.4, viceWorld.y)) * step(0.35, dot(diffuseColor.rgb, vec3(0.33))); // estran : bas, clair, hors herbe et eau (la photo aérienne rend le sable presque blanc)
+    float gSand = (1.0 - gWater) * (1.0 - gGrass) * max(1.0 - smoothstep(2.6, 3.4, viceWorld.y), (1.0 - smoothstep(4.4, 5.0, viceWorld.y)) * step(0.015, diffuseColor.r - diffuseColor.b)) * step(0.35, dot(diffuseColor.rgb, vec3(0.33))); // estran : bas, clair, hors herbe et eau ; haut de plage jusqu'à 5 m s'il reste chaud (la photo aérienne rend le sable presque blanc)
     float blade = viceNoise(gp * 55.0) * 0.6 + viceNoise(gp * 23.0 + 7.0) * 0.4;
     float tuft = viceNoise(gp * 5.5), patchy = viceNoise(gp * 0.7), dry = smoothstep(0.55, 0.78, viceNoise(gp * 0.11 + 3.0));
     vec3 gc = diffuseColor.rgb;
@@ -148,6 +148,7 @@ export function ground(material: THREE.Material) {
       diffuseColor.rgb *= 1.0 + (rip - 0.5) * 0.22 * gMid + (viceNoise(gp * 0.25) - 0.5) * 0.18 + (viceNoise(gp * 9.0) - 0.5) * 0.12 * gFine;
       float wetSand = 1.0 - smoothstep(-3.2, -0.6, viceWorld.y + (viceNoise(gp * 0.35) - 0.5) * 1.2);
       diffuseColor.rgb *= vec3(0.86, 0.72, 0.5);
+      diffuseColor.rgb *= 1.0 - 0.3 * viceWet; // sable détrempé sous la pluie
       diffuseColor.rgb *= 1.0 - 0.45 * wetSand;
       float foam = 1.0 - smoothstep(-3.3, -2.4, viceWorld.y);
       float lace = smoothstep(0.4, 0.65, viceNoise(gp * 1.6 + vec2(viceTime * 0.12, 0.0)));

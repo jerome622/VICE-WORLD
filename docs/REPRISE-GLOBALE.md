@@ -34,3 +34,9 @@ Vert de la pelouse détectée dans la photo aérienne adouci (0,13 0,27 0,05 à 
 
 ## Extrémités de voie (contrôle)
 Vues de 49,3621 ; 1277,4604 ; 452,1201 ; 1491,4753 ; −298,2128 ; −400,2071 (planche extremites-voies-planche.jpg) : aucune voie suspendue ni enterrée. La dernière tombe dans un arbre (non vérifiable). Les 13 bouts sans voisin tombent sur 10 lieux (certains partagés par deux voies) : les 10 lieux ont été vus. Plafonnement du relief : toujours seulement 3 sites vérifiés.
+
+## Littoral, nuit et pluie (fait)
+- Haut de plage : le sable teinté monte jusqu'à 5 m d'altitude s'il reste chaud (plus de bande pâle à Wimereux). Essai à 7 m abandonné : il teintait le dessus du quai du port.
+- Sable détrempé sous la pluie (−30 % de clarté). Écume artificielle : non ajoutée (ne s'intègre pas, la carte d'eau ne suit pas le bord du sol).
+- Nuit : les bandes zénithales des toits s'allumaient comme des fenêtres ; remplacées par des boîtes grises (plus de lumière). Les cabines de bateaux s'éclairent comme des fenêtres (voulu).
+- Reste : bord du sol à la mer en escaliers de 5 m (maillage du relief, dans main.ts, non touché).

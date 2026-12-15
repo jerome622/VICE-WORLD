@@ -374,7 +374,7 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
       if (!fits(u, v, 3.5, 0.9)) continue
       const q = world(u, v), y = p.top(q)
       mesh.boxes.push([q.x, y + 0.12, q.y, 7, 0.24, 1.8, angle, '#c9ced2'])
-      mesh.glass.push([q.x, y + 0.26, q.y, 6.6, 0.05, 1.5, angle, '#ffffff'])
+      mesh.boxes.push([q.x, y + 0.26, q.y, 6.6, 0.05, 1.5, angle, '#6f8794'])
     }
     const count = Math.min(8, Math.floor((b - a) / 10))
     for (let k = 0; k < count; k++) {
@@ -383,7 +383,7 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
       const y = p.top(q)
       if (k % 2) { // exutoire de fumée : coupole claire sur socle
         mesh.boxes.push([q.x, y + 0.25, q.y, 2.4, 0.5, 2.4, angle, '#7c8185'])
-        mesh.glass.push([q.x, y + 0.6, q.y, 2.1, 0.25, 2.1, angle, '#ffffff'])
+        mesh.boxes.push([q.x, y + 0.6, q.y, 2.1, 0.25, 2.1, angle, '#73898f'])
       } else { // centrale de traitement d'air + gaine
         mesh.boxes.push([q.x, y + 0.9, q.y, 4.2, 1.8, 2.2, angle, '#aeb4b8'])
         mesh.boxes.push([q.x, y + 1.85, q.y, 4.3, 0.12, 2.3, angle, '#8d9397'])
