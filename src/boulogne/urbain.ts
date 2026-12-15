@@ -5,6 +5,7 @@ import { frame, type Network, type Road } from './rues.ts'
 import type { Footprint, Mesh } from './batiments.ts'
 import { inRemparts, rempartsOff } from './remparts.ts'
 import { ARBRES_RELEVES } from './arbres-releves.ts'
+import { CABINES_ANGLE, CABINES_PLAGE } from './cabines-releves.ts'
 import { ARBRES_PARCS, BOIS_PARCS, HAIES_PARCS, MASSIFS_PARCS } from './parcs-releves.ts'
 
 export type Osm = {
@@ -149,6 +150,17 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
       for (const [dx, dz, w, d] of [[0, -0.8, 1.7, 0.14], [0, 0.8, 1.7, 0.14], [-0.8, 0, 0.14, 1.5], [0.8, 0, 0.14, 1.5]] as const) box(x + dx, base, z + dz, 0.06, w, 0.12, d, 0, '#8d8f91')
       add('fosses d\'arbres')
     }
+  }
+  // cabines de plage de Wimereux (saisonnières) : cabines blanches à montants bleus, face à la mer ; positions = ombres du satellite, forme = Street View juillet 2014
+  if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) for (const [cx, cz] of CABINES_PLAGE) {
+    if (!inside(cx, cz) || net.inBuilding(cx, cz)) continue
+    const a = -CABINES_ANGLE, dx = Math.cos(CABINES_ANGLE), dz = Math.sin(CABINES_ANGLE), wx = -dz, wz = dx, base = y(cx, cz) // (wx, wz) : vers l'ouest (la mer)
+    box(cx, base, cz, 1.1, 2.4, 2.2, 1.9, a, '#eef0f1')
+    box(cx, base, cz, 2.25, 2.8, 0.12, 2.3, a, '#dde1e4')
+    for (const s of [-1, 1]) box(cx + dx * s * 1.14 + wx * 0.95, base, cz + dz * s * 1.14 + wz * 0.95, 1.1, 0.12, 2.2, 0.12, a, '#3f6ba6')
+    box(cx + wx * 0.96, base, cz + wz * 0.96, 0.12, 2.4, 0.24, 0.1, a, '#3f6ba6')
+    box(cx + wx * 0.97, base, cz + wz * 0.97, 1.0, 1.0, 1.9, 0.05, a, '#e4e9ed') // panneau de porte
+    obstacles.push([cx, cz, 1.3]); add('cabines de plage')
   }
   // bois et haies de parcs relevés sur satellite (contours lus à la main ; arbres d'un bois sur grille de 6 m décalée de façon fixe)
   if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) {
