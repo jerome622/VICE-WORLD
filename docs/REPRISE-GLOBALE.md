@@ -87,3 +87,12 @@ Suppose : taille et essence (arbre generique), fosses de granit et paillis non m
 ## Chalutiers : 3 silhouettes (fait, 15/12 nuit)
 Avant : un seul modele de chalutier (17 m) decline en couleurs. Maintenant les 70 bateaux du type chalutier se repartissent (tirage fixe selon la position, `silhouette()` dans monuments.ts) : ~moitie grand chalutier existant, ~1/4 petit chalutier cotier de 11 m (timonerie avant, portique en A rouge, tambour, caisses), ~1/4 bateau d'excursion de 14 m (cabine vitree sur toute la longueur, etage de timonerie, coque bleue sombre ; observe sur Street View quai Gambetta 2020 : bateau d'excursion creme a coque bleue). Captures v-sil-ap-a/b.jpg. Sauvegarde : monuments.ts.avant-silhouettes.
 Suppose : toutes les cotes et la repartition (non mesurees sur des navires precis) ; pas d'identification de bateaux reels (noms/immatriculations). Voiliers et vedettes inchanges (un modele chacun).
+
+## Parcs de Boulogne-sur-Mer (1re passe, 15/12 nuit)
+Liste obtenue dans Google Maps (recherches parc/square/jardin) : Square Bucciali, Jardin Auguste Mariette / Square Mariette-Pacha, Square Pilatre de Rozier, Jardin Valentine Hugo, Jardin des Tintelleries, Jardin de Nausicaa + Square Bayard, Square Georges Griois, Bois Farjon, Jardin ephemere / Jardin de la Basilique / remparts (Haute-Ville : deja couverts par les arbres mesures au laser, non retouches).
+Fait (satellite 90 m, lecture a la main, outils F:\VICE-WORLD-tests : maps-liste.mjs, sat2jeu.py, grille.py, releves-parcs.py qui regenere src/boulogne/parcs-releves.ts) :
+- Square Mariette-Pacha : 13 arbres lus un par un (rangee le long du boulevard + cote rue Saint-Jean) et la haie taillee.
+- Jardin des Tintelleries : 6 grands arbres.
+- Square Bucciali (vallon Notre-Dame) : 3 contours de bois + une clairiere de pelouse. Le jeu n'avait qu'un sol sombre et quelques haies ; la canopee est continue sur satellite, donc POSITIONS INTERNES NON RELEVEES : grille de 6 m decalee de facon fixe.
+`&releves=non` = avant (tout le lot). Captures v-parc-av/ap-a,b,c.jpg. Sauvegarde : urbain.ts.avant-parcs.
+Constats : la detection automatique par couleur ne trouve que les pelouses (deja dans la photo du sol), pas les couronnes. Non fait / non vu : Pilatre de Rozier, Valentine Hugo, Nausicaa/Bayard, Griois, Bois Farjon ; essences (pas de Street View consulte), fosses et paillis, massifs de fleurs, kiosques et pavillons du square Mariette.

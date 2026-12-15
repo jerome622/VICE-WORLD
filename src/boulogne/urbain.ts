@@ -5,6 +5,7 @@ import { frame, type Network, type Road } from './rues.ts'
 import type { Footprint, Mesh } from './batiments.ts'
 import { inRemparts, rempartsOff } from './remparts.ts'
 import { ARBRES_RELEVES } from './arbres-releves.ts'
+import { ARBRES_PARCS, BOIS_PARCS, HAIES_PARCS } from './parcs-releves.ts'
 
 export type Osm = {
   points: Array<{ x: number; z: number; highway?: string; amenity?: string; shop?: string; barrier?: string; natural?: string; historic?: string; man_made?: string; tourism?: string; name?: string; building?: string }>
@@ -128,10 +129,33 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
     if (used) add('arbres d\'alignement')
   }
   // arbres relevés un par un sur la vue satellite (quai Gambetta) ; `&releves=non` = avant
-  if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) for (const [x, z] of ARBRES_RELEVES) {
+  if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) for (const [x, z] of [...ARBRES_RELEVES, ...ARBRES_PARCS]) {
     if (!inside(x, z) || net.onRoad(x, z, -1, 0.3) || net.inBuilding(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 3)) continue
     trees.push({ x, z, y: y(x, z), size: 0.95 + Math.abs(x * 3 % 0.3), kind: Math.abs(Math.floor(x)) % 3, turn: Math.abs(z * 7 % 6.28) })
     obstacles.push([x, z, 0.18]); add('arbres relevés')
+  }
+  // bois et haies de parcs relevés sur satellite (contours lus à la main ; arbres d'un bois sur grille de 6 m décalée de façon fixe)
+  if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) {
+    const dans = (ring: number[][], x: number, z: number) => { let h = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const a = ring[i]!, b = ring[j]!; if ((a[1]! > z) !== (b[1]! > z) && x < (b[0]! - a[0]!) * (z - a[1]!) / (b[1]! - a[1]!) + a[0]!) h = !h } return h }
+    for (const bois of BOIS_PARCS) {
+      const xs = bois.ring.map((q) => q[0]!), zs = bois.ring.map((q) => q[1]!)
+      let used = false
+      for (let gx = Math.floor(Math.min(...xs) / 6) * 6; gx < Math.max(...xs); gx += 6) for (let gz = Math.floor(Math.min(...zs) / 6) * 6; gz < Math.max(...zs); gz += 6) {
+        const h = Math.abs(Math.sin(gx * 12.9898 + gz * 78.233) * 43758.5453) % 1, h2 = Math.abs(Math.sin(gx * 39.346 + gz * 11.135) * 24634.6345) % 1
+        const x = gx + 0.5 + h * 5, z = gz + 0.5 + h2 * 5
+        if (!dans(bois.ring, x, z) || bois.vides.some((v) => dans(v, x, z)) || !inside(x, z) || net.onRoad(x, z, -1, 0.5) || net.inBuilding(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 3.5)) continue
+        trees.push({ x, z, y: y(x, z), size: 1.0 + h * 0.6, kind: Math.floor(h2 * 3), turn: h * 6.28 }); obstacles.push([x, z, 0.2]); used = true
+      }
+      if (used) add('bois relevés')
+    }
+    for (const [ax, az, bx, bz] of HAIES_PARCS) {
+      const length = Math.hypot(bx - ax, bz - az), n = Math.ceil(length / 2.5)
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t
+        if (!inside(x, z) || net.onRoad(x, z, -1, 0.1) || net.inBuilding(x, z)) continue
+        box(x, y(x, z), z, 0.6, length / n, 1.2, 0.8, Math.atan2(-(bz - az), bx - ax), i % 3 ? '#3f5a32' : '#47663a'); add('haies relevées')
+      }
+    }
   }
   for (const line of osm.lines) {
     const kind = line.barrier
