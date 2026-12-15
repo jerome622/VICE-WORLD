@@ -141,3 +141,6 @@ Pas encore : Le Portel (alignements), Saint-Martin-Boulogne, fosses/paillages/ma
 ## Le Portel (16/12)
 Satellite 110 a 380 m : tissu urbain dense, jardins prives, AUCUN alignement d'arbres lisible dans les rues ni le long du boulevard de la Liberte (pas de rangee, seulement des arbres de jardin trop petits). Rien invente. Ajoute : le bois a l'est du boulevard de la Liberte (flanc ouest du parc du Mont Soleil), 1 contour (parking et aire de jeux exclus). Capture v-por-av/ap-p.jpg. Les dunes/landes du sud-ouest (Cap, route de la Mer) relevent des zones IGN deja rendues.
 Pas encore : Saint-Martin-Boulogne (rues), fosses/paillages/massifs.
+
+## Saint-Martin-Boulogne (16/12)
+Maison de quartier, ecole maternelle Jacques Prevert et parc de jeux (satellite 90 m, lecture sur agrandissement) : 11 arbres releves un par un (square Isabelle Nacry, entourage du parc de jeux, abords du centre d'action sociale) + 1 petit bois de jardins ouvriers a l'est de l'ecole. Cour de l'ecole, aire de jeux (sols colores), batiments et parkings gardes degages. Aucun alignement invente : les rues voisines n'ont pas de rangees lisibles. Captures v-sm-av/ap-s.jpg. Street View non utilise ici (interieur d'ilot).

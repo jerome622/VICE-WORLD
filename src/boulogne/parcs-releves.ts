@@ -46,6 +46,18 @@ export const ARBRES_PARCS: Array<[number, number, number?]> = [
   [-862.8, 2216.0],
   [-885.2, 2184.6],
   // Bois a l est du boulevard de la Liberte (Le Portel, flanc du Mont Soleil)
+  // Maison de quartier, ecole Jacques Prevert et parc de jeux (Saint-Martin)
+  [2096.5, -145.9],
+  [2069.7, -152.3],
+  [2109.0, -127.7],
+  [2111.1, -121.0],
+  [2106.1, -112.1],
+  [2087.8, -112.4],
+  [2081.0, -118.4],
+  [2092.2, -109.2],
+  [2087.6, -103.3],
+  [2101.0, -95.7],
+  [2119.0, -98.3],
 ]
 export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vides: Array<Array<[number, number]>> }> = [
   { nom: "Square Bucciali (vallon Notre-Dame)", ring: [[729.7, -327.5], [752.2, -334.0], [776.3, -330.1], [783.0, -317.9], [796.8, -316.0], [810.7, -322.6], [820.9, -310.4], [815.3, -284.6], [802.9, -269.4], [751.1, -270.3], [723.8, -289.7], [720.8, -313.8]], vides: [] },
@@ -78,6 +90,7 @@ export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vid
   { nom: "Coteau du hameau de la Source (Wimereux)", ring: [[730.7, -5133.7], [773.1, -5145.6], [802.2, -5119.8], [818.5, -5090.1], [809.5, -5056.6], [772.0, -5082.5], [738.5, -5099.9]], vides: [] },
   { nom: "Coteau du hameau de la Source (Wimereux)", ring: [[795.7, -5233.6], [888.6, -5236.2], [896.6, -5206.6], [866.7, -5186.1], [828.8, -5195.2], [799.4, -5204.1]], vides: [] },
   { nom: "Bois a l est du boulevard de la Liberte (Le Portel, flanc du Mont Soleil)", ring: [[-1783.0, 2442.0], [-1749.3, 2444.7], [-1711.8, 2447.5], [-1712.9, 2508.5], [-1739.8, 2503.8], [-1760.9, 2499.2], [-1779.8, 2498.9], [-1783.8, 2484.1], [-1781.3, 2465.2]], vides: [] },
+  { nom: "Maison de quartier, ecole Jacques Prevert et parc de jeux (Saint-Martin)", ring: [[2127.6, -119.1], [2153.1, -124.7], [2152.9, -112.7], [2135.1, -110.7], [2127.5, -114.0]], vides: [] },
 ]
 export const HAIES_PARCS: Array<[number, number, number, number]> = [
   [534.7, -38.6, 547.9, -49.6], // Square Mariette-Pacha
