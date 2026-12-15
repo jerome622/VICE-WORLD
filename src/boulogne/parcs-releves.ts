@@ -31,6 +31,9 @@ export const ARBRES_PARCS: Array<[number, number]> = [
   // Parc du Mont Soleil (Outreau)
   // Square Ansel (Le Portel)
   // Jardin de la Baie Saint-Jean (Wimereux)
+  // Bois Farjon (Boulogne)
+  // Plaine d Houlouve (Wimille, ripisylve du Wimereux)
+  // Vallee du Denacre (Wimille)
 ]
 export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vides: Array<Array<[number, number]>> }> = [
   { nom: "Square Bucciali (vallon Notre-Dame)", ring: [[729.7, -327.5], [752.2, -334.0], [776.3, -330.1], [783.0, -317.9], [796.8, -316.0], [810.7, -322.6], [820.9, -310.4], [815.3, -284.6], [802.9, -269.4], [751.1, -270.3], [723.8, -289.7], [720.8, -313.8]], vides: [] },
@@ -48,6 +51,13 @@ export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vid
   { nom: "Jardin de la Baie Saint-Jean (Wimereux)", ring: [[439.4, -5271.8], [459.5, -5278.9], [479.3, -5268.6], [481.0, -5223.8], [465.9, -5216.6], [443.6, -5224.4]], vides: [] },
   { nom: "Jardin de la Baie Saint-Jean (Wimereux)", ring: [[529.4, -5282.6], [556.9, -5284.6], [594.1, -5271.5], [606.3, -5256.4], [568.2, -5222.2], [543.6, -5240.1], [531.5, -5260.2]], vides: [] },
   { nom: "Jardin de la Baie Saint-Jean (Wimereux)", ring: [[412.4, -5152.8], [437.2, -5147.4], [439.1, -5115.0], [416.7, -5117.9]], vides: [] },
+  { nom: "Bois Farjon (Boulogne)", ring: [[-435.3, 1150.1], [-401.0, 1165.0], [-377.8, 1156.8], [-303.1, 1163.9], [-274.9, 1193.1], [-278.5, 1233.2], [-287.5, 1253.2], [-282.2, 1281.9], [-294.0, 1296.1], [-320.1, 1307.1], [-334.8, 1324.1], [-340.9, 1346.9], [-364.2, 1363.7], [-404.9, 1386.0], [-445.1, 1379.5], [-462.0, 1356.3], [-469.9, 1318.8], [-449.3, 1293.3], [-454.7, 1270.3], [-442.6, 1238.9], [-439.1, 1201.7]], vides: [[[-281.3, 1230.3], [-249.7, 1230.9], [-247.4, 1268.2], [-265.2, 1296.6], [-288.1, 1290.5], [-286.2, 1261.8]], [[-435.4, 1155.8], [-400.9, 1159.3], [-407.3, 1193.6], [-427.6, 1201.9]]] },
+  { nom: "Plaine d Houlouve (Wimille, ripisylve du Wimereux)", ring: [[1355.4, -4614.0], [1432.2, -4612.6], [1485.7, -4600.2], [1500.5, -4573.1], [1469.5, -4550.7], [1411.7, -4540.3], [1362.1, -4556.4]], vides: [] },
+  { nom: "Plaine d Houlouve (Wimille, ripisylve du Wimereux)", ring: [[1410.8, -4490.5], [1438.0, -4505.4], [1464.4, -4478.1], [1455.9, -4436.1], [1432.4, -4405.9], [1409.6, -4421.6], [1398.8, -4460.1]], vides: [] },
+  { nom: "Plaine d Houlouve (Wimille, ripisylve du Wimereux)", ring: [[1520.9, -4419.7], [1551.5, -4411.5], [1566.3, -4380.6], [1535.2, -4358.2], [1512.4, -4373.9]], vides: [] },
+  { nom: "Vallee du Denacre (Wimille)", ring: [[2187.0, -3857.0], [2229.1, -3848.6], [2259.3, -3821.3], [2274.3, -3801.9], [2266.0, -3763.8], [2242.4, -3733.5], [2219.0, -3711.0], [2187.9, -3688.6], [2157.5, -3704.4], [2154.6, -3758.0], [2174.6, -3803.6]], vides: [] },
+  { nom: "Vallee du Denacre (Wimille)", ring: [[2245.7, -3924.8], [2276.2, -3912.8], [2279.6, -3886.0], [2244.9, -3875.1], [2230.0, -3902.2]], vides: [] },
+  { nom: "Vallee du Denacre (Wimille)", ring: [[2334.4, -3724.3], [2364.7, -3704.6], [2364.0, -3662.6], [2325.6, -3663.2], [2318.5, -3694.0]], vides: [] },
 ]
 export const HAIES_PARCS: Array<[number, number, number, number]> = [
   [534.7, -38.6, 547.9, -49.6], // Square Mariette-Pacha

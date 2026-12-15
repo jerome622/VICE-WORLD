@@ -109,3 +109,10 @@ Positions internes des bosquets : grille de 6 m (suppose), comme au square Bucci
 ## Wimereux / Wimille : Jardin de la Baie Saint-Jean (15/12 nuit)
 Satellite 130 m : jardin en carres (dans la photo du sol), bastion en ruine, bassin a roseaux, et trois masses boisees (nord-ouest, nord-est entre la route et le jardin, bas-gauche). 3 contours de bois ajoutes (parcs-releves.ts). Captures v-bsj-av/ap-b.jpg. Non fait : le bastion (pas de modele), les carres du jardin (restent un dessin de la photo).
 Passes sans rien relever (diffus ou trop petit) : Parc de Loisirs de la Falaise (Le Portel : landes, buissons et lac, deja rendus par les zones IGN), Parc de jeux de Saint-Martin-Boulogne (aire de jeux + jardins ouvriers, arbres epars trop petits pour une lecture fiable), Square Georges Griois (cite). Square de l'Amphitrite (50,7364 ; 1,6009) : capture faite, non lue. Pas encore : Pilatre de Rozier, Valentine Hugo, Bois Farjon, plaine d'Houlouve et vallee du Denacre (Wimille).
+
+## Bois Farjon, Houlouve, Denacre (16/12)
+- Pilatre de Rozier et Valentine Hugo : verifies, deja bien plantes par les arbres mesures au laser (Haute-Ville, bord des remparts) : RIEN ajoute (capture v-pil-av-p.jpg).
+- Bois Farjon (Boulogne) : 1 grand contour (canopee continue sur satellite 150 m) avec 2 clairieres exclues (pelouse nord-ouest, terrain de sable a l'est). Avant : sol sombre et arbres epars ; apres : bois dense. Captures v-w-av/ap-f.jpg. Limite : les arbres passent aussi sur le chemin du milieu du bois (non exclu).
+- Plaine d'Houlouve (Wimille, vallee du Wimereux) : 3 masses boisees (rive nord, rive sud-ouest, bas) en contour ; la rivière n'est pas exclue : a verifier si des arbres tombent dans l'eau (quelques-uns vus pres de l'etang, probablement les anciens). Capture v-w-ap-h.jpg.
+- Vallee du Denacre (Wimille, entre l'A16 et la route de Rupembert) : 3 masses boisees (vallee du ruisseau, groupe pres des maisons, bois sud-est). Capture v-w-ap-d.jpg.
+Essences : non relevees (Street View non consulte), arbre generique ; hauteurs variees (grille decalee, taille 1,0 a 1,6). Positions internes supposees.
