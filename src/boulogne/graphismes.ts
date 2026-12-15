@@ -149,6 +149,7 @@ export function ground(material: THREE.Material) {
       float wetSand = 1.0 - smoothstep(-3.2, -0.6, viceWorld.y + (viceNoise(gp * 0.35) - 0.5) * 1.2);
       diffuseColor.rgb *= vec3(0.86, 0.72, 0.5);
       diffuseColor.rgb *= 1.0 - 0.3 * viceWet; // sable détrempé sous la pluie
+      diffuseColor.rgb *= 1.0 - 0.45 * viceNight; // la nuit, le sable clair ressortait trop face au reste du sol
       diffuseColor.rgb *= 1.0 - 0.45 * wetSand;
       float foam = 1.0 - smoothstep(-3.3, -2.4, viceWorld.y);
       float lace = smoothstep(0.4, 0.65, viceNoise(gp * 1.6 + vec2(viceTime * 0.12, 0.0)));

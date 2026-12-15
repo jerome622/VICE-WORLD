@@ -55,3 +55,6 @@ Chaque halle industrielle/portuaire tire 4 styles (soubassement beton gris, band
 
 ## Espaces verts : essences et tailles (1re passe)
 Les zones IGN avaient toutes le meme arbre arrondi de taille uniforme. Maintenant : landes ligneuses = arbustes bas (sans tronc), peupleraies = peupliers en fuseau, vergers = petits arbres espaces, forets de coniferes/mixtes/bois = conifères sombres en proportion, tailles plus variees dans les bois. Fichiers : amenagements.ts, nature.ts (3 nouveaux houppiers, 3 nouveaux feuillages). Non fait : parcs et jardins de particuliers (les donnees IGN ne les distinguent pas), alignements d'arbres en ville, pelouses uniformes (seul le vert du shader a ete adouci). Peupleraies/coniferes/vergers de la zone non vus en capture (hors des six communes ou trop loin) : seuls landes et bois verifies. Sauvegardes : amenagements.ts.avant-essences, nature.ts.avant-essences.
+
+## Digue de Wimereux : nuit et pluie (verifie)
+Pluie : sable fonce, mur et promenade lisibles. Nuit : le sable ressortait trop clair, assombri de 45 % la nuit (graphismes.ts, sauvegarde graphismes.ts.avant-sable-nuit). Le mur reste peu visible la nuit (sombre comme le reste), sans eclairage propre. Captures : digue-nuit-apres.jpg, digue-pluie-apres.jpg.
