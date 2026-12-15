@@ -244,7 +244,14 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
       const s = vo.d[i]!.s, w = Math.min(1, Math.min(s, vo.long - s) / 8)
       let t = 0, k = 0
       for (let j = Math.max(0, i - 3); j <= Math.min(n - 1, i + 3); j++) { const c = 1 - Math.abs(vo.d[j]!.s - s) / 9; if (c > 0 && !Number.isNaN(vo.raw[j]!)) { t += vo.raw[j]! * c; k += c } }
-      out.push(vo.raw[i]! + (t / k - vo.raw[i]!) * w)
+      let y = vo.raw[i]! + (t / k - vo.raw[i]!) * w
+      // crête étroite (pont routier ou route en remblai comptés dans le relief) : plafonnée à 0,6 m au-dessus de la corde entre les points situés à 35 m de part et d'autre
+      let jm = i, jp = i; while (jm > 0 && s - vo.d[jm]!.s < 35) jm--; while (jp < n - 1 && vo.d[jp]!.s - s < 35) jp++
+      if (s - vo.d[jm]!.s > 30 && vo.d[jp]!.s - s > 30 && !Number.isNaN(vo.raw[jm]!) && !Number.isNaN(vo.raw[jp]!)) {
+        const u = (s - vo.d[jm]!.s) / (vo.d[jp]!.s - vo.d[jm]!.s), corde = vo.raw[jm]! + (vo.raw[jp]! - vo.raw[jm]!) * u
+        if (y > corde + 0.6) y = corde + 0.6
+      }
+      out.push(y)
     }
     return out
   }

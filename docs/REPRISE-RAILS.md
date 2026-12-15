@@ -48,6 +48,9 @@ Données modifiées à la main (sauvegardes dans `F:\VICE-WORLD-sauvegarde-avant
 ## Reprise 6 du 15/12 : mur Beaucerf refait en talus de moellons (section 35)
 - Street View a montré un talus incliné en pierre, pas un mur vertical : revêtement plaqué sur le relief. 13 extrémités de voie contrôlées (4 vues), rien d'anormal.
 
+## Reprise 7 du 15/12 : bosse de ballast sous les ponts supprimée (section 36)
+- Plafonnement des crêtes étroites de voie (corde ±35 m + 0,6 m). Vérifié Conincthun, Madare, Boulogne-Ville.
+
 ## Prochaines actions possibles
 1. Valider à l'œil avec l'utilisateur (rien testé à la main) : signaux, auvents, talus, ponts, gare.
 2. Hall à toit courbe et façade vitrée de Boulogne-Ville (BLOQUÉ : plans de la reconstruction de 1962-63 ou mesures à fournir, voir section 32) ; abri vitré du quai de Wimereux ; glissières et séparateurs des ponts.

@@ -567,3 +567,10 @@ Résultat : AUCUNE information supplémentaire exploitable ; les ouvrages de la 
 - Limites : le relief IGN (pas de 5 m) donne une pente irrégulière, quelques zones sombres restent ; hauteur réelle du talus non documentée.
 - Captures : `docs/rails-annexes/talus-moellons-essai1.jpg` (plaques), `talus-moellons-apres.jpg` (continu).
 - Extrémités de voie vérifiées (13 bouts sans voisin) : 4 vus en capture (Outreau 2949,6192 ; 169,3766 ; 6649,-8061 ; 540,1233) : raccordés ou impasses plausibles, aucun défaut évident.
+
+## 36. Bosse de ballast sous les ponts (Conincthun, Madare) (15/12/2026)
+
+- Cause : la voie suit le relief IGN ; sous un pont routier, le relief contient une crête étroite (tablier ou remblai routier compté comme sol), d'où une bosse de ballast de 1 à 2 m.
+- Correction (`hauteurs()` de `rails.ts`, voies hors ponts) : la hauteur de voie est plafonnée à 0,6 m au-dessus de la corde entre les points situés à 35 m de part et d'autre ; les creux (tranchées) ne sont pas touchés, les extrémités restent sur le sol réel.
+- Vérifié en capture : Conincthun (bosse disparue), Madare (pont routier au-dessus d'une voie plate), Boulogne-Ville (aucun changement visible). Captures : `ballast-conincthun-avant.jpg`, `ballast-conincthun-apres.jpg`.
+- Non vérifié : tous les autres secteurs ; une vraie butte courte (moins de 70 m) de plus de 0,6 m serait aplatie à tort.
