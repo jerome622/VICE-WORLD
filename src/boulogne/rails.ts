@@ -91,6 +91,16 @@ function texBallast() {
   return t
 }
 
+// herbe rase, terre et touffes : talus de tranchée
+function texTalus() {
+  const c = document.createElement('canvas'); c.width = c.height = 256
+  const g = c.getContext('2d')!
+  g.fillStyle = '#61703f'; g.fillRect(0, 0, 256, 256)
+  for (let i = 0; i < 5000; i++) { const r = Math.random(), v = 60 + Math.random() * 70; g.fillStyle = r < 0.7 ? `rgb(${v * 0.62},${v * 0.9},${v * 0.38})` : `rgb(${v * 0.95},${v * 0.82},${v * 0.55})`; const t = 2 + Math.random() * 4; g.fillRect(Math.random() * 256, Math.random() * 256, t, t) }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
+  return t
+}
+
 // Hermite : la courbe passe par tous les points de la voie, tangentes tirées des voisins
 function densifier(pts: number[]): Dense[] {
   const n = pts.length / 2, P = (i: number) => [pts[2 * i]!, pts[2 * i + 1]!] as const
@@ -119,6 +129,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
   const std = (o: THREE.MeshStandardMaterialParameters) => new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, metalness: 0, ...o })
   const mats: Record<string, THREE.Material> = {
     ballast: std({ color: 0xffffff, roughness: 1, envMapIntensity: 0.25, map: texBallast() }),
+    talus: std({ color: 0xffffff, roughness: 1, envMapIntensity: 0.2, map: texTalus() }),
     rail: std({ color: 0x7a6f68, roughness: 0.45, metalness: 0.7, envMapIntensity: 0.6 }),
     beton: std({ color: 0xaaa69d, roughness: 0.9, envMapIntensity: 0.25 }),
     coeur: std({ color: 0x7c7f83, roughness: 0.4, metalness: 0.8, envMapIntensity: 0.6 }),
@@ -563,6 +574,29 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     }
   }
 
+  // talus de tranchée : le terrain est habillé par la photo aérienne, où les pentes raides sont des ombres et des arbres étirés. Là où le sol monte de 1,8 m ou plus au-dessus de la voie
+  // à moins de 15,5 m, une bande d'herbe suit le sol (8 cm au-dessus) du ballast jusqu'au sommet de la pente. Couleur et texture génériques ; pas de revêtement en pierre. &talus=non la retire.
+  const TALUS = new URLSearchParams(location.search).get('talus') !== 'non', U_T = [2.8, 4, 5.4, 7, 8.8, 10.8, 13, 15.5]
+  const talus = (st: Station[], m: Maillage) => {
+    for (const sgn of [-1, 1]) {
+      const bases: number[] = [], nb: number[] = []
+      for (const p of st) {
+        const gs = U_T.map((u) => groundAt(p.x + p.nx * sgn * u, p.z + p.nz * sgn * u))
+        if (gs.some((g) => g === null)) { bases.push(-1); nb.push(0); continue }
+        const dev = gs.map((g) => g! - p.y), mx = Math.max(...dev)
+        if (mx < 1.8) { bases.push(-1); nb.push(0); continue }
+        const top = dev.findIndex((d) => d >= mx * 0.85), b0 = m.pos.length / 3
+        for (let j = 0; j <= top; j++) { const u = U_T[j]! * sgn; m.pos.push(p.x + p.nx * u, gs[j]! + 0.08, p.z + p.nz * u); m.uv.push(j * 0.35, p.s / 6) }
+        bases.push(b0); nb.push(top + 1)
+      }
+      for (let i = 0; i + 1 < st.length; i++) {
+        if (bases[i]! < 0 || bases[i + 1]! < 0) continue
+        const n = Math.min(nb[i]!, nb[i + 1]!)
+        for (let j = 0; j + 1 < n; j++) { const a = bases[i]! + j, b = a + 1, c = bases[i + 1]! + j, d = c + 1; m.idx.push(a, c, b, b, c, d) }
+      }
+    }
+  }
+
   const batirCase = (c: Case): boolean => {
     const M: Tampons = {}; for (const k of Object.keys(mats)) M[k] = new Maillage()
     const trav: number[] = [], audit: number[] = []
@@ -576,6 +610,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
         st.push({ x: p.x, z: p.z, y: ys[i - sg.a]! - 0.17 * f + H_BALLAST, nx: -dz / l, nz: dx / l, s: p.s })
       }
       M.ballast!.balayer(st, BALLAST, false, 0, 0, 3.2)
+      if (TALUS && !sg.vo.v.b && !sg.vo.v.tn) talus(st, M.talus!)
       const zl = zoneLames.get(sg.vo.v.id) ?? [], zt = zoneTrav.get(sg.vo.v.id) ?? []
       const sansRails = (i: number) => zl.some(([lo, hi]) => sg.a + i >= lo && sg.a + i + 1 <= hi) // segment i→i+1 couvert par des lames d'aiguille
       let deb = 0
@@ -629,7 +664,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     for (const f of c.ponct) if (!f(M)) return false
     for (const [cle, m] of Object.entries(M)) {
       if (m.vide) continue
-      const mesh = new THREE.Mesh(m.geometrie(cle === 'ballast'), mats[cle]); mesh.receiveShadow = true; mesh.userData.rail = true; mesh.userData.detail = DETAIL.has(cle); mesh.visible = false
+      const mesh = new THREE.Mesh(m.geometrie(cle === 'ballast' || cle === 'talus'), mats[cle]); mesh.receiveShadow = true; mesh.userData.rail = true; mesh.userData.detail = DETAIL.has(cle); mesh.visible = false
       scene.add(mesh); c.meshes.push(mesh)
     }
     if (trav.length) {
