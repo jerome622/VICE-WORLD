@@ -347,6 +347,32 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
       return true
     })
   }
+  // murs de soutènement IGN (BD TOPO, 'Mur de soutènement') à moins de 20 m d'une voie : l'IGN ne donne pas la hauteur ; elle est déduite du relief (haut = sol le plus haut des deux côtés, pied = sol le plus bas).
+  // Au plus un mur à ce jour (263 m à Boulogne-Ville, vu aussi sur Street View). Mur droit, sans contreforts, sans chaperon réel : forme générique en pierre.
+  try {
+    const ouv = (await (await fetch('/data/boulogne/rails-ouvrages.json')).json()) as { murs: { id: string; pts: number[] }[] }
+    for (const mu of ouv.murs) for (let i = 0; i + 3 < mu.pts.length; i += 2) {
+      const ax = mu.pts[i]!, az = mu.pts[i + 1]!, bx = mu.pts[i + 2]!, bz = mu.pts[i + 3]!, L = Math.hypot(bx - ax, bz - az); if (L < 0.1) continue
+      const n = Math.max(1, Math.round(L / 3)), tx = (bx - ax) / L, tz = (bz - az) / L
+      for (let k = 0; k < n; k++) {
+        const x0 = ax + (bx - ax) * k / n, z0 = az + (bz - az) * k / n, x1 = ax + (bx - ax) * (k + 1) / n, z1 = az + (bz - az) * (k + 1) / n
+        caseDe((x0 + x1) / 2, (z0 + z1) / 2).ponct.push((M) => {
+          const h: number[][] = []; let bas1 = 0, bas2 = 0
+          for (const [x, z] of [[x0, z0], [x1, z1]] as const) {
+            const g1 = groundAt(x - tz * 2.5, z + tx * 2.5), g2 = groundAt(x + tz * 2.5, z - tx * 2.5), g0 = groundAt(x, z); if (g1 === null || g2 === null || g0 === null) return false
+            h.push([Math.min(g1, g2, g0) - 0.4, Math.max(g1, g2, g0) + 0.15]); bas1 += g1; bas2 += g2
+          }
+          if (h[0]![1]! - h[0]![0]! < 1.0 && h[1]![1]! - h[1]![0]! < 1.0) return true
+          // le relevé du sol (pas de 5 m) arrondit la pente : le mur, sinon enterré, est décalé de 1,5 m vers le côté bas pour que sa face se voie
+          const dec = (bas1 < bas2 ? 1 : -1) * 1.5, m = M.pierre!, b0 = m.pos.length / 3, e = 0.25 // demi-épaisseur
+          for (const [x, z, [bas, haut]] of [[x0, z0, h[0]!], [x1, z1, h[1]!]] as const) for (const o of [dec - e, dec + e]) m.pos.push(x - tz * o, bas, z + tx * o, x - tz * o, haut, z + tx * o)
+          // sommets : 0 1 (début, côté -), 2 3 (début, +), 4 5 (fin, -), 6 7 (fin, +)
+          for (const [a, b, c, d] of [[0, 1, 5, 4], [2, 3, 7, 6], [1, 3, 7, 5]]) m.idx.push(b0 + a!, b0 + b!, b0 + c!, b0 + a!, b0 + c!, b0 + d!)
+          return true
+        })
+      }
+    }
+  } catch { /* fichier absent : pas de murs */ }
   // passages à niveau : les nœuds voisins (un par voie) forment un seul passage. Équipements d'après OpenStreetMap : « half » = une demi-barrière par sens (côté droit),
   // « double_half » = deux par sens (de chaque côté de la route), « no » = croix de Saint-André seule ; feux rouges si « crossing:light ». Barrières dessinées relevées (au repos).
   // Largeur de chaussée (IGN) souvent valeur par défaut ; cabine, cloche et sens exact des feux non dessinés. Sans route trouvée (1 cas), rien n'est dessiné.

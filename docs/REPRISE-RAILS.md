@@ -8,6 +8,7 @@ Sauvegarde : F:\VICE-WORLD-sauvegarde-avant-chantier-final (rails.ts, main.ts, m
 
 - Étape 2, caténaires : faites (699 poteaux, section 18 de RAILS-INVENTAIRE.md), commit « caténaires ».
 - Passages à niveau : barrières, feux, croix dessinés (section 19), données rx/rz/w/bar/feu dans rails-actuel.json (relancer tools/boulogne/pn-routes.py après toute régénération de rails-actuel.mjs).
+- Étape 3 commencée : mur de soutènement de Boulogne-Ville (section 20) ; reste ponts routiers, tranchées, talus, port.
 - Navigateur : Edge visible autorisé par l'utilisateur ; script F:\VICE-WORLD-tests\edge-vue.mjs (VISIBLE=1 CDP_PORT=9338 node edge-vue.mjs <url> <png> <attente_ms>) ; Street View : https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=lat,lon&heading=..., attendre 22 s ; conversion jeu→GPS : python F:\VICE-WORLD-tests\geo.py x z.
 - Constat Street View : au boulevard Beaucerf, murs de soutènement hauts le long de la voie (étape 3), portique à signal.
 
