@@ -532,7 +532,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
   const gv = new Map<string, number[]>()
   for (const vo of vos) { if (vo.v.tn) continue; for (const p of vo.d) { const k = kc(p.x, p.z); let a = gv.get(k); if (!a) { a = []; gv.set(k, a) } a.push(p.x, p.z) } }
   const distVoie = (x: number, z: number) => { let m = 1e9; const cx = Math.floor(x / 8), cz = Math.floor(z / 8); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const a = gv.get(`${cx + i},${cz + j}`); if (a) for (let k = 0; k < a.length; k += 2) { const e = Math.hypot(a[k]! - x, a[k + 1]! - z); if (e < m) m = e } } return m }
-  type Poteau = { x: number; z: number; yaw: number; i: number; vo: Vo }
+  type Poteau = { x: number; z: number; yaw: number; i: number; vo: Vo; rec?: boolean }
   const poteaux: Poteau[] = [], gp = new Map<string, Poteau[]>()
   const appui = new Map<Vo, Map<number, Poteau | null>>()
   const poteauProche = (x: number, z: number, r: number) => { let m: Poteau | null = null, d = r; const cx = Math.floor(x / 8), cz = Math.floor(z / 8); for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const q of gp.get(`${cx + i},${cz + j}`) ?? []) { const e = Math.hypot(q.x - x, q.z - z); if (e < d) { d = e; m = q } } return m }
@@ -550,6 +550,12 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
         pt = { x, z, yaw: yawDe(tx, tz), i, vo }; poteaux.push(pt); const k = kc(x, z); let a = gp.get(k); if (!a) { a = []; gp.set(k, a) } a.push(pt); break
       }
       if (!pt) pt = poteauProche(p.x, p.z, 14)
+      // dernier recours : décalage latéral jusqu'à 8 m et glissement de 3 à 9 m le long de la voie (toujours hors de toute voie, à 2,1 m au moins)
+      if (!pt) for (const al of [0, 3, -3, 6, -6, 9, -9]) { for (const off of [3.2, -3.2, 4.6, -4.6, 6, -6, 8, -8]) {
+        const x = p.x + tx * al - tz * off, z = p.z + tz * al + tx * off
+        if (distVoie(x, z) < 2.1 || poteauProche(x, z, 2.5)) continue
+        pt = { x, z, yaw: yawDe(tx, tz), i, vo, rec: true }; poteaux.push(pt); const k = kc(x, z); let a = gp.get(k); if (!a) { a = []; gp.set(k, a) } a.push(pt); break
+      } if (pt) break }
       if (!pt) sansAppui++
       ap.set(i, pt)
     }
@@ -664,7 +670,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
 
   // CONTRÔLES (essais) : état de la construction, et écart entre le ballast et la surface réellement dessinée dans un rayon donné
   const w = window as unknown as Record<string, unknown>
-  w.__caten = () => ({ poteaux: poteaux.length, sansAppui })
+  w.__caten = () => ({ poteaux: poteaux.length, sansAppui, recours: poteaux.filter((q) => q.rec).map((q) => [Math.round(q.x), Math.round(q.z)]) })
   w.__railsEtat = () => ({ cases: cases.size, faites: [...cases.values()].filter((c) => c.fait).length, traverses: [...cases.values()].reduce((a, c) => a + (c.traverses?.count ?? 0), 0), voies: vos.length })
   w.__aiguillages = () => appareils.map((a) => ({ id: a.id, x: a.x, z: a.z, genre: a.genre, etat: a.etat, cote: a.cote, angle: a.angle, rf: a.rf, fx: a.fx, fz: a.fz, branches: a.br.length, voies: [...new Set(a.br.map((b) => b.vo.v.id))], fait: faits.has(a.id), entree: a.entree?.vo.v.id, droite: a.droite?.vo.v.id, devie: a.devie?.vo.v.id, ldev: a.devie ? Math.round(longBr(a.devie)) : 0, ldroite: a.droite ? Math.round(longBr(a.droite)) : 0, nfin: a.devie ? a.devie.vo.v.ns[a.devie.dir > 0 ? a.devie.vo.v.ns.length - 1 : 0] : 0 }))
   w.__railsStats = () => { let m = 0, t = 0, im = 0; for (const c of cases.values()) { for (const me of c.meshes) { m++; t += (me.geometry.index?.count ?? 0) / 3 } im += c.traverses?.count ?? 0 } return { maillesRails: m, trianglesRails: Math.round(t), traversesInstanciees: im } }
