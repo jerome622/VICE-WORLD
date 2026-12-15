@@ -125,6 +125,7 @@ export type Context = {
 }
 
 // halles dont le toit a été relevé sur la vue satellite
+import { TOITS_PORT } from './halles-releves.ts'
 const TOITS_RELEVES: Record<string, number[]> = { '1201_14141': [3] } // halle du quai Thurot (ActiROUTE / L'Embarcadère)
 
 export function plan(context: Context, index: number) {
@@ -150,7 +151,7 @@ export function plan(context: Context, index: number) {
   const top = (p: P) => eave + rise * Math.max(0, 1 - Math.abs(side(p)) / half)
   const tint = pick(random, TINTS[m.wall]), seen = lilleFacade(sector.id, index) // matière relevée sur photo
   const dressed = seen && (f === 'brique' || f === 'boulonnaise') ? 'ancien' : f // ni chaînages ni bandeaux rouges inventés
-  return { building, a, points, random, ground, height, eave, rise, ux, uy, middle, half, side, top, ...m, tint, ...seen, f: dressed as Family, seen: Boolean(seen) }
+  return { key: `${sector.id}:${index}`, building, a, points, random, ground, height, eave, rise, ux, uy, middle, half, side, top, ...m, tint, ...seen, f: dressed as Family, seen: Boolean(seen) }
 }
 type Plan = ReturnType<typeof plan>
 
@@ -177,7 +178,7 @@ export function walls(mesh: Mesh, p: Plan, sector: Sector) {
 
 export function roof(mesh: Mesh, p: Plan) {
   const s = surfaceOf(mesh, p.roof)
-  const tint = pick(p.random, p.roof === 'tuile' ? ['#ffffff', '#c9a290', '#e0b9a0', '#a8887c'] : ['#ffffff', '#d8dbe0', '#c4c0bb'])
+  const tint = (p.roof !== 'tuile' && TOITS_PORT[p.key] && !(typeof location !== 'undefined' && location.search.includes('releves=non'))) ? TOITS_PORT[p.key]! : pick(p.random, p.roof === 'tuile' ? ['#ffffff', '#c9a290', '#e0b9a0', '#a8887c'] : ['#ffffff', '#d8dbe0', '#c4c0bb'])
   const halves = p.rise ? [1, -1] : [0]
   for (const half of halves) {
     // moitié du contour d'un côté du faîtage : un pan plan, exactement sur l'emprise
