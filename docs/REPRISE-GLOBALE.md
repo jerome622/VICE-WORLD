@@ -132,3 +132,8 @@ urbanise() recoit maintenant une fonction « eau » (polygones de ground.water, 
 
 ## Wimereux : alignements urbains et coteau (16/12)
 Satellite 100 a 420 m : les quais Hazebrouck / Alfred Giard et les rues du centre n'ont AUCUN arbre d'alignement visible (quai = stationnement et trottoir) : rien ajoute, rien invente. La vegetation de Wimereux est surtout le coteau boise entre le hameau de la Source et la voie ferree : 3 contours de bois ajoutes (parcs-releves.ts). Capture v-wim-av/ap-w.jpg (la bande sombre a droite de la voie est ancienne). Street View non consulte pour ce coteau (non accessible a pied).
+
+## Outreau (mairie, rue du Biez) et Mariette-Pacha plus haut (16/12)
+- Outreau : 7 arbres releves un par un sur satellite 90 m (cour de l'ecole maternelle, devant la mairie, rue du Biez). Pas d'alignement de rue lisible ailleurs a Outreau (rues residentielles, jardins prives : arbres trop petits et epars pour une lecture fiable). Le « jardin public d'Outreau » de Maps est une petite place minerale avec pelouse, a cote de la mairie (non modelisee). Captures v-out-av/ap-o.jpg.
+- Mariette-Pacha : Street View (sept. 2020) montre des arbres d'alignement environ deux fois plus hauts que le mur de rempart voisin. Les 9 arbres de la rangee passent a taille 1,6 (~11 m) avec la forme ovale haute du moteur ; les 4 autres a 1,3. Hauteur ESTIMEE (pas mesuree), essence non identifiee. Format ARBRES_PARCS = [x, z, taille?]. Captures v-mar2/3-ap-b.jpg.
+Pas encore : Le Portel (alignements), Saint-Martin-Boulogne, fosses/paillages/massifs.

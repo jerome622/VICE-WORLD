@@ -1,21 +1,21 @@
 // Espaces verts de Boulogne relevés sur la vue satellite Google Maps (Airbus/Maxar 2026), lus à la main : arbres un par un, bois = contour seulement.
 // Pixels -> mètres : outil F:\VICE-WORLD-tests\sat2jeu.py (0,1911 m par pixel et par mètre d'altitude, Lambert 93). Précision ~2-3 m. Images non copiées (référence).
 // Dans un bois, la position de chaque arbre n'est PAS relevée (canopée continue) : grille régulière de 6 m, décalée de façon fixe.
-export const ARBRES_PARCS: Array<[number, number]> = [
+export const ARBRES_PARCS: Array<[number, number, number?]> = [
   // Square Mariette-Pacha
-  [564.9, -82.5],
-  [559.9, -73.5],
-  [553.3, -65.0],
-  [543.7, -60.0],
-  [541.9, -53.7],
-  [534.9, -45.5],
-  [528.6, -35.3],
-  [601.0, -77.1],
-  [614.7, -69.9],
-  [592.9, -59.1],
-  [577.0, -34.4],
-  [557.7, -20.1],
-  [553.3, -11.6],
+  [564.9, -82.5, 1.6],
+  [559.9, -73.5, 1.6],
+  [553.3, -65.0, 1.6],
+  [543.7, -60.0, 1.6],
+  [541.9, -53.7, 1.6],
+  [534.9, -45.5, 1.6],
+  [528.6, -35.3, 1.6],
+  [601.0, -77.1, 1.6],
+  [614.7, -69.9, 1.6],
+  [592.9, -59.1, 1.3],
+  [577.0, -34.4, 1.3],
+  [557.7, -20.1, 1.3],
+  [553.3, -11.6, 1.3],
   // Jardin des Tintelleries
   [432.3, -213.8],
   [416.3, -190.0],

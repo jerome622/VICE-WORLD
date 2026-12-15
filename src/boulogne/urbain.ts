@@ -137,9 +137,10 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
     if (used) add('arbres d\'alignement')
   }
   // arbres relevés un par un sur la vue satellite (quai Gambetta) ; `&releves=non` = avant
-  if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) for (const [x, z] of [...ARBRES_RELEVES, ...ARBRES_PARCS]) {
+  if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) for (const [x, z, haut] of [...ARBRES_RELEVES, ...ARBRES_PARCS] as Array<[number, number, number?]>) {
     if (!inside(x, z) || net.onRoad(x, z, -1, 0.3) || net.inBuilding(x, z) || wetNear(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 3)) continue
-    trees.push({ x, z, y: y(x, z), size: 0.95 + Math.abs(x * 3 % 0.3), kind: Math.abs(Math.floor(x)) % 3, turn: Math.abs(z * 7 % 6.28) })
+    // haut : arbres d'alignement hauts à houppier ovale (forme ovale haute du moteur), d'après Street View du square Mariette
+    trees.push({ x, z, y: y(x, z), size: haut ?? 0.95 + Math.abs(x * 3 % 0.3), kind: haut && haut > 1.5 ? 1 : Math.abs(Math.floor(x)) % 3, turn: Math.abs(z * 7 % 6.28) })
     obstacles.push([x, z, 0.18]); add('arbres relevés')
   }
   // bois et haies de parcs relevés sur satellite (contours lus à la main ; arbres d'un bois sur grille de 6 m décalée de façon fixe)
