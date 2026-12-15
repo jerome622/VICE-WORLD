@@ -803,15 +803,31 @@ function sign(shapes: Shape[]) {
   return group
 }
 
-// coque vue de dessus, pointe vers +x
+// coque profilée, pointe vers +x : fond en V arrondi (quille relevée vers l'étrave), étrave pointue et relevée, tableau arrière plat, pont plat. Ligne de flottaison à y = 0,
+// pont à y = h (relevé de 25 % à l'étrave). Formes génériques (aucune coque réelle n'est documentée).
 function hull(length: number, beam: number, h: number) {
-  const s = new THREE.Shape()
-  s.moveTo(-length / 2, -beam * 0.4)
-  s.lineTo(length * 0.15, -beam / 2)
-  s.quadraticCurveTo(length * 0.4, -beam * 0.35, length / 2, 0)
-  s.quadraticCurveTo(length * 0.4, beam * 0.35, length * 0.15, beam / 2)
-  s.lineTo(-length / 2, beam * 0.4)
-  return new THREE.ExtrudeGeometry(s, { depth: h, bevelEnabled: false, curveSegments: 6 }).rotateX(-Math.PI / 2)
+  const N = 14, J = 8, pos: number[] = [], P: number[][][] = []
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, x = -length / 2 + length * t, u = Math.max(0, (t - 0.55) / 0.45)
+    const b = (beam / 2) * (t < 0.55 ? 0.82 + 0.18 * Math.sin((t / 0.55) * Math.PI / 2) : Math.pow(1 - u * u, 0.65))
+    const yd = h * (1 + 0.25 * t * t * t), yk = h * (0.08 + 0.55 * u * u)
+    const row: number[][] = []
+    for (let j = 0; j <= J; j++) { const th = (j / J) * Math.PI / 2; row.push([x, yk + (yd - yk) * (1 - Math.pow(Math.cos(th), 1.7)), b * Math.pow(Math.sin(th), 0.85)]) }
+    P.push(row)
+  }
+  const tri = (a: number[], c: number[], d: number[]) => pos.push(...a, ...c, ...d)
+  const m = (q: number[]) => [q[0]!, q[1]!, -q[2]!]
+  for (let i = 0; i < N; i++) {
+    for (let j = 0; j < J; j++) {
+      const a = P[i]![j]!, b = P[i + 1]![j]!, c = P[i + 1]![j + 1]!, d = P[i]![j + 1]!
+      tri(a, b, c); tri(a, c, d); tri(m(a), m(c), m(b)); tri(m(a), m(d), m(c))
+    }
+    const a = P[i]![J]!, b = P[i + 1]![J]! // pont
+    tri(a, b, m(b)); tri(a, m(b), m(a))
+  }
+  const T = P[0]! // tableau arrière
+  for (let j = 0; j < J; j++) { tri(T[j]!, T[j + 1]!, m(T[j + 1]!)); tri(T[j]!, m(T[j + 1]!), m(T[j]!)) }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g
 }
 type Model = Array<{ geometry: THREE.BufferGeometry; material: Name | 'coque'; fine: boolean }>
 function model(build: (l: Lot) => void, all: ReturnType<typeof materials>, paint: THREE.Material): Model {
@@ -882,7 +898,7 @@ export function createMonuments(data: Monuments) {
   })
 
   // --- bateaux et mobilier de quai : modèles répétés (instances), par cases de 250 m
-  const paint = new THREE.MeshStandardMaterial({ roughness: 0.45 })
+  const paint = new THREE.MeshStandardMaterial({ roughness: 0.45, side: THREE.DoubleSide })
   const withPaint = { ...all, coque: paint }
   const make = (build: (l: Lot) => void) => model(build, withPaint as never, paint)
   const coque = 'coque' as Name
