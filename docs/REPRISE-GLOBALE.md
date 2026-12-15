@@ -116,3 +116,9 @@ Passes sans rien relever (diffus ou trop petit) : Parc de Loisirs de la Falaise 
 - Plaine d'Houlouve (Wimille, vallee du Wimereux) : 3 masses boisees (rive nord, rive sud-ouest, bas) en contour ; la rivière n'est pas exclue : a verifier si des arbres tombent dans l'eau (quelques-uns vus pres de l'etang, probablement les anciens). Capture v-w-ap-h.jpg.
 - Vallee du Denacre (Wimille, entre l'A16 et la route de Rupembert) : 3 masses boisees (vallee du ruisseau, groupe pres des maisons, bois sud-est). Capture v-w-ap-d.jpg.
 Essences : non relevees (Street View non consulte), arbre generique ; hauteurs variees (grille decalee, taille 1,0 a 1,6). Positions internes supposees.
+
+## Wimille : ruisseau d'Honvault et bois de l'avenue de la Colonne (16/12)
+- Ruisseau d'Honvault (50,7585 ; 1,6105, vue satellite 200 m) : 3 masses boisees (bois nord, bois du ruisseau, bande le long de la voie ferree) en contour ; la lande/pres alentour reste sans arbres (buissons non reproduits). Capture v-w2-ap-h.jpg.
+- Bois de l'avenue de la Colonne / route du Chemin Vert (Parc de jeux de Maps, au pied de la colonne de la Grande Armee) : grand bois nord avec clairiere de pelouse et terrain de sable exclus. Capture v-w2-ap-c.jpg.
+- Aire de jeux de Wimereux (digue nord) : plage et esplanade minerales, aucune vegetation a relever.
+Meme limites : essences non relevees, positions internes sur grille de 6 m.
