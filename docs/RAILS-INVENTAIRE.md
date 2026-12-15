@@ -502,3 +502,20 @@ Non fait : séparateurs centraux, glissières, grillages et candélabres des pon
 - Auvents de Boulogne-Ville, mobilier de quai, ponts routiers (3 sites), talus de tranchée : vus en captures dans les sections 22 à 30.
 - Passages à niveau et mur de soutènement : non revus dans cette reprise (vérifiés dans les sections 19 et 20).
 - Pas testé : conduite, FPS, nuit, pluie (les captures sont de jour, `&heure=13`).
+
+## 32. Vérification complète de jour et références (15/12/2026, reprise 3)
+
+Captures du jeu en plein jour (`&heure=13`), fichiers `docs/rails-annexes/verif2-*`.
+
+- Ponts routiers : 9 vus sur 10 (Terlincthun, N1, rue Dutertre, route empierrée de Wimille, rue des Garennes, rue Edmond Madare, chemin du Mont Duez, rue de Conincthun, A16). Les garde-corps correspondent aux photos (blanc à Terlincthun, parapet de pierre, parapet béton, métal ailleurs). Pont de Condette (2592, 5779) : pas vu, la caméra tombait sur une rue sans pont visible, état inconnu. Défauts restants : tabliers en dalle épaisse blanche à bord net (pas de culées ni de rampes), parapets pierre et béton en segments un peu décalés.
+- Signaux : 18 sur 18 ont maintenant un mât. Le signal du nœud 9264210060 (808, 4287) n'était jamais dessiné : son nœud OSM n'appartient à aucun tracé. Repli sur la voie la plus proche à moins de 6 m (voie à 3,0 m). Côté du mât = côté droit du sens de dessin, donc supposé (OSM ne donne pas de côté).
+- Passages à niveau : 3 sites revus (Tintelleries, Saint-Martin, 1823/-6034) : croix, feux rouges, demi-barrières, mât au sol. Les 2 autres sites (5283/-7824, 909/4353 et sans barrière) non revus de près.
+- Mur de soutènement : visible (mur gris sombre, 1 à 4 m, forme générique). Hauteur réelle probablement plus grande (voir section 20), pas de pierre.
+- Talus : bande d'herbe continue le long des tranchées ; les pics verts de la culée de l'A16 (parois quasi verticales, > 1,3 m de dénivelé par mètre) sont supprimés : plus de bande là où la pente est plus raide (avant/après `talus-pic-avant-a16.jpg`, `talus-pic-apres-a16.jpg`). Conséquence : plus de talus sous les culées elles-mêmes.
+- Gares : Boulogne-Ville (façade, quais, bancs, lampadaires, auvents sur poteaux) et Wimereux (bâtiment à toit de tuiles, banc, lampadaire, bande blanche de quai) cohérents. Pas d'abri vitré à Wimereux, pas de hall courbe à Boulogne-Ville.
+- Fichiers de bâtiments modifiés à la main : `1203_14139.bati.json` (bâtiments 247, 279, 280, 281 : murs=3, toit=4) et `1204_14150.bati.json` (bâtiment 365 : toit=1) ; comparés aux sauvegardes `F:\VICE-WORLD-sauvegarde-avant-hall` : seules ces 9 valeurs diffèrent, et les sauvegardes sont identiques à la version Git d'avant (empreintes b6dd29ec et d284f914).
+
+Références cherchées, rien d'exploitable pour dessiner (pas de géométrie inventée) :
+- Hall de Boulogne-Ville : une source indique que la gare a été reconstruite en 1962-1963 après la guerre ; aucune dimension, aucun plan, aucune description de toit ou de façade vitrée trouvés. Il manque : emprise et hauteur du hall, forme du toit (courbe ou non), surface vitrée, plans de la reconstruction (archives SNCF, Inventaire général Hauts-de-France / base POP, architecte de la reconstruction). Photos Street View de l'intérieur ou de la façade à prendre depuis la place.
+- Abri vitré de Wimereux : le site de la gare (nommée « Wimille - Wimereux ») ne décrit pas les abris de quai. Il manque : nombre, longueur, hauteur et emplacement exacts de l'abri ; mesure possible seulement avec une photo de face (Street View ne passe pas sur le quai) ou un relevé.
+- Revêtement de pierre des talus : l'Inventaire de la ligne Paris-Calais cite les ponts n° 2 (rue Dutertre) et n° 3 (boulevard Clocheville) et les tunnels, mais aucun dossier sur le talus ou le mur du boulevard Beaucerf. Il manque : localisation des tronçons en pierre, hauteur, appareil. Une publication du Parc des Caps et Marais d'Opale sur les murets de pierre du Boulonnais décrit des murets agricoles, pas des talus ferroviaires : non applicable.

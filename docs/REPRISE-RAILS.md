@@ -28,9 +28,15 @@ Petits détails à moins de 500 m, ballast et rails à 1 100 m, traverses à 170
 6. Vérification des signaux (commit de cette section) ; conduite / FPS / nuit non testés.
 Données modifiées à la main (sauvegardes dans `F:\VICE-WORLD-sauvegarde-avant-hall`) : `1203_14139.bati.json`, `1204_14150.bati.json`.
 
+## Reprise 3 du 15/12 (après 056422b) : vérification de jour, FAIT (section 32 de RAILS-INVENTAIRE.md)
+- 9 ponts routiers sur 10 revus en capture (celui de Condette non vu), signaux 18/18 (1 signal n'était jamais dessiné : repli sur la voie proche), 3 passages à niveau, mur, talus, gares : cohérents.
+- Corrigé : pics verts de talus aux culées (84dc82f) ; signal orphelin (5621971).
+- Bâtiments modifiés à la main : seules les 9 valeurs voulues diffèrent des sauvegardes, qui sont intactes.
+- Références hall courbe / abri de Wimereux / pierre des talus : introuvables ; ce qui manque est décrit en section 32. Rien dessiné.
+
 ## Prochaines actions possibles
 1. Valider à l'œil avec l'utilisateur (rien testé à la main) : signaux, auvents, talus, ponts, gare.
-2. Hall à toit courbe et façade vitrée de Boulogne-Ville (mesures nécessaires) ; abri vitré du quai de Wimereux ; glissières et séparateurs des ponts.
+2. Hall à toit courbe et façade vitrée de Boulogne-Ville (BLOQUÉ : plans de la reconstruction de 1962-63 ou mesures à fournir, voir section 32) ; abri vitré du quai de Wimereux ; glissières et séparateurs des ponts.
 3. Mur de pierre / revêtement des talus (Street View rue Dutertre / boulevard Beaucerf montre un revêtement de pierre).
 4. Sites de ponts 3 et 6 (pas de référence) ; sites de ponts 5 à 9 non vus dans le jeu.
 5. Réseau historique : toujours bloqué (voir plus haut).
