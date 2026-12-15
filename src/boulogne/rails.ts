@@ -335,15 +335,27 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
       return true
     })
   }
-  // signaux : mât à 2,7 m de l'axe de la voie (côté droit de la direction de dessin ; le côté réel n'est pas documenté)
+  // signaux : mât à 2,7 m de l'axe de la voie (côté droit de la direction de dessin ; OSM place le point sur l'axe de la voie, sans type, sans sens ni côté : non documentés).
+  // Forme d'après Street View (N1, Boulogne-sur-Mer, juin 2025) : mât en treillis acier, échelle, plate-forme à garde-corps, tête rectangulaire noire à feux superposés. Feux dessinés ÉTEINTS : l'état n'est pas connu.
   for (const s of data.sig) {
     const vo = avecNoeud(s.id); if (!vo) continue
-    const t = tangente(vo, s.x, s.z), px = s.x - t.dz * 2.7, pz = s.z + t.dx * 2.7, yaw = yawDe(t.dx, t.dz)
+    const t = tangente(vo, s.x, s.z), nx = -t.dz, nz = t.dx, px = s.x + nx * 2.7, pz = s.z + nz * 2.7, yaw = yawDe(t.dx, t.dz)
     caseDe(px, pz).ponct.push((M) => {
       const g = groundAt(px, pz); if (g === null) return false
-      M.acier!.boite(px, g + 2.2, pz, 0.14, 4.4, 0.14, yaw)
-      M.noir!.boite(px, g + 4.2, pz, 0.5, 1.1, 0.3, yaw)
-      M.rouge!.boite(px, g + 4.0, pz, 0.34, 0.34, 0.34, yaw)
+      const H = 5.6, c = 0.24, A = M.acier!, P = (u: number, w: number, y: number) => [px + nx * u + t.dx * w, g + y, pz + nz * u + t.dz * w] as const // u : latéral, w : le long de la voie
+      for (const [u, w] of [[-c, -c], [-c, c], [c, -c], [c, c]] as const) { const a1 = P(u, w, 0), a2 = P(u, w, H); A.tube(a1[0], a1[1], a1[2], a2[0], a2[1], a2[2], 0.028) }
+      for (let y = 0; y < H - 0.3; y += 0.8) for (const [u0, w0, u1, w1] of [[-c, -c, c, -c], [-c, c, c, c], [-c, -c, -c, c], [c, -c, c, c]] as const) {
+        const a1 = P(u0, w0, y), a2 = P(u1, w1, y + 0.8); A.tube(a1[0], a1[1], a1[2], a2[0], a2[1], a2[2], 0.012)
+      }
+      // échelle sur la face opposée à la voie
+      for (const w of [-0.18, 0.18]) { const a1 = P(c + 0.12, w, 0.3), a2 = P(c + 0.12, w, 4.4); A.tube(a1[0], a1[1], a1[2], a2[0], a2[1], a2[2], 0.014) }
+      for (let y = 0.5; y < 4.3; y += 0.32) { const a1 = P(c + 0.12, -0.18, y), a2 = P(c + 0.12, 0.18, y); A.tube(a1[0], a1[1], a1[2], a2[0], a2[1], a2[2], 0.01) }
+      // plate-forme à 4,3 m et garde-corps
+      const f = P(0.1, 0, 4.3); A.boite(f[0], f[1], f[2], 1.0, 0.05, 0.85, yaw)
+      for (const [u0, w0, u1, w1] of [[0.6, -0.42, 0.6, 0.42], [-0.4, -0.42, 0.6, -0.42], [-0.4, 0.42, 0.6, 0.42]] as const) { const a1 = P(u0, w0, 5.3), a2 = P(u1, w1, 5.3); A.tube(a1[0], a1[1], a1[2], a2[0], a2[1], a2[2], 0.012) }
+      // tête : plaque noire à liseré blanc, trois feux superposés (verres sombres, éteints), œilleton plus bas
+      const h = P(-0.05, 0, H - 0.75); M.blanc!.boite(h[0], h[1], h[2], 0.62, 1.52, 0.2, yaw); M.noir!.boite(h[0], h[1], h[2], 0.56, 1.46, 0.23, yaw)
+      for (const y of [H - 0.15, H - 0.55, H - 0.95, H - 1.3]) { const l = P(-0.05, 0.13, y - 0.0); M.acier!.boite(l[0], l[1], l[2], 0.3, 0.3, 0.05, yaw) }
       return true
     })
   }
