@@ -1,5 +1,5 @@
-// GÉNÉRÉ par F:/VICE-WORLD-tests (cabines de plage de Wimereux : ombres alignées sur le satellite Google Maps 60 m, forme d'après Street View juillet 2014) — ne pas éditer à la main
-export const CABINES_ANGLE = 1.5884 // direction de la rangée (rad, repère du jeu)
+// GÉNÉRÉ par F:/VICE-WORLD-tests/cabines-gen.py (cabines de plage de Wimereux : ombres alignées sur le satellite Google Maps 60 m ; 13 premières = tronçon nord bien lisible, 9 dernières = tronçon sud moins net ; forme d'après Street View juillet 2014) — ne pas éditer à la main
+export const CABINES_ANGLE = 1.6022 // direction de la rangée (rad, repère du jeu)
 export const CABINES_PLAGE: Array<[number, number]> = [
   [267.4, -4851.6],
   [267.3, -4847.3],
@@ -14,4 +14,13 @@ export const CABINES_PLAGE: Array<[number, number]> = [
   [266.6, -4808.1],
   [266.5, -4803.7],
   [266.5, -4799.4],
+  [264.4, -4772.7],
+  [264.3, -4769.2],
+  [264.2, -4762.9],
+  [264.1, -4759.4],
+  [264.1, -4756.3],
+  [264.0, -4752.6],
+  [264.0, -4749.3],
+  [263.8, -4739.4],
+  [263.7, -4734.5],
 ]
