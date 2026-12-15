@@ -128,7 +128,7 @@ export type Context = {
 import { TOITS_PORT } from './halles-releves.ts'
 // façades relevées sur Street View (juin 2025, rue Albert Lavocat, Capécure), UN bâtiment à la fois ; style 0 = soubassement + bande de fenêtres, 1 = portes multiples, 3 = soubassement + bandeau + fenêtres
 // attention : bâtiment identifié par sa position face au point de vue (±5 m), pas par adresse
-type FacadePort = { roof?: string; panel?: { x: number; z: number; y: number; w: number; h: number; tone: string }; floors?: number; frame?: string; bay?: number; win?: [number, number]; wall: string; exact?: boolean; mat?: WallMaterial; style?: number; base?: string; door?: string; stripe?: string; doorW?: number; doorH?: number }
+type FacadePort = { shutters?: string | null; doorColor?: string; doorBay?: number; balcony?: [number, number] | null; plinth?: string; roof?: string; panel?: { x: number; z: number; y: number; w: number; h: number; tone: string }; floors?: number; frame?: string; bay?: number; win?: [number, number]; wall: string; exact?: boolean; mat?: WallMaterial; style?: number; base?: string; door?: string; stripe?: string; doorW?: number; doorH?: number }
 const FACADES_PORT: Record<string, FacadePort> = {
   '1200_14140:62': { wall: '#2f4666', style: 3, base: '#2c63b8', door: '#7a5a46', stripe: '#d9dde0', doorW: 5, doorH: 4.2 }, // Alprech Filets : bardage bleu marine, bande de fenêtres à l'étage, rideaux rouille, soubassement bleu
   '1200_14140:58': { wall: '#4f78ad', style: 1, base: '#8e9193', door: '#8d8f90', doorW: 6.5, doorH: 5 }, // grande halle à bardage bleu, deux grands rideaux gris/rouille
@@ -139,6 +139,10 @@ const FACADES_PORT: Record<string, FacadePort> = {
   '1203_14140:731': { floors: 3, wall: '#ffac87', exact: true, mat: 'enduit', frame: '#2f3338', bay: 4.6, win: [2.4, 1.3] }, // immeuble rose saumon poussiéreux, trois garages au rez-de-chaussée ; teinte = valeur de jeu calée sur la mesure photo (150,123,112)
   '1203_14140:726': { floors: 3, wall: '#ffcd73', exact: true, mat: 'enduit', bay: 6, win: [2.2, 1.4] }, // immeuble jaune pâle, magasin au rez-de-chaussée
   '1204_14140:55': { wall: '#fed3b7', exact: true, mat: 'enduit', roof: '#ffffff', panel: { x: 772.2, z: 645.7, y: 3.9, w: 2.4, h: 2.8, tone: '#b886cf' } },
+  // rue de la Porte Gayole (Street View juin 2025, pano 50,7200175 ; 1,6152068) : maisons de ville de la face ouest
+  '1204_14140:54': { floors: 3, wall: '#ffb257', exact: true, mat: 'enduit', bay: 1.4, win: [1.0, 1.5], shutters: null, balcony: null, doorColor: '#6b2f1f', plinth: '#6e4a2a', doorBay: 1 },
+  '1204_14140:58': { floors: 3, wall: '#a8906c', exact: true, mat: 'enduit', bay: 1.4, win: [1.0, 1.5], shutters: null, balcony: null, doorColor: '#f2efe8', doorBay: 1 },
+  '1204_14140:59': { floors: 3, wall: '#d88458', mat: 'enduit', exact: true, bay: 2.6, win: [1.1, 1.5], shutters: null, doorColor: '#2f4a3c', doorBay: 1, balcony: [1, 0] },
   '1203_14140:725': { floors: 3, wall: '#d8ab77', exact: true, mat: 'enduit', bay: 4.6, win: [2.0, 1.4] }, // immeuble gris-brun, restauration rapide
   '1200_14140:49': { wall: '#d6d3cb', style: 0, base: '#b9b6ad' }, // béton blanc peint
   '1200_14140:52': { wall: '#d6d3cb', style: 0, base: '#b9b6ad' },
@@ -247,11 +251,11 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
   const trim = f === 'contemporain' ? '#c8ccce' : p.wall === 'brique' ? pick(random, ['#e9e2d0', '#d8d0bc', '#f2efe8']) : '#f1ede2'
   const fpo = facadePort(p.key)
   const frame = fpo?.frame ?? (f === 'contemporain' || industrial ? '#4a4f55' : '#f4f3ee')
-  const shutters = (f === 'boulonnaise' && random() < 0.75) || (f === 'brique' && random() < 0.3) ? pick(random, SHUTTERS) : null
+  const shutters = fpo?.shutters !== undefined ? fpo.shutters : ((f === 'boulonnaise' && random() < 0.75) || (f === 'brique' && random() < 0.3) ? pick(random, SHUTTERS) : null)
   const balconies = !p.seen && ((f === 'contemporain' && random() < 0.7) || (f === 'ancien' && random() < 0.35))
   const hall0 = { style: Math.floor(random() * 4), base: pick(random, ['#7b8186', '#5f6a70', '#9a948a']), door: pick(random, ['#5d6b73', '#8a3c30', '#cfcdc6', '#2f5d3a', '#c9a227']), stripe: pick(random, ['#b5382c', '#1f5aa6', '#d8a90c', '#2f7d5a']) }
   const hall = { ...hall0, ...facadePort(p.key), style: facadePort(p.key)?.style ?? hall0.style }
-  const door = pick(random, DOORS), gutter = pick(random, ['#6d7377', '#8b8f8e', '#4f4a45'])
+  const door = fpo?.doorColor ?? pick(random, DOORS), gutter = pick(random, ['#6d7377', '#8b8f8e', '#4f4a45'])
   const floors = Math.max(1, facadePort(p.key)?.floors ?? (p.a?.etages || Math.round(p.height / 2.9))), storey = p.height / floors
 
   const edges = points.map((from, i) => {
@@ -335,11 +339,12 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
       }
       return
     }
+    if (fpo?.plinth && edge === front) add(mesh.boxes, length / 2, Math.max(p.ground, soil(length / 2)) + 0.45, 0.07, length, 0.9, 0.14, fpo.plinth) // soubassement de brique relevé
     const bays = Math.floor((length - 0.5) / (fpo?.bay ?? (f === 'contemporain' ? 2.9 : 2.2)))
     if (bays < 1) return
     const spacing = length / bays
     const shop = f === 'commerce' && e.street < 25
-    const doorBay = edge === front ? Math.floor(random() * bays) : -1
+    const doorBay = edge === front ? (fpo?.doorBay !== undefined ? Math.min(fpo.doorBay, bays - 1) : Math.floor(random() * bays)) : -1
     const taken = new Map<number, number>() // haut de la porte ou vitrine de chaque travée
     for (let floor = 0; floor < floors; floor++) for (let bay = 0; bay < bays; bay++) {
       if (onPanel && floor > 0) continue
@@ -386,7 +391,7 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
         add(mesh.boxes, su, y, 0.07, sw, h, 0.05, shutters)
         for (const k of [-0.3, 0.3]) add(mesh.boxes, su, y + h * k, 0.1, sw * 0.85, 0.06, 0.02, shutters)
       }
-      if (balconies && floor > 0 && bay % 2 === 0 && free(u, 1.1, level + 1)) {
+      if ((fpo?.balcony !== undefined ? !!fpo.balcony && edge === front && floor === fpo.balcony[0] && bay === fpo.balcony[1] : balconies && floor > 0 && bay % 2 === 0) && free(u, 1.1, level + 1)) {
         add(mesh.boxes, u, level + 0.82, 0.45, w + 0.9, 0.12, 0.9, '#bdb8ad')
         add(mesh.boxes, u, level + 1.8, 0.87, w + 0.9, 0.06, 0.05, '#34373a')
         for (let k = -(w + 0.9) / 2; k <= (w + 0.9) / 2 + 0.01; k += (w + 0.9) / 8) add(mesh.boxes, u + k, level + 1.34, 0.87, 0.03, 0.92, 0.03, '#34373a')
