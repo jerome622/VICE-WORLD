@@ -221,6 +221,7 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
   const frame = f === 'contemporain' || industrial ? '#4a4f55' : '#f4f3ee'
   const shutters = (f === 'boulonnaise' && random() < 0.75) || (f === 'brique' && random() < 0.3) ? pick(random, SHUTTERS) : null
   const balconies = !p.seen && ((f === 'contemporain' && random() < 0.7) || (f === 'ancien' && random() < 0.35))
+  const hall = { style: Math.floor(random() * 4), base: pick(random, ['#7b8186', '#5f6a70', '#9a948a']), door: pick(random, ['#5d6b73', '#8a3c30', '#cfcdc6', '#2f5d3a', '#c9a227']), stripe: pick(random, ['#b5382c', '#1f5aa6', '#d8a90c', '#2f7d5a']) }
   const door = pick(random, DOORS), gutter = pick(random, ['#6d7377', '#8b8f8e', '#4f4a45'])
   const floors = Math.max(1, p.a?.etages || Math.round(p.height / 2.9)), storey = p.height / floors
 
@@ -268,12 +269,32 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
       return
     }
     if (industrial || f === 'annexe') {
-      if (edge === front && length > 3.5) {
-        const w = Math.min(industrial ? 4 : 2.6, length - 1), h = Math.min(industrial ? 4 : 2.2, p.height - 0.4), y = Math.max(p.ground, soil(length / 2)) + h / 2
+      const soilAt = (u: number) => Math.max(p.ground, soil(u))
+      if (industrial && length > 6) {
+        // quatre types de halle : soubassement béton, bandeau de couleur, portes sectionnelles, auvent de quai
+        if (hall.style !== 2) add(mesh.boxes, length / 2, p.ground + 0.55, 0.05, length, 1.1, 0.1, hall.base)
+        if (hall.style === 3 && p.height > 4.5) add(mesh.boxes, length / 2, p.eave - 0.45, 0.06, length, 0.5, 0.1, hall.stripe)
+        const n = Math.min(4, Math.floor(length / (hall.style === 1 ? 9 : 14)))
+        const doors = edge === front ? Math.max(1, n) : hall.style === 1 || hall.style === 2 ? n : 0
+        for (let k = 0; k < doors; k++) {
+          const u = length * (k + 0.5) / doors, w = hall.style === 1 ? 3.2 : hall.style === 2 ? 5.2 : 4
+          const h = Math.min(hall.style === 2 ? 4.6 : 3.6, p.height - 0.5)
+          if (u < w / 2 + 0.3 || u > length - w / 2 - 0.3 || !free(u, 0.5, p.ground + 1)) continue
+          const y = soilAt(u) + h / 2
+          add(mesh.boxes, u, y, 0.07, w, h, 0.08, hall.door)
+          for (let q = 1; q < 6; q++) add(mesh.boxes, u, y - h / 2 + h * q / 6, 0.12, w, 0.035, 0.02, '#3d4144')
+          if (hall.style === 2) { add(mesh.boxes, u, y + h / 2 + 0.35, 1.1, w + 1.2, 0.14, 2.4, '#4a4f55'); add(mesh.boxes, u, soilAt(u) + 0.6, 0.35, w + 0.4, 1.2, 0.7, '#8d8a84') }
+        }
+        if (edge === front && hall.style !== 2 && free(length * 0.12, 0.5, p.ground + 1)) add(mesh.boxes, length * 0.12, soilAt(length * 0.12) + 1.05, 0.07, 1, 2.1, 0.08, '#5d6b73')
+      } else if (edge === front && length > 3.5) {
+        const w = Math.min(industrial ? 4 : 2.6, length - 1), h = Math.min(industrial ? 4 : 2.2, p.height - 0.4), y = soilAt(length / 2) + h / 2
         add(mesh.boxes, length / 2, y, 0.04, w, h, 0.08, pick(random, ['#5d6b73', '#8a3c30', '#cfcdc6']))
         for (let k = 1; k < 5; k++) add(mesh.boxes, length / 2, y - h / 2 + h * k / 5, 0.09, w, 0.04, 0.02, '#3d4144')
       }
-      if (industrial) for (let u = 2; u < length - 2; u += 3.2) if (p.height > 4.5) add(mesh.glass, u, p.eave - 1.3, 0.03, 2.2, 0.8, 0.04, '#ffffff')
+      if (industrial && p.height > 4.5) {
+        if (hall.style === 1) { for (let u = 3; u < length - 3; u += 6) if (free(u)) add(mesh.glass, u, p.ground + 2.7, 0.03, 1.8, 1, 0.04, '#ffffff') }
+        else if (hall.style !== 2) for (let u = 2; u < length - 2; u += hall.style === 3 ? 5 : 3.2) add(mesh.glass, u, p.eave - 1.3, 0.03, hall.style === 3 ? 3 : 2.2, 0.8, 0.04, '#ffffff')
+      }
       return
     }
     const bays = Math.floor((length - 0.5) / (f === 'contemporain' ? 2.9 : 2.2))

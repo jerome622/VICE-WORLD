@@ -49,3 +49,6 @@ Référence consultée : Street View août 2017 depuis la plage de Wimereux (ima
 
 ## Chalutiers (3e passe bateaux)
 Timonerie deplacee vers l'avant (comme sur les chalutiers de peche de Boulogne), pont de travail a l'arriere avec portique rouge, tambour, caisses, bastingage et mat. Silhouette seulement d'apres la forme typique : dimensions exactes (17 m) non comparees a un navire precis. Capture : docs/rails-annexes/chalutier-apres.jpg. Sauvegarde : monuments.ts.avant-chalutier.
+
+## Facades des halles du port (1re passe individuelle)
+Chaque halle industrielle/portuaire tire 4 styles (soubassement beton gris, bandeau de couleur, portes sectionnelles multiples, quai de chargement avec auvent), une couleur de porte et de bandeau, une rangee de fenetres a pas variable. Avant : une seule porte et la meme rangee de fenetres partout. Limite : styles tires au hasard par batiment, PAS releves batiment par batiment sur Street View (non fait). Captures : halle-quai-apres.jpg, halles-port-apres.jpg. Sauvegarde : batiments.ts.avant-facades-port.
