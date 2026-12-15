@@ -907,8 +907,35 @@ export function createMonuments(data: Monuments) {
   const make = (build: (l: Lot) => void) => model(build, withPaint as never, paint)
   const coque = 'coque' as Name
   const models: Model[] = [
-    make((l) => { l.add(coque, hull(8.4, 2.8, 1).translate(0, -0.15, 0)); l.box('blanc', -0.6, 0.85, 0, 3.2, 0.5, 1.8); l.cyl('blanc', 0.5, 0.85, 0, 0.07, 0.05, 10.5, 6); l.box('blanc', -1.4, 2, 0, 3.8, 0.12, 0.12, 0, true); l.box('bleu', -1.4, 2.12, 0, 3.4, 0.22, 0.24, 0, true) }),
-    make((l) => { l.add(coque, hull(7, 2.7, 1.15).translate(0, -0.2, 0)); l.box('blanc', -0.4, 0.95, 0, 2.6, 1.2, 2); l.box('verre', -0.4, 1.55, 0, 2.7, 0.45, 2.05, 0, true); l.box('blanc', -0.4, 2.15, 0, 2.9, 0.12, 2.2, 0, true); l.box('metal', -3.2, 0.9, 0, 0.5, 0.8, 0.7, 0, true) }),
+    // voilier : rouf bas avec pare-brise incliné, hublots, capot, mât, bôme, haubans
+    make((l) => {
+      l.add(coque, hull(8.4, 2.8, 1).translate(0, -0.15, 0))
+      l.box('blanc', -0.8, 0.85, 0, 2.8, 0.42, 1.7)
+      l.add('blanc', new THREE.BoxGeometry(1.1, 0.1, 1.7).rotateZ(0.3).translate(0.85, 1.22, 0))
+      l.box('bois', -2.1, 1.27, 0, 0.8, 0.12, 0.9, 0, true)
+      for (const sz of [-0.86, 0.86]) for (const hx of [-1.5, -0.7, 0.1]) l.box('verre', hx, 0.98, sz, 0.5, 0.16, 0.03, 0, true)
+      l.box('bois', -3.2, 0.85, 0, 1.8, 0.05, 1.3, 0, true)
+      l.cyl('blanc', 0.5, 0.85, 0, 0.07, 0.05, 10.5, 6)
+      l.box('blanc', -1.4, 2, 0, 3.8, 0.12, 0.12, 0, true)
+      l.box('bleu', -1.4, 2.12, 0, 3.4, 0.22, 0.24, 0, true)
+      l.add('metal', new THREE.CylinderGeometry(0.012, 0.012, 11.4, 4).rotateZ(-0.404).translate(-1.75, 6.1, 0), true)
+      l.add('metal', new THREE.CylinderGeometry(0.012, 0.012, 10.8, 4).rotateZ(0.35).translate(2.35, 6.3, 0), true)
+      for (const sz of [-1.2, 1.2]) l.add('metal', new THREE.CylinderGeometry(0.01, 0.01, 8.2, 4).rotateX(sz > 0 ? -0.15 : 0.15).translate(0.5, 5.2, sz / 2), true)
+      for (const sz of [-1.2, 1.2]) l.box('metal', 0.3, 1.2, sz, 7, 0.03, 0.03, 0, true)
+    }),
+    // vedette : pare-brise incliné, montants, vitres latérales, rambarde, toit débordant
+    make((l) => {
+      l.add(coque, hull(7, 2.7, 1.15).translate(0, -0.2, 0))
+      l.box('blanc', -0.4, 0.95, 0, 2.6, 1.0, 2)
+      l.box('verre', -0.4, 1.5, 0, 2.7, 0.45, 2.05, 0, true)
+      for (const px of [-1.7, -0.4, 0.9]) for (const sz of [-1.03, 1.03]) l.box('blanc', px, 1.45, sz, 0.12, 0.55, 0.05, 0, true)
+      l.add('verre', new THREE.BoxGeometry(0.06, 0.6, 2).rotateZ(0.45).translate(1.1, 1.75, 0), true)
+      l.box('blanc', -0.5, 2.05, 0, 3.2, 0.12, 2.3, 0, true)
+      l.box('metal', -3.2, 0.9, 0, 0.5, 0.8, 0.7, 0, true)
+      for (const sz of [-1, 1]) { l.box('metal', 1.6, 1.15, sz * 1.05, 2.4, 0.03, 0.03, 0, true); for (const rx of [0.5, 1.3, 2.1]) l.cyl('metal', rx + 0.3, 0.95, sz * 1.05, 0.015, 0.015, 0.25, 4, true) }
+      l.cyl('metal', -0.4, 2.17, 0, 0.015, 0.015, 1.4, 4, true)
+      l.box('rouge', -0.4, 2.17, 0.45, 0.1, 0.1, 0.1, 0, true)
+    }),
     make((l) => {
       l.add(coque, hull(17, 5.6, 2.3).translate(0, -0.5, 0))
       l.add('metal', hull(17.15, 5.75, 0.2).translate(0, 1.75, 0))

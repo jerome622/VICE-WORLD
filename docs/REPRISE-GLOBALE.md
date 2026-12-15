@@ -19,3 +19,6 @@ Dernier état : 15/12/2026, commits locaux depuis `0f81509` (rien poussé).
 
 ## Rails (rappel)
 Voir `docs/REPRISE-RAILS.md` : dernier commit rails `0f81509`.
+
+## Cabines des bateaux (fait)
+Voilier : rouf bas, pare-brise incliné, hublots, capot, haubans, bôme, filières. Vedette : pare-brise incliné, montants, vitres, rambardes, toit débordant, antenne. Captures : docs/rails-annexes/bateaux-cabines-avant/apres.jpg. Sauvegarde : monuments.ts.avant-cabines.
