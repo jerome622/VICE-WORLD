@@ -126,8 +126,19 @@ export type Context = {
 
 // halles dont le toit a été relevé sur la vue satellite
 import { TOITS_PORT } from './halles-releves.ts'
-// halles de mareyeurs à l'ouest de la rue Albert Lavocat (Capécure) : bardage bleu nervuré vu sur Street View (juin 2025) ; relevé par bloc, pas bâtiment par bâtiment
-const MURS_PORT: Record<string, string> = Object.fromEntries([58, 59, 60, 61, 62].map((i) => [`1200_14140:${i}`, '#7a93ae']))
+// façades relevées sur Street View (juin 2025, rue Albert Lavocat, Capécure), UN bâtiment à la fois ; style 0 = soubassement + bande de fenêtres, 1 = portes multiples, 3 = soubassement + bandeau + fenêtres
+// attention : bâtiment identifié par sa position face au point de vue (±5 m), pas par adresse
+type FacadePort = { wall: string; style: number; base?: string; door?: string; stripe?: string; doorW?: number; doorH?: number }
+const FACADES_PORT: Record<string, FacadePort> = {
+  '1200_14140:62': { wall: '#2f4666', style: 3, base: '#2c63b8', door: '#7a5a46', stripe: '#d9dde0', doorW: 5, doorH: 4.2 }, // Alprech Filets : bardage bleu marine, bande de fenêtres à l'étage, rideaux rouille, soubassement bleu
+  '1200_14140:58': { wall: '#4f78ad', style: 1, base: '#8e9193', door: '#8d8f90', doorW: 6.5, doorH: 5 }, // grande halle à bardage bleu, deux grands rideaux gris/rouille
+  '1201_14140:73': { wall: '#a2a29b', style: 0, base: '#8d8d88' }, // bâtiment de béton usé à deux niveaux, bande de fenêtres
+  '1201_14140:80': { wall: '#d9d2b4', style: 3, base: '#c9c2a4', door: '#7a4a35', stripe: '#2b5fb0' }, // Régal Marée : bardage crème, haut bleu, rideau rouille
+  '1200_14140:70': { wall: '#8f949a', style: 0, base: '#6f7378', door: '#3d4144' }, // bâtiment gris peint, portail sombre
+  '1200_14140:49': { wall: '#d6d3cb', style: 0, base: '#b9b6ad' }, // béton blanc peint
+  '1200_14140:52': { wall: '#d6d3cb', style: 0, base: '#b9b6ad' },
+}
+const facadePort = (key: string) => (typeof location !== 'undefined' && location.search.includes('releves=non')) ? undefined : FACADES_PORT[key]
 const TOITS_RELEVES: Record<string, number[]> = { '1201_14141': [3] } // halle du quai Thurot (ActiROUTE / L'Embarcadère)
 
 export function plan(context: Context, index: number) {
@@ -151,7 +162,7 @@ export function plan(context: Context, index: number) {
   const side = (p: P) => -uy * p.x + ux * p.y - middle
   const eave = ground + height
   const top = (p: P) => eave + rise * Math.max(0, 1 - Math.abs(side(p)) / half)
-  const tint = (MURS_PORT[`${sector.id}:${index}`] && !(typeof location !== 'undefined' && location.search.includes('releves=non'))) ? MURS_PORT[`${sector.id}:${index}`]! : pick(random, TINTS[m.wall]), seen = lilleFacade(sector.id, index) // matière relevée sur photo
+  const tint = facadePort(`${sector.id}:${index}`)?.wall ?? pick(random, TINTS[m.wall]), seen = lilleFacade(sector.id, index) // matière relevée sur photo
   const dressed = seen && (f === 'brique' || f === 'boulonnaise') ? 'ancien' : f // ni chaînages ni bandeaux rouges inventés
   return { key: `${sector.id}:${index}`, building, a, points, random, ground, height, eave, rise, ux, uy, middle, half, side, top, ...m, tint, ...seen, f: dressed as Family, seen: Boolean(seen) }
 }
@@ -227,7 +238,8 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
   const frame = f === 'contemporain' || industrial ? '#4a4f55' : '#f4f3ee'
   const shutters = (f === 'boulonnaise' && random() < 0.75) || (f === 'brique' && random() < 0.3) ? pick(random, SHUTTERS) : null
   const balconies = !p.seen && ((f === 'contemporain' && random() < 0.7) || (f === 'ancien' && random() < 0.35))
-  const hall = { style: Math.floor(random() * 4), base: pick(random, ['#7b8186', '#5f6a70', '#9a948a']), door: pick(random, ['#5d6b73', '#8a3c30', '#cfcdc6', '#2f5d3a', '#c9a227']), stripe: pick(random, ['#b5382c', '#1f5aa6', '#d8a90c', '#2f7d5a']) }
+  const hall0 = { style: Math.floor(random() * 4), base: pick(random, ['#7b8186', '#5f6a70', '#9a948a']), door: pick(random, ['#5d6b73', '#8a3c30', '#cfcdc6', '#2f5d3a', '#c9a227']), stripe: pick(random, ['#b5382c', '#1f5aa6', '#d8a90c', '#2f7d5a']) }
+  const hall = { ...hall0, ...facadePort(p.key) }
   const door = pick(random, DOORS), gutter = pick(random, ['#6d7377', '#8b8f8e', '#4f4a45'])
   const floors = Math.max(1, p.a?.etages || Math.round(p.height / 2.9)), storey = p.height / floors
 
@@ -280,11 +292,11 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
         // quatre types de halle : soubassement béton, bandeau de couleur, portes sectionnelles, auvent de quai
         if (hall.style !== 2) add(mesh.boxes, length / 2, p.ground + 0.55, 0.05, length, 1.1, 0.1, hall.base)
         if (hall.style === 3 && p.height > 4.5) add(mesh.boxes, length / 2, p.eave - 0.45, 0.06, length, 0.5, 0.1, hall.stripe)
-        const n = Math.min(4, Math.floor(length / (hall.style === 1 ? 9 : 14)))
+        const n = Math.min(4, Math.floor(length / (hall.doorW ? hall.doorW * 2 : hall.style === 1 ? 9 : 14)))
         const doors = edge === front ? Math.max(1, n) : hall.style === 1 || hall.style === 2 ? n : 0
         for (let k = 0; k < doors; k++) {
-          const u = length * (k + 0.5) / doors, w = hall.style === 1 ? 3.2 : hall.style === 2 ? 5.2 : 4
-          const h = Math.min(hall.style === 2 ? 4.6 : 3.6, p.height - 0.5)
+          const u = length * (k + 0.5) / doors, w = hall.doorW ?? (hall.style === 1 ? 3.2 : hall.style === 2 ? 5.2 : 4)
+          const h = Math.min(hall.doorH ?? (hall.style === 2 ? 4.6 : 3.6), p.height - 0.5)
           if (u < w / 2 + 0.3 || u > length - w / 2 - 0.3 || !free(u, 0.5, p.ground + 1)) continue
           const y = soilAt(u) + h / 2
           add(mesh.boxes, u, y, 0.07, w, h, 0.08, hall.door)

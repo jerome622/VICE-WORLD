@@ -160,3 +160,13 @@ Street View (juin 2025, rue Albert Lavocat, Capecure) : les halles de mareyeurs 
 ## Cabines de plage de Wimereux (16/12) : AUCUNE reference trouvee, rien place
 Recherche Maps « cabines de plage Wimereux » : seul resultat « Cabines de Plage » = Berck (50,479 ; 1,576), hors zone. Satellite 130 m de la digue (Av. Calain / rue Notre-Dame) : promenade dallee, bancs, aucun alignement de cabines au sommet. Street View Digue de Wimereux (fev. 2023, regard nord) : digue, brise-lames en enrochements, promenade, villas ; aucune cabine. Vu au passage (non place, position non relevee) : un petit kiosque octogonal a toit bleu sur la promenade, cote nord. Captures sat-cab1.jpg, sv-cab1.jpg (dossier tests). A refaire si une photo datee des cabines est fournie.
 Missions 3 et 4 (quartiers generiques, trottoirs, bordures, eclairage, mobilier) : NON commencees cette session.
+
+## Capecure : facades individuelles (16/12, suite)
+Remplace le bardage « par bloc » : table FACADES_PORT (batiments.ts), UN batiment a la fois, d'apres 6 vues Street View (juin 2025) prises a 3 points de la rue Albert Lavocat (sv-lav-planche.jpg). Batiments documentes (identifies par leur position face au point de vue, +-5 m, pas d'adresse dans OSM) :
+- 1200_14140:62 Alprech Filets : bardage bleu marine, bande de fenetres a l'etage, rideaux rouille 5 m, soubassement bleu.
+- 1200_14140:58 halle a bardage bleu, deux grands rideaux gris 6,5 x 5 m.
+- 1201_14140:73 beton use a deux niveaux, bande de fenetres.
+- 1201_14140:80 Regal Maree : bardage creme, bandeau bleu, rideau rouille (enseigne non reproduite).
+- 1200_14140:70 gris peint, portail sombre ; 1200_14140:49 et :52 beton blanc.
+Vu dans le jeu (v-fac5-r.jpg : halle bleue a deux grands rideaux gris puis halle marine). NON verifie au niveau de la rue : la camera de test tombe dans les murs (rues etroites), seule la vue oblique a 20 m a ete controlee.
+NON fait : enseignes (pas de texte dessine), bureaux a l'etage distincts, sheds en dents de scie, lanternaux releves, quais de chargement, facades de la rue Alexandre Adam / Georges Honore / Louis Fontaine (non photographiees). Les autres halles gardent le style au hasard.
