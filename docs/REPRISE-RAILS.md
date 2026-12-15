@@ -3,7 +3,7 @@
 Règles : un seul agent, pas de sous-agent, commits locaux, AUCUN push. Ne jamais commiter `main.ts`, `mes-objets*`, voitures, véhicules, modèles de tiers (toujours lister les fichiers avec `git add`). Vite (5173) laissé allumé. Edge en mode INVISIBLE (voir plus bas).
 Sauvegardes : `F:\VICE-WORLD-sauvegarde-avant-chantier-final` (avant caténaires) et `...-avant-aiguillages`.
 
-## Réseau actuel : TERMINÉ (commits 4f56c2b, d3e386d, 20773f9, dde1aaf, puis les précédents d2f2089, b0ec3f9, 6ac7961)
+## Réseau actuel : TERMINÉ (commits 4f56c2b, d3e386d, 20773f9, dde1aaf, 9ccf332 ; avant :  les précédents d2f2089, b0ec3f9, 6ac7961)
 Détail et limites dans `docs/RAILS-INVENTAIRE.md`, sections 18 à 24 :
 - 18 caténaires ; 19 passages à niveau ; 20 mur de soutènement ;
 - 21 signaux : mât en treillis + échelle + plate-forme + tête à feux éteints (d'après Street View N1) ; type, sens et côté inconnus ;
@@ -12,9 +12,19 @@ Détail et limites dans `docs/RAILS-INVENTAIRE.md`, sections 18 à 24 :
 - 24 : port (rien de confirmable : 8 voies d'Outreau restent « statut non confirmé »), appuis de caténaire 25 -> 1 point sans poteau, défaut de ballast NON corrigé (vient du relief), 16 aiguillages non reconstruits faute de donnée.
 Non fait dans le réseau actuel : tranchées et talus (couleur du terrain), bancs / abris vitrés / escaliers de quai, hall de gare (bloc IGN), niveaux de détail.
 
-## Étape 4 : réseau historique (en cours, voir section 25 de RAILS-INVENTAIRE.md quand elle existe)
-Lire d'abord `docs/RAILS-INVENTAIRE.md` sections 3 à 6 (sources Wikipédia, liste des lignes disparues) et `src/boulogne/rails-historique.ts` / `tools/boulogne/rails-historique.mjs` (couche existante `&histo=oui`).
-Reste à faire : Portel, Outreau (faisceau Loubet, hoverport, aciéries), Wimereux, voie métrique Boulogne-Bonningues, tramways ; puis niveaux de détail.
+## Étape 4 : réseau historique, BLOQUÉ faute de données (section 25 de RAILS-INVENTAIRE.md)
+Aucun tracé fiable des lignes disparues dans la zone (relation OSM Boulogne-Bonningues entièrement à plus de 20 km ; pas de `razed` ni de `tram` dans les données). Rien reconstruit, rien inventé. Couche existante inchangée (`&histo=oui`, 19 voies désaffectées en bande herbeuse, sans rails).
+Pour reprendre : trouver un tracé daté (cartes d'état-major, cadastre ancien, Archives du Pas-de-Calais, inventaire du patrimoine Hauts-de-France, OpenHistoricalMap) AVANT de dessiner quoi que ce soit ; ne pas dessiner de rails rouillés sur les voies `disused` sans accord (supposition).
+
+## Niveaux de détail : FAIT (commit 9ccf332)
+Petits détails à moins de 500 m, ballast et rails à 1 100 m, traverses à 170 m ; mesure en triangles (pas en FPS). Reste : fondu à l'apparition, ballast à moindre détail au loin, FPS en jeu.
+
+## Prochaines actions possibles
+1. Valider avec l'utilisateur à l'œil : signaux, auvents de Boulogne-Ville, ponts routiers (rien testé à la main en conduite).
+2. Wimereux et Pont-de-Briques : regarder les quais en captures (non regardés).
+3. Hall de gare de Boulogne-Ville (bloc IGN 280/247) ; bancs, abris vitrés, escaliers de quai.
+4. Talus et tranchées (couleur du terrain), les 14 autres ponts routiers à comparer en captures.
+5. Lot 20 des routes (en attente de la fin du chantier ferroviaire).
 
 ## Outils (F:\VICE-WORLD-tests, hors dépôt)
 - `rails-vue.mjs` : captures du jeu, hauteur de cible relative au sol. `TAG=x node rails-vue.mjs nom:x:z:hauteur:cibleX:cibleZ:hauteurCible` -> `rails-vues/vx-nom.jpg`. `rails-aig-test.mjs` = ancienne version (hauteur de cible absolue).
