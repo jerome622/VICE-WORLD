@@ -4,6 +4,7 @@ import * as THREE from 'three'
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js'
 import { litWindows, night } from './graphismes'
 import { rempartsOff } from './remparts.ts'
+const AUVENTS: Record<string, number[]> = { '1203_14139': [8, 9], '1203_14141': [828], '1204_14150': [18] }
 import { escalierBoites, escalierCercles, escalierOuvertures, rondeCoudes, rondeDist, rondeDuSegment, rondeOff, rondeRaccord, rondeBouchons, tourDegres, ESCALIERS, TOUR_R } from './ronde.ts'
 
 type V3 = [number, number, number]
@@ -988,7 +989,8 @@ export function createMonuments(data: Monuments) {
   return {
     root, obstacles,
     edition: { appliquer, murs: data.walls as number[][], matieres: all as Record<string, THREE.Material>, centre: (root: THREE.Object3D) => { const i = sites.findIndex((s) => s.root === root); return i < 0 ? null : sites[i]!.box.getCenter(new THREE.Vector3()) } },
-    hidden: (tile: string) => new Set([...data.masks[tile] ?? [], ...tile === '1204_14141' && !rempartsOff() ? [145] : []]),
+    // auvents de quai (rails.ts les redessine ouverts sur poteaux ; liste calculée par tools/boulogne/rails-auvents.py) ; &rails=non = blocs d'origine
+    hidden: (tile: string) => new Set([...data.masks[tile] ?? [], ...tile === '1204_14141' && !rempartsOff() ? [145] : [], ...new URLSearchParams(location.search).get('rails') === 'non' ? [] : AUVENTS[tile] ?? []]),
     names: () => root.children.map((c) => c.name).filter(Boolean),
     // de loin : volumes seuls ; au-delà de la portée d'affichage : rien (le sol n'y est pas)
     update(camera: THREE.Vector3, far: number, detail: number) {

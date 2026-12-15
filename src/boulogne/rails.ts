@@ -450,9 +450,48 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
       const b1 = M.beton!.pos.length / 3
       for (const [x, z] of ring) M.beton!.pos.push(x, haut, z, x, bas, z)
       for (let i = 0; i < ring.length; i++) { const j = (i + 1) % ring.length, a = b1 + 2 * i, b = b1 + 2 * j; M.beton!.idx.push(a, a + 1, b, b, a + 1, b + 1) }
+      // bande de sécurité blanche (bord de quai côté voie : arête à moins de 3,5 m d'une voie), 0,9 m en retrait du bord
+      for (let i = 0; i < ring.length; i++) {
+        const [x0, z0] = ring[i]!, [x1, z1] = ring[(i + 1) % ring.length]!, L = Math.hypot(x1 - x0, z1 - z0); if (L < 3) continue
+        const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2; let d = 1e9
+        for (const vo of vos) { if (vo.v.tn || vo.v.t !== 'main') continue; for (const p of vo.d) { const q = Math.hypot(p.x - mx, p.z - mz); if (q < d) d = q } }
+        if (d > L / 2 + 3.5) continue // quelle que soit la forme du quai : arête dont le milieu est loin de toute voie principale
+        const tx = (x1 - x0) / L, tz = (z1 - z0) / L, cx = ring.reduce((a, q) => a + q[0], 0) / ring.length, cz = ring.reduce((a, q) => a + q[1], 0) / ring.length
+        const sg = ((cx - mx) * -tz + (cz - mz) * tx) >= 0 ? 1 : -1 // vers l'intérieur du quai
+        M.blanc!.boite(mx - tz * sg * 0.9, haut + 0.006, mz + tx * sg * 0.9, 0.12, 0.012, L - 0.6, Math.atan2(-tz, tx) + 0) // axe z local le long de l'arête
+      }
       return true
     })
   }
+
+  // auvents de quai : bâtiments IGN « Indifférencié » / « Annexe » posés sur un quai (tools/boulogne/rails-auvents.py). Le jeu les dessinait en blocs pleins de 10 m ; ici : toit mince sur poteaux,
+  // rangées de poteaux tous les 12 m. Hauteur d'après Street View non mesurée : 5,6 m au-dessus du quai pour les grands auvents, 2,6 m pour les petits abris (valeurs supposées). &rails=non = blocs d'origine.
+  try {
+    const auv = (await (await fetch('/data/boulogne/rails-auvents.json')).json()) as { tile: string; n: number; h: number; ring: number[] }[]
+    for (const a of auv) {
+      const ring: [number, number][] = []; for (let i = 0; i + 1 < a.ring.length; i += 2) ring.push([a.ring[i]!, a.ring[i + 1]!])
+      if (ring.length < 4) continue
+      const grand = a.h >= 8, dh = grand ? 5.6 : 2.6
+      caseDe(ring[0]![0], ring[0]![1]).ponct.push((M) => {
+        const gs: number[] = []; for (const [x, z] of ring) { const g = groundAt(x, z); if (g === null) return false; gs.push(g) }
+        const toit = Math.max(...gs) + 0.72 + dh
+        const tri = THREE.ShapeUtils.triangulateShape(ring.map(([x, z]) => new THREE.Vector2(x, z)), [])
+        for (const [y, m] of [[toit + 0.3, M.acier!], [toit, M.acier!]] as const) { const b0 = m.pos.length / 3; for (const [x, z] of ring) m.pos.push(x, y, z); for (const [i, j, k] of tri) m.idx.push(b0 + i!, b0 + j!, b0 + k!) }
+        const b1 = M.acier!.pos.length / 3
+        for (const [x, z] of ring) M.acier!.pos.push(x, toit, z, x, toit + 0.3, z)
+        for (let i = 0; i < ring.length; i++) { const j = (i + 1) % ring.length, p = b1 + 2 * i, q = b1 + 2 * j; M.acier!.idx.push(p, p + 1, q, q, p + 1, q + 1) }
+        // poteaux : repère du quadrilatère (les auvents IGN sont des rectangles) ; deux rangées à 25 % et 75 % de la petite dimension
+        const [p0, p1, , p3] = ring as [[number, number], [number, number], [number, number], [number, number]], eu = [p1[0] - p0[0], p1[1] - p0[1]], ev = [p3[0] - p0[0], p3[1] - p0[1]], lu = Math.hypot(eu[0]!, eu[1]!), lv = Math.hypot(ev[0]!, ev[1]!)
+        const [lg, pt, vg, vp] = lu >= lv ? [lu, lv, eu, ev] : [lv, lu, ev, eu], yaw = Math.atan2(-vg[1]! / lg, vg[0]! / lg)
+        const nb = Math.max(2, Math.round(lg / 12))
+        for (let i = 0; i <= nb; i++) for (const f of (pt > 6 ? [0.25, 0.75] : [0.1, 0.9])) {
+          const x = p0[0] + vg[0]! * i / nb + vp[0]! * f, z = p0[1] + vg[1]! * i / nb + vp[1]! * f, g = groundAt(x, z); if (g === null) continue
+          M.acier!.boite(x, (g + 0.72 + toit) / 2, z, 0.28, toit - g - 0.72, 0.28, yaw)
+        }
+        return true
+      })
+    }
+  } catch { /* fichier absent : pas d'auvents */ }
 
   // ===== CATÉNAIRES (voies électrifiées 25 kV, champ « electrified » d'OpenStreetMap) =====
   // Poteaux tous les 60 m sur le côté de la voie, hors de toutes les voies voisines (2,1 m au moins de l'axe de n'importe quelle voie) ; une voie sans place pour son propre poteau
