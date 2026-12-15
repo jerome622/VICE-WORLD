@@ -28,3 +28,6 @@ Voilier : rouf bas, pare-brise incliné, hublots, capot, haubans, bôme, filièr
 
 ## Plages (fait en partie)
 Shader du sol (`ground()` de graphismes.ts) : estran détecté par l'altitude (< 2,6 m, clair, hors herbe) : teinte sable chaud, rides, variations, humidité et écume selon l'altitude, exclu du gris neutre des routes. Avant : sable presque blanc uni. Reste : haut de plage encore pâle (au-dessus de 3 m), l'écume et la bande mouillée ne se voient pas encore au trait de côte (la carte d'eau ne coïncide pas avec le bord du sol), pas de relief réel (dunes, barres). Sauvegarde : graphismes.ts.avant-sable.
+
+## Pelouse (fait)
+Vert de la pelouse détectée dans la photo aérienne adouci (0,13 0,27 0,05 à 65 % au lieu de 0,2 0,38 0,045 à 70 %) : moins fluo sur les champs de Wimille et les jardins d'Outreau. Digue de Wimereux : non faite, aucune donnée de digue dans les fichiers (juste une bande pâle au-dessus de 3 m), pas de mur inventé.

@@ -139,7 +139,7 @@ export function ground(material: THREE.Material) {
     gc *= 1.0 + (blade - 0.5) * 0.55 * gFine + (tuft - 0.5) * 0.4 * gMid + (patchy - 0.5) * 0.3;
     gc = mix(gc, vec3(dot(gc, vec3(0.33)) * 1.25, dot(gc, vec3(0.33)) * 1.05, dot(gc, vec3(0.33)) * 0.62), dry * 0.2 * gGrass);
     float lawn = gGrass * (1.0 - gWater);
-    gc = mix(gc, vec3(0.2, 0.38, 0.045) * (0.8 + blade * 0.35 + tuft * 0.25), lawn * 0.7); // pelouse d'un vert vif (couleur en espace linéaire)
+    gc = mix(gc, vec3(0.13, 0.27, 0.05) * (0.8 + blade * 0.35 + tuft * 0.25), lawn * 0.65); // pelouse d'un vert vif (couleur en espace linéaire)
     gc *= vec3(1.08, 1.0, 0.9); // la lumière du jeu est bleutée : la photo aérienne retrouve ses gris chauds d'enrobé et de gravier
     diffuseColor.rgb = mix(gc, diffuseColor.rgb, gWater);
     if (gSand > 0.5) {
