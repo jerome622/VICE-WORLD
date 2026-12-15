@@ -128,7 +128,7 @@ export type Context = {
 import { TOITS_PORT } from './halles-releves.ts'
 // façades relevées sur Street View (juin 2025, rue Albert Lavocat, Capécure), UN bâtiment à la fois ; style 0 = soubassement + bande de fenêtres, 1 = portes multiples, 3 = soubassement + bandeau + fenêtres
 // attention : bâtiment identifié par sa position face au point de vue (±5 m), pas par adresse
-type FacadePort = { floors?: number; frame?: string; bay?: number; win?: [number, number]; wall: string; exact?: boolean; mat?: WallMaterial; style?: number; base?: string; door?: string; stripe?: string; doorW?: number; doorH?: number }
+type FacadePort = { roof?: string; panel?: { x: number; z: number; y: number; w: number; h: number; tone: string }; floors?: number; frame?: string; bay?: number; win?: [number, number]; wall: string; exact?: boolean; mat?: WallMaterial; style?: number; base?: string; door?: string; stripe?: string; doorW?: number; doorH?: number }
 const FACADES_PORT: Record<string, FacadePort> = {
   '1200_14140:62': { wall: '#2f4666', style: 3, base: '#2c63b8', door: '#7a5a46', stripe: '#d9dde0', doorW: 5, doorH: 4.2 }, // Alprech Filets : bardage bleu marine, bande de fenêtres à l'étage, rideaux rouille, soubassement bleu
   '1200_14140:58': { wall: '#4f78ad', style: 1, base: '#8e9193', door: '#8d8f90', doorW: 6.5, doorH: 5 }, // grande halle à bardage bleu, deux grands rideaux gris/rouille
@@ -138,6 +138,7 @@ const FACADES_PORT: Record<string, FacadePort> = {
   // rue Nationale (Boulogne), Street View juillet 2021 depuis le pano exact 50,7198752 ; 1,61471 (jeu 749,7 ; 650,7) : bâtiments identifiés par cap, distance et hauteur (écart <= 5 deg, 3 étages ~10 m) ; seuls les trois immeubles du sud sont retenus, ceux du nord (639, 1204:19, 1204:56) n'ont pas pu être confirmés sur capture et ont été retirés
   '1203_14140:731': { floors: 3, wall: '#ffac87', exact: true, mat: 'enduit', frame: '#2f3338', bay: 4.6, win: [2.4, 1.3] }, // immeuble rose saumon poussiéreux, trois garages au rez-de-chaussée ; teinte = valeur de jeu calée sur la mesure photo (150,123,112)
   '1203_14140:726': { floors: 3, wall: '#ffcd73', exact: true, mat: 'enduit', bay: 6, win: [2.2, 1.4] }, // immeuble jaune pâle, magasin au rez-de-chaussée
+  '1204_14140:55': { wall: '#fed3b7', exact: true, mat: 'enduit', roof: '#ffffff', panel: { x: 772.2, z: 645.7, y: 3.9, w: 2.4, h: 2.8, tone: '#b886cf' } },
   '1203_14140:725': { floors: 3, wall: '#d8ab77', exact: true, mat: 'enduit', bay: 4.6, win: [2.0, 1.4] }, // immeuble gris-brun, restauration rapide
   '1200_14140:49': { wall: '#d6d3cb', style: 0, base: '#b9b6ad' }, // béton blanc peint
   '1200_14140:52': { wall: '#d6d3cb', style: 0, base: '#b9b6ad' },
@@ -200,7 +201,7 @@ export function walls(mesh: Mesh, p: Plan, sector: Sector) {
 
 export function roof(mesh: Mesh, p: Plan) {
   const s = surfaceOf(mesh, p.roof)
-  const tint = (p.roof !== 'tuile' && TOITS_PORT[p.key] && !(typeof location !== 'undefined' && location.search.includes('releves=non'))) ? TOITS_PORT[p.key]! : pick(p.random, p.roof === 'tuile' ? ['#ffffff', '#c9a290', '#e0b9a0', '#a8887c'] : ['#ffffff', '#d8dbe0', '#c4c0bb'])
+  const tint = facadePort(p.key)?.roof ?? ((p.roof !== 'tuile' && TOITS_PORT[p.key] && !(typeof location !== 'undefined' && location.search.includes('releves=non'))) ? TOITS_PORT[p.key]! : pick(p.random, p.roof === 'tuile' ? ['#ffffff', '#c9a290', '#e0b9a0', '#a8887c'] : ['#ffffff', '#d8dbe0', '#c4c0bb']))
   const halves = p.rise ? [1, -1] : [0]
   for (const half of halves) {
     // moitié du contour d'un côté du faîtage : un pan plan, exactement sur l'emprise
@@ -279,6 +280,15 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
     const { length, at, free, angle } = e
     const add = (list: Box[], u: number, y: number, out: number, w: number, h: number, d: number, tone: string) => { const q = at(u, out); list.push([q.x, y, q.z, w, h, d, angle, tone]) }
     if (length <= 0.6 || !e.open(p.eave - 0.3)) return
+    const pn = fpo?.panel, onPanel = !!pn && Math.hypot(at(length / 2, 0).x - pn.x, at(length / 2, 0).z - pn.z) < 1.5
+    if (pn && onPanel) {
+      // panneau publicitaire peint sur le pignon (visible sur Street View) : cadre sombre, fond, bandeaux haut et bas
+      const y = p.ground + pn.y
+      add(mesh.boxes, length / 2, y, 0.07, pn.w + 0.2, pn.h + 0.2, 0.06, '#2f3338')
+      add(mesh.boxes, length / 2, y, 0.11, pn.w, pn.h, 0.06, pn.tone)
+      add(mesh.boxes, length / 2, y + pn.h * 0.38, 0.15, pn.w * 0.9, pn.h * 0.1, 0.03, '#efe9f4')
+      add(mesh.boxes, length / 2, y - pn.h * 0.4, 0.15, pn.w * 0.9, pn.h * 0.08, 0.03, '#efe9f4')
+    }
     // corniche et gouttière sous l'égout du toit, soubassement en pierre au pied
     if (f !== 'annexe' && !industrial) add(mesh.boxes, length / 2, p.eave - 0.22, 0.08, length, 0.22, 0.16, trim)
     if (p.rise) add(mesh.boxes, length / 2, p.eave - 0.02, 0.19, length, 0.12, 0.14, gutter)
@@ -332,6 +342,7 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
     const doorBay = edge === front ? Math.floor(random() * bays) : -1
     const taken = new Map<number, number>() // haut de la porte ou vitrine de chaque travée
     for (let floor = 0; floor < floors; floor++) for (let bay = 0; bay < bays; bay++) {
+      if (onPanel && floor > 0) continue
       const u = spacing * (bay + 0.5)
       if (!free(u, 0.4, p.ground + floor * storey + 1.2)) continue
       const base = soil(u), level = p.ground + floor * storey // le rez-de-chaussée part du trottoir, même en pente

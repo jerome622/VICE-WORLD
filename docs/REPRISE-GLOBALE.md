@@ -203,3 +203,10 @@ LIMITES : le jaune est rendu olive par l'eclairage (R sature) ; luminosite plus 
 - WebDealAuto : reste sur l'immeuble jaune (visible dans v-nat12-ap-s.jpg).
 Captures : v-nat-av-s.jpg (avant), v-nat12-ap-s.jpg (apres, sud rapproche), v-fin-g.jpg / v-finav-g.jpg (vue d'ensemble arriere). Cote nord rapproche : non fourni (cf. ci-dessus).
 Prochain secteur : voisinage immediat (rue Nationale cote est/ouest) a documenter avec un nouveau pano exact.
+
+## Giratoire Gayole / rue de Brequerecque (16/12, secteur 2 autour de la rue Nationale)
+- Pano exact : 50,7197646 ; 1,6151864 = jeu (783,1 ; 663,6). Photos : sv-bq-*.jpg (planche), sv-bq-z318.jpg et sv-bq-z345.jpg (champ vertical 40 deg, a comparer avec &fov=40 dans le jeu). Outil de comparaison : cmp-bq3.jpg (avant) et cmp-bq4.jpg (apres).
+- Maison d'angle 1204_14140:55 (cap 332-334 deg, 23 m, 5 x 5 m) IDENTIFIEE : creppi gris-bleu (rendu 110,109,122 contre 108,112,124 sur la photo), pignon sud avec panneau publicitaire violet (« escape game », 2,4 x 2,8 m, pose a 2,5 m du sol). Nouveaux champs FACADES_PORT : roof, panel (mur repere par sa position). Fenetres des etages supprimees sur le mur du panneau.
+- Limites : le pignon est plus sombre dans le jeu que sur la photo (direction de la lumiere differente) ; le toit reste rouge (la texture de tuile ne peut pas devenir orange) ; le texte du panneau n'est pas reproduit ; l'annexe a toit orange a droite et les maisons suivantes de la rue ne sont pas traitees.
+- NON modifie : 1204_14140:187 (immeuble CAPVIE au pignon aveugle) car l'emprise OSM fusionne le grand pignon (16 m) et des annexes basses : le jeu monte tout a 16 m avec des fenetres ; le corriger demande de redecouper l'emprise. La maison verte a volets (57/66, cap ~305) et le pignon blanc a bardage ne correspondent pas en hauteur : laisses intacts.
+- Outils : la camera du jeu accepte &fov=<degres vertical> ; Street View : le parametre « y » de l'URL est le champ VERTICAL (75y = 117 deg en largeur).
