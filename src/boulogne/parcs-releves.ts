@@ -92,6 +92,10 @@ export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vid
   { nom: "Bois a l est du boulevard de la Liberte (Le Portel, flanc du Mont Soleil)", ring: [[-1783.0, 2442.0], [-1749.3, 2444.7], [-1711.8, 2447.5], [-1712.9, 2508.5], [-1739.8, 2503.8], [-1760.9, 2499.2], [-1779.8, 2498.9], [-1783.8, 2484.1], [-1781.3, 2465.2]], vides: [] },
   { nom: "Maison de quartier, ecole Jacques Prevert et parc de jeux (Saint-Martin)", ring: [[2127.6, -119.1], [2153.1, -124.7], [2152.9, -112.7], [2135.1, -110.7], [2127.5, -114.0]], vides: [] },
 ]
+export const MASSIFS_PARCS: Array<[number, number, number, number, number, number]> = [
+  [581.8, -63.6, 579.0, -51.6, 2.2, 0], // Square Mariette-Pacha
+  [563.6, -39.0, 570.1, -35.4, 2.0, 0], // Square Mariette-Pacha
+]
 export const HAIES_PARCS: Array<[number, number, number, number]> = [
   [534.7, -38.6, 547.9, -49.6], // Square Mariette-Pacha
 ]

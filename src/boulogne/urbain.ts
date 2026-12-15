@@ -5,7 +5,7 @@ import { frame, type Network, type Road } from './rues.ts'
 import type { Footprint, Mesh } from './batiments.ts'
 import { inRemparts, rempartsOff } from './remparts.ts'
 import { ARBRES_RELEVES } from './arbres-releves.ts'
-import { ARBRES_PARCS, BOIS_PARCS, HAIES_PARCS } from './parcs-releves.ts'
+import { ARBRES_PARCS, BOIS_PARCS, HAIES_PARCS, MASSIFS_PARCS } from './parcs-releves.ts'
 
 export type Osm = {
   points: Array<{ x: number; z: number; highway?: string; amenity?: string; shop?: string; barrier?: string; natural?: string; historic?: string; man_made?: string; tourism?: string; name?: string; building?: string }>
@@ -64,7 +64,7 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
   }
   // eau (à 2 m près) et sentiers : la végétation relevée ne pousse ni dans le lit d'une rivière ni sur un chemin
   const wetNear = (x: number, z: number) => water(x, z) || water(x + 2, z) || water(x - 2, z) || water(x, z + 2) || water(x, z - 2)
-  const onPath = (x: number, z: number, margin = 2.4) => net.roads.some((r) => r.kind === 'Sentier' && (r.level <= 0 || r.ronde) && r.pts.some((a, i) => {
+  const onPath = (x: number, z: number, margin = 3.6) => net.roads.some((r) => r.kind === 'Sentier' && (r.level <= 0 || r.ronde) && r.pts.some((a, i) => {
     const b = r.pts[i + 1]
     if (!b) return false
     const dx = b[0] - a[0], dz = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1)))
@@ -142,6 +142,13 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
     // haut : arbres d'alignement hauts à houppier ovale (forme ovale haute du moteur), d'après Street View du square Mariette
     trees.push({ x, z, y: y(x, z), size: haut ?? 0.95 + Math.abs(x * 3 % 0.3), kind: haut && haut > 1.5 ? 1 : Math.abs(Math.floor(x)) % 3, turn: Math.abs(z * 7 % 6.28) })
     obstacles.push([x, z, 0.18]); add('arbres relevés')
+    // quai Gambetta (Street View 2020) : arbres isolés en fosse carrée bordée de granit gris, paillis brun
+    if (ARBRES_RELEVES.some(([a, b]) => a === x && b === z)) {
+      const base = y(x, z)
+      box(x, base, z, 0.03, 1.5, 0.05, 1.5, 0, '#4b3a2b')
+      for (const [dx, dz, w, d] of [[0, -0.8, 1.7, 0.14], [0, 0.8, 1.7, 0.14], [-0.8, 0, 0.14, 1.5], [0.8, 0, 0.14, 1.5]] as const) box(x + dx, base, z + dz, 0.06, w, 0.12, d, 0, '#8d8f91')
+      add('fosses d\'arbres')
+    }
   }
   // bois et haies de parcs relevés sur satellite (contours lus à la main ; arbres d'un bois sur grille de 6 m décalée de façon fixe)
   if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) {
@@ -156,6 +163,20 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
         trees.push({ x, z, y: y(x, z), size: 1.0 + h * 0.6, kind: Math.floor(h2 * 3), turn: h * 6.28 }); obstacles.push([x, z, 0.2]); used = true
       }
       if (used) add('bois relevés')
+    }
+    // massifs fleuris : bande de petites touffes (rose, blanc, jaune, rouge) sur bordure de pierre claire
+    for (const [ax, az, bx, bz, w] of MASSIFS_PARCS) {
+      const length = Math.hypot(bx - ax, bz - az), n = Math.max(2, Math.round(length / 0.9)), a = Math.atan2(-(bz - az), bx - ax), nx = (bz - az) / length, nz = -(bx - ax) / length
+      const fleurs = ['#a8607a', '#d9d4c6', '#c2a44a', '#94464c', '#76608c']
+      for (let i = 0; i < n; i++) {
+        const t = (i + 0.5) / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t
+        if (!inside(x, z) || net.onRoad(x, z, -1, 0.1) || net.inBuilding(x, z)) continue
+        const base = y(x, z), h1 = Math.abs(Math.sin(i * 12.9898 + ax) * 4375.5) % 1
+        box(x, base, z, 0.18, length / n + 0.05, 0.36, w, a, '#4d6b36') // feuillage
+        for (const [o, d] of [[-0.4, 0], [-0.13, 0.31], [0.14, 0.57], [0.4, 0.83]] as const) { const j = (Math.abs(Math.sin((i + d * 9) * 78.233 + bx) * 9371.7) % 1 - 0.5) * 0.5; box(x + nx * w * o + (bx - ax) / length * j, base, z + nz * w * o + (bz - az) / length * j, 0.36 + j * 0.2, 0.24, 0.07 + Math.abs(j) * 0.12, 0.24, a + j, fleurs[Math.floor((h1 + d) * 5) % 5]!) }
+      }
+      for (const o of [-0.5, 0.5]) { const cx = (ax + bx) / 2 + nx * w * o, cz = (az + bz) / 2 + nz * w * o; box(cx, y(cx, cz), cz, 0.05, length, 0.1, 0.12, a, '#cfc9bb') }
+      add('massifs fleuris')
     }
     for (const [ax, az, bx, bz] of HAIES_PARCS) {
       const length = Math.hypot(bx - ax, bz - az), n = Math.ceil(length / 2.5)

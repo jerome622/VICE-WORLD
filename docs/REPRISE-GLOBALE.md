@@ -144,3 +144,9 @@ Pas encore : Saint-Martin-Boulogne (rues), fosses/paillages/massifs.
 
 ## Saint-Martin-Boulogne (16/12)
 Maison de quartier, ecole maternelle Jacques Prevert et parc de jeux (satellite 90 m, lecture sur agrandissement) : 11 arbres releves un par un (square Isabelle Nacry, entourage du parc de jeux, abords du centre d'action sociale) + 1 petit bois de jardins ouvriers a l'est de l'ecole. Cour de l'ecole, aire de jeux (sols colores), batiments et parkings gardes degages. Aucun alignement invente : les rues voisines n'ont pas de rangees lisibles. Captures v-sm-av/ap-s.jpg. Street View non utilise ici (interieur d'ilot).
+
+## Finitions des espaces verts (16/12)
+- Fosses d'arbres du quai Gambetta (reference : Street View 2020, arbres isoles en fosse carree bordee de granit gris avec paillis brun) : les 15 arbres releves du quai ont chacun une fosse de 1,5 m, bordure grise de 12 cm, paillis sombre. Dimensions ESTIMEES (non mesurees). Capture v-fos-ap-q.jpg.
+- Massifs fleuris (MASSIFS_PARCS dans parcs-releves.ts, rendu dans urbain.ts) : 2 parterres releves sur satellite au square Mariette-Pacha (bande de 2 m, bordure de pierre claire, touffes de 4 teintes attenuees). Couleurs, essences et hauteurs supposees ; le rendu reste simple (dalle verte et touffes carrees). Captures v-mas-ap-m.jpg et v-mas3-ap-m.jpg.
+- Bois : marge des sentiers portee a 3,6 m ; le debordement de houppiers sur le chemin du Bois Farjon reste visible d'en haut (les anciens arbres du jeu, non touches, y contribuent ; capture v-fos-ap-f.jpg).
+- Pas fait : bordures et paillages des autres parcs (aucune reference nette trouvee sur satellite), haies taillees autres que Mariette, massifs de Nausicaa/Tintelleries (non vus).
