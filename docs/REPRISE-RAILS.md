@@ -51,6 +51,9 @@ Données modifiées à la main (sauvegardes dans `F:\VICE-WORLD-sauvegarde-avant
 ## Reprise 7 du 15/12 : bosse de ballast sous les ponts supprimée (section 36)
 - Plafonnement des crêtes étroites de voie (corde ±35 m + 0,6 m). Vérifié Conincthun, Madare, Boulogne-Ville.
 
+## Reprise 8 du 15/12 : revue des 16 aiguillages et des tramways (section 37)
+- Aiguillages : 7 sont de simples jonctions, 5 hors réseau, 4 douteux : rien à reconstruire sans donnée. Tramways : pas de tracé en ligne (archives nationales TT 2349-2350 seulement).
+
 ## Prochaines actions possibles
 1. Valider à l'œil avec l'utilisateur (rien testé à la main) : signaux, auvents, talus, ponts, gare.
 2. Hall à toit courbe et façade vitrée de Boulogne-Ville (BLOQUÉ : plans de la reconstruction de 1962-63 ou mesures à fournir, voir section 32) ; abri vitré du quai de Wimereux ; glissières et séparateurs des ponts.

@@ -574,3 +574,8 @@ Résultat : AUCUNE information supplémentaire exploitable ; les ouvrages de la 
 - Correction (`hauteurs()` de `rails.ts`, voies hors ponts) : la hauteur de voie est plafonnée à 0,6 m au-dessus de la corde entre les points situés à 35 m de part et d'autre ; les creux (tranchées) ne sont pas touchés, les extrémités restent sur le sol réel.
 - Vérifié en capture : Conincthun (bosse disparue), Madare (pont routier au-dessus d'une voie plate), Boulogne-Ville (aucun changement visible). Captures : `ballast-conincthun-avant.jpg`, `ballast-conincthun-apres.jpg`.
 - Non vérifié : tous les autres secteurs ; une vraie butte courte (moins de 70 m) de plus de 0,6 m serait aplatie à tort.
+
+## 37. Aiguillages non reconstruits et anciennes emprises : nouvelle revue (15/12/2026)
+
+- 16 aiguillages (liste dans `rails-aiguillages.csv`) : 5 « hors des voies retenues » ou hors des six communes (pas de voie dans le réseau), 7 « nœud à 2 branches » (ce n'est pas un aiguillage : simple jonction de deux tronçons d'une même voie, rien à ajouter), 1 divergence de 0,7 degré (deux voies quasi parallèles : géométrie OSM imprécise), 1 appareil à 3 branches incohérentes, 3 appareils à 4 branches (traversée-jonction ou bretelle, configuration non documentée). Aucune source nouvelle sur leur topologie : rien reconstruit, rien inventé.
+- Tramways : nouvelle recherche web. Les archives nationales (cote TT 2349-2350) listent deux réseaux (1875-1898 et 1906-1929), la Compagnie des Chemins de Fer Économiques du Nord a obtenu en 1890 une ligne métrique Boulogne - Le Portel, exploitation électrique (TEB) jusqu'en 1951 : AUCUN tracé rue par rue accessible en ligne. Aucune emprise ajoutée.
