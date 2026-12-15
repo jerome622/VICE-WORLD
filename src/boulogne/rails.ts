@@ -3,7 +3,7 @@
 // Chaque voie est lissée, posée sur le relief, puis construite par cases de 250 m dès que le sol de la case est chargé :
 // ballast, deux rails à profil réel (écartement 1,435 m), traverses béton (près de la caméra), passages à niveau affleurants,
 // ponts (tablier à altitude interpolée entre les culées, piles si le vide dépasse 2 m), quais, heurtoirs, signaux, portails de tunnel.
-// Pas dessinés : tunnels (sous terre), caténaires, lames et cœurs d'aiguillage, barrières de passage à niveau.
+// Pas dessinés : tunnels (sous terre), lames et cœurs d'aiguillage, barrières de passage à niveau.
 import * as THREE from 'three'
 
 type Voie = { id: number; t: string; b: number; tn: number; e: number; ns: number[]; pts: number[] }
@@ -62,6 +62,14 @@ class Maillage {
     const co = Math.cos(yaw), si = Math.sin(yaw), b0 = this.pos.length / 3
     for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) { const x = sx * lx / 2, z = sz * lz / 2; this.pos.push(cx + x * co + z * si, cy + sy * ly / 2, cz - x * si + z * co) }
     for (const q of [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]]) this.idx.push(b0 + q[0]!, b0 + q[1]!, b0 + q[2]!, b0 + q[0]!, b0 + q[2]!, b0 + q[3]!)
+  }
+  // tube carré entre deux points (fils de caténaire, consoles, tirants)
+  tube(ax: number, ay: number, az: number, bx: number, by: number, bz: number, r: number) {
+    const dx = bx - ax, dy = by - ay, dz = bz - az, l = Math.hypot(dx, dy, dz) || 1
+    let ux = -dz, uz = dx; const ul = Math.hypot(ux, uz); if (ul < 1e-6) { ux = 1; uz = 0 } else { ux /= ul; uz /= ul }
+    const vx = (dy * uz) / l, vy = (dz * ux - dx * uz) / l, vz = (-dy * ux) / l, b0 = this.pos.length / 3
+    for (const [x, y, z] of [[ax, ay, az], [bx, by, bz]] as const) for (const [su, sv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) this.pos.push(x + (ux * su + vx * sv) * r, y + vy * sv * r, z + (uz * su + vz * sv) * r)
+    for (let k = 0; k < 4; k++) { const a = b0 + k, b = b0 + (k + 1) % 4, c = a + 4, d = b + 4; this.idx.push(a, c, b, b, c, d) }
   }
   geometrie(avecUv: boolean) {
     const g = new THREE.BufferGeometry()
@@ -374,6 +382,40 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     })
   }
 
+  // ===== CATÉNAIRES (voies électrifiées 25 kV, champ « electrified » d'OpenStreetMap) =====
+  // Poteaux tous les 60 m sur le côté de la voie, hors de toutes les voies voisines (2,1 m au moins de l'axe de n'importe quelle voie) ; une voie sans place pour son propre poteau
+  // s'appuie sur le poteau voisin le plus proche (jusqu'à 14 m : console longue). Fil de contact à 5,3 m au-dessus du rail, porteur au-dessus avec pendules, zigzag de 20 cm.
+  // Le type réel des poteaux et des portiques, et leur côté, ne sont pas documentés : forme générique en acier galvanisé. &caten=non les retire.
+  const CAT = new URLSearchParams(location.search).get('caten') !== 'non'
+  const H_FIL = 5.5 // fil de contact au-dessus du dessus de ballast (le rail dépasse de 0,21 m)
+  const PORTEE = 60
+  const kc = (x: number, z: number) => `${Math.floor(x / 8)},${Math.floor(z / 8)}`
+  const gv = new Map<string, number[]>()
+  for (const vo of vos) { if (vo.v.tn) continue; for (const p of vo.d) { const k = kc(p.x, p.z); let a = gv.get(k); if (!a) { a = []; gv.set(k, a) } a.push(p.x, p.z) } }
+  const distVoie = (x: number, z: number) => { let m = 1e9; const cx = Math.floor(x / 8), cz = Math.floor(z / 8); for (let i = -1; i <= 1; i++) for (let j = -1; j <= 1; j++) { const a = gv.get(`${cx + i},${cz + j}`); if (a) for (let k = 0; k < a.length; k += 2) { const e = Math.hypot(a[k]! - x, a[k + 1]! - z); if (e < m) m = e } } return m }
+  type Poteau = { x: number; z: number; yaw: number; i: number; vo: Vo }
+  const poteaux: Poteau[] = [], gp = new Map<string, Poteau[]>()
+  const appui = new Map<Vo, Map<number, Poteau | null>>()
+  const poteauProche = (x: number, z: number, r: number) => { let m: Poteau | null = null, d = r; const cx = Math.floor(x / 8), cz = Math.floor(z / 8); for (let i = -2; i <= 2; i++) for (let j = -2; j <= 2; j++) for (const q of gp.get(`${cx + i},${cz + j}`) ?? []) { const e = Math.hypot(q.x - x, q.z - z); if (e < d) { d = e; m = q } } return m }
+  let sansAppui = 0
+  if (CAT) for (const vo of vos) {
+    if (!vo.v.e || vo.v.tn) continue
+    const ap = new Map<number, Poteau | null>(); appui.set(vo, ap)
+    for (let i = 1; i < vo.d.length; i++) {
+      if (Math.floor(vo.d[i]!.s / PORTEE) === Math.floor(vo.d[i - 1]!.s / PORTEE)) continue
+      const p = vo.d[i]!, q0 = vo.d[i - 1]!, q1 = vo.d[Math.min(vo.d.length - 1, i + 1)]!, l = Math.hypot(q1.x - q0.x, q1.z - q0.z) || 1, tx = (q1.x - q0.x) / l, tz = (q1.z - q0.z) / l
+      let pt = poteauProche(p.x, p.z, 6)
+      if (!pt) for (const off of [3.2, -3.2, 3.8, -3.8, 4.6, -4.6]) {
+        const x = p.x - tz * off, z = p.z + tx * off
+        if (distVoie(x, z) < 2.1 || poteauProche(x, z, 2.5)) continue
+        pt = { x, z, yaw: yawDe(tx, tz), i, vo }; poteaux.push(pt); const k = kc(x, z); let a = gp.get(k); if (!a) { a = []; gp.set(k, a) } a.push(pt); break
+      }
+      if (!pt) pt = poteauProche(p.x, p.z, 14)
+      if (!pt) sansAppui++
+      ap.set(i, pt)
+    }
+  }
+
   const batirCase = (c: Case): boolean => {
     const M: Tampons = {}; for (const k of Object.keys(mats)) M[k] = new Maillage()
     const trav: number[] = [], audit: number[] = []
@@ -401,6 +443,28 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
           let proche = 99; for (const q of data.pn) { const e = Math.hypot(x - q.x, z - q.z); if (e < proche) proche = e }
           if (proche < R_PN - 0.4) continue
           trav.push(x, y + H_TRAVERSE - H_BALLAST - 0.1, z, Math.atan2(-nz, nx), 1)
+        }
+      }
+      if (CAT && sg.vo.v.e) { // caténaire : fil de contact, porteur, pendules, puis consoles et poteaux de la case
+        const vo = sg.vo, ap = appui.get(vo)
+        const zz = (u: number) => { const f = (u / (2 * PORTEE) - Math.floor(u / (2 * PORTEE))) * 2; return 0.2 * (f < 1 ? 2 * f - 1 : 3 - 2 * f) } // zigzag
+        const W = (i: number) => { const q = st[i]!, d = zz(q.s); return { x: q.x + q.nx * d, z: q.z + q.nz * d, y: q.y + H_FIL, dm: 0.3 + 0.95 * Math.cos(Math.PI * q.s / PORTEE) ** 2 } }
+        const pts: number[] = [0]; for (let i = 1; i < st.length - 1; i++) if ((sg.a + i) % 2 === 0) pts.push(i); pts.push(st.length - 1)
+        for (let k = 0; k + 1 < pts.length; k++) {
+          const A = W(pts[k]!), B = W(pts[k + 1]!)
+          M.acier!.tube(A.x, A.y, A.z, B.x, B.y, B.z, 0.025); M.acier!.tube(A.x, A.y + A.dm, A.z, B.x, B.y + B.dm, B.z, 0.03)
+          if ((sg.a + pts[k]!) % 4 === 0) M.acier!.tube(A.x, A.y, A.z, A.x, A.y + A.dm, A.z, 0.012)
+        }
+        for (let i = 1; i < st.length; i++) {
+          const pt = ap?.get(sg.a + i); if (!pt) continue
+          const Wp = W(i), ym = Wp.y + Wp.dm
+          M.coeur!.tube(pt.x, ym + 0.12, pt.z, Wp.x, ym + 0.12, Wp.z, 0.06); M.coeur!.tube(pt.x, ym + 1.1, pt.z, Wp.x, ym + 0.12, Wp.z, 0.04) // console et tirant
+          if (pt.vo === vo && pt.i === sg.a + i) { // le poteau est construit avec la voie qui l'a créé
+            const y0 = st[i]!.y - 0.6, top = ym + 1.3, cy = (y0 + top) / 2, tx = -Math.sin(pt.yaw), tz = -Math.cos(pt.yaw)
+            for (const o of [-0.11, 0.11]) M.coeur!.boite(pt.x + tx * o, cy, pt.z + tz * o, 0.28, top - y0, 0.04, pt.yaw)
+            M.coeur!.boite(pt.x, cy, pt.z, 0.04, top - y0, 0.26, pt.yaw)
+            M.beton!.boite(pt.x, st[i]!.y - 0.15, pt.z, 0.8, 0.9, 0.8, pt.yaw)
+          }
         }
       }
       if (sg.vo.v.b) { // pont : longerons, tablier, piles
@@ -461,6 +525,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
 
   // CONTRÔLES (essais) : état de la construction, et écart entre le ballast et la surface réellement dessinée dans un rayon donné
   const w = window as unknown as Record<string, unknown>
+  w.__caten = () => ({ poteaux: poteaux.length, sansAppui })
   w.__railsEtat = () => ({ cases: cases.size, faites: [...cases.values()].filter((c) => c.fait).length, traverses: [...cases.values()].reduce((a, c) => a + (c.traverses?.count ?? 0), 0), voies: vos.length })
   w.__aiguillages = () => appareils.map((a) => ({ id: a.id, x: a.x, z: a.z, genre: a.genre, etat: a.etat, cote: a.cote, angle: a.angle, rf: a.rf, fx: a.fx, fz: a.fz, branches: a.br.length, voies: [...new Set(a.br.map((b) => b.vo.v.id))], fait: faits.has(a.id), entree: a.entree?.vo.v.id, droite: a.droite?.vo.v.id, devie: a.devie?.vo.v.id, ldev: a.devie ? Math.round(longBr(a.devie)) : 0, ldroite: a.droite ? Math.round(longBr(a.droite)) : 0, nfin: a.devie ? a.devie.vo.v.ns[a.devie.dir > 0 ? a.devie.vo.v.ns.length - 1 : 0] : 0 }))
   w.__railsStats = () => { let m = 0, t = 0, im = 0; for (const c of cases.values()) { for (const me of c.meshes) { m++; t += (me.geometry.index?.count ?? 0) / 3 } im += c.traverses?.count ?? 0 } return { maillesRails: m, trianglesRails: Math.round(t), traversesInstanciees: im } }
