@@ -41,15 +41,37 @@ const inside = (ring: number[], x: number, z: number) => {
   }
   return odd
 }
-const quayMaterial = new THREE.MeshStandardMaterial({ color: '#9d9a92', roughness: 0.9, side: THREE.DoubleSide, flatShading: true })
+// blocs de pierre ou de béton gris appareillés en assises décalées, joints sombres, salissures : texture générique de mur de quai (aucune photo copiée)
+function texQuai() {
+  const c = document.createElement('canvas'); c.width = c.height = 256
+  const g = c.getContext('2d')!
+  g.fillStyle = '#4a4843'; g.fillRect(0, 0, 256, 256)
+  const rows = 4, hh = 256 / rows
+  for (let r = 0; r < rows; r++) {
+    const n = 3, w = 256 / n, off = (r % 2) * w / 2
+    for (let k = -1; k <= n; k++) {
+      const v = 128 + Math.random() * 40
+      g.fillStyle = `rgb(${v},${v - 4},${v - 12})`; g.fillRect(k * w + off + 3, r * hh + 3, w - 6, hh - 6)
+      for (let i = 0; i < 40; i++) { const a = (Math.random() - 0.5) * 30; g.fillStyle = `rgba(${a > 0 ? 255 : 0},${a > 0 ? 255 : 0},${a > 0 ? 255 : 0},0.05)`; g.fillRect(k * w + off + 3 + Math.random() * (w - 6), r * hh + 3 + Math.random() * (hh - 6), 3 + Math.random() * 12, 2 + Math.random() * 8) }
+    }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
+  return t
+}
+const quayMaterial = new THREE.MeshStandardMaterial({ color: '#ffffff', map: texQuai(), roughness: 0.92, side: THREE.DoubleSide })
 
 // Le relief (un point tous les 5 m) dessine des dents au bord de l'eau : un massif droit suit le tracé IGN du quai.
 // FACE avance dans l'eau et BACK recouvre la terre, assez pour cacher les dents. Coordonnées IGN en décimètres.
 export function quayEdges(s: Sector, g: Ground) {
   const FACE = 2.5, BACK = 4
   const wet = (x: number, z: number) => g.water.some((rings) => rings.reduce((odd, ring) => inside(ring, x * 10, z * 10) ? !odd : odd, false))
-  const positions: number[] = []
-  const quad = (a: number[], b: number[], c: number[], d: number[]) => positions.push(...a, ...b, ...c, ...a, ...c, ...d)
+  const positions: number[] = [], uvs: number[] = []
+  let sCum = 0 // abscisse le long du quai (m) : les joints de la texture se suivent d'un tronçon à l'autre
+  // uv : (u0, v0) au coin a, (u1, v1) au coin c ; un bloc fait 1,5 m de large et 0,6 m de haut (la texture a 3 blocs sur 4 assises)
+  const quad = (a: number[], b: number[], c: number[], d: number[], u0 = 0, v0 = 0, u1 = 1, v1 = 1) => {
+    positions.push(...a, ...b, ...c, ...a, ...c, ...d)
+    uvs.push(u0, v0, u1, v0, u1, v1, u0, v0, u1, v1, u0, v1)
+  }
   for (const line of g.quays) for (let i = 2; i < line.length; i += 2) {
     const ax = line[i - 2]! / 10, az = line[i - 1]! / 10, bx = line[i]! / 10, bz = line[i + 1]! / 10
     const length = Math.hypot(bx - ax, bz - az)
@@ -63,14 +85,16 @@ export function quayEdges(s: Sector, g: Ground) {
     const ya = top(ax, az), yb = top(bx, bz)
     const af = [ax + nx * FACE, ya, az + nz * FACE], bf = [bx + nx * FACE, yb, bz + nz * FACE]
     const ab = [ax - nx * BACK, ya, az - nz * BACK], bb = [bx - nx * BACK, yb, bz - nz * BACK]
-    quad(ab, bb, bf, af) // dessus
-    quad(af, bf, [bf[0]!, -2, bf[2]!], [af[0]!, -2, af[2]!]) // paroi
-    quad(ab, af, [af[0]!, -2, af[2]!], [ab[0]!, -2, ab[2]!]) // bouts
-    quad(bf, bb, [bb[0]!, -2, bb[2]!], [bf[0]!, -2, bf[2]!])
+    const u0 = sCum / 4.5, u1 = (sCum + length) / 4.5; sCum += length
+    quad(ab, bb, bf, af, u0, 0, u1, (FACE + BACK) / 4.5) // dessus
+    quad(af, bf, [bf[0]!, -2, bf[2]!], [af[0]!, -2, af[2]!], u0, (ya + 2) / 2.4, u1, 0) // paroi : hauteur en assises
+    quad(ab, af, [af[0]!, -2, af[2]!], [ab[0]!, -2, ab[2]!], 0, 0, 1, 1) // bouts
+    quad(bf, bb, [bb[0]!, -2, bb[2]!], [bf[0]!, -2, bf[2]!], 0, 0, 1, 1)
   }
   if (!positions.length) return null
   const geometry = new THREE.BufferGeometry()
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3))
+  geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2))
   geometry.computeVertexNormals()
   const mesh = new THREE.Mesh(geometry, quayMaterial)
   mesh.receiveShadow = true
