@@ -623,7 +623,8 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
         const gs = U_T.map((u) => groundAt(p.x + p.nx * sgn * u, p.z + p.nz * sgn * u))
         if (gs.some((g) => g === null)) { bases.push(-1); nb.push(0); continue }
         const dev = gs.map((g) => g! - p.y), mx = Math.max(...dev)
-        if (mx < 1.8) { bases.push(-1); nb.push(0); continue }
+        // pente trop raide entre deux points (> 1,3 m de dénivelé par mètre) = mur de culée ou de soutènement, pas un talus : on ne dessine rien (évite les pics verts)
+        if (mx < 1.8 || gs.some((g, j) => Math.abs(g! - (j ? gs[j - 1]! : p.y)) / (U_T[j]! - (j ? U_T[j - 1]! : 0)) > 1.3)) { bases.push(-1); nb.push(0); continue }
         const top = dev.findIndex((d) => d >= mx * 0.85), b0 = m.pos.length / 3
         for (let j = 0; j <= top; j++) { const u = U_T[j]! * sgn; m.pos.push(p.x + p.nx * u, gs[j]! + 0.08, p.z + p.nz * u); m.uv.push(j * 0.35, p.s / 6) }
         bases.push(b0); nb.push(top + 1)
