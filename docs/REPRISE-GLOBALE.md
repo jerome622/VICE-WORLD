@@ -137,3 +137,7 @@ Satellite 100 a 420 m : les quais Hazebrouck / Alfred Giard et les rues du centr
 - Outreau : 7 arbres releves un par un sur satellite 90 m (cour de l'ecole maternelle, devant la mairie, rue du Biez). Pas d'alignement de rue lisible ailleurs a Outreau (rues residentielles, jardins prives : arbres trop petits et epars pour une lecture fiable). Le « jardin public d'Outreau » de Maps est une petite place minerale avec pelouse, a cote de la mairie (non modelisee). Captures v-out-av/ap-o.jpg.
 - Mariette-Pacha : Street View (sept. 2020) montre des arbres d'alignement environ deux fois plus hauts que le mur de rempart voisin. Les 9 arbres de la rangee passent a taille 1,6 (~11 m) avec la forme ovale haute du moteur ; les 4 autres a 1,3. Hauteur ESTIMEE (pas mesuree), essence non identifiee. Format ARBRES_PARCS = [x, z, taille?]. Captures v-mar2/3-ap-b.jpg.
 Pas encore : Le Portel (alignements), Saint-Martin-Boulogne, fosses/paillages/massifs.
+
+## Le Portel (16/12)
+Satellite 110 a 380 m : tissu urbain dense, jardins prives, AUCUN alignement d'arbres lisible dans les rues ni le long du boulevard de la Liberte (pas de rangee, seulement des arbres de jardin trop petits). Rien invente. Ajoute : le bois a l'est du boulevard de la Liberte (flanc ouest du parc du Mont Soleil), 1 contour (parking et aire de jeux exclus). Capture v-por-av/ap-p.jpg. Les dunes/landes du sud-ouest (Cap, route de la Mer) relevent des zones IGN deja rendues.
+Pas encore : Saint-Martin-Boulogne (rues), fosses/paillages/massifs.
