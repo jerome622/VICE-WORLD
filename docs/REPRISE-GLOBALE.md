@@ -1,0 +1,21 @@
+# Reprise globale VICE-WORLD (hors rails)
+
+Dernier état : 15/12/2026, commits locaux depuis `0f81509` (rien poussé).
+
+## Fait
+- Port : coques de bateaux profilées (quille en V arrondi, étrave relevée, tableau arrière), `src/boulogne/monuments.ts` fonction `hull()`. Captures : `docs/rails-annexes/port-bateaux-avant.jpg` / `-apres.jpg`.
+- Quais : murs en pierre appareillée (texture procédurale + UV), `src/boulogne/bords.ts`.
+- Nausicaá : ailettes verticales blanches, seconde bande bleue, corniche (`nausicaa()` dans `monuments.ts`). Captures `nausicaa-avant/apres.jpg`. Aucun plan consulté : relief générique.
+
+## Essais abandonnés (sauvegardés dans F:\VICE-WORLD-sauvegarde-avant-hall\)
+- Écume et sable mouillé le long des rivages (`bords.ts.essai-ecume-non-fonctionnel`) : la mer n'est pas un polygone d'eau dans `*.eau.json` (3 points seulement), le rivage visible vient de la photo ; mon liseré (courbe de niveau -2,5 m du relief) ne s'affichait pas, cause non trouvée. À reprendre en lisant comment `terrain()`/`paint()` dessinent l'eau dans `main.ts`.
+- Passage en gris du sol de `graphismes.ts` : sans effet visible sur le champ de Wimille, retiré.
+
+## Constats (non corrigés)
+- Wimille (1334,-3254) : champ labouré reproduit depuis la photo, teinte terne ; pas un manque de données.
+- Outreau et Le Portel au niveau de la rue : déjà bons. Saint-Martin (1822,1213) : parc avec barrière, correct.
+- Plages de Boulogne : sable uni sans relief ni écume (voir essai ci-dessus). Bateaux : cabines encore en boîtes.
+- Pistes suivantes : cabines et mâts des bateaux, zones industrielles du port (entrepôts bleus unis), relief et textures des plages, Wimereux digue.
+
+## Rails (rappel)
+Voir `docs/REPRISE-RAILS.md` : dernier commit rails `0f81509`.
