@@ -40,6 +40,11 @@ Données modifiées à la main (sauvegardes dans `F:\VICE-WORLD-sauvegarde-avant
 - 16 aiguillages : aucune donnée fiable nouvelle, rien fait.
 - Train des Tintelleries : jamais touché ; ne pas le déplacer sans autorisation.
 
+## Reprise 5 du 15/12 (après 295cf6c) : recherches négatives (section 34 de RAILS-INVENTAIRE.md)
+- Piles N1 / A16 et passerelle de Pont-de-Briques : aucune vue de dessous ni de face (Street View noir ou masqué, satellite vertical flou, web muet). Ouvrages conservés, incertitudes documentées.
+- 16 aiguillages : raisons inchangées, rien reconstruit.
+- Blocage général : tout ce qui reste à faire demande une donnée externe (plans, photos de dessous, tracés historiques datés).
+
 ## Prochaines actions possibles
 1. Valider à l'œil avec l'utilisateur (rien testé à la main) : signaux, auvents, talus, ponts, gare.
 2. Hall à toit courbe et façade vitrée de Boulogne-Ville (BLOQUÉ : plans de la reconstruction de 1962-63 ou mesures à fournir, voir section 32) ; abri vitré du quai de Wimereux ; glissières et séparateurs des ponts.
