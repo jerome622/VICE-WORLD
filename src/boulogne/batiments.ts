@@ -124,6 +124,9 @@ export type Context = {
   streets: number[][] // segments de rue [ax, az, bx, bz] en mètres
 }
 
+// halles dont le toit a été relevé sur la vue satellite
+const TOITS_RELEVES: Record<string, number[]> = { '1201_14141': [3] } // halle du quai Thurot (ActiROUTE / L'Embarcadère)
+
 export function plan(context: Context, index: number) {
   const { sector } = context, building = sector.buildings[index]!, a = context.attributes[index] ?? null
   const { points } = context.prints[index]!
@@ -387,6 +390,23 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
     }
   }
   // toit plat d'entrepôt ou de commerce : groupes de ventilation, exutoires de fumée, bandes d'éclairement zénithal
+  // toits relevés sur la vue satellite Google Maps (équipements réellement visibles) : secteur -> indice
+  if (!p.rise && TOITS_RELEVES[context.sector.id]?.includes(index)) {
+    const along = points.map((q) => q.x * p.ux + q.y * p.uy), a = Math.min(...along), b = Math.max(...along)
+    const angle = Math.atan2(-p.uy, p.ux), world = (u: number, v: number) => ({ x: p.ux * u - p.uy * (p.middle + v), y: p.uy * u + p.ux * (p.middle + v) })
+    const fits = (u: number, v: number, d: number) => [[d, d], [-d, d], [d, -d], [-d, -d]].every(([x, z]) => { const r = world(u + x!, v + z!); return inside(points, r.x, r.y) })
+    const zMid = world((a + b) / 2, 0).y
+    // moitié sud : toit gris-vert à lanternaux carrés en grille ; moitié nord : gris bleuté, quelques lanternaux
+    for (let u = a + 1.5; u < b; u += 3) for (let v = -p.half + 1.5; v < p.half; v += 3) {
+      const q = world(u, v)
+      if (q.y > zMid && fits(u, v, 1.5)) mesh.boxes.push([q.x, p.top(q) + 0.04, q.y, 3.02, 0.06, 3.02, angle, '#5f6d67'])
+    }
+    for (let u = a + 7; u < b - 4; u += 11) for (const v of [-p.half * 0.55, 0, p.half * 0.55]) {
+      const q = world(u, v), sud = q.y > zMid
+      if (!fits(u, v, 1.4)) continue
+      mesh.boxes.push([q.x, p.top(q) + 0.12, q.y, 2.4, 0.1, 2.4, angle, sud ? '#27323a' : '#3c4850'])
+    }
+  } else
   if (!p.rise && (industrial || f === 'commerce') && p.height > 3.5) {
     const along = points.map((q) => q.x * p.ux + q.y * p.uy), a = Math.min(...along), b = Math.max(...along)
     const angle = Math.atan2(-p.uy, p.ux), world = (u: number, v: number) => ({ x: p.ux * u - p.uy * (p.middle + v), y: p.uy * u + p.ux * (p.middle + v) })

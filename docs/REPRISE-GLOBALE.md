@@ -58,3 +58,7 @@ Les zones IGN avaient toutes le meme arbre arrondi de taille uniforme. Maintenan
 
 ## Digue de Wimereux : nuit et pluie (verifie)
 Pluie : sable fonce, mur et promenade lisibles. Nuit : le sable ressortait trop clair, assombri de 45 % la nuit (graphismes.ts, sauvegarde graphismes.ts.avant-sable-nuit). Le mur reste peu visible la nuit (sombre comme le reste), sans eclairage propre. Captures : digue-nuit-apres.jpg, digue-pluie-apres.jpg.
+
+## Halle du quai Thurot : toit documente (1re halle relevee individuellement)
+Observe : vue satellite Google Maps (Airbus/Maxar) du quai Thurot : grande halle (~100 x 45 m) a toit plat en deux zones, gris-bleute au nord, gris-vert au sud avec grille de lanternaux carres sombres. Identification : position calculee (geo.py) = batiment 1201_14141 indice 3. Table TOITS_RELEVES dans batiments.ts : ces batiments recoivent ce toit a la place des bandes/centrales generiques. Captures : halle-thurot-toit-avant/apres.jpg.
+NON observe : facades de cette halle (Street View de 2016 ne la montre pas ; le bleu des murs reste suppose), nombre exact de lanternaux (approx.). Les 4 styles de facades au hasard restent pour les autres halles. Constat : les donnees IGN du jeu n'ont pas de matiere de mur pour ces batiments (murs/toit = null). Sauvegarde : batiments.ts.avant-thurot.
