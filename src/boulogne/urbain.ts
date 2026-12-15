@@ -221,7 +221,10 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
   }
 
   // enseignes : sur la façade la plus proche du commerce ou de l'équipement, avec son vrai nom
-  for (const p of osm.points) {
+  // enseignes mal placées par OSM, corrigées d'après Street View (juillet 2021, rue Nationale) : le magasin est sur l'immeuble jaune, un bâtiment plus au nord-ouest
+  const POI_CORRIGES: Record<string, [number, number]> = { WebDealAuto: [735, 669] }
+  for (const p0 of osm.points) {
+    const p = POI_CORRIGES[p0.name ?? ''] && !(typeof location !== 'undefined' && location.search.includes('releves=non')) ? { ...p0, x: POI_CORRIGES[p0.name!]![0], z: POI_CORRIGES[p0.name!]![1] } : p0
     if (!p.name || !(p.shop || p.amenity || p.tourism || p.historic)) continue
     let best: { x: number; z: number; angle: number; d: number; length: number; ground: number } | null = null
     prints.forEach((print, id) => {
