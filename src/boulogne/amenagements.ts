@@ -60,10 +60,18 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
   }))
   decor.vegetation.forEach((zone, n) => {
     const hedge = zone.nature === 'Haie'
-    scatter(zone.ring, hedge ? 1.1 : 5.5, n, (x, z, random) => {
+    // essences : 6 = conifère, 7 = peuplier, 8 = arbuste ; le reste sont les feuillus arrondis (0 à 2)
+    const peuple = zone.nature === 'Peupleraie', lande = zone.nature === 'Lande ligneuse', verger = zone.nature === 'Verger', conifere = /conifères/.test(zone.nature)
+    scatter(zone.ring, hedge ? 1.1 : peuple ? 4 : lande ? 2.6 : verger ? 6.5 : conifere ? 4.5 : 5.5, n, (x, z, random) => {
       if (hedge) {
         if (clear(x, z, 0.6, 0.6) && free(x, z, 0.4) && !(!rempartsOff() && inRemparts(x, z) && onPath(x, z, 0.9))) { props.push({ x, y: surfaceAt(sector, x, z), z, angle: random() * 6.28, kind: 'haie' }); take(x, z, 0.4) }
-      } else if (clear(x, z, 3, 1.5) && free(x, z, 2)) plant(x, z, 0.8 + random() * 0.7, Math.floor(random() * 3), random)
+      } else if (lande) { if (clear(x, z, 1.5, 1) && free(x, z, 0.8)) plant(x, z, 0.7 + random() * 0.8, 8, random) }
+      else if (peuple) { if (clear(x, z, 2, 1.5) && free(x, z, 1.4)) plant(x, z, 1 + random() * 0.4, 7, random) }
+      else if (verger) { if (clear(x, z, 2, 1.5) && free(x, z, 1.5)) plant(x, z, 0.55 + random() * 0.2, Math.floor(random() * 3), random) }
+      else if (clear(x, z, 3, 1.5) && free(x, z, 2)) {
+        const r = random(), mixte = zone.nature === 'Forêt fermée mixte' ? 0.5 : zone.nature === 'Bois' ? 0.07 : 0
+        plant(x, z, 0.7 + random() * random() * 1.1 + random() * 0.4, conifere || r < mixte ? 6 : Math.floor(random() * 3), random)
+      }
     })
   })
 

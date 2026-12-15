@@ -67,8 +67,9 @@ function profile(points: Array<[number, number]>, width: number) {
 export function createNature() {
   const trunk = new THREE.CylinderGeometry(0.11, 0.19, 3, 7).translate(0, 1.5, 0)
   const crowns = [crown(5, 2, 1.8, 4.2, 120), crown(23, 1.5, 2.5, 4.6, 110), crown(57, 2.4, 1.5, 3.9, 130), crown(91, 1.7, 2.1, 4.4, 100), crown(137, 2.2, 1.9, 4.1, 120), crown(211, 1.2, 2.8, 4.8, 100)]
+  crowns.push(crown(301, 1.15, 3.3, 3.8, 110, 1), crown(333, 0.85, 3.8, 5.2, 100, 1), crown(353, 1.1, 0.8, 0.9, 70, 0.8))
   const bark = new THREE.MeshStandardMaterial({ color: '#5a4637', roughness: 1 })
-  const foliage = [leaves('#4f7a36'), leaves('#5f8240'), leaves('#456b3a')]
+  const foliage = [leaves('#4f7a36'), leaves('#5f8240'), leaves('#456b3a'), leaves('#2d5236'), leaves('#78993f'), leaves('#5c7b3d')]
   // haies : trois touffes de feuilles (40 cartes = 80 triangles, comme l'ancienne boule)
   const hedges = [crown(7, 0.75, 0.6, 0.65, 40, 0.6), crown(31, 0.65, 0.75, 0.75, 40, 0.55), crown(67, 0.85, 0.5, 0.55, 40, 0.6)]
   const box = new THREE.BoxGeometry(1, 1, 1)
@@ -79,7 +80,7 @@ export function createNature() {
   const body = profile([[-half, 0.35], [half, 0.35], [half, 0.78], [half - 0.9, 0.93], [-half + 0.5, 0.96], [-half, 0.85]], CAR.width)
   const cabin = profile([[-1.55, 0.94], [1.05, 0.92], [0.35, 1.45], [-1.0, 1.47]], CAR.width - 0.12)
 
-  const distant = [crown(5, 2, 1.8, 4.2, 24, 2.2), crown(23, 1.5, 2.5, 4.6, 22, 2.2), crown(57, 2.4, 1.5, 3.9, 26, 2.2), crown(91, 1.7, 2.1, 4.4, 20, 2.2), crown(137, 2.2, 1.9, 4.1, 24, 2.2), crown(211, 1.2, 2.8, 4.8, 20, 2.2)]
+  const distant = [crown(5, 2, 1.8, 4.2, 24, 2.2), crown(23, 1.5, 2.5, 4.6, 22, 2.2), crown(57, 2.4, 1.5, 3.9, 26, 2.2), crown(91, 1.7, 2.1, 4.4, 20, 2.2), crown(137, 2.2, 1.9, 4.1, 24, 2.2), crown(211, 1.2, 2.8, 4.8, 20, 2.2), crown(301, 1.15, 3.3, 3.8, 22, 2.2), crown(333, 0.85, 3.8, 5.2, 20, 2.2), crown(353, 1.1, 0.8, 0.9, 16, 1.6)]
   const styles: CarStyle[] = ['sedan', 'compact', 'wagon', 'suv', 'van', 'sedan2', 'sedan3', 'compact2', 'compact3', 'suv2', 'suv3', 'suv4']
   const body2 = carPaint('#ffffff')
   function build(trees: Tree[], props: Prop[], cars: Car[], fine = true) {
@@ -98,12 +99,12 @@ export function createNature() {
       group.add(mesh)
       return mesh
     }
-    instances(trunk, bark, trees.map((t) => [t.x, t.y, t.z, t.turn, t.size, t.size, t.size]), true)
+    instances(trunk, bark, trees.filter((t) => t.kind !== 8).map((t) => [t.x, t.y, t.z, t.turn, t.size, t.size, t.size]), true)
     // chaque arbre a sa teinte
     const tints = ['#ffffff', '#d9e6c4', '#fff2c9', '#c4dccb', '#e8e0b8']
     // au loin : cinq fois moins de feuilles, plus grandes
     ;(fine ? crowns : distant).forEach((geometry, k) => {
-      const mesh = instances(geometry, foliage[k % foliage.length]!, trees.filter((t) => t.kind + (Math.floor(t.turn * 13) % 2) * 3 === k).map((t) => [t.x, t.y, t.z, t.turn, t.size, t.size * (0.9 + (t.turn % 1) * 0.25), t.size, tints[Math.floor(t.turn * 7) % tints.length]!]), true)
+      const mesh = instances(geometry, foliage[k < 6 ? k % 3 : k - 3]!, trees.filter((t) => (t.kind >= 6 ? t.kind : t.kind + (Math.floor(t.turn * 13) % 2) * 3) === k).map((t) => [t.x, t.y, t.z, t.turn, t.size, t.size * (0.9 + (t.turn % 1) * 0.25), t.size, tints[Math.floor(t.turn * 7) % tints.length]!]), true)
       if (mesh) mesh.userData.noAO = true
     })
     hedges.forEach((geometry, k) => {
