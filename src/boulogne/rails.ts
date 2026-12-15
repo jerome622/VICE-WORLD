@@ -24,6 +24,8 @@ const ORIGINE_CASE = -3250
 const ECART = 0.7175 // demi-entraxe des rails (écartement 1,435 m)
 const R_RAILS = 1100 // distance d'affichage des cases (m)
 const R_TRAVERSES = 170 // distance d'affichage des traverses 3D (m)
+const R_DETAIL = 500 // distance d'affichage des petits détails (caténaires, mâts de signaux, balustrades, bandes) : au-delà, seuls ballast, rails, béton et pierre restent
+const DETAIL = new Set(['acier', 'blanc', 'noir', 'rouge', 'coeur'])
 const R_PN = 3.8 // rayon d'effet d'un passage à niveau (m)
 const H_BALLAST = 0.1 // dessus de ballast au-dessus du sol lissé
 const H_TRAVERSE = 0.14 // dessus de traverse (elle dépasse de 4 cm du ballast)
@@ -627,7 +629,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     for (const f of c.ponct) if (!f(M)) return false
     for (const [cle, m] of Object.entries(M)) {
       if (m.vide) continue
-      const mesh = new THREE.Mesh(m.geometrie(cle === 'ballast'), mats[cle]); mesh.receiveShadow = true; mesh.userData.rail = true; mesh.visible = false
+      const mesh = new THREE.Mesh(m.geometrie(cle === 'ballast'), mats[cle]); mesh.receiveShadow = true; mesh.userData.rail = true; mesh.userData.detail = DETAIL.has(cle); mesh.visible = false
       scene.add(mesh); c.meshes.push(mesh)
     }
     if (trav.length) {
@@ -646,7 +648,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     for (const c of cases.values()) {
       if (!c.fait) continue
       const d = Math.hypot(c.centre[0] - cam[0]!, c.centre[1] - cam[2]!)
-      for (const m of c.meshes) m.visible = d < R_RAILS
+      for (const m of c.meshes) m.visible = d < (m.userData.detail ? R_DETAIL + CASE * 0.7 : R_RAILS)
       if (c.traverses) c.traverses.visible = d < R_TRAVERSES + CASE * 0.7
     }
   }
@@ -671,7 +673,12 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
   // CONTRÔLES (essais) : état de la construction, et écart entre le ballast et la surface réellement dessinée dans un rayon donné
   const w = window as unknown as Record<string, unknown>
   w.__caten = () => ({ poteaux: poteaux.length, sansAppui, recours: poteaux.filter((q) => q.rec).map((q) => [Math.round(q.x), Math.round(q.z)]) })
-  w.__railsEtat = () => ({ cases: cases.size, faites: [...cases.values()].filter((c) => c.fait).length, traverses: [...cases.values()].reduce((a, c) => a + (c.traverses?.count ?? 0), 0), voies: vos.length })
+    w.__railsEtat = () => {
+    const cam = (window as unknown as { __pos?: () => number[] }).__pos?.() ?? [0, 0, 0], tri = (m: THREE.Mesh) => (m.geometry.index ? m.geometry.index.count / 3 : 0)
+    let base = 0, detailAffiche = 0, detailAvantTri = 0 // detailAvantTri : ce que les détails coûteraient à la distance d'avant (1 100 m)
+    for (const c of cases.values()) { const d = Math.hypot(c.centre[0] - cam[0]!, c.centre[1] - cam[2]!); for (const m of c.meshes) { if (m.userData.detail) { if (m.visible) detailAffiche += tri(m); if (d < R_RAILS) detailAvantTri += tri(m) } else if (m.visible) base += tri(m) } }
+    return { cases: cases.size, faites: [...cases.values()].filter((c) => c.fait).length, traverses: [...cases.values()].reduce((a, c) => a + (c.traverses?.count ?? 0), 0), voies: vos.length, triBase: base, triDetailAffiches: detailAffiche, triDetailAvant: detailAvantTri }
+  }
   w.__aiguillages = () => appareils.map((a) => ({ id: a.id, x: a.x, z: a.z, genre: a.genre, etat: a.etat, cote: a.cote, angle: a.angle, rf: a.rf, fx: a.fx, fz: a.fz, branches: a.br.length, voies: [...new Set(a.br.map((b) => b.vo.v.id))], fait: faits.has(a.id), entree: a.entree?.vo.v.id, droite: a.droite?.vo.v.id, devie: a.devie?.vo.v.id, ldev: a.devie ? Math.round(longBr(a.devie)) : 0, ldroite: a.droite ? Math.round(longBr(a.droite)) : 0, nfin: a.devie ? a.devie.vo.v.ns[a.devie.dir > 0 ? a.devie.vo.v.ns.length - 1 : 0] : 0 }))
   w.__railsStats = () => { let m = 0, t = 0, im = 0; for (const c of cases.values()) { for (const me of c.meshes) { m++; t += (me.geometry.index?.count ?? 0) / 3 } im += c.traverses?.count ?? 0 } return { maillesRails: m, trianglesRails: Math.round(t), traversesInstanciees: im } }
   w.__rails = (rayon = 200) => {
