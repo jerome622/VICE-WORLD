@@ -493,6 +493,34 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     }
   } catch { /* fichier absent : pas d'auvents */ }
 
+  // ponts routiers au-dessus des voies : routes OSM en pont (level > 0) à moins de 25 m d'une voie (tools/boulogne/rails-ponts-routiers.py). Le jeu les trace comme une surface plate ;
+  // ici : dalle de 0,7 m sous la chaussée et balustrade blanche à jours (d'après Street View, pont de Terlincthun à Wimereux). Seulement là où le tablier est à plus de 1,2 m du sol.
+  // Largeur de dalle = largeur de route + 1 m, épaisseur et forme de balustrade supposées génériques ; culées et piles non dessinées (le jeu creuse déjà la tranchée sous le tablier).
+  try {
+    const ponts = (await (await fetch('/data/boulogne/rails-ponts-routiers.json')).json()) as { w: number; kind: string; pts: number[] }[]
+    for (const r of ponts) {
+      if (r.kind === 'Sentier') continue
+      for (let i = 0; i + 5 < r.pts.length; i += 3) {
+        const ax = r.pts[i]!, ay = r.pts[i + 1]!, az = r.pts[i + 2]!, bx = r.pts[i + 3]!, by = r.pts[i + 4]!, bz = r.pts[i + 5]!, L = Math.hypot(bx - ax, bz - az); if (L < 0.5 || ay < 1) continue
+        const tx = (bx - ax) / L, tz = (bz - az) / L, nx = -tz, nz = tx, yaw = yawDe(tx, tz), n = Math.max(1, Math.round(L / 3)), l = L / n
+        for (let k = 0; k < n; k++) {
+          const f = (k + 0.5) / n, cx = ax + (bx - ax) * f, cz = az + (bz - az) * f, y = ay + (by - ay) * f
+          caseDe(cx, cz).ponct.push((M) => {
+            const g = groundAt(cx, cz); if (g === null) return false
+            if (y - g < 1.2) return true
+            M.beton!.boite(cx, y - 0.37, cz, r.w + 1.0, 0.7, l + 0.02, yaw)
+            for (const sg of [-1, 1]) {
+              const ox = cx + nx * sg * (r.w / 2 + 0.3), oz = cz + nz * sg * (r.w / 2 + 0.3)
+              M.blanc!.boite(ox, y + 0.175, oz, 0.3, 0.35, l + 0.02, yaw); M.blanc!.boite(ox, y + 0.95, oz, 0.3, 0.14, l + 0.02, yaw)
+              for (const u of [-1, 0, 1]) M.blanc!.boite(ox + tx * u * l / 3, y + 0.62, oz + tz * u * l / 3, 0.24, 0.6, 0.16, yaw)
+            }
+            return true
+          })
+        }
+      }
+    }
+  } catch { /* fichier absent : pas de ponts routiers */ }
+
   // ===== CATÉNAIRES (voies électrifiées 25 kV, champ « electrified » d'OpenStreetMap) =====
   // Poteaux tous les 60 m sur le côté de la voie, hors de toutes les voies voisines (2,1 m au moins de l'axe de n'importe quelle voie) ; une voie sans place pour son propre poteau
   // s'appuie sur le poteau voisin le plus proche (jusqu'à 14 m : console longue). Fil de contact à 5,3 m au-dessus du rail, porteur au-dessus avec pendules, zigzag de 20 cm.

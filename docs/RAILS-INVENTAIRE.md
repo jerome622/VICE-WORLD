@@ -429,3 +429,10 @@ Pour chaque appareil reconstruit : deux lames effilées (6,5 m, en métal clair)
 - Captures : `docs/rails-annexes/gare-avant-bvhaut.jpg`, `gare-apres-bvhaut.jpg`, `gare-apres-bvquai.jpg`, `gare-apres-tint.jpg`.
 - Valeurs SUPPOSÉES, non mesurées : hauteur du toit (5,6 m au-dessus du quai, 2,6 m pour les abris), écartement des poteaux, couleur. Les bâtiments de gare eux-mêmes (hall, bâtiment voyageurs) restent les blocs IGN. Hauteur des quais fixée à 0,72 m partout (non vérifiée par gare). Pas de bancs, abris vitrés, escaliers ni panneaux de quai : non dessinés faute de plan fiable.
 - Non fait : Wimereux et Pont-de-Briques non regardés en captures ; la bande blanche est peu visible, non vérifiée de près.
+
+## 23. Étape 3 (suite) : ponts routiers au-dessus des voies (15/12/2026)
+
+- Données : `tools/boulogne/rails-ponts-routiers.py` liste les routes OSM en pont (`level` > 0) à moins de 25 m d'une voie hors pont -> `public/data/boulogne/rails-ponts-routiers.json` : 15 routes (dont 2 petites routes empierrées, 2 de type autoroutier, 1 sentier ignoré). Le jeu les traçait comme une surface plate sans épaisseur ni bords ; la tranchée est déjà creusée dessous.
+- Référence : Street View, pont de Terlincthun (Wimereux, 50.746249 / 1.607606) : pont en béton, balustrade blanche à jours, talus très raides jusqu'aux voies. Un seul pont comparé.
+- Rendu (`rails.ts`) : là où le tablier est à plus de 1,2 m du sol : dalle de 0,7 m sous la chaussée (largeur route + 1 m), balustrade blanche (soubassement, main courante, balustres tous les mètres) des deux côtés. Captures : `docs/rails-annexes/pont-routier-*.jpg`.
+- Non fait : culées et piles (inutiles tant que le terrain est creusé sous le tablier), parapets propres à chaque pont (forme unique pour les 15), trottoirs, éclairage, talus empierrés de la tranchée (la couleur grise sombre des talus vient du terrain, non touchée). Un seul pont vérifié en capture du jeu ; les 14 autres non regardés. Ponts qui portent la voie ferrée (déjà gérés avant) non retouchés. Les ponts « Quai », « Mur », « Ruines », « Barrage » de l'IGN ne sont pas traités.
