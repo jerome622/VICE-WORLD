@@ -122,3 +122,7 @@ Essences : non relevees (Street View non consulte), arbre generique ; hauteurs v
 - Bois de l'avenue de la Colonne / route du Chemin Vert (Parc de jeux de Maps, au pied de la colonne de la Grande Armee) : grand bois nord avec clairiere de pelouse et terrain de sable exclus. Capture v-w2-ap-c.jpg.
 - Aire de jeux de Wimereux (digue nord) : plage et esplanade minerales, aucune vegetation a relever.
 Meme limites : essences non relevees, positions internes sur grille de 6 m.
+
+## Street View : essences (essai, 16/12)
+Square Mariette (Street View sept. 2020, depuis le parking vers l'est, outil F:\VICE-WORLD-tests\maps-pano.mjs, attente 22 s) : rangee d'arbres d'alignement hauts, a houppier ovale et feuillage clair, troncs droits, au pied d'un muret de pierre et de haies basses taillees ; pelouse et grilles derriere. Essence NON identifiee avec certitude (ni tilleul ni platane affirmes) : arbre generique conserve, aucune essence inventee. Les arbres du jeu sont plus petits que ceux-la (hauteur vue ~15 m) : a reprendre si on veut les rangees plus hautes.
+Restent a traiter : Saint-Martin-Boulogne (parc de jeux et jardins ouvriers : arbres epars), arbres d'alignement des rues de Wimereux, Outreau et Le Portel (non releves), fosses/paillages/massifs, essences.
