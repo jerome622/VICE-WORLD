@@ -88,10 +88,16 @@ export function quayEdges(s: Sector, g: Ground) {
       const beach = (x: number, z: number) => heightAt(s, x + nx * 3, z + nz * 3), land = (x: number, z: number) => heightAt(s, x - nx * 3, z - nz * 3)
       const ya = Math.max(land(ax, az), beach(ax, az) + 0.8), yb = Math.max(land(bx, bz), beach(bx, bz) + 0.8)
       const af = [ax, ya, az], bf = [bx, yb, bz], lo = (p: number[]) => [p[0]! + nx * 0.25, Math.min(beach(p[0]!, p[2]!), p[1]!) - 1.5, p[2]! + nz * 0.25]
-      const u0 = sCum / 4.5, u1 = (sCum + length) / 4.5; sCum += length
+      // profil d'après Street View (août 2017, depuis la plage) : mur bas en béton gris lisse, en deux gradins, cabines de plage au sommet. UV dans un seul bloc de la texture : face lisse, sans joints
       const af2 = [af[0]! + nx * 0.25, ya, af[2]! + nz * 0.25], bf2 = [bf[0]! + nx * 0.25, yb, bf[2]! + nz * 0.25]
-      quad(af2, bf2, lo(bf), lo(af), u0, (ya + 2) / 2.4, u1, 0) // face vers la mer
-      quad([ax - nx * 0.35, ya, az - nz * 0.35], [bx - nx * 0.35, yb, bz - nz * 0.35], bf2, af2, u0, 0, u1, 0.3) // couronnement
+      const mid = (p: number[], q: number[]) => [(p[0]! + q[0]!) / 2, (p[1]! + q[1]!) / 2, (p[2]! + q[2]!) / 2]
+      const ma = mid(af2, lo(af)), mb = mid(bf2, lo(bf)), STEP = 0.9
+      const out = (p: number[]) => [p[0]! + nx * STEP, p[1]!, p[2]! + nz * STEP]
+      const U = [0.06, 0.26], V = [0.06, 0.2]
+      quad(af2, bf2, mb, ma, U[0], V[0], U[1], V[1]) // gradin haut
+      quad(ma, mb, out(mb), out(ma), U[0], V[0], U[1], V[1]) // marche
+      quad(out(ma), out(mb), out(lo(bf)), out(lo(af)), U[0], V[0], U[1], V[1]) // gradin bas
+      quad([ax - nx * 0.35, ya, az - nz * 0.35], [bx - nx * 0.35, yb, bz - nz * 0.35], bf2, af2, U[0], V[0], U[1], V[1]) // couronnement
       continue
     }
     // (bord d'eau : massif de pierre ci-dessous)
