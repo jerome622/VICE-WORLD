@@ -37,6 +37,14 @@ export const ARBRES_PARCS: Array<[number, number]> = [
   // Ruisseau d Honvault (Wimille)
   // Bois de l avenue de la Colonne (parc de jeux)
   // Coteau du hameau de la Source (Wimereux)
+  // Mairie et ecole d Outreau (rue du Biez)
+  [-845.3, 2177.5],
+  [-851.5, 2187.8],
+  [-826.5, 2185.6],
+  [-808.2, 2178.7],
+  [-861.3, 2201.4],
+  [-862.8, 2216.0],
+  [-885.2, 2184.6],
 ]
 export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vides: Array<Array<[number, number]>> }> = [
   { nom: "Square Bucciali (vallon Notre-Dame)", ring: [[729.7, -327.5], [752.2, -334.0], [776.3, -330.1], [783.0, -317.9], [796.8, -316.0], [810.7, -322.6], [820.9, -310.4], [815.3, -284.6], [802.9, -269.4], [751.1, -270.3], [723.8, -289.7], [720.8, -313.8]], vides: [] },
