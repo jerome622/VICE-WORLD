@@ -1,28 +1,29 @@
-# Reprise du chantier ferroviaire (mis à jour 15/12/2026)
+# Reprise du chantier ferroviaire (mis à jour 15/12/2026, après le réseau actuel)
 
-Dernier commit avant cette reprise : 83b985a (mission 9). Un seul agent, pas de sous-agent, commits locaux, aucun push.
-Sauvegarde : F:\VICE-WORLD-sauvegarde-avant-chantier-final (rails.ts, main.ts, manifest.json d'avant).
+Règles : un seul agent, pas de sous-agent, commits locaux, AUCUN push. Ne jamais commiter `main.ts`, `mes-objets*`, voitures, véhicules, modèles de tiers (toujours lister les fichiers avec `git add`). Vite (5173) laissé allumé. Edge en mode INVISIBLE (voir plus bas).
+Sauvegardes : `F:\VICE-WORLD-sauvegarde-avant-chantier-final` (avant caténaires) et `...-avant-aiguillages`.
 
-## Terminé
-- Étape 1, points 5 : 15 secteurs ajoutés (Pont-de-Briques, sud d'Outreau, nord-est) ; 89 appareils sur 105 visibles ; raccords sans anomalie.
+## Réseau actuel : TERMINÉ (commits 4f56c2b, d3e386d, 20773f9, dde1aaf, puis les précédents d2f2089, b0ec3f9, 6ac7961)
+Détail et limites dans `docs/RAILS-INVENTAIRE.md`, sections 18 à 24 :
+- 18 caténaires ; 19 passages à niveau ; 20 mur de soutènement ;
+- 21 signaux : mât en treillis + échelle + plate-forme + tête à feux éteints (d'après Street View N1) ; type, sens et côté inconnus ;
+- 22 gares : 4 auvents IGN redessinés ouverts sur poteaux (liste `tools/boulogne/rails-auvents.py` -> `rails-auvents.json`, masquage des blocs via `AUVENTS` dans `monuments.ts`), bande blanche de quai ; hauteurs supposées ;
+- 23 ponts routiers : 15 routes en pont près des voies (`tools/boulogne/rails-ponts-routiers.py`), dalle 0,7 m + balustrade ; un seul pont comparé ;
+- 24 : port (rien de confirmable : 8 voies d'Outreau restent « statut non confirmé »), appuis de caténaire 25 -> 1 point sans poteau, défaut de ballast NON corrigé (vient du relief), 16 aiguillages non reconstruits faute de donnée.
+Non fait dans le réseau actuel : tranchées et talus (couleur du terrain), bancs / abris vitrés / escaliers de quai, hall de gare (bloc IGN), niveaux de détail.
 
-- Étape 2, caténaires : faites (699 poteaux, section 18 de RAILS-INVENTAIRE.md), commit « caténaires ».
-- Passages à niveau : barrières, feux, croix dessinés (section 19), données rx/rz/w/bar/feu dans rails-actuel.json (relancer tools/boulogne/pn-routes.py après toute régénération de rails-actuel.mjs).
-- Étape 3 commencée : mur de soutènement de Boulogne-Ville (section 20) ; reste ponts routiers, tranchées, talus, port.
-- Navigateur : Edge visible autorisé par l'utilisateur ; script F:\VICE-WORLD-tests\edge-vue.mjs (VISIBLE=1 CDP_PORT=9338 node edge-vue.mjs <url> <png> <attente_ms>) ; Street View : https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=lat,lon&heading=..., attendre 22 s ; conversion jeu→GPS : python F:\VICE-WORLD-tests\geo.py x z.
-- Constat Street View : au boulevard Beaucerf, murs de soutènement hauts le long de la voie (étape 3), portique à signal.
+## Étape 4 : réseau historique (en cours, voir section 25 de RAILS-INVENTAIRE.md quand elle existe)
+Lire d'abord `docs/RAILS-INVENTAIRE.md` sections 3 à 6 (sources Wikipédia, liste des lignes disparues) et `src/boulogne/rails-historique.ts` / `tools/boulogne/rails-historique.mjs` (couche existante `&histo=oui`).
+Reste à faire : Portel, Outreau (faisceau Loubet, hoverport, aciéries), Wimereux, voie métrique Boulogne-Bonningues, tramways ; puis niveaux de détail.
 
-## À faire dans l'étape 1
-- Corriger les petits défauts de bord de ballast ; contrôler appareils près des ponts, passages à niveau, limites de secteur.
-- Les 16 non reconstruits (voir docs/rails-aiguillages.csv, colonne « détail ») : 8 nœuds à 2 branches, 3 hors réseau, 3 à 4 branches, 1 divergence trop lente (2954481532), 1 branches incohérentes. Ne rien inventer sans donnée.
+## Outils (F:\VICE-WORLD-tests, hors dépôt)
+- `rails-vue.mjs` : captures du jeu, hauteur de cible relative au sol. `TAG=x node rails-vue.mjs nom:x:z:hauteur:cibleX:cibleZ:hauteurCible` -> `rails-vues/vx-nom.jpg`. `rails-aig-test.mjs` = ancienne version (hauteur de cible absolue).
+- `edge-vue.mjs` : Edge pour Google. INVISIBLE (par défaut, ça marche) : `CDP_PORT=9338 node edge-vue.mjs <url> <png> 22000`. Street View : `https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=lat,lon&heading=..&fov=90`, attendre 22 s. Satellite : `https://www.google.com/maps/@lat,lon,19z/data=!3m1!1e3`. Si « webSocketDebuggerUrl null » : attendre 3 s, réessayer sur le port 9338. Images Google = références seulement, jamais copiées dans le dépôt.
+- `geo.py x z` : jeu -> GPS. `caten-compte.mjs` : compte des poteaux et appuis manquants.
+- Typage : `node node_modules/typescript/bin/tsc --noEmit -p .` (avec `C:\Program Files\nodejs` dans le PATH).
+- Régénérations : `python tools/boulogne/pn-routes.py` après `rails-actuel.mjs` ; `rails-auvents.py` et `rails-ponts-routiers.py` si les secteurs changent.
 
-## Pas commencé
-Étapes 2 (reste), 3 à 7 (signaux, passages à niveau, quais, gares, ouvrages, réseau historique, niveaux de détail).
-Recherche Google Maps / Street View : outil navigateur non utilisé (ouvrirait une fenêtre : accord explicite demandé par les règles) ; sources utilisées jusqu'ici : OpenStreetMap, IGN (BD TOPO, photo aérienne).
-
-## Outils
-F:\VICE-WORLD-tests : rails-aig-test.mjs, rails-aig-tour.mjs (construit tous les appareils puis écrit aig-inventaire.json), rails-aig-perf.mjs. Puis `python tools/boulogne/aiguillages-inventaire.py`, carte F:\VICE-WORLD-tests\rail\carte9.py.
-Ne pas commiter : main.ts, mes-objets*, voitures, véhicules, modèles de tiers.
-
-## Prochaine action exacte
-Signaux (28 en données OSM : améliorer la tête de signal ; type non documenté), puis ouvrages (murs de soutènement du boulevard Beaucerf vus sur Street View, ponts, tunnels, tranchées) : lire rails-actuel.json (sig, pn), comparer avec le rendu actuel dans rails.ts.
+## Pièges
+- Coordonnées des secteurs (`public/data/boulogne/<id>.json`) : en DÉCIMÈTRES (x, y, z des routes ; ring des bâtiments).
+- OSM ne donne ni type ni côté ni sens des signaux et des aiguillages : tout est déduit ou supposé ; le dire.
+- Ne pas confondre supposé et vérifié : chaque section d'inventaire liste ce qui n'est PAS testé (pas de FPS mesuré en jeu, pas de test à la main).
