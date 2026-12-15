@@ -133,6 +133,20 @@ function texPierre() {
   return t
 }
 
+// moellons irréguliers gris (revêtement de talus, boulevard Beaucerf : Street View sept. 2020, pierres brutes grises de 20 à 60 cm, joints sombres, lichens verdâtres)
+function texMoellons() {
+  const c = document.createElement('canvas'); c.width = c.height = 256
+  const g = c.getContext('2d')!
+  g.fillStyle = '#3d3b37'; g.fillRect(0, 0, 256, 256)
+  for (let i = 0; i < 150; i++) {
+    const cx = Math.random() * 256, cy = Math.random() * 256, r = 11 + Math.random() * 15, v = 105 + Math.random() * 60, k = Math.random() < 0.18
+    g.fillStyle = k ? `rgb(${v * 0.75},${v * 0.85},${v * 0.62})` : `rgb(${v},${v - 3},${v - 10})`
+    for (const [ox, oy] of [[0, 0], [-256, 0], [256, 0], [0, -256], [0, 256]]) { g.beginPath(); const n = 6 + ((Math.random() * 3) | 0); for (let j = 0; j < n; j++) { const a = (j / n) * Math.PI * 2, rr = r * (0.7 + Math.random() * 0.4); g.lineTo(cx + ox + Math.cos(a) * rr * 1.25, cy + oy + Math.sin(a) * rr * 0.85) } g.closePath(); g.fill() }
+  }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
+  return t
+}
+
 // herbe rase, terre et touffes : talus de tranchée
 function texTalus() {
   const c = document.createElement('canvas'); c.width = c.height = 256
@@ -174,6 +188,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     talus: std({ color: 0xffffff, roughness: 1, envMapIntensity: 0.2, map: texTalus() }),
     rail: std({ color: 0x7a6f68, roughness: 0.45, metalness: 0.7, envMapIntensity: 0.6 }),
     tablier: std({ color: 0xffffff, roughness: 0.92, envMapIntensity: 0.25, emissive: 0x2a2825, map: texTablier() }),
+    moellons: std({ color: 0xffffff, roughness: 1, envMapIntensity: 0.15, map: texMoellons() }),
     culee: std({ color: 0xffffff, roughness: 0.95, envMapIntensity: 0.2, emissive: 0x2a2825, map: texPierre() }),
     beton: std({ color: 0xaaa69d, roughness: 0.9, envMapIntensity: 0.25 }),
     coeur: std({ color: 0x7c7f83, roughness: 0.4, metalness: 0.8, envMapIntensity: 0.6 }),
@@ -421,30 +436,28 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
       return true
     })
   }
-  // murs de soutènement IGN (BD TOPO, 'Mur de soutènement') à moins de 20 m d'une voie : l'IGN ne donne pas la hauteur ; elle est déduite du relief (haut = sol le plus haut des deux côtés, pied = sol le plus bas).
-  // Au plus un mur à ce jour (263 m à Boulogne-Ville, vu aussi sur Street View). Mur droit, sans contreforts, sans chaperon réel : forme générique en pierre.
+  // murs de soutènement IGN (BD TOPO, 'Mur de soutènement') à moins de 20 m d'une voie : un seul à ce jour (263 m, boulevard Beaucerf, Boulogne-Ville).
+  // Street View (sept. 2020) montre que ce n'est PAS un mur vertical mais un talus incliné (environ 50 degrés) revêtu de moellons gris bruts, avec végétation au sommet. La hauteur n'est pas
+  // documentée (le relief IGN en donne 1 à 4 m, la photo paraît plus haute) : le revêtement est donc plaqué sur la pente réelle du terrain (8 cm au-dessus) là où elle dépasse 0,45 m/m,
+  // de part et d'autre de la ligne IGN (pas de 2 m le long, 1 m en travers sur ±9 m), sans épaisseur ni hauteur inventée. &moellons=non le retire. Pas de chaperon ni de contreforts.
   try {
     const ouv = (await (await fetch('/data/boulogne/rails-ouvrages.json')).json()) as { murs: { id: string; pts: number[] }[] }
-    for (const mu of ouv.murs) for (let i = 0; i + 3 < mu.pts.length; i += 2) {
+    if (new URLSearchParams(location.search).get('moellons') !== 'non') for (const mu of ouv.murs) for (let i = 0; i + 3 < mu.pts.length; i += 2) {
       const ax = mu.pts[i]!, az = mu.pts[i + 1]!, bx = mu.pts[i + 2]!, bz = mu.pts[i + 3]!, L = Math.hypot(bx - ax, bz - az); if (L < 0.1) continue
-      const n = Math.max(1, Math.round(L / 3)), tx = (bx - ax) / L, tz = (bz - az) / L
-      for (let k = 0; k < n; k++) {
-        const x0 = ax + (bx - ax) * k / n, z0 = az + (bz - az) * k / n, x1 = ax + (bx - ax) * (k + 1) / n, z1 = az + (bz - az) * (k + 1) / n
-        caseDe((x0 + x1) / 2, (z0 + z1) / 2).ponct.push((M) => {
-          const h: number[][] = []; let bas1 = 0, bas2 = 0
-          for (const [x, z] of [[x0, z0], [x1, z1]] as const) {
-            const g1 = groundAt(x - tz * 2.5, z + tx * 2.5), g2 = groundAt(x + tz * 2.5, z - tx * 2.5), g0 = groundAt(x, z); if (g1 === null || g2 === null || g0 === null) return false
-            h.push([Math.min(g1, g2, g0) - 0.4, Math.max(g1, g2, g0) + 0.15]); bas1 += g1; bas2 += g2
-          }
-          if (h[0]![1]! - h[0]![0]! < 1.0 && h[1]![1]! - h[1]![0]! < 1.0) return true
-          // le relevé du sol (pas de 5 m) arrondit la pente : le mur, sinon enterré, est décalé de 1,5 m vers le côté bas pour que sa face se voie
-          const dec = (bas1 < bas2 ? 1 : -1) * 1.5, m = M.pierre!, b0 = m.pos.length / 3, e = 0.25 // demi-épaisseur
-          for (const [x, z, [bas, haut]] of [[x0, z0, h[0]!], [x1, z1, h[1]!]] as const) for (const o of [dec - e, dec + e]) m.pos.push(x - tz * o, bas, z + tx * o, x - tz * o, haut, z + tx * o)
-          // sommets : 0 1 (début, côté -), 2 3 (début, +), 4 5 (fin, -), 6 7 (fin, +)
-          for (const [a, b, c, d] of [[0, 1, 5, 4], [2, 3, 7, 6], [1, 3, 7, 5]]) m.idx.push(b0 + a!, b0 + b!, b0 + c!, b0 + a!, b0 + c!, b0 + d!)
-          return true
-        })
-      }
+      const n = Math.max(1, Math.round(L / 2)), tx = (bx - ax) / L, tz = (bz - az) / L, nx = -tz, nz = tx, UU = 19
+      caseDe((ax + bx) / 2, (az + bz) / 2).ponct.push((M) => {
+        const G: (number | null)[][] = []
+        for (let k = 0; k <= n; k++) { const x = ax + (bx - ax) * k / n, z = az + (bz - az) * k / n, r: (number | null)[] = []; for (let j = 0; j < UU; j++) r.push(groundAt(x + nx * (j - 9), z + nz * (j - 9))); G.push(r) }
+        if (G.some((r) => r.some((v) => v === null))) return false
+        const m = M.moellons!, b0 = m.pos.length / 3
+        for (let k = 0; k <= n; k++) for (let j = 0; j < UU; j++) { const x = ax + (bx - ax) * k / n + nx * (j - 9), z = az + (bz - az) * k / n + nz * (j - 9); m.pos.push(x, G[k]![j]! + 0.08, z); m.uv.push((k * 2 + (i / 2) * 2) / 2, (j - 9) * 1.2 / 2) }
+        // par rangée : de la première à la dernière maille raide (pente continue, sans trous dus au relevé de 5 m)
+        const raide = (k: number, j: number) => Math.abs(G[k]![j + 1]! - G[k]![j]!) >= 0.35
+        const bande = (k: number) => { let d = -1, f = -1; for (let j = 0; j + 1 < UU; j++) if (raide(k, j)) { if (d < 0) d = j; f = j } return [d, f] as const }
+        for (let k = 0; k < n; k++) { const [d0, f0] = bande(k), [d1, f1] = bande(k + 1); if (d0 < 0 || d1 < 0) continue
+          for (let j = Math.min(d0, d1); j <= Math.max(f0, f1); j++) { const a0 = b0 + k * UU + j, a1 = a0 + 1, c0 = b0 + (k + 1) * UU + j, c1 = c0 + 1; m.idx.push(a0, c0, a1, a1, c0, c1) } }
+        return true
+      })
     }
   } catch { /* fichier absent : pas de murs */ }
   // passages à niveau : les nœuds voisins (un par voie) forment un seul passage. Équipements d'après OpenStreetMap : « half » = une demi-barrière par sens (côté droit),
@@ -803,7 +816,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     for (const f of c.ponct) if (!f(M)) return false
     for (const [cle, m] of Object.entries(M)) {
       if (m.vide) continue
-      const mesh = new THREE.Mesh(m.geometrie(cle === 'ballast' || cle === 'talus' || cle === 'tablier' || cle === 'culee'), mats[cle]); mesh.receiveShadow = true; mesh.userData.rail = true; mesh.userData.detail = DETAIL.has(cle); mesh.visible = false
+      const mesh = new THREE.Mesh(m.geometrie(cle === 'ballast' || cle === 'talus' || cle === 'tablier' || cle === 'culee' || cle === 'moellons'), mats[cle]); mesh.receiveShadow = true; mesh.userData.rail = true; mesh.userData.detail = DETAIL.has(cle); mesh.visible = false
       scene.add(mesh); c.meshes.push(mesh)
     }
     if (trav.length) {

@@ -559,3 +559,11 @@ Résultat : AUCUNE information supplémentaire exploitable ; les ouvrages de la 
 - Contrôle en capture du jeu (de jour) du pont de Conincthun et de la vue haute du pont de Madare : tablier continu, garde-corps, culées au pied de la pente, cohérents. Rails et ballast près de Conincthun et de Madare montrent encore une bosse de ballast venue du relief (défaut ancien, section 24).
 - 16 aiguillages : les raisons de la liste `rails-aiguillages.csv` n'ont pas changé (voie absente des données : 4 cas ; appareil à 4 branches non documenté ; divergence trop lente ; nœud hors réseau). Une vue satellite ne donne pas la topologie des voies, donc rien de reconstruit.
 - Pas testé : conduite, FPS, nuit, pluie. Le train des Tintelleries n'a pas été touché.
+
+## 35. Mur de soutènement du boulevard Beaucerf : refait en talus de moellons (15/12/2026)
+
+- Avant : mur vertical mince (0,5 m) déduit du relief. Street View (sept. 2020, rive est du boulevard) montre en réalité un talus incliné d'environ 50 degrés revêtu de moellons gris bruts, végétation au sommet ; pas de chaperon ni de contreforts visibles.
+- Après : revêtement de moellons (texture procédurale grise avec lichens) plaqué à 8 cm au-dessus de la pente réelle du terrain, sur ±9 m de la ligne IGN, par rangée de la première à la dernière maille de pente >= 0,35 m/m. Aucune hauteur ni épaisseur inventée : la forme suit le relief. Option `&moellons=non` pour comparer.
+- Limites : le relief IGN (pas de 5 m) donne une pente irrégulière, quelques zones sombres restent ; hauteur réelle du talus non documentée.
+- Captures : `docs/rails-annexes/talus-moellons-essai1.jpg` (plaques), `talus-moellons-apres.jpg` (continu).
+- Extrémités de voie vérifiées (13 bouts sans voisin) : 4 vus en capture (Outreau 2949,6192 ; 169,3766 ; 6649,-8061 ; 540,1233) : raccordés ou impasses plausibles, aucun défaut évident.
