@@ -544,7 +544,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
   // ici : dalle de 0,7 m sous la chaussée et balustrade blanche à jours (d'après Street View, pont de Terlincthun à Wimereux). Seulement là où le tablier est à plus de 1,2 m du sol.
   // Largeur de dalle = largeur de route + 1 m, épaisseur et forme de balustrade supposées génériques ; culées et piles non dessinées (le jeu creuse déjà la tranchée sous le tablier).
   try {
-    const ponts = (await (await fetch('/data/boulogne/rails-ponts-routiers.json')).json()) as { w: number; kind: string; pts: number[] }[]
+    const ponts = (await (await fetch('/data/boulogne/rails-ponts-routiers.json')).json()) as { w: number; kind: string; style?: string; pts: number[] }[]
     for (const r of ponts) {
       if (r.kind === 'Sentier') continue
       for (let i = 0; i + 5 < r.pts.length; i += 3) {
@@ -557,9 +557,14 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
             if (y - g < 1.2) return true
             M.beton!.boite(cx, y - 0.37, cz, r.w + 1.0, 0.7, l + 0.02, yaw)
             for (const sg of [-1, 1]) {
-              const ox = cx + nx * sg * (r.w / 2 + 0.3), oz = cz + nz * sg * (r.w / 2 + 0.3)
-              M.blanc!.boite(ox, y + 0.175, oz, 0.3, 0.35, l + 0.02, yaw); M.blanc!.boite(ox, y + 0.95, oz, 0.3, 0.14, l + 0.02, yaw)
-              for (const u of [-1, 0, 1]) M.blanc!.boite(ox + tx * u * l / 3, y + 0.62, oz + tz * u * l / 3, 0.24, 0.6, 0.16, yaw)
+              const off = r.w / 2 + 0.3, ox = cx + nx * sg * off, oz = cz + nz * sg * off
+              if (r.style === 'pierre') { M.pierre!.boite(ox, y + 0.5, oz, 0.4, 1.0, l + 0.02, yaw); M.pierre!.boite(ox, y + 1.04, oz, 0.5, 0.08, l + 0.02, yaw) } // parapet de pierre à chaperon (rue Dutertre)
+              else if (r.style === 'beton') M.beton!.boite(ox, y + 0.45, oz, 0.3, 0.9, l + 0.02, yaw) // parapet de béton bas (rue Edmond Madare)
+              else if (r.style === 'blanc') { M.blanc!.boite(ox, y + 0.175, oz, 0.3, 0.35, l + 0.02, yaw); M.blanc!.boite(ox, y + 0.95, oz, 0.3, 0.14, l + 0.02, yaw); for (const u of [-1, 0, 1]) M.blanc!.boite(ox + tx * u * l / 3, y + 0.62, oz + tz * u * l / 3, 0.24, 0.6, 0.16, yaw) } // balustrade de Terlincthun
+              else { // garde-corps métallique galvanisé : main courante, lisse basse, poteaux tous les 1,5 m (N1, Wimereux, A16…)
+                M.lame!.boite(ox, y + 1.05, oz, 0.07, 0.07, l + 0.02, yaw); M.lame!.boite(ox, y + 0.55, oz, 0.05, 0.05, l + 0.02, yaw)
+                for (const u of [-1, 0, 1]) M.lame!.boite(ox + tx * u * l / 3, y + 0.55, oz + tz * u * l / 3, 0.07, 1.1, 0.07, yaw)
+              }
             }
             return true
           })

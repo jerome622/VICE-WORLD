@@ -475,3 +475,23 @@ Pour chaque appareil reconstruit : deux lames effilées (6,5 m, en métal clair)
 - Références : Google Maps satellite (les deux gares) ; Street View à Wimille-Wimereux (place Emmanuel Vanhoutte, juin 2025 : bâtiment de gare beige à toit de tuiles orange, petit abri vitré sur le quai) ; Pont-de-Briques : AUCUN Street View exploitable (écran noir), satellite seul (deux quais longs et étroits, double voie, une bande blanche de sécurité visible, poteaux de caténaire fins, aucun auvent).
 - Comparaison avec le jeu (captures `docs/rails-annexes/gare-wimereux-pdb-*.jpg`) : implantation des quais et des voies correcte aux deux gares ; pas d'auvent (juste). Écart corrigé : le toit du bâtiment de gare de Wimereux (bâtiment 365 du secteur 1204_14150) était gris ardoise ; mis en tuiles (`toit = '1'` dans `1204_14150.bati.json`, sauvegarde dans `F:\VICE-WORLD-sauvegarde-avant-hall`).
 - Incertain / non fait : abri vitré du quai de Wimereux (vu une fois sur Street View, position non relevée, non dessiné) ; mobilier des deux gares inconnu (aucune étiquette OSM de banc) donc rien dessiné ; matière des murs du bâtiment de Wimereux (le jeu le montre en enduit gris-bleu, la photo montre du beige : non modifié) ; Pont-de-Briques : bâtiment voyageurs non localisé.
+
+## 30. Ponts routiers : comparaison avec Street View (15/12/2026, reprise)
+
+Street View regardé sur les 9 sites restants (10 avec Terlincthun). Constat : la balustrade blanche n'existe qu'à Terlincthun ; la plupart des ponts ont un garde-corps métallique galvanisé (ou des glissières). Le champ `style` des routes de `rails-ponts-routiers.json` (script `rails-ponts-routiers.py`, liste `STYLES`) choisit le dessin :
+
+| Site (jeu x, z) | Lieu | Style | Vérifié |
+|---|---|---|---|
+| 290, -2300 | Terlincthun (Wimereux) | balustrade blanche | oui |
+| -12, 2404 | N1, viaduc au-dessus du faisceau d'Outreau | garde-corps métal | oui |
+| 410, -141 | rue Dutertre, Boulogne (vue sur la gare) | parapet de pierre à chaperon | oui |
+| 554, -3335 | route empierrée (Wimille) | métal | NON (Street View noir) |
+| 1370, -5688 | rue des Garennes, Wimereux (balustres métalliques) | métal | oui |
+| 1989, 5155 | rue Edmond Madare, Saint-Étienne-au-Mont | parapet de béton bas (+ glissière de l'autre côté, non dessinée) | oui |
+| 2592, 5779 | route empierrée (Condette) | métal | NON (la vue ne tombait pas sur le pont) |
+| 4112, -6538 | chemin du Mont Duez, Wimille | métal | oui |
+| 4830, -7343 | rue de Conincthun, Beuvrequen | métal (glissière) | oui |
+| 6211, -8127 | A16, Beuvrequen | métal (glissières, séparateur béton non dessiné) | oui |
+
+Rendu : garde-corps métal = main courante, lisse basse, poteaux tous les mètres (matière claire) ; parapet de pierre : mur de 1 m à chaperon ; parapet béton : mur plein de 0,9 m. Captures : `docs/rails-annexes/pont-n1-metal.jpg`, `pont-dutertre-pierre.jpg`.
+Non fait : séparateurs centraux, glissières, grillages et candélabres des ponts routiers, trottoirs, hauteurs réelles ; les sites 5 à 9 et le pont de la route empierrée n'ont pas été regardés en capture du jeu (seuls les sites 1, 2 et Terlincthun l'ont été) ; sites au-delà de x = 4 000 probablement hors de la zone jouable.
