@@ -98,3 +98,10 @@ Fait (satellite 90 m, lecture a la main, outils F:\VICE-WORLD-tests : maps-liste
 Constats : la detection automatique par couleur ne trouve que les pelouses (deja dans la photo du sol), pas les couronnes. Non fait / non vu : Pilatre de Rozier, Valentine Hugo, Nausicaa/Bayard, Griois, Bois Farjon ; essences (pas de Street View consulte), fosses et paillis, massifs de fleurs, kiosques et pavillons du square Mariette.
 
 Parcs de Boulogne, suite : Jardin de Nausicaa (talus planté du boulevard Sainte-Beuve) : 1 contour de bois (clairiere du mini-golf exclue) + 3 arbres du rond-point. Le jeu avait deja des masses d'arbres a cet endroit (zones IGN) : l'ajout densifie surtout le haut du talus. Captures v-nau-av/ap-n.jpg. Square Georges Griois : cite de logements, 2-3 arbres seulement, rien releve avec fiabilite. Pilatre de Rozier / Valentine Hugo / Bois Farjon : pas encore faits.
+
+## Outreau et Le Portel (1re passe, 15/12 nuit)
+Parcs trouves dans Google Maps : Parc du Mont Soleil (Outreau), Square Ansel et Jardin public (Le Portel), Parc de Loisirs de la Falaise, Jardin public d'Outreau (2 epingles).
+- Parc du Mont Soleil : 7 bosquets releves en contour sur satellite 130 m (grande pelouse ouverte, chemins deja dans la photo du sol). Le bosquet du bas, aligne sur l'ombre d'arbres visible dans la photo aerienne du jeu, est maintenant plante ; petits bosquets isoles ajoutes. Captures v-ms-av/ap-m.jpg.
+- Square Ansel (Le Portel) : 1 contour de bois (canopee continue) + clairiere de pelouse. Captures v-ms-ap-a.jpg (avant = sans bois).
+- Jardin public d'Outreau (50,7079 ; 1,5930) : l'epingle tombe sur des logements (residences Provence/Touraine), pas de parc visible : rien fait. Jardin public du Portel (place de l'eglise) : petite place minerale avec pelouses : non traite.
+Positions internes des bosquets : grille de 6 m (suppose), comme au square Bucciali.
