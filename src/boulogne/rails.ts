@@ -352,7 +352,11 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
   // signaux : mât à 2,7 m de l'axe de la voie (côté droit de la direction de dessin ; OSM place le point sur l'axe de la voie, sans type, sans sens ni côté : non documentés).
   // Forme d'après Street View (N1, Boulogne-sur-Mer, juin 2025) : mât en treillis acier, échelle, plate-forme à garde-corps, tête rectangulaire noire à feux superposés. Feux dessinés ÉTEINTS : l'état n'est pas connu.
   for (const s of data.sig) {
-    const vo = avecNoeud(s.id); if (!vo) continue
+    let vo = avecNoeud(s.id)
+    if (!vo) { // nœud absent de tous les tracés (1 signal sur 18) : voie la plus proche à moins de 6 m, sinon rien
+      let dm = 6; for (const q of vos) for (const p of q.d) { const dd = Math.hypot(p.x - s.x, p.z - s.z); if (dd < dm) { dm = dd; vo = q } }
+      if (!vo) continue
+    }
     const t = tangente(vo, s.x, s.z), nx = -t.dz, nz = t.dx, px = s.x + nx * 2.7, pz = s.z + nz * 2.7, yaw = yawDe(t.dx, t.dz)
     caseDe(px, pz).ponct.push((M) => {
       const g = groundAt(px, pz); if (g === null) return false
