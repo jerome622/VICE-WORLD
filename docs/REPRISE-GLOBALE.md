@@ -66,3 +66,12 @@ NON observe : facades de cette halle (Street View de 2016 ne la montre pas ; le 
 ## Chalutiers : couleurs et bandeau (observe sur Street View)
 Observe : Street View sept. 2020, quai Gambetta (Boulogne) : bateaux de peche a coque blanche, liseré bleu sombre, timonerie blanche a bandeau bleu, mats a antennes, hublots. Applique : coques majoritairement blanches (3 sur 5 teintes), bandeau bleu sur la timonerie, poste de veille bleu. Non observe : dimensions mesurees d'un navire precis (silhouette generique de chalutier), noms/immatriculations. Vu aussi un bateau d'excursion cremeux a coque bleue (non modelise). Sauvegarde : monuments.ts.avant-chalutier2. Capture : chalutier-blanc-bleu-apres.jpg.
 Observe pour les espaces verts (non encore applique) : sur le quai Gambetta, arbres isoles en fosses de granit avec paillis, bornes noires, piste rouge-brun et pave.
+
+## Digue de Wimereux : observations 3e passe (rien modelise)
+Observe (Street View aout 2017, meme photosphere depuis la plage) : mur bas continu avec une rangee de cabines de plage colorees au sommet sur le tronçon sud ; enrochement (blocs avec algues) en epi et au pied de la falaise a l'extremite nord. Trop flou pour placer escaliers, rampes ou cabines avec fiabilite : NON modelise, a refaire avec une photo plus nette ou depuis la promenade (pas de Street View sur la plage hors photosphere). Idee suivante : cabines de plage = petites boites (~2 x 2 x 2,4 m) sur le haut du mur, extension et couleurs a verifier.
+
+## Reste a faire (par priorite)
+1. Facades des halles du port : seule la halle du quai Thurot est documentee (toit). Murs inconnus. Chercher d'autres vues (Street View quai Thurot ancien, Bassin Loubet, quai Gambetta cote halle a maree).
+2. Quais : arbres isoles en fosses de granit + bornes noires + piste rouge (quai Gambetta, observe) a transposer sur les quais du jeu (les coordonnees de test du jeu etaient dans le bassin, a recaler).
+3. Parcs/jardins/haies des six communes : donnees IGN sans distinction parc/jardin ; envisager arbres d'alignement le long des rues relevees sur Street View.
+4. Plages : relief (barres, rides plus marquees), bord du sol en escaliers de 5 m (main.ts protege).
