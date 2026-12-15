@@ -46,3 +46,6 @@ Vérifié : les fichiers IGN contiennent bien un trait de quai/ouvrage de (225,�
 
 ## Digue de Wimereux, 2e passe (Street View)
 Référence consultée : Street View août 2017 depuis la plage de Wimereux (image non copiée dans le dépôt) : mur bas de béton gris lisse, en gradins, cabines de plage au sommet, immeubles derrière. Modèle refait : deux gradins lisses (marche de 0,9 m), dessus de 0,6 m, matière sans joints. Toujours supposé : hauteur exacte (déduite du relief), escaliers et rampes non relevés (non vus sur cette seule vue), extrémités non vérifiées. Pas encore revu de nuit ni sous la pluie (même matériau que les quais, déjà vus). Cabines de plage au sommet : non faites.
+
+## Chalutiers (3e passe bateaux)
+Timonerie deplacee vers l'avant (comme sur les chalutiers de peche de Boulogne), pont de travail a l'arriere avec portique rouge, tambour, caisses, bastingage et mat. Silhouette seulement d'apres la forme typique : dimensions exactes (17 m) non comparees a un navire precis. Capture : docs/rails-annexes/chalutier-apres.jpg. Sauvegarde : monuments.ts.avant-chalutier.

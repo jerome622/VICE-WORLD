@@ -939,16 +939,21 @@ export function createMonuments(data: Monuments) {
     make((l) => {
       l.add(coque, hull(17, 5.6, 2.3).translate(0, -0.5, 0))
       l.add('metal', hull(17.15, 5.75, 0.2).translate(0, 1.75, 0))
-      l.box('blanc', -2.5, 1.8, 0, 4.4, 2.8, 3.6)
-      l.box('verre', -2.5, 3.4, 0, 4.5, 0.8, 3.7)
-      l.box('blanc', -2.5, 4.6, 0, 4.8, 0.2, 3.9)
-      l.cyl('metal', -1, 4.8, 0, 0.1, 0.08, 4, 6)
-      l.cyl('metal', 3.5, 1.8, 0, 0.14, 0.1, 6, 8)
-      for (const side of [-2.2, 2.2]) l.box('rouge', -7.4, 1.8, side, 0.3, 3.4, 0.3)
-      l.box('rouge', -7.4, 5.2, 0, 0.3, 0.3, 4.7)
-      l.add('metal', new THREE.CylinderGeometry(0.8, 0.8, 2.6, 12).rotateX(Math.PI / 2).translate(-5.6, 2.7, 0), true)
-      l.box('bois', 1.5, 1.8, 1.4, 2.4, 0.7, 1.4, 0, true)
-      l.add('rouge', new THREE.SphereGeometry(0.45, 8, 6).translate(2.4, 2.9, -1.8), true)
+      // chalutier : timonerie à l'avant, pont de travail à l'arrière avec portique, tambour et mât
+      l.box('blanc', 2.6, 1.8, 0, 4.2, 2.6, 3.7)
+      l.box('verre', 3.2, 3.45, 0, 3.0, 0.75, 3.8)
+      l.box('blanc', 2.9, 4.0, 0, 3.6, 0.15, 4.0)
+      l.box('blanc', 1.2, 4.3, 0, 1.6, 0.8, 2.2)
+      l.cyl('metal', 1.6, 4.7, 0, 0.07, 0.05, 3.2, 6)
+      l.box('metal', 1.6, 7.6, 0, 0.1, 0.1, 1.4, 0, true)
+      l.cyl('metal', 6.2, 1.8, 0, 0.12, 0.08, 1.6, 8)
+      for (const side of [-2.3, 2.3]) l.box('rouge', -6.6, 1.8, side, 0.3, 3.6, 0.3)
+      l.box('rouge', -6.6, 5.3, 0, 0.3, 0.3, 4.9)
+      l.add('metal', new THREE.CylinderGeometry(0.9, 0.9, 2.8, 12).rotateX(Math.PI / 2).translate(-3.6, 2.6, 0), true)
+      l.box('bois', -1.2, 1.85, 1.4, 2.2, 0.6, 1.2, 0, true)
+      l.box('bois', -1.2, 1.85, -1.4, 2.2, 0.6, 1.2, 0, true)
+      for (const side of [-2.65, 2.65]) l.box('blanc', 0, 2.2, side, 14, 0.6, 0.1, 0, true)
+      l.add('rouge', new THREE.SphereGeometry(0.4, 8, 6).translate(-0.4, 2.5, 0.2), true)
     }),
     make((l) => { l.cyl('metal', 0, 0, 0, 0.2, 0.16, 0.45, 10); l.cyl('metal', 0, 0.45, 0, 0.28, 0.24, 0.16, 10) }), // borne d'amarrage
     make((l) => { l.add('metal', new THREE.TorusGeometry(0.55, 0.22, 6, 12).translate(0, -0.8, 0)) }), // défense : pneu contre le quai
