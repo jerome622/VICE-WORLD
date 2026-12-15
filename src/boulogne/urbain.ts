@@ -4,6 +4,7 @@ import { surfaceAt, type Sector } from './data.ts'
 import { frame, type Network, type Road } from './rues.ts'
 import type { Footprint, Mesh } from './batiments.ts'
 import { inRemparts, rempartsOff } from './remparts.ts'
+import { ARBRES_RELEVES } from './arbres-releves.ts'
 
 export type Osm = {
   points: Array<{ x: number; z: number; highway?: string; amenity?: string; shop?: string; barrier?: string; natural?: string; historic?: string; man_made?: string; tourism?: string; name?: string; building?: string }>
@@ -125,6 +126,12 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
       }
     }
     if (used) add('arbres d\'alignement')
+  }
+  // arbres relevés un par un sur la vue satellite (quai Gambetta) ; `&releves=non` = avant
+  if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) for (const [x, z] of ARBRES_RELEVES) {
+    if (!inside(x, z) || net.onRoad(x, z, -1, 0.3) || net.inBuilding(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 3)) continue
+    trees.push({ x, z, y: y(x, z), size: 0.95 + Math.abs(x * 3 % 0.3), kind: Math.abs(Math.floor(x)) % 3, turn: Math.abs(z * 7 % 6.28) })
+    obstacles.push([x, z, 0.18]); add('arbres relevés')
   }
   for (const line of osm.lines) {
     const kind = line.barrier
