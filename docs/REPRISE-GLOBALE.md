@@ -105,3 +105,7 @@ Parcs trouves dans Google Maps : Parc du Mont Soleil (Outreau), Square Ansel et 
 - Square Ansel (Le Portel) : 1 contour de bois (canopee continue) + clairiere de pelouse. Captures v-ms-ap-a.jpg (avant = sans bois).
 - Jardin public d'Outreau (50,7079 ; 1,5930) : l'epingle tombe sur des logements (residences Provence/Touraine), pas de parc visible : rien fait. Jardin public du Portel (place de l'eglise) : petite place minerale avec pelouses : non traite.
 Positions internes des bosquets : grille de 6 m (suppose), comme au square Bucciali.
+
+## Wimereux / Wimille : Jardin de la Baie Saint-Jean (15/12 nuit)
+Satellite 130 m : jardin en carres (dans la photo du sol), bastion en ruine, bassin a roseaux, et trois masses boisees (nord-ouest, nord-est entre la route et le jardin, bas-gauche). 3 contours de bois ajoutes (parcs-releves.ts). Captures v-bsj-av/ap-b.jpg. Non fait : le bastion (pas de modele), les carres du jardin (restent un dessin de la photo).
+Passes sans rien relever (diffus ou trop petit) : Parc de Loisirs de la Falaise (Le Portel : landes, buissons et lac, deja rendus par les zones IGN), Parc de jeux de Saint-Martin-Boulogne (aire de jeux + jardins ouvriers, arbres epars trop petits pour une lecture fiable), Square Georges Griois (cite). Square de l'Amphitrite (50,7364 ; 1,6009) : capture faite, non lue. Pas encore : Pilatre de Rozier, Valentine Hugo, Bois Farjon, plaine d'Houlouve et vallee du Denacre (Wimille).

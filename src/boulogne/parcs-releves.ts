@@ -30,6 +30,7 @@ export const ARBRES_PARCS: Array<[number, number]> = [
   [-435.5, -393.6],
   // Parc du Mont Soleil (Outreau)
   // Square Ansel (Le Portel)
+  // Jardin de la Baie Saint-Jean (Wimereux)
 ]
 export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vides: Array<Array<[number, number]>> }> = [
   { nom: "Square Bucciali (vallon Notre-Dame)", ring: [[729.7, -327.5], [752.2, -334.0], [776.3, -330.1], [783.0, -317.9], [796.8, -316.0], [810.7, -322.6], [820.9, -310.4], [815.3, -284.6], [802.9, -269.4], [751.1, -270.3], [723.8, -289.7], [720.8, -313.8]], vides: [] },
@@ -44,6 +45,9 @@ export const BOIS_PARCS: Array<{ nom: string; ring: Array<[number, number]>; vid
   { nom: "Parc du Mont Soleil (Outreau)", ring: [[-1435.4, 2465.9], [-1406.0, 2463.9], [-1406.5, 2491.3], [-1430.8, 2488.3]], vides: [] },
   { nom: "Parc du Mont Soleil (Outreau)", ring: [[-1530.4, 2548.7], [-1506.7, 2544.2], [-1484.2, 2544.6], [-1482.0, 2562.0], [-1502.1, 2567.9], [-1527.0, 2565.0]], vides: [] },
   { nom: "Square Ansel (Le Portel)", ring: [[-2112.3, 2410.1], [-2096.8, 2408.6], [-2083.0, 2408.9], [-2072.7, 2414.2], [-2069.5, 2429.8], [-2068.1, 2447.0], [-2066.6, 2460.8], [-2070.3, 2471.1], [-2084.1, 2472.6], [-2097.8, 2467.2], [-2104.6, 2456.7], [-2100.9, 2443.0], [-2107.5, 2429.1], [-2110.7, 2417.0]], vides: [[[-2086.5, 2414.0], [-2074.5, 2417.6], [-2073.0, 2433.2], [-2083.5, 2438.1], [-2088.5, 2426.0]]] },
+  { nom: "Jardin de la Baie Saint-Jean (Wimereux)", ring: [[439.4, -5271.8], [459.5, -5278.9], [479.3, -5268.6], [481.0, -5223.8], [465.9, -5216.6], [443.6, -5224.4]], vides: [] },
+  { nom: "Jardin de la Baie Saint-Jean (Wimereux)", ring: [[529.4, -5282.6], [556.9, -5284.6], [594.1, -5271.5], [606.3, -5256.4], [568.2, -5222.2], [543.6, -5240.1], [531.5, -5260.2]], vides: [] },
+  { nom: "Jardin de la Baie Saint-Jean (Wimereux)", ring: [[412.4, -5152.8], [437.2, -5147.4], [439.1, -5115.0], [416.7, -5117.9]], vides: [] },
 ]
 export const HAIES_PARCS: Array<[number, number, number, number]> = [
   [534.7, -38.6, 547.9, -49.6], // Square Mariette-Pacha
