@@ -773,6 +773,10 @@ function nausicaa(l: Lot, shapes: Shape[]) {
       l.box('verre', x + nx * 0.1, y + 0.3, z + nz * 0.1, 2.7, 3.4, 0.15, angle)
       l.box('bleu', x + nx * 0.2, y + shape.h - 2.4, z + nz * 0.2, 3.1, 1.5, 0.3, angle)
       l.box('metal', x + nx * 0.2, y + 3.9, z + nz * 0.2, 3.1, 0.2, 1.2, angle, true)
+      // relief générique de la façade (aucun plan consulté) : ailette verticale blanche entre les travées, seconde bande bleue fine, corniche
+      l.box('blanc', x + nx * 0.3, y + 4.1, z + nz * 0.3, 0.45, Math.max(1, shape.h - 7), 0.5, angle, true)
+      l.box('bleu', x + nx * 0.15, y + shape.h - 5.4, z + nz * 0.15, 3.1, 0.45, 0.2, angle, true)
+      l.box('blanc', x + nx * 0.35, y + shape.h - 0.5, z + nz * 0.35, 3.1, 0.5, 0.8, angle, true)
     })
   }
 }
