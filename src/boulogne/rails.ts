@@ -7,7 +7,7 @@
 import * as THREE from 'three'
 
 type Voie = { id: number; t: string; b: number; tn: number; e: number; ns: number[]; pts: number[] }
-type Ponct = { id: number; x: number; z: number }
+type Ponct = { id: number; x: number; z: number; rx?: number; rz?: number; w?: number; bar?: string; feu?: number } // passage à niveau : route (rx, rz, w), type de barrière (bar) et feux (feu) d'après IGN et OpenStreetMap
 type Quai = { id: number; pts: number[]; ferme: boolean }
 type Donnees = { voies: Voie[]; aig: Ponct[]; heur: Ponct[]; sig: Ponct[]; pn: Ponct[]; quais: Quai[] }
 type Dense = { x: number; z: number; s: number }
@@ -125,6 +125,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     lame: std({ color: 0xb4b6b8, roughness: 0.3, metalness: 0.85, envMapIntensity: 0.7 }),
     noir: std({ color: 0x0c0c0e, roughness: 1 }),
     rouge: std({ color: 0xb02020, roughness: 0.7 }),
+    blanc: std({ color: 0xe6e6e2, roughness: 0.7 }),
     feuRouge: std({ color: 0x300000, emissive: 0xff2010, emissiveIntensity: 1.4 }),
     feuVert: std({ color: 0x002a10, emissive: 0x10ff60, emissiveIntensity: 1.0 }),
   }
@@ -345,6 +346,39 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
       M.rouge!.boite(px, g + 4.0, pz, 0.34, 0.34, 0.34, yaw)
       return true
     })
+  }
+  // passages à niveau : les nœuds voisins (un par voie) forment un seul passage. Équipements d'après OpenStreetMap : « half » = une demi-barrière par sens (côté droit),
+  // « double_half » = deux par sens (de chaque côté de la route), « no » = croix de Saint-André seule ; feux rouges si « crossing:light ». Barrières dessinées relevées (au repos).
+  // Largeur de chaussée (IGN) souvent valeur par défaut ; cabine, cloche et sens exact des feux non dessinés. Sans route trouvée (1 cas), rien n'est dessiné.
+  {
+    const grp: Ponct[][] = []
+    for (const q of data.pn) { const g = grp.find((a) => a.some((b) => Math.hypot(b.x - q.x, b.z - q.z) < 14)); if (g) g.push(q); else grp.push([q]) }
+    for (const g of grp) {
+      const r = g.find((q) => q.rx !== undefined); if (!r) continue
+      const rx = r.rx!, rz = r.rz!, hw = (r.w ?? 4) / 2, cx = g.reduce((a, q) => a + q.x, 0) / g.length, cz = g.reduce((a, q) => a + q.z, 0) / g.length
+      const pr = g.map((q) => (q.x - cx) * rx + (q.z - cz) * rz), pmin = Math.min(...pr) - 3.4, pmax = Math.max(...pr) + 3.4
+      const bar = g.some((q) => q.bar === 'double_half') ? 'double_half' : g.some((q) => q.bar === 'half') ? 'half' : g.some((q) => q.bar === 'no') ? 'no' : '', feu = g.some((q) => q.feu)
+      caseDe(cx, cz).ponct.push((M) => {
+        for (const sg of [-1, 1]) {
+          const ax = cx + rx * (sg > 0 ? pmax : pmin), az = cz + rz * (sg > 0 ? pmax : pmin), Rx = sg * rz, Rz = -sg * rx // côté droit d'un véhicule qui s'approche
+          for (const cote of bar === 'double_half' ? [1, -1] : [1]) {
+            const px = ax + Rx * cote * (hw + 1.0), pz = az + Rz * cote * (hw + 1.0), g0 = groundAt(px, pz); if (g0 === null) return false
+            const yaw = yawDe(Rz, -Rx) // axe x de la boîte selon R
+            const haut = bar ? (feu ? 3.4 : 2.4) : 2.4
+            M.acier!.boite(px, g0 + haut / 2, pz, 0.16, haut, 0.16, yaw) // mât
+            const cy = g0 + haut - 0.5
+            for (const sgn of [-1, 1]) { M.blanc!.tube(px - Rx * sgn * 0.55, cy + 0.55 * sgn, pz - Rz * sgn * 0.55, px + Rx * sgn * 0.55, cy - 0.55 * sgn, pz + Rz * sgn * 0.55, 0.09); M.rouge!.tube(px - Rx * sgn * 0.55 + rx * sg * 0.1, cy + 0.55 * sgn, pz - Rz * sgn * 0.55 + rz * sg * 0.1, px + Rx * sgn * 0.55 + rx * sg * 0.1, cy - 0.55 * sgn, pz + Rz * sgn * 0.55 + rz * sg * 0.1, 0.035) } // croix de Saint-André
+            if (feu && bar) for (const o of [-0.3, 0.3]) { M.noir!.boite(px + Rx * o, cy - 0.85, pz + Rz * o, 0.42, 0.42, 0.14, yaw); M.feuRouge!.boite(px + Rx * o + rx * sg * 0.08, cy - 0.85, pz + Rz * o + rz * sg * 0.08, 0.28, 0.28, 0.06, yaw) }
+            if (bar) { // demi-barrière relevée : caisson au pied du mât, lisse rouge et blanche vers l'axe de la route
+              const L = hw + 0.8, y1 = g0 + 1.0, tx = px - Rx * cote * L * 0.18, tz = pz - Rz * cote * L * 0.18, ty = y1 + L * 0.98
+              M.acier!.boite(px, g0 + 0.55, pz, 0.5, 1.1, 0.5, yaw)
+              for (let k = 0; k < 6; k++) { const t0 = k / 6, t1 = (k + 1) / 6; (k % 2 ? M.blanc! : M.rouge!).tube(px + (tx - px) * t0, y1 + (ty - y1) * t0, pz + (tz - pz) * t0, px + (tx - px) * t1, y1 + (ty - y1) * t1, pz + (tz - pz) * t1, 0.06) }
+            }
+          }
+        }
+        return true
+      })
+    }
   }
   // portails de tunnel : à chaque extrémité d'un tunnel reliée à une voie à l'air libre
   for (const vo of vos) {
