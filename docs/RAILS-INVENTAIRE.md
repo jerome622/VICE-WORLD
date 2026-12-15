@@ -519,3 +519,31 @@ Références cherchées, rien d'exploitable pour dessiner (pas de géométrie in
 - Hall de Boulogne-Ville : une source indique que la gare a été reconstruite en 1962-1963 après la guerre ; aucune dimension, aucun plan, aucune description de toit ou de façade vitrée trouvés. Il manque : emprise et hauteur du hall, forme du toit (courbe ou non), surface vitrée, plans de la reconstruction (archives SNCF, Inventaire général Hauts-de-France / base POP, architecte de la reconstruction). Photos Street View de l'intérieur ou de la façade à prendre depuis la place.
 - Abri vitré de Wimereux : le site de la gare (nommée « Wimille - Wimereux ») ne décrit pas les abris de quai. Il manque : nombre, longueur, hauteur et emplacement exacts de l'abri ; mesure possible seulement avec une photo de face (Street View ne passe pas sur le quai) ou un relevé.
 - Revêtement de pierre des talus : l'Inventaire de la ligne Paris-Calais cite les ponts n° 2 (rue Dutertre) et n° 3 (boulevard Clocheville) et les tunnels, mais aucun dossier sur le talus ou le mur du boulevard Beaucerf. Il manque : localisation des tronçons en pierre, hauteur, appareil. Une publication du Parc des Caps et Marais d'Opale sur les murets de pierre du Boulonnais décrit des murets agricoles, pas des talus ferroviaires : non applicable.
+
+## 33. Ponts routiers : reconstruction des ouvrages (15/12/2026, reprise 4)
+
+Avant : chaque pont était une suite de blocs plats de 70 cm, sans pente, donc en escalier ou disjoints sur les rampes, sans culées, et sous-face noire (`pont3d-*-avant.jpg`).
+Après : `rails.ts`, bloc « ponts routiers » entièrement refait (`pont3d-*-apres.jpg`).
+
+Références utilisées (aucune n'est copiée dans le dépôt) :
+- Satellite Google (20z) sur les 11 sites : forme en plan, biais, largeur, présence de murs de soutènement latéraux.
+- Street View (sections 30 et 32) : type de garde-corps, parapets.
+- Inventaire Hauts-de-France, dossier IA62000557 : pont de la rue Dutertre (Boulogne), 1865, ingénieur Petiet, « arche unique, pierre de taille, culées en moellons avec chaîne d'angle », surélevé en 1993 pour l'électrification.
+
+Identification des sites :
+- Condette (2592, 5779) : à l'image satellite, la D52 (rue Huret Lagache / Eugène Huret) ne franchit pas la voie ferrée, qui passe à environ 25 m ; l'ouvrage OSM enjambe le ruisseau des Dunes. Champ `franchit: "ruisseau"` ajouté dans `rails-ponts-routiers.json` (script `rails-ponts-routiers.py`) : il n'est plus dessiné comme pont de voie ferrée. Un pont sur ruisseau n'est pas reconstruit (hors sujet ferroviaire).
+- Pont-de-Briques (1576, 4832) : tracé « sentier » = passerelle piétonne de la gare au-dessus des voies ; toujours pas dessinée (aucune vue de face ni de dessous).
+- Les 9 autres : ponts routiers au-dessus de la voie (N1 en deux tabliers, Dutertre, Terlincthun D96, chemin de la Chapelle, rue des Garennes D242, rue Edmond Madare, chemin du Mont Duez, rue de Conincthun, A16 en deux tabliers).
+
+Construction (tout est calculé au chargement à partir du relief réel) :
+1. Les tronçons contigus d'un même pont sont réunis, puis rééchantillonnés tous les 2 m.
+2. Tablier : dalle balayée en continu le long de la route (la pente suit la chaussée), profil à arêtes vives : dessus plat, fascia de 40 cm, débord de 45 cm, sous-face inclinée vers une épaisseur centrale. Béton texturé (joints de banchage, coulures) ; maçonnerie à assises de 40 cm pour le pont de pierre.
+3. Culées : un mur en travers à chaque bout, posé au pied de la pente de la tranchée (premier point de l'axe à moins de 75 cm du point bas sous le tablier), de la sous-face du tablier jusqu'à 40 cm sous le sol, en tranches de 1 m qui suivent le terrain ; épaisseur 1 m, flancs fermés.
+4. Parapets : balayés eux aussi, ils suivent la pente et se prolongent de 4 m au-delà du tablier (pierre à chaperon saillant, béton bas, balustrade blanche de Terlincthun, garde-corps métallique à main courante, lisse basse et poteaux).
+5. Matériaux : béton `tablier`, pierre `culee`, légère émission pour que la sous-face ne soit pas noire.
+
+HYPOTHÈSES, NON DOCUMENTÉES (à ne pas prendre pour des mesures) : épaisseur du tablier (portée / 22, entre 55 cm et 1,6 m), fascia de 40 cm, position et épaisseur des culées (déduites du relief, pas d'un plan), absence de piles et de murs en retour, forme de l'arche de la rue Dutertre (sous-face plate : l'inventaire dit « arche unique » sans en donner le profil), N1 et A16 sans piles intermédiaires alors qu'ils sont à 14 m et 36 m de haut (aucune photo de dessous).
+Pas fait : passerelle de Pont-de-Briques, piles, murs en retour, séparateurs centraux et glissières de la N1 et de l'A16, trottoirs, éclairage, joints de chaussée, arche cintrée de Dutertre.
+Vérifié en capture (jeu, de jour) : Garennes, Madare, Mont Duez, chemin de la Chapelle, Terlincthun, Dutertre (côté route), N1, A16 ; non revu : Conincthun. Pas testé : conduite sur les ponts, images par seconde, nuit, pluie. Le train des Tintelleries n'a pas été touché.
+
+16 aiguillages non reconstruits : aucune donnée fiable nouvelle depuis la section 24 ; rien changé.

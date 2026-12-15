@@ -34,6 +34,12 @@ Données modifiées à la main (sauvegardes dans `F:\VICE-WORLD-sauvegarde-avant
 - Bâtiments modifiés à la main : seules les 9 valeurs voulues diffèrent des sauvegardes, qui sont intactes.
 - Références hall courbe / abri de Wimereux / pierre des talus : introuvables ; ce qui manque est décrit en section 32. Rien dessiné.
 
+## Reprise 4 du 15/12 (après e2a408c) : PONTS ROUTIERS RECONSTRUITS (section 33 de RAILS-INVENTAIRE.md)
+- Tabliers continus (balayés), culées au pied des pentes, parapets qui suivent la pente, béton et pierre texturés ; Condette = pont sur ruisseau (plus dessiné) ; passerelle de Pont-de-Briques non dessinée.
+- Hypothèses listées en section 33 (épaisseurs, culées, pas de piles). Sauvegarde de l'ancien code : `F:\VICE-WORLD-sauvegarde-avant-hall\rails.ts.avant-ponts`.
+- 16 aiguillages : aucune donnée fiable nouvelle, rien fait.
+- Train des Tintelleries : jamais touché ; ne pas le déplacer sans autorisation.
+
 ## Prochaines actions possibles
 1. Valider à l'œil avec l'utilisateur (rien testé à la main) : signaux, auvents, talus, ponts, gare.
 2. Hall à toit courbe et façade vitrée de Boulogne-Ville (BLOQUÉ : plans de la reconstruction de 1962-63 ou mesures à fournir, voir section 32) ; abri vitré du quai de Wimereux ; glissières et séparateurs des ponts.

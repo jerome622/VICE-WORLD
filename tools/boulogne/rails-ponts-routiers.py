@@ -19,7 +19,7 @@ for f in sorted(glob.glob(D + '*_*.json')):
         if r['level'] <= 0: continue
         p = [v / 10 for v in r['pts']]; xs, zs = p[0::3], p[2::3]
         if not any(math.hypot(x - qx, z - qz) < 25 for x, z in zip(xs, zs) for qx, qz in pts if abs(x - qx) < 25 and abs(z - qz) < 25): continue
-        st, ok = style(xs[len(xs) // 2], zs[len(zs) // 2]); out.append({'tile': b[:-5], 'style': st, 'verifie': ok, 'w': r['w'], 'kind': r['kind'], 'level': r['level'], 'pts': [round(v, 2) for v in p]})
+        st, ok = style(xs[len(xs) // 2], zs[len(zs) // 2]); out.append({'tile': b[:-5], 'style': st, 'verifie': ok, 'w': r['w'], 'kind': r['kind'], 'franchit': ('ruisseau' if math.hypot(xs[len(xs) // 2] - 2592, zs[len(zs) // 2] - 5779) < 60 else 'voie'), 'level': r['level'], 'pts': [round(v, 2) for v in p]})
         print(b[:-5], r['kind'], 'w', r['w'], 'level', r['level'], len(p) // 3, 'pts', 'y', round(min(p[1::3]), 1), '-', round(max(p[1::3]), 1), 'x', round(xs[0]), 'z', round(zs[0]))
 json.dump(out, open(D + 'rails-ponts-routiers.json', 'w'), separators=(',', ':'))
 print(len(out), 'routes en pont près des voies')

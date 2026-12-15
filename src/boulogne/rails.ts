@@ -73,6 +73,22 @@ class Maillage {
     for (const [x, y, z] of [[ax, ay, az], [bx, by, bz]] as const) for (const [su, sv] of [[-1, -1], [1, -1], [1, 1], [-1, 1]] as const) this.pos.push(x + (ux * su + vx * sv) * r, y + vy * sv * r, z + (uz * su + vz * sv) * r)
     for (let k = 0; k < 4; k++) { const a = b0 + k, b = b0 + (k + 1) % 4, c = a + 4, d = b + 4; this.idx.push(a, c, b, b, c, d) }
   }
+  // balayage à arêtes vives : sommets propres à chaque côté du profil (ombrage plat par face), UV en mètres / 2 (tablier, parapets en béton ou pierre)
+  balayerDur(st: Station[], profil: [number, number][], decal = 0) {
+    const k = profil.length
+    let u0 = 0
+    for (let j = 0; j < k; j++) {
+      const [ua, ha] = profil[j]!, [ub, hb] = profil[(j + 1) % k]!, b0 = this.pos.length / 3, lj = Math.hypot(ub - ua, hb - ha)
+      for (const p of st) { for (const [u, h] of [[ua, ha], [ub, hb]] as const) this.pos.push(p.x + p.nx * (u + decal), p.y + h, p.z + p.nz * (u + decal)); this.uv.push(u0 / 2, p.s / 2, (u0 + lj) / 2, p.s / 2) }
+      for (let i = 0; i + 1 < st.length; i++) { const a = b0 + 2 * i, b = a + 1, c = a + 2, d = a + 3; this.idx.push(a, c, b, b, c, d) }
+      u0 += lj
+    }
+  }
+  // face plane à quatre sommets (a b c d dans l'ordre), UV en mètres / 2
+  face(a: readonly number[], b: readonly number[], c: readonly number[], d: readonly number[], lu: number, lv: number) {
+    const b0 = this.pos.length / 3
+    this.pos.push(...a, ...b, ...c, ...d); this.uv.push(0, 0, lu / 2, 0, lu / 2, lv / 2, 0, lv / 2); this.idx.push(b0, b0 + 1, b0 + 2, b0, b0 + 2, b0 + 3)
+  }
   geometrie(avecUv: boolean) {
     const g = new THREE.BufferGeometry()
     g.setAttribute('position', new THREE.Float32BufferAttribute(this.pos, 3)); g.setIndex(this.idx)
@@ -87,6 +103,32 @@ function texBallast() {
   const g = c.getContext('2d')!
   g.fillStyle = '#7d7a74'; g.fillRect(0, 0, 256, 256)
   for (let i = 0; i < 7000; i++) { const v = 85 + Math.random() * 90; g.fillStyle = `rgb(${v},${v - 2},${v - 8})`; const s = 2 + Math.random() * 3; g.fillRect(Math.random() * 256, Math.random() * 256, s, s) }
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
+  return t
+}
+
+// béton de tablier : gris tacheté, coulures sombres verticales, joints de banchage tous les 64 px (générique, non copié d'une photo)
+function texTablier() {
+  const c = document.createElement('canvas'); c.width = c.height = 256
+  const g = c.getContext('2d')!
+  g.fillStyle = '#9a978f'; g.fillRect(0, 0, 256, 256)
+  for (let i = 0; i < 6000; i++) { const v = 130 + Math.random() * 50; g.fillStyle = `rgb(${v},${v - 2},${v - 6})`; const t = 1 + Math.random() * 3; g.fillRect(Math.random() * 256, Math.random() * 256, t, t) }
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(60,58,52,${0.05 + Math.random() * 0.1})`; g.fillRect(Math.random() * 256, Math.random() * 120, 1 + Math.random() * 3, 30 + Math.random() * 130) }
+  g.fillStyle = 'rgba(50,48,44,0.35)'; for (const x of [0, 128]) g.fillRect(x, 0, 2, 256); g.fillRect(0, 0, 256, 2)
+  const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
+  return t
+}
+
+// maçonnerie : assises de 40 cm de haut (128 px = 2 m de côté), pierres de 60 à 110 cm, joints sombres, teintes variées
+function texPierre() {
+  const c = document.createElement('canvas'); c.width = c.height = 256
+  const g = c.getContext('2d')!
+  g.fillStyle = '#55504a'; g.fillRect(0, 0, 256, 256)
+  for (let r = 0; r < 10; r++) {
+    let x = -((r * 37) % 60)
+    while (x < 256) { const w = 38 + Math.random() * 30, v = 120 + Math.random() * 45; g.fillStyle = `rgb(${v + 6},${v},${v - 14})`; g.fillRect(x + 1, r * 25.6 + 1, w - 2, 23.6); x += w }
+  }
+  for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(40,36,30,${Math.random() * 0.15})`; g.fillRect(Math.random() * 256, Math.random() * 256, 2, 2) }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8
   return t
 }
@@ -131,6 +173,8 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     ballast: std({ color: 0xffffff, roughness: 1, envMapIntensity: 0.25, map: texBallast() }),
     talus: std({ color: 0xffffff, roughness: 1, envMapIntensity: 0.2, map: texTalus() }),
     rail: std({ color: 0x7a6f68, roughness: 0.45, metalness: 0.7, envMapIntensity: 0.6 }),
+    tablier: std({ color: 0xffffff, roughness: 0.92, envMapIntensity: 0.25, emissive: 0x2a2825, map: texTablier() }),
+    culee: std({ color: 0xffffff, roughness: 0.95, envMapIntensity: 0.2, emissive: 0x2a2825, map: texPierre() }),
     beton: std({ color: 0xaaa69d, roughness: 0.9, envMapIntensity: 0.25 }),
     coeur: std({ color: 0x7c7f83, roughness: 0.4, metalness: 0.8, envMapIntensity: 0.6 }),
     acier: std({ color: 0x474b50, roughness: 0.6, metalness: 0.5, envMapIntensity: 0.4 }),
@@ -545,35 +589,86 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
   } catch { /* fichier absent : pas d'auvents */ }
 
   // ponts routiers au-dessus des voies : routes OSM en pont (level > 0) à moins de 25 m d'une voie (tools/boulogne/rails-ponts-routiers.py). Le jeu les trace comme une surface plate ;
-  // ici : dalle de 0,7 m sous la chaussée et balustrade blanche à jours (d'après Street View, pont de Terlincthun à Wimereux). Seulement là où le tablier est à plus de 1,2 m du sol.
-  // Largeur de dalle = largeur de route + 1 m, épaisseur et forme de balustrade supposées génériques ; culées et piles non dessinées (le jeu creuse déjà la tranchée sous le tablier).
+  // ici (reprise 4) : les tronçons contigus forment un seul ouvrage, rééchantillonné tous les 2 m. Tablier = dalle balayée en continu (fascia de 40 cm, sous-face inclinée, épaisseur
+  // centrale = portée / 22 entre 0,55 et 1,6 m : HYPOTHÈSE, aucune épaisseur documentée), béton (ou maçonnerie pour le pont de la rue Dutertre : « arche unique en pierre de taille, culées
+  // en moellons à chaîne d'angle », Inventaire Hauts-de-France IA62000557 ; forme de l'arche non documentée, donc sous-face plate). Seulement là où la route est à plus de 1,2 m du sol.
+  // Culées : mur vertical en travers, posé là où le sol sous le tablier atteint son point bas (pied de la pente de la tranchée), de la sous-face du tablier à 40 cm sous le sol, découpé en
+  // tranches de 1 m qui suivent le relief. Parapets : suivent la pente, prolongés de 4 m au-delà du tablier. Pas de piles, pas de murs en retour (non documentés).
   try {
-    const ponts = (await (await fetch('/data/boulogne/rails-ponts-routiers.json')).json()) as { w: number; kind: string; style?: string; pts: number[] }[]
+    type Pont = { w: number; kind: string; style?: string; franchit?: string; pts: number[] }
+    const ponts = (await (await fetch('/data/boulogne/rails-ponts-routiers.json')).json()) as Pont[]
+    const chaines: { style: string; w: number; p: number[][] }[] = []
     for (const r of ponts) {
-      if (r.kind === 'Sentier') continue
-      for (let i = 0; i + 5 < r.pts.length; i += 3) {
-        const ax = r.pts[i]!, ay = r.pts[i + 1]!, az = r.pts[i + 2]!, bx = r.pts[i + 3]!, by = r.pts[i + 4]!, bz = r.pts[i + 5]!, L = Math.hypot(bx - ax, bz - az); if (L < 0.5 || ay < 1) continue
-        const tx = (bx - ax) / L, tz = (bz - az) / L, nx = -tz, nz = tx, yaw = yawDe(tx, tz), n = Math.max(1, Math.round(L / 3)), l = L / n
-        for (let k = 0; k < n; k++) {
-          const f = (k + 0.5) / n, cx = ax + (bx - ax) * f, cz = az + (bz - az) * f, y = ay + (by - ay) * f
-          caseDe(cx, cz).ponct.push((M) => {
-            const g = groundAt(cx, cz); if (g === null) return false
-            if (y - g < 1.2) return true
-            M.beton!.boite(cx, y - 0.37, cz, r.w + 1.0, 0.7, l + 0.02, yaw)
-            for (const sg of [-1, 1]) {
-              const off = r.w / 2 + 0.3, ox = cx + nx * sg * off, oz = cz + nz * sg * off
-              if (r.style === 'pierre') { M.pierre!.boite(ox, y + 0.5, oz, 0.4, 1.0, l + 0.02, yaw); M.pierre!.boite(ox, y + 1.04, oz, 0.5, 0.08, l + 0.02, yaw) } // parapet de pierre à chaperon (rue Dutertre)
-              else if (r.style === 'beton') M.beton!.boite(ox, y + 0.45, oz, 0.3, 0.9, l + 0.02, yaw) // parapet de béton bas (rue Edmond Madare)
-              else if (r.style === 'blanc') { M.blanc!.boite(ox, y + 0.175, oz, 0.3, 0.35, l + 0.02, yaw); M.blanc!.boite(ox, y + 0.95, oz, 0.3, 0.14, l + 0.02, yaw); for (const u of [-1, 0, 1]) M.blanc!.boite(ox + tx * u * l / 3, y + 0.62, oz + tz * u * l / 3, 0.24, 0.6, 0.16, yaw) } // balustrade de Terlincthun
-              else { // garde-corps métallique galvanisé : main courante, lisse basse, poteaux tous les 1,5 m (N1, Wimereux, A16…)
-                M.lame!.boite(ox, y + 1.05, oz, 0.07, 0.07, l + 0.02, yaw); M.lame!.boite(ox, y + 0.55, oz, 0.05, 0.05, l + 0.02, yaw)
-                for (const u of [-1, 0, 1]) M.lame!.boite(ox + tx * u * l / 3, y + 0.55, oz + tz * u * l / 3, 0.07, 1.1, 0.07, yaw)
+      if (r.kind === 'Sentier' || r.franchit === 'ruisseau') continue // passerelle piétonne (Pont-de-Briques) et route sur ruisseau (Condette) : pas des ponts de voie ferrée
+      const p: number[][] = []; for (let i = 0; i + 2 < r.pts.length; i += 3) p.push([r.pts[i]!, r.pts[i + 1]!, r.pts[i + 2]!])
+      const st0 = r.style ?? 'metal', fin = (c: { p: number[][] }) => c.p[c.p.length - 1]!
+      const apres = chaines.find((c) => c.style === st0 && c.w === r.w && Math.hypot(fin(c)[0]! - p[0]![0]!, fin(c)[2]! - p[0]![2]!) < 1)
+      const avant = chaines.find((c) => c.style === st0 && c.w === r.w && Math.hypot(c.p[0]![0]! - p[p.length - 1]![0]!, c.p[0]![2]! - p[p.length - 1]![2]!) < 1)
+      if (apres) apres.p.push(...p.slice(1)); else if (avant) avant.p.unshift(...p.slice(0, -1)); else chaines.push({ style: st0, w: r.w, p })
+    }
+    const PASP = 2
+    for (const ch of chaines) {
+      // rééchantillonnage à pas constant le long de la polyligne (y interpolé)
+      const cum = [0]; for (let i = 1; i < ch.p.length; i++) cum.push(cum[i - 1]! + Math.hypot(ch.p[i]![0]! - ch.p[i - 1]![0]!, ch.p[i]![2]! - ch.p[i - 1]![2]!))
+      const Ltot = cum[cum.length - 1]!; if (Ltot < 3) continue
+      const n = Math.max(2, Math.ceil(Ltot / PASP) + 1), sm: Station[] = []
+      for (let k = 0; k < n; k++) {
+        const d = (Ltot * k) / (n - 1); let j = 1; while (j < cum.length - 1 && cum[j]! < d) j++
+        const f = (d - cum[j - 1]!) / ((cum[j]! - cum[j - 1]!) || 1), A = ch.p[j - 1]!, B = ch.p[j]!
+        sm.push({ x: A[0]! + (B[0]! - A[0]!) * f, y: A[1]! + (B[1]! - A[1]!) * f, z: A[2]! + (B[2]! - A[2]!) * f, nx: 0, nz: 0, s: d })
+      }
+      sm.forEach((q, i) => { const a = sm[Math.max(0, i - 1)]!, b = sm[Math.min(n - 1, i + 1)]!, l = Math.hypot(b.x - a.x, b.z - a.z) || 1; q.nx = -(b.z - a.z) / l; q.nz = (b.x - a.x) / l })
+      const mid = sm[n >> 1]!, hw = ch.w / 2 + 0.6, pierre = ch.style === 'pierre'
+      caseDe(mid.x, mid.z).ponct.push((M) => {
+        const gs = sm.map((q) => groundAt(q.x, q.z)); if (gs.some((g) => g === null)) return false
+        const sp = sm.map((q, i) => q.y - gs[i]! >= 1.2), runs: [number, number][] = []
+        for (let i = 0; i < n;) { if (!sp[i]) { i++; continue } let j = i; while (j + 1 < n && sp[j + 1]) j++; if (j > i) runs.push([i, j]); i = j + 1 }
+        if (!runs.length) return true
+        const proche = sm.map(() => false); for (const [a, b] of runs) for (let i = Math.max(0, a - 2); i <= Math.min(n - 1, b + 2); i++) proche[i] = true
+        const mT = pierre ? M.culee! : M.tablier!, mP = pierre ? M.culee! : M.beton!
+        for (const [a, b] of runs) {
+          const st = sm.slice(a, b + 1).map((q) => ({ ...q, y: q.y - 0.02 })), Ls = (b - a) * PASP
+          const t = Math.max(0.55, Math.min(1.6, Ls / 22)), te = 0.4
+          // tablier : dessus plat, fascia, débord de 45 cm, sous-face inclinée vers l'épaisseur centrale
+          mT.balayerDur(st, [[-hw, 0], [hw, 0], [hw, -te], [hw - 0.45, -te - 0.1], [hw - 1.3, -t], [-hw + 1.3, -t], [-hw + 0.45, -te - 0.1], [-hw, -te]])
+          // culées : une à chaque bout, au pied de la pente (premier point de l'axe à moins de 75 cm du point bas de la moitié du tablier)
+          for (const fin of [0, 1]) {
+            const sens = fin === 0 ? 1 : -1, i0 = fin === 0 ? a : b, base = sm[i0]!, nxt = sm[i0 + sens]!, tl = Math.hypot(nxt.x - base.x, nxt.z - base.z) || 1, tx = (nxt.x - base.x) / tl, tz = (nxt.z - base.z) / tl
+            let gmin = 1e9; for (let d = 0; d <= Ls * 0.4; d += 1) gmin = Math.min(gmin, groundAt(base.x + tx * d, base.z + tz * d) ?? 1e9)
+            let dw = Ls * 0.4; for (let d = 0; d <= Ls * 0.4; d += 1) if ((groundAt(base.x + tx * d, base.z + tz * d) ?? 1e9) <= gmin + 0.75) { dw = d; break }
+            const wx = base.x + tx * dw, wz = base.z + tz * dw, yTop = base.y - 0.02 - 0.45, ns = Math.max(2, Math.round((2 * hw) / 1.0)), sw = (2 * hw) / ns
+            for (let k = 0; k < ns; k++) {
+              const u0 = -hw + k * sw, u1 = u0 + sw, uc = (u0 + u1) / 2, g = groundAt(wx + base.nx * uc, wz + base.nz * uc); if (g === null) continue
+              const yb = g - 0.4; if (yTop - yb < 0.25) continue
+              mT.face([wx + base.nx * u0, yb, wz + base.nz * u0], [wx + base.nx * u1, yb, wz + base.nz * u1], [wx + base.nx * u1, yTop, wz + base.nz * u1], [wx + base.nx * u0, yTop, wz + base.nz * u0], sw, yTop - yb)
+              // flancs aux deux extrémités du mur et épaisseur de 1 m côté talus (le mur n'est plus une simple carte)
+              if (k === 0 || k === ns - 1) { const u = k === 0 ? u0 : u1, bx = wx - tx * 1.0, bz = wz - tz * 1.0; mT.face([wx + base.nx * u, yb, wz + base.nz * u], [bx + base.nx * u, yb, bz + base.nz * u], [bx + base.nx * u, yTop, bz + base.nz * u], [wx + base.nx * u, yTop, wz + base.nz * u], 1.0, yTop - yb) }
+            }
+          }
+        }
+        // parapets et garde-corps : sur le tablier et 4 m au-delà, suivant la pente
+        const idx: number[] = []; sm.forEach((_q, i) => { if (proche[i]) idx.push(i) })
+        const groupes: number[][] = []; for (const i of idx) { const g = groupes[groupes.length - 1]; if (g && g[g.length - 1] === i - 1) g.push(i); else groupes.push([i]) }
+        for (const gr of groupes) {
+          if (gr.length < 2) continue
+          const stp = gr.map((i) => sm[i]!)
+          for (const sg of [-1, 1]) {
+            const off = ch.w / 2 + 0.3
+            if (ch.style === 'pierre') { mP.balayerDur(stp, [[-0.2, 0], [0.2, 0], [0.2, 1.0], [0.27, 1.0], [0.27, 1.1], [-0.27, 1.1], [-0.27, 1.0], [-0.2, 1.0]], sg * off) } // mur à chaperon saillant (rue Dutertre, Street View)
+            else if (ch.style === 'beton') M.beton!.balayerDur(stp, [[-0.15, 0], [0.15, 0], [0.15, 0.9], [-0.15, 0.9]], sg * off) // parapet béton bas (rue Edmond Madare)
+            else if (ch.style === 'blanc') { // balustrade de Terlincthun : soubassement, main courante, balustres
+              M.blanc!.balayerDur(stp, [[-0.15, 0], [0.15, 0], [0.15, 0.35], [-0.15, 0.35]], sg * off); M.blanc!.balayerDur(stp, [[-0.15, 0.88], [0.15, 0.88], [0.15, 1.02], [-0.15, 1.02]], sg * off)
+              for (let q = 0; q + 1 < stp.length; q++) for (const f of [0.25, 0.75]) { const A = stp[q]!, B = stp[q + 1]!, cx = A.x + (B.x - A.x) * f + A.nx * sg * off, cz = A.z + (B.z - A.z) * f + A.nz * sg * off, cy = A.y + (B.y - A.y) * f; M.blanc!.boite(cx, cy + 0.62, cz, 0.2, 0.55, 0.14, yawDe(B.x - A.x, B.z - A.z)) }
+            } else { // garde-corps métallique : main courante et lisse basse suivant la pente, poteau à chaque point
+              for (let q = 0; q + 1 < stp.length; q++) {
+                const A = stp[q]!, B = stp[q + 1]!, ax = A.x + A.nx * sg * off, az = A.z + A.nz * sg * off, bx = B.x + B.nx * sg * off, bz = B.z + B.nz * sg * off
+                M.lame!.tube(ax, A.y + 1.05, az, bx, B.y + 1.05, bz, 0.04); M.lame!.tube(ax, A.y + 0.55, az, bx, B.y + 0.55, bz, 0.025); M.lame!.tube(ax, A.y, az, ax, A.y + 1.1, az, 0.035)
               }
             }
-            return true
-          })
+          }
         }
-      }
+        return true
+      })
     }
   } catch { /* fichier absent : pas de ponts routiers */ }
 
@@ -708,7 +803,7 @@ export async function chargerRails(scene: THREE.Scene, groundAt: (x: number, z: 
     for (const f of c.ponct) if (!f(M)) return false
     for (const [cle, m] of Object.entries(M)) {
       if (m.vide) continue
-      const mesh = new THREE.Mesh(m.geometrie(cle === 'ballast' || cle === 'talus'), mats[cle]); mesh.receiveShadow = true; mesh.userData.rail = true; mesh.userData.detail = DETAIL.has(cle); mesh.visible = false
+      const mesh = new THREE.Mesh(m.geometrie(cle === 'ballast' || cle === 'talus' || cle === 'tablier' || cle === 'culee'), mats[cle]); mesh.receiveShadow = true; mesh.userData.rail = true; mesh.userData.detail = DETAIL.has(cle); mesh.visible = false
       scene.add(mesh); c.meshes.push(mesh)
     }
     if (trav.length) {
