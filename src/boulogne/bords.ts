@@ -65,6 +65,7 @@ const quayMaterial = new THREE.MeshStandardMaterial({ color: '#ffffff', map: tex
 export function quayEdges(s: Sector, g: Ground) {
   const FACE = 2.5, BACK = 4
   const wet = (x: number, z: number) => g.water.some((rings) => rings.reduce((odd, ring) => inside(ring, x * 10, z * 10) ? !odd : odd, false))
+  const sandy = (x: number, z: number) => g.sand.some((rings) => rings.reduce((odd, ring) => inside(ring, x * 10, z * 10) ? !odd : odd, false))
   const positions: number[] = [], uvs: number[] = []
   let sCum = 0 // abscisse le long du quai (m) : les joints de la texture se suivent d'un tronçon à l'autre
   // uv : (u0, v0) au coin a, (u1, v1) au coin c ; un bloc fait 1,5 m de large et 0,6 m de haut (la texture a 3 blocs sur 4 assises)
@@ -79,7 +80,21 @@ export function quayEdges(s: Sector, g: Ground) {
     let nx = -(bz - az) / length, nz = (bx - ax) / length // vers l'eau
     const mx = (ax + bx) / 2, mz = (az + bz) / 2
     const left = wet(mx + nx * 4, mz + nz * 4), right = wet(mx - nx * 4, mz - nz * 4)
-    if (left === right) continue // pas un bord d'eau (ou jetée étroite) : on n'invente rien
+    if (left === right) {
+      // digue-promenade : trait IGN entre la plage de sable (côté mer) et la terre, sans polygone d'eau. Mur de béton vertical face à la plage, hauteur = différence promenade / plage (déduite du relief, rien d'autre n'est inventé)
+      const sl = sandy(mx + nx * 5, mz + nz * 5), sr = sandy(mx - nx * 5, mz - nz * 5)
+      if (left || sl === sr) continue
+      if (sr) { nx = -nx; nz = -nz }
+      const beach = (x: number, z: number) => heightAt(s, x + nx * 3, z + nz * 3), land = (x: number, z: number) => heightAt(s, x - nx * 3, z - nz * 3)
+      const ya = Math.max(land(ax, az), beach(ax, az) + 0.8), yb = Math.max(land(bx, bz), beach(bx, bz) + 0.8)
+      const af = [ax, ya, az], bf = [bx, yb, bz], lo = (p: number[]) => [p[0]! + nx * 0.25, Math.min(beach(p[0]!, p[2]!), p[1]!) - 1.5, p[2]! + nz * 0.25]
+      const u0 = sCum / 4.5, u1 = (sCum + length) / 4.5; sCum += length
+      const af2 = [af[0]! + nx * 0.25, ya, af[2]! + nz * 0.25], bf2 = [bf[0]! + nx * 0.25, yb, bf[2]! + nz * 0.25]
+      quad(af2, bf2, lo(bf), lo(af), u0, (ya + 2) / 2.4, u1, 0) // face vers la mer
+      quad([ax - nx * 0.35, ya, az - nz * 0.35], [bx - nx * 0.35, yb, bz - nz * 0.35], bf2, af2, u0, 0, u1, 0.3) // couronnement
+      continue
+    }
+    // (bord d'eau : massif de pierre ci-dessous)
     if (right) { nx = -nx; nz = -nz }
     const top = (x: number, z: number) => Math.max(1, heightAt(s, x - nx * 7, z - nz * 7)) + 0.3
     const ya = top(ax, az), yb = top(bx, bz)
