@@ -365,4 +365,30 @@ export function detailed(mesh: Mesh, context: Context, index: number) {
       }
     }
   }
+  // toit plat d'entrepôt ou de commerce : groupes de ventilation, exutoires de fumée, bandes d'éclairement zénithal
+  if (!p.rise && (industrial || f === 'commerce') && p.height > 3.5) {
+    const along = points.map((q) => q.x * p.ux + q.y * p.uy), a = Math.min(...along), b = Math.max(...along)
+    const angle = Math.atan2(-p.uy, p.ux), world = (u: number, v: number) => ({ x: p.ux * u - p.uy * (p.middle + v), y: p.uy * u + p.ux * (p.middle + v) })
+    const fits = (u: number, v: number, du: number, dv: number) => [[du, dv], [-du, dv], [du, -dv], [-du, -dv]].every(([x, z]) => { const r = world(u + x!, v + z!); return inside(points, r.x, r.y) })
+    if (b - a > 12 && p.half > 5) for (const v of [-p.half * 0.45, p.half * 0.45]) for (let u = a + 6; u < b - 8; u += 10) {
+      if (!fits(u, v, 3.5, 0.9)) continue
+      const q = world(u, v), y = p.top(q)
+      mesh.boxes.push([q.x, y + 0.12, q.y, 7, 0.24, 1.8, angle, '#c9ced2'])
+      mesh.glass.push([q.x, y + 0.26, q.y, 6.6, 0.05, 1.5, angle, '#ffffff'])
+    }
+    const count = Math.min(8, Math.floor((b - a) / 10))
+    for (let k = 0; k < count; k++) {
+      const u = a + (b - a) * (k + 0.5 + (random() - 0.5) * 0.3) / count, v = (random() < 0.5 ? -1 : 1) * p.half * 0.08, q = world(u, v)
+      if (!fits(u, v, 2.8, 1.8)) continue
+      const y = p.top(q)
+      if (k % 2) { // exutoire de fumée : coupole claire sur socle
+        mesh.boxes.push([q.x, y + 0.25, q.y, 2.4, 0.5, 2.4, angle, '#7c8185'])
+        mesh.glass.push([q.x, y + 0.6, q.y, 2.1, 0.25, 2.1, angle, '#ffffff'])
+      } else { // centrale de traitement d'air + gaine
+        mesh.boxes.push([q.x, y + 0.9, q.y, 4.2, 1.8, 2.2, angle, '#aeb4b8'])
+        mesh.boxes.push([q.x, y + 1.85, q.y, 4.3, 0.12, 2.3, angle, '#8d9397'])
+        mesh.boxes.push([q.x + p.ux * 3.2, y + 0.5, q.y + p.uy * 3.2, 2.2, 0.5, 0.6, angle, '#9aa0a4'])
+      }
+    }
+  }
 }

@@ -22,3 +22,6 @@ Voir `docs/REPRISE-RAILS.md` : dernier commit rails `0f81509`.
 
 ## Cabines des bateaux (fait)
 Voilier : rouf bas, pare-brise incliné, hublots, capot, haubans, bôme, filières. Vedette : pare-brise incliné, montants, vitres, rambardes, toit débordant, antenne. Captures : docs/rails-annexes/bateaux-cabines-avant/apres.jpg. Sauvegarde : monuments.ts.avant-cabines.
+
+## Toits plats des entrepôts et commerces (fait)
+`detailed()` de batiments.ts : bandes d'éclairement zénithal, exutoires de fumée, centrales de ventilation sur les toits plats industriels/portuaires/commerces (génériques, aucune source par bâtiment). Sauvegarde : batiments.ts.avant-toits-plats. Captures : entrepot-toit-avant/apres.jpg.
