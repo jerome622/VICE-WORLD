@@ -470,11 +470,12 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   type Chunk = { x: number; z: number; ids: number[]; slices: Slice[]; far: THREE.Group | null; near: THREE.Group | null; obstacles: Obstacle[]; mesh: { near?: Mesh; far?: Mesh } }
   await pause() // préparation étalée sur plusieurs images : pas d'à-coup en roulant
   const crossingsRead = realCrossings(net, osm)
-  const city = urbanise(sector, net, prints, osm)
+  const city = urbanise(sector, net, prints, osm, (x, z) => water.some((w) => inside(w, x, z)))
   await pause()
   const items = furnish(sector, net, decor)
   await pause()
   items.trees.push(...city.trees)
+  items.trees = items.trees.filter((t) => !water.some((w) => inside(w, t.x, t.z))) // pas d'arbre dans l'eau
   if (manualOn(sector.id)) {
     // rien d'automatique sur la chaussée du rond-point (voitures garées, poteaux, panneaux)
     const free = (x: number, z: number) => !inZone(sector.id, x, z)

@@ -52,7 +52,7 @@ export function realCrossings(net: Network, osm: Osm) {
   return count
 }
 
-export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm: Osm) {
+export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm: Osm, water: (x: number, z: number) => boolean = () => false) {
   const inside = (x: number, z: number) => x * 10 >= sector.x && x * 10 < sector.x + sector.size && z * 10 >= sector.z && z * 10 < sector.z + sector.size
   const y = (x: number, z: number) => surfaceAt(sector, x, z)
   // un point tombé sur la chaussée (décalage entre OSM et IGN) est repoussé au bord
@@ -62,6 +62,14 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
     const nx = f.x + f.nx * o, nz = f.z + f.nz * o
     return net.onRoad(nx, nz, -1, 0.2) || net.inBuilding(nx, nz) || !inside(nx, nz) ? null : { x: nx, z: nz }
   }
+  // eau (à 2 m près) et sentiers : la végétation relevée ne pousse ni dans le lit d'une rivière ni sur un chemin
+  const wetNear = (x: number, z: number) => water(x, z) || water(x + 2, z) || water(x - 2, z) || water(x, z + 2) || water(x, z - 2)
+  const onPath = (x: number, z: number, margin = 2.4) => net.roads.some((r) => r.kind === 'Sentier' && (r.level <= 0 || r.ronde) && r.pts.some((a, i) => {
+    const b = r.pts[i + 1]
+    if (!b) return false
+    const dx = b[0] - a[0], dz = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1)))
+    return Math.hypot(x - a[0] - dx * t, z - a[2] - dz * t) < r.w / 2 + margin
+  }))
   const mesh: Pick<Mesh, 'boxes'> = { boxes: [] }
   const obstacles: Array<[number, number, number]> = []
   const trees: Array<{ x: number; y: number; z: number; size: number; kind: number; turn: number }> = []
@@ -121,7 +129,7 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
       const length = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(length / 7))
       for (let i = 0; i < n; i++) {
         const t = (i + 0.5) / n, x = ax + (bx - ax) * t, z = az + (bz - az) * t
-        if (!inside(x, z) || net.onRoad(x, z, -1, 0.3) || net.inBuilding(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 5)) continue
+        if (!inside(x, z) || net.onRoad(x, z, -1, 0.3) || net.inBuilding(x, z) || wetNear(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 5)) continue
         trees.push({ x, z, y: y(x, z), size: 0.85 + Math.abs(x * 3 % 0.4), kind: Math.abs(Math.floor(z)) % 3, turn: Math.abs(x * 7 % 6.28) })
         obstacles.push([x, z, 0.18]); used = true
       }
@@ -130,7 +138,7 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
   }
   // arbres relevés un par un sur la vue satellite (quai Gambetta) ; `&releves=non` = avant
   if (!(typeof location !== 'undefined' && location.search.includes('releves=non'))) for (const [x, z] of [...ARBRES_RELEVES, ...ARBRES_PARCS]) {
-    if (!inside(x, z) || net.onRoad(x, z, -1, 0.3) || net.inBuilding(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 3)) continue
+    if (!inside(x, z) || net.onRoad(x, z, -1, 0.3) || net.inBuilding(x, z) || wetNear(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 3)) continue
     trees.push({ x, z, y: y(x, z), size: 0.95 + Math.abs(x * 3 % 0.3), kind: Math.abs(Math.floor(x)) % 3, turn: Math.abs(z * 7 % 6.28) })
     obstacles.push([x, z, 0.18]); add('arbres relevés')
   }
@@ -143,7 +151,7 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
       for (let gx = Math.floor(Math.min(...xs) / 6) * 6; gx < Math.max(...xs); gx += 6) for (let gz = Math.floor(Math.min(...zs) / 6) * 6; gz < Math.max(...zs); gz += 6) {
         const h = Math.abs(Math.sin(gx * 12.9898 + gz * 78.233) * 43758.5453) % 1, h2 = Math.abs(Math.sin(gx * 39.346 + gz * 11.135) * 24634.6345) % 1
         const x = gx + 0.5 + h * 5, z = gz + 0.5 + h2 * 5
-        if (!dans(bois.ring, x, z) || bois.vides.some((v) => dans(v, x, z)) || !inside(x, z) || net.onRoad(x, z, -1, 0.5) || net.inBuilding(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 3.5)) continue
+        if (!dans(bois.ring, x, z) || bois.vides.some((v) => dans(v, x, z)) || !inside(x, z) || net.onRoad(x, z, -1, 0.5) || net.inBuilding(x, z) || wetNear(x, z) || onPath(x, z) || trees.some((q) => Math.hypot(q.x - x, q.z - z) < 3.5)) continue
         trees.push({ x, z, y: y(x, z), size: 1.0 + h * 0.6, kind: Math.floor(h2 * 3), turn: h * 6.28 }); obstacles.push([x, z, 0.2]); used = true
       }
       if (used) add('bois relevés')
