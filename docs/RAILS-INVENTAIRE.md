@@ -495,3 +495,10 @@ Street View regardé sur les 9 sites restants (10 avec Terlincthun). Constat : l
 
 Rendu : garde-corps métal = main courante, lisse basse, poteaux tous les mètres (matière claire) ; parapet de pierre : mur de 1 m à chaperon ; parapet béton : mur plein de 0,9 m. Captures : `docs/rails-annexes/pont-n1-metal.jpg`, `pont-dutertre-pierre.jpg`.
 Non fait : séparateurs centraux, glissières, grillages et candélabres des ponts routiers, trottoirs, hauteurs réelles ; les sites 5 à 9 et le pont de la route empierrée n'ont pas été regardés en capture du jeu (seuls les sites 1, 2 et Terlincthun l'ont été) ; sites au-delà de x = 4 000 probablement hors de la zone jouable.
+
+## 31. Vérification visuelle d'ensemble (15/12/2026, reprise)
+
+- Signaux : captures de jour à 4 positions supplémentaires (nœuds 5408642317, 9264210060 zone, 9291837429/30, 9910373129). Mât en treillis, échelle, plate-forme et tête visibles et posés au sol à 3 endroits (`docs/rails-annexes/signaux-verif-g3.jpg`, `-g4.jpg`) ; à un endroit (808, 4287) la caméra était derrière un poteau de caténaire et le signal n'a pas été vu. Vu de dos (côté opposé aux feux), la tête paraît noire et pleine : normal pour le dessin actuel. Écart connu : deux signaux voisins (9291837429/30) apparaissent côte à côte sur deux voies, cohérent avec leurs positions OSM.
+- Auvents de Boulogne-Ville, mobilier de quai, ponts routiers (3 sites), talus de tranchée : vus en captures dans les sections 22 à 30.
+- Passages à niveau et mur de soutènement : non revus dans cette reprise (vérifiés dans les sections 19 et 20).
+- Pas testé : conduite, FPS, nuit, pluie (les captures sont de jour, `&heure=13`).

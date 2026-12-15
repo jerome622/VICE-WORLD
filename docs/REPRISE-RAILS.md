@@ -19,12 +19,22 @@ Pour reprendre : trouver un tracé daté (cartes d'état-major, cadastre ancien,
 ## Niveaux de détail : FAIT (commit 9ccf332)
 Petits détails à moins de 500 m, ballast et rails à 1 100 m, traverses à 170 m ; mesure en triangles (pas en FPS). Reste : fondu à l'apparition, ballast à moindre détail au loin, FPS en jeu.
 
+## Reprise du 15/12 (après 3267e33) : FAIT (sections 26 à 31 de RAILS-INVENTAIRE.md)
+1. Tranchées et talus : bande d'herbe qui suit le sol (d3883bd) ; `&talus=non` la retire ; pas de revêtement de pierre, un pic vert près d'une culée.
+2. Hall de Boulogne-Ville : 4 blocs passés en béton / toit plat (94fb84f) ; le hall à toit courbe et façade vitrée n'est PAS reconstruit.
+3. Mobilier de quai : bancs et lampadaires d'après les étiquettes OSM (f5a1f3b) ; escaliers : aucune donnée, rien dessiné.
+4. Wimereux et Pont-de-Briques : implantation juste ; toit du bâtiment de Wimereux en tuiles (c41f8ff) ; Pont-de-Briques sans Street View.
+5. 9 sites de ponts routiers comparés à Street View, garde-corps selon le pont (c83c527) : 2 sites sans référence exploitable.
+6. Vérification des signaux (commit de cette section) ; conduite / FPS / nuit non testés.
+Données modifiées à la main (sauvegardes dans `F:\VICE-WORLD-sauvegarde-avant-hall`) : `1203_14139.bati.json`, `1204_14150.bati.json`.
+
 ## Prochaines actions possibles
-1. Valider avec l'utilisateur à l'œil : signaux, auvents de Boulogne-Ville, ponts routiers (rien testé à la main en conduite).
-2. Wimereux et Pont-de-Briques : regarder les quais en captures (non regardés).
-3. Hall de gare de Boulogne-Ville (bloc IGN 280/247) ; bancs, abris vitrés, escaliers de quai.
-4. Talus et tranchées (couleur du terrain), les 14 autres ponts routiers à comparer en captures.
-5. Lot 20 des routes (en attente de la fin du chantier ferroviaire).
+1. Valider à l'œil avec l'utilisateur (rien testé à la main) : signaux, auvents, talus, ponts, gare.
+2. Hall à toit courbe et façade vitrée de Boulogne-Ville (mesures nécessaires) ; abri vitré du quai de Wimereux ; glissières et séparateurs des ponts.
+3. Mur de pierre / revêtement des talus (Street View rue Dutertre / boulevard Beaucerf montre un revêtement de pierre).
+4. Sites de ponts 3 et 6 (pas de référence) ; sites de ponts 5 à 9 non vus dans le jeu.
+5. Réseau historique : toujours bloqué (voir plus haut).
+6. Lot 20 des routes (en attente de la fin du chantier ferroviaire).
 
 ## Outils (F:\VICE-WORLD-tests, hors dépôt)
 - `rails-vue.mjs` : captures du jeu, hauteur de cible relative au sol. `TAG=x node rails-vue.mjs nom:x:z:hauteur:cibleX:cibleZ:hauteurCible` -> `rails-vues/vx-nom.jpg`. `rails-aig-test.mjs` = ancienne version (hauteur de cible absolue).
