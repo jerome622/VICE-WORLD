@@ -97,3 +97,7 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 
 ## Giratoire n° 19 (boulevard Gambetta / allée Louis Labarre)
 - C'est le giratoire tracé à la main dès le 08/12 (`gambetta.ts`, orthophoto). Revu sur Street View juin 2025 : graminées hautes dans la jardinière, flèches bleues, panneau blanc, touffes d'herbe retirées des pavés. Jour et nuit contrôlés.
+
+## Giratoire n° 20 (boulevard Sarraz Bournet / N1 / rue de Constantine)
+- Propre à lui (`giratoires/g20.ts`) : monument aux mouettes (14 mâts argentés sur socle), haies taillées en bandes, pelouse, bloc de pierre, double bordure, ligne blanche, 5 branches avec passages.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : haies plus carrées, mouettes simplifiées, monument non éclairé la nuit (éclairage réel non connu).
