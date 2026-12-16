@@ -198,9 +198,9 @@ function habillerPont(mesh: Mesh, road: Road, from: number, to: number, p: Pont)
     const cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2, y = (a.y + b.y) / 2, tx = (b.x - a.x) / len, tz = (b.z - a.z) / len, nx = -tz, nz = tx, ang = Math.atan2(-tz, tx)
     const at = (off: number): [number, number] => [cx + nx * off, cz + nz * off]
     mesh.boxes.push([cx, y - p.fascia / 2 - 0.02, cz, len + 0.05, p.fascia, road.w + 0.5, ang, '#7d7a74'])
-    for (const side of [-1, 1]) {
+    for (const side of p.cotes ?? [-1, 1]) {
       const [tx0, tz0] = at(side * (half - p.trottoir / 2)), [gx, gz] = at(side * (half - 0.05))
-      mesh.boxes.push([tx0, y + 0.07, tz0, len + 0.03, 0.15, p.trottoir, ang, '#8f8b82'])
+      if (p.trottoir > 0) mesh.boxes.push([tx0, y + 0.07, tz0, len + 0.03, 0.15, p.trottoir, ang, '#8f8b82'])
       mesh.boxes.push([gx, y + 0.15 + p.garde.haut - 0.03, gz, len + 0.03, 0.07, 0.07, ang, p.garde.lisse])
       mesh.boxes.push([gx, y + 0.15 + 0.3, gz, len + 0.03, 0.06, 0.06, ang, p.garde.lisse])
       mesh.boxes.push([gx, y + 0.15 + 0.7, gz, len + 0.03, 0.05, 0.05, ang, p.garde.lisse])

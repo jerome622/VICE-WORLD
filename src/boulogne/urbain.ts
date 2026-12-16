@@ -92,7 +92,7 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
     if (!sp) continue
     for (let s = sp.lampes / 2, k = 0; s < road.length - 6; s += sp.lampes, k++) {
       if (s < 6) continue
-      const f = frame(road, s), side = k % 2 ? 1 : -1, x = f.x + f.nx * side * (road.w / 2 - 0.35), z = f.z + f.nz * side * (road.w / 2 - 0.35)
+      const f = frame(road, s), cotes = sp.cotes ?? [-1, 1], side = cotes[k % cotes.length]!, x = f.x + f.nx * side * (road.w / 2 - 0.35), z = f.z + f.nz * side * (road.w / 2 - 0.35)
       lamps.push({ x, y: f.y + 0.15, z, angle: Math.atan2(f.x - x, f.z - z), real: true }); add('lampadaires de pont')
     }
   }

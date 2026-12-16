@@ -12,6 +12,9 @@ export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enro
 // Mission 28 : `largeur` peut dépasser la largeur physique (jusqu'à +6 m) : seule la peinture s'élargit, jamais Road.w ni les collisions ; un côté avec trottoir ou bande cyclable garde sa limite physique. `matiere: 'rouge'` = revêtement rouge-brun délavé (enrobe_rouge). `sureleve` (m, 0 à 0,06) : relève la chaussée peinte au-dessus d'un sol qui la masque.
 export type Releve = { chaussee?: Chaussee; enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
+  '1202_14140': {
+    132: { chaussee: { matiere: 'rouge' } }, // pont de l'Entente Cordiale, côté nord : bande piétons-cycles rouge (SV juin 2025)
+  },
   '1203_14141': {
     101: { sol: 'paves', trottoir: 'paves' }, // rue Guyale : pavés de grès de mur à mur, trottoir surélevé en pavés (SV avril 2023)
     15: { sol: 'paves', trottoir: 'paves' }, // rue du Cloître : pavés de mur à mur, pas de trottoir dallé (IGN disait enrobé)
