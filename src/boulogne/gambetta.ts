@@ -142,7 +142,7 @@ export function pinceau(mesh: Mesh, sector: Sector, road: number, baisse: (r: { 
   }
   const fill = (name: string, ring: P[], lift: number, kerb?: { h: number; mat: string }) => triangles(ring).forEach(([a, b, c]) => flat(name, a, b, c, lift, kerb))
   // surfaces en relief et leur bordure
-  const relief = (list: typeof RAISED) => { for (const r of list) {
+  const relief = (list: Array<{ ring: P[]; h: number; mat: string }>) => { for (const r of list) {
     fill(r.mat, r.ring, r.h, r)
     // bordure : face verticale visible des deux côtés
     r.ring.forEach((a, i) => {

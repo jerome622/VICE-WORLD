@@ -84,3 +84,8 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 - Comparaison (hors dépôt) : F:\VICE-WORLD-tests\giratoires\g29-compare.jpg ; contrôle des poteaux : controle.py.
 - Estimé : hauteurs, matières, position du mobilier (±1 m). Non reproduits : arbres et haies des abords, clôtures noires, drapeaux, textes des panneaux, pictogramme piéton, dalle d'entrée nord-ouest.
 - Non validé : aucun essai à la main (marche, conduite, collisions), captures sans fenêtre seulement. À faire avant de répéter la méthode sur les autres giratoires.
+
+## Giratoire n° 10 (boulevard Sainte-Beuve, devant Nausicaá)
+- Propre à lui (`giratoires/g10.ts`) : dôme de gazon nervuré de pierre (2,3 m, estimé), anneau clair et large anneau pavé, blocs de béton et bande cyclable rouge côté mer, sphère de requins sur socle, 3 mâts, poteaux noirs à tête blanche.
+- Sources : orthophoto IGN ; Street View juin 2025 (et sept. 2017 pour l'entrée sud-ouest). Comparaisons jour/nuit hors dépôt (g10-compare-apres.jpg, g10-nuit.jpg).
+- Écarts : nervures en toile régulière (les vraies sont irrégulières), requins simplifiés, arbre du nord approché, inscriptions absentes.
