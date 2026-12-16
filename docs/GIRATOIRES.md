@@ -1,0 +1,80 @@
+# Inventaire des giratoires (16/12/2026)
+
+Candidats tirés d’OpenStreetMap (`junction=roundabout`, `highway=mini_roundabout`, © contributeurs OSM), puis contrôlés un par un sur la vue satellite Google Maps (images gardées hors dépôt : F:\VICE-WORLD-tests\giratoires).
+Données complètes (voies d’entrée et de sortie) : `giratoires-inventaire.json`. Diamètre = axe de la voie circulaire selon OSM, pas le bord extérieur. L’îlot est décrit à vue, sans mesure.
+Limite : un giratoire absent d’OSM n’est pas dans cette liste (pas de balayage satellite complet du territoire).
+
+confirmé : 63 ; à confirmer : 3 ; faux : 4
+
+| n° | commune | x | z | lat, lon | diamètre | entrées/sorties | îlot | état | rues |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | Boulogne-sur-Mer | -575.5 | -1676.1 | 50.74054, 1.595397 | 19.2 | 3/3 | herbe | confirmé | Boulevard Sainte-Beuve, Rue d'Ambleteuse |
+| 2 | Boulogne-sur-Mer | 972.6 | -1439.7 | 50.738665, 1.617344 | 23.4 | 4/4 | planté ou décoré | confirmé | Rue Napoléon, Rue de l'Aiglon, Rue du Chemin Vert |
+| 3 | Boulogne-sur-Mer | 137.9 | -1341.5 | 50.737652, 1.605567 | — | 0/0 |  | à confirmer : aucun îlot visible |  |
+| 4 | Boulogne-sur-Mer | 524.8 | -1175.2 | 50.736221, 1.611079 | 12.2 | 3/3 |  | à confirmer : aucun giratoire visible au point OSM | Allée Louis David, Rue du Chemin Vert |
+| 5 | Boulogne-sur-Mer | -102.0 | -1164.5 | 50.736026, 1.602219 | 9.2 | 3/3 | dôme ou pastille peinte | confirmé | Rue de Sandettie, Rue du Vice-Amiral Latouche Treville |
+| 6 | Boulogne-sur-Mer | -233.0 | -1073.1 | 50.735185, 1.600391 | 10.0 | 4/4 | dôme ou pastille peinte | confirmé | Rue de Sandettie, Rue du Maréchal Davout, Square Anita Conti |
+| 7 | Boulogne-sur-Mer | -203.4 | -917.4 | 50.733793, 1.600848 | — | 0/0 | dôme ou pastille peinte | confirmé |  |
+| 8 | Boulogne-sur-Mer | -236.0 | -779.4 | 50.73255, 1.600421 | — | 0/0 | dôme ou pastille peinte | confirmé |  |
+| 9 | Boulogne-sur-Mer | -619.9 | -705.9 | 50.731829, 1.595014 | 18.9 | 2/2 |  | faux : boucle autour du square San Martin, pas un giratoire | service |
+| 10 | Boulogne-sur-Mer | -599.0 | -661.4 | 50.731433, 1.59532 | 27.9 | 4/3 | planté ou décoré | confirmé | Boulevard Sainte-Beuve, Rue Jules Lecomte, service |
+| 11 | Boulogne-sur-Mer | 75.5 | -618.0 | 50.731151, 1.604865 | 9.6 | 3/4 | planté ou décoré | confirmé | Rue Henri Barbusse, Rue de Bomarsund, Rue de la Flotille, Rue du Docteur Ovion |
+| 12 | Boulogne-sur-Mer | 265.1 | -581.7 | 50.730855, 1.607554 | 14.5 | 4/4 | minéral | confirmé | Allée Jean-Pierre Vasseur, Rue Bertulphe Gosselin, Rue Jules Baudelocque |
+| 13 | Boulogne-sur-Mer | -423.7 | -389.9 | 50.729026, 1.597867 | 28.4 | 4/3 | herbe | confirmé | Boulevard Gambetta, Boulevard Sainte-Beuve, Rue de Folkestone, service |
+| 14 | Boulogne-sur-Mer | 1005.7 | -198.7 | 50.727536, 1.618118 | 18.9 | 3/3 | planté ou décoré | confirmé | Avenue Charles de Gaulle, Avenue de Lattre de Tassigny, Rue de la Porte Neuve |
+| 15 | Boulogne-sur-Mer | 151.0 | -186.6 | 50.727293, 1.60604 | 17.1 | 2/3 | planté ou décoré | confirmé | Place Navarin, Rue de Boston, Rue du Vivier, service |
+| 16 | Boulogne-sur-Mer | 904.4 | -128.4 | 50.726889, 1.616704 | 19.2 | 3/4 | planté ou décoré | confirmé | Boulevard Auguste Mariette, Boulevard Eurvin, Porte Neuve, Rue de la Porte Neuve |
+| 17 | Boulogne-sur-Mer | -112.7 | 66.1 | 50.724984, 1.602377 | 9.1 | 3/4 | dôme ou pastille peinte | confirmé | Allée Louis Labarre, Rue Coquelin, Rue Victor Hugo |
+| 18 | Boulogne-sur-Mer | 1042.1 | 75.7 | 50.72508, 1.618701 | 16.8 | 3/3 | planté ou décoré | confirmé | Boulevard Eurvin, Rue Framery |
+| 19 | Boulogne-sur-Mer | -173.9 | 109.8 | 50.724582, 1.601523 | 27.2 | 4/4 | herbe | confirmé | Allée Louis Labarre, Boulevard Gambetta, D 940, Promenade Jean Muselet |
+| 20 | Boulogne-sur-Mer | -1154.0 | 260.2 | 50.723076, 1.587708 | 49.8 | 4/4 | planté ou décoré | confirmé | Boulevard Sarraz Bournet, Rue Auguste Huguet, Rue de Constantine, primary |
+| 21 | Boulogne-sur-Mer | 819.8 | 266.7 | 50.723332, 1.615606 | 16.7 | 4/5 | planté ou décoré | confirmé | Boulevard Eurvin, Boulevard du Prince Albert, Rue Boucher de Perthes, Rue d'Aumont, Rue de la Porte Gayole |
+| 22 | Boulogne-sur-Mer | -603.5 | 309.6 | 50.722721, 1.595501 | 23.2 | 4/5 | minéral | confirmé | Boulevard du Bassin Napoléon, Rue de Nemours, service |
+| 23 | Boulogne-sur-Mer | -399.6 | 400.4 | 50.721938, 1.598405 | 32.8 | 3/4 | minéral | confirmé | Boulevard du Bassin Napoléon, Place de la République, Rue Ferdinand Farjon, Rue Émile Sénéchal, service |
+| 24 | Boulogne-sur-Mer | 1940.4 | 415.7 | 50.72217, 1.63148 | 38.4 | 4/4 | planté ou décoré | confirmé | D 96, Rue François Boulanger, Rue Jacques Monod, service |
+| 25 | Boulogne-sur-Mer | 138.3 | 591.7 | 50.720308, 1.606056 | 14.1 | 4/3 | dôme ou pastille peinte | confirmé | Boulevard Daunou, Boulevard de la Liane, Rue Perrochel |
+| 26 | Boulogne-sur-Mer | -757.0 | 629.9 | 50.719823, 1.593412 | 27.2 | 4/4 | minéral | confirmé | Rue Alexandre Adam, Rue Saint-Vincent de Paul, Rue de Verdun |
+| 27 | Boulogne-sur-Mer | 785.1 | 658.4 | 50.719811, 1.615212 | 16.9 | 4/4 | herbe | confirmé | Rue Nationale, Rue de Brequerecque, Rue de la Porte Gayole, Rue Édouard Branly |
+| 28 | Boulogne-sur-Mer | -488.0 | 703.4 | 50.719206, 1.597232 | 20.5 | 5/5 | minéral | confirmé | Place de Capécure, Rue d'Alsace, Rue de Solférino, secondary |
+| 29 | Boulogne-sur-Mer | 49.1 | 733.2 | 50.719024, 1.60483 | 23.9 | 3/4 | herbe | confirmé | Boulevard Diderot, Boulevard de la Liane, Rue Ferdinand Buisson |
+| 30 | Boulogne-sur-Mer | -740.3 | 787.4 | 50.718412, 1.593687 | 49.2 | 4/4 | herbe | confirmé | N 1, Rue Alexandre Adam, Rue de Constantine, unclassified |
+| 31 | Boulogne-sur-Mer | 561.1 | 843.6 | 50.718115, 1.612094 | 18.6 | 4/4 | planté ou décoré | confirmé | Boulevard Auguste Comte, Boulevard Beaucerf, Boulevard Daunou, Boulevard Voltaire |
+| 32 | Boulogne-sur-Mer | -641.0 | 987.1 | 50.716637, 1.595141 | 52.7 | 3/3 | herbe | confirmé | Boulevard Jean Jaurès, Boulevard Montesquieu, secondary |
+| 33 | Boulogne-sur-Mer | 424.0 | 996.1 | 50.716725, 1.610194 | 15.3 | 4/4 | planté ou décoré | confirmé | Boulevard Voltaire, service |
+| 34 | Boulogne-sur-Mer | 212.9 | 1250.3 | 50.714411, 1.607274 | 23.5 | 4/4 | minéral | confirmé | Boulevard Diderot, Boulevard Voltaire, Pont Jean-Jacques Rousseau |
+| 35 | Boulogne-sur-Mer | -101.8 | 1342.4 | 50.713534, 1.602849 | 55.1 | 4/4 | herbe | confirmé | Boulevard de l'Europe, N 1, Rue du Vauxhall |
+| 36 | Boulogne-sur-Mer | 511.5 | 1343.9 | 50.713619, 1.611516 | 13.9 | 3/3 | dôme ou pastille peinte | confirmé | Rue Alexandre Guilmant, Rue Gerhard Hansen |
+| 37 | Boulogne-sur-Mer | -250.3 | 1369.2 | 50.713271, 1.600758 | 47.8 | 4/4 | herbe | confirmé | Boulevard Jean-Jacques Rousseau, Boulevard Montesquieu, D 119, Rue d'Outreau |
+| 38 | Le Portel | -1317.7 | 1277.3 | 50.713925, 1.585652 | 18.0 | 4/4 | minéral | confirmé | Boulevard Auguste Huguet, Boulevard d'Arras, Rue des Canadiens |
+| 39 | Le Portel | -1472.4 | 1343.9 | 50.713302, 1.583483 | 23.9 | 3/3 | planté ou décoré | confirmé | Boulevard d'Arras, Rue des Mineurs |
+| 40 | Le Portel | -1784.2 | 1652.7 | 50.710482, 1.579155 | 13.9 | 6/6 | dôme ou pastille peinte | confirmé | Rue de l'Abbé Boidin, service |
+| 41 | Le Portel | -2263.0 | 1823.4 | 50.708872, 1.572433 | 12.4 | 3/3 | planté ou décoré | confirmé | Boulevard du Fort de Couppes, Rue Césaire Gournay, Rue Faidherbe, Rue Gournay Hédouin, Rue du Fort de Couppes, Rue du Lieutenant Herbez |
+| 42 | Le Portel | -2118.5 | 2036.7 | 50.706982, 1.574529 | 13.4 | 3/4 | dôme ou pastille peinte | confirmé | Avenue du Maréchal Joffre, Place de l'Église, Rue Carnot, Rue d'Outreau, service |
+| 43 | Outreau | -303.3 | 1664.9 | 50.71061, 1.600083 | 26.6 | 4/4 | planté ou décoré | confirmé | Boulevard Jean-Jacques Rousseau, Boulevard du 8 Mai, Rue Roger Salengro, Rue du Mont Neuf, Rue du Vauxhall |
+| 44 | Outreau | -1036.9 | 2301.7 | 50.704779, 1.589878 | 20.6 | 3/2 | planté ou décoré | confirmé | Route du Portel, Rue André Pantigny, Rue de l'Europe, Rue de l'Égalité |
+| 45 | Outreau | 323.6 | 2548.7 | 50.70278, 1.609162 | 45.4 | 4/4 | herbe | confirmé | Boulevard Industriel, N 1 |
+| 46 | Outreau | 291.0 | 2896.4 | 50.699655, 1.608787 | 47.4 | 4/4 | herbe | confirmé | Boulevard Industriel, Rue Camille Desmoulins, unclassified |
+| 47 | Outreau | -1720.0 | 3037.6 | 50.698067, 1.580413 | 33.0 | 4/4 | planté ou décoré | confirmé | Boulevard Raymond Splingard, Boulevard de la Liberté, D 119, service |
+| 48 | Outreau | -1839.6 | 3407.0 | 50.694733, 1.578818 | 31.7 | 4/4 | herbe | confirmé | Boulevard Raymond Splingard, Rue Jules Massenet, service |
+| 49 | Saint-Martin-Boulogne | 1871.7 | -612.3 | 50.731382, 1.630258 | 13.7 | 4/4 |  | à confirmer : vue trop sombre, mini-giratoire probable | Rue au Bois, Rue de Marlborough, Rue de Wicardenne, Rue de la Colonne, Rue du Denacre |
+| 50 | Saint-Martin-Boulogne | 2967.2 | -529.7 | 50.73081, 1.645764 | 24.6 | 4/4 | minéral | confirmé | Rue du Mont Joie, service |
+| 51 | Saint-Martin-Boulogne | 4130.9 | -481.7 | 50.730558, 1.662226 | 88.2 | 5/4 | boisé | confirmé : grand anneau d’échangeur au-dessus de la route de Saint-Omer | Le Blanc Pignon, Rue Pierre Martin, trunk_link, unclassified |
+| 52 | Saint-Martin-Boulogne | 3322.4 | -283.7 | 50.728658, 1.650845 | 60.0 | 5/5 | herbe | confirmé | Chemin de Pelinghen, N 42, motorway_link, track |
+| 53 | Saint-Martin-Boulogne | 3037.0 | -227.7 | 50.728111, 1.646824 | 60.2 | 3/3 | planté ou décoré | confirmé | D 341, N 42, motorway_link |
+| 54 | Saint-Martin-Boulogne | 2839.8 | -190.4 | 50.727747, 1.644045 | 47.2 | 4/4 | planté ou décoré | confirmé | D 341, Route de Saint-Omer, Rue de la Plaine Saint-Martin, Rue du Mont Joie |
+| 55 | Saint-Martin-Boulogne | 2212.7 | 388.5 | 50.722456, 1.635323 | 22.9 | 3/3 | planté ou décoré | confirmé | Rue Giraux Sannier, service |
+| 56 | Saint-Martin-Boulogne | 3022.2 | 490.0 | 50.721671, 1.646788 | 41.2 | 3/4 | planté ou décoré | confirmé | Route de Desvres, Rue de la Croix Abot, motorway_link |
+| 57 | Saint-Martin-Boulogne | 3167.4 | 530.6 | 50.721328, 1.648851 | 41.2 | 4/3 | planté ou décoré | confirmé | Chemin de Pelinghen, Route de Desvres, primary_link |
+| 58 | Saint-Martin-Boulogne | 1574.6 | 996.5 | 50.716902, 1.626453 | 11.8 | 1/1 |  | faux : raquette de retournement | Résidence les Campanules |
+| 59 | Saint-Martin-Boulogne | 1480.8 | 1014.7 | 50.716724, 1.625133 | 17.5 | 3/3 |  | faux : raquette de retournement | Résidence Chopin, service |
+| 60 | Saint-Martin-Boulogne | 642.1 | 2270.1 | 50.705329, 1.613592 | 37.2 | 4/4 | herbe | confirmé | Boulevard d'Alembert, D 940, Route de Paris, Rue Apolline |
+| 61 | Wimereux | 334.6 | -5019.6 | 50.77068, 1.607431 | 16.7 | 1/1 |  | faux : raquette de retournement en bout de quai | Quai Hazebrouck |
+| 62 | Wimereux | 244.6 | -4006.9 | 50.761581, 1.606411 | 31.2 | 4/5 | planté ou décoré | confirmé | Avenue du Maréchal Foch, D 940, Rue Carnot, Rue de Schmallenberg, Rue du Camping |
+| 63 | Wimereux | -330.3 | -2530.4 | 50.748243, 1.59865 | 49.0 | 3/3 | herbe | confirmé | D 940, D 96 |
+| 64 | Wimille | 3042.7 | -5040.5 | 50.77129, 1.645737 | 28.1 | 4/4 | herbe | confirmé | D 242, Route de la Trésorerie, Rue Gutenberg, service |
+| 65 | Wimille | 3294.5 | -5017.2 | 50.77112, 1.649305 | 117.7 | 6/6 | herbe | confirmé | D 233 E3, D 242, Route de Calais, Route de la Trésorerie, motorway_link |
+| 66 | Wimille | 861.7 | -4870.2 | 50.769423, 1.614925 | 23.0 | 3/3 | planté ou décoré | confirmé | D 233, Quai Théophile Dobelle, Rue du Viaduc |
+| 67 | Wimille | 1138.6 | -4414.9 | 50.765382, 1.618955 | 16.9 | 3/3 | planté ou décoré | confirmé | Rue Jean-François Pilâtre de Rozier, Rue Raoul Lebeurre |
+| 68 | Wimille | 2459.2 | -4386.0 | 50.765329, 1.637642 | 60.1 | 3/3 | planté ou décoré | confirmé | D 233, Route de Calais, Rue du Lieutenant Dely |
+| 69 | Wimille | 1756.4 | -2544.4 | 50.748698, 1.628153 | 117.8 | 5/5 | herbe | confirmé | Chemin de Biauville, D 96, motorway_link, primary, unclassified |
+| 70 | Wimille | 1620.8 | -1611.1 | 50.740304, 1.626465 | 30.5 | 4/4 | herbe | confirmé | Avenue de la Colonne, D 96, Route de Calais, Rue du Bon Secours, tertiary |

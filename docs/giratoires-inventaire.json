@@ -1,0 +1,4237 @@
+[
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.74054,
+  "lon": 1.595397,
+  "x": -575.5,
+  "z": -1676.1,
+  "diametre_axe_m": 19.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue d'Ambleteuse",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue d'Ambleteuse",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1309031108,
+   768823697,
+   768823695,
+   184872221,
+   768823696
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 1,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.738665,
+  "lon": 1.617344,
+  "x": 972.6,
+  "z": -1439.7,
+  "diametre_axe_m": 23.4,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue du Chemin Vert",
+    "type": "tertiary",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de l'Aiglon",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue de l'Aiglon",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue de l'Aiglon",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue Napoléon",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de l'Aiglon",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1081253222,
+   776632756,
+   775020122,
+   776632755,
+   775020123,
+   519826655
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 2,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.737652,
+  "lon": 1.605567,
+  "x": 137.9,
+  "z": -1341.5,
+  "diametre_axe_m": null,
+  "mini": true,
+  "voies_anneau": null,
+  "nb_entrees": 0,
+  "nb_sorties": 0,
+  "acces": [],
+  "osm": [
+   1077582316
+  ],
+  "ilot": null,
+  "verifie_satellite": "à confirmer",
+  "id": 3,
+  "remarque": "aucun îlot visible"
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.736221,
+  "lon": 1.611079,
+  "x": 524.8,
+  "z": -1175.2,
+  "diametre_axe_m": 12.2,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue du Chemin Vert",
+    "type": "tertiary",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Allée Louis David",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Chemin Vert",
+    "type": "tertiary",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   775020117,
+   519826654
+  ],
+  "ilot": null,
+  "verifie_satellite": "à confirmer",
+  "id": 4,
+  "remarque": "aucun giratoire visible au point OSM"
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.736026,
+  "lon": 1.602219,
+  "x": -102.0,
+  "z": -1164.5,
+  "diametre_axe_m": 9.2,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue de Sandettie",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Vice-Amiral Latouche Treville",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Sandettie",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1120992961
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 5,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.735185,
+  "lon": 1.600391,
+  "x": -233.0,
+  "z": -1073.1,
+  "diametre_axe_m": 10.0,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue du Maréchal Davout",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Square Anita Conti",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Sandettie",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Sandettie",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1121472141,
+   1120994887
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 6,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.733793,
+  "lon": 1.600848,
+  "x": -203.4,
+  "z": -917.4,
+  "diametre_axe_m": null,
+  "mini": true,
+  "voies_anneau": null,
+  "nb_entrees": 0,
+  "nb_sorties": 0,
+  "acces": [],
+  "osm": [
+   1280703619
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 7,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.73255,
+  "lon": 1.600421,
+  "x": -236.0,
+  "z": -779.4,
+  "diametre_axe_m": null,
+  "mini": true,
+  "voies_anneau": null,
+  "nb_entrees": 0,
+  "nb_sorties": 0,
+  "acces": [],
+  "osm": [
+   314068860
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 8,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.731829,
+  "lon": 1.595014,
+  "x": -619.9,
+  "z": -705.9,
+  "diametre_axe_m": 18.9,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 2,
+  "nb_sorties": 2,
+  "acces": [
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   }
+  ],
+  "osm": [
+   159963447
+  ],
+  "ilot": null,
+  "verifie_satellite": "faux",
+  "id": 9,
+  "remarque": "boucle autour du square San Martin, pas un giratoire"
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.731433,
+  "lon": 1.59532,
+  "x": -599.0,
+  "z": -661.4,
+  "diametre_axe_m": 27.9,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Jules Lecomte",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1080649001,
+   1080649000,
+   1080648999,
+   768823704
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 10,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.731151,
+  "lon": 1.604865,
+  "x": 75.5,
+  "z": -618.0,
+  "diametre_axe_m": 9.6,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue de la Flotille",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Henri Barbusse",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Docteur Ovion",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Bomarsund",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1084313528,
+   779435674
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 11,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.730855,
+  "lon": 1.607554,
+  "x": 265.1,
+  "z": -581.7,
+  "diametre_axe_m": 14.5,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue Jules Baudelocque",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Allée Jean-Pierre Vasseur",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Bertulphe Gosselin",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Jules Baudelocque",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   89751970
+  ],
+  "ilot": "minéral",
+  "verifie_satellite": "confirmé",
+  "id": 12,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.729026,
+  "lon": 1.597867,
+  "x": -423.7,
+  "z": -389.9,
+  "diametre_axe_m": 28.4,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Sainte-Beuve",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de Folkestone",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue de Folkestone",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Gambetta",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Gambetta",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1080649022,
+   1080649021,
+   1080649019,
+   1080649018,
+   769085918,
+   1080649020
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 13,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.727536,
+  "lon": 1.618118,
+  "x": 1005.7,
+  "z": -198.7,
+  "diametre_axe_m": 18.9,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue de la Porte Neuve",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue de la Porte Neuve",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "Avenue Charles de Gaulle",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Avenue Charles de Gaulle",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Avenue de Lattre de Tassigny",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Avenue de Lattre de Tassigny",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1080649014,
+   1080649013,
+   776874229,
+   1080649012,
+   27506031,
+   775122167
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 14,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.727293,
+  "lon": 1.60604,
+  "x": 151.0,
+  "z": -186.6,
+  "diametre_axe_m": 17.1,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 2,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue du Vivier",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Place Navarin",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Boston",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Place Navarin",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   772996114,
+   92942674
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 15,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.726889,
+  "lon": 1.616704,
+  "x": 904.4,
+  "z": -128.4,
+  "diametre_axe_m": 19.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue de la Porte Neuve",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue de la Porte Neuve",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Porte Neuve",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Auguste Mariette",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Eurvin",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Eurvin",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard Auguste Mariette",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   }
+  ],
+  "osm": [
+   1083536984,
+   1083536977,
+   775122166,
+   776874231,
+   776874230,
+   27506012
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 16,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.724984,
+  "lon": 1.602377,
+  "x": -112.7,
+  "z": 66.1,
+  "diametre_axe_m": 9.1,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Allée Louis Labarre",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Victor Hugo",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Coquelin",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Victor Hugo",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Allée Louis Labarre",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   772996108,
+   772996107,
+   501242826,
+   772996105
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 17,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.72508,
+  "lon": 1.618701,
+  "x": 1042.1,
+  "z": 75.7,
+  "diametre_axe_m": 16.8,
+  "mini": false,
+  "voies_anneau": "1",
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Boulevard Eurvin",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Eurvin",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Eurvin",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Framery",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard Eurvin",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue Framery",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1083536978,
+   776874236,
+   776874234,
+   28593605,
+   776874235
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 18,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.724582,
+  "lon": 1.601523,
+  "x": -173.9,
+  "z": 109.8,
+  "diametre_axe_m": 27.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard Gambetta",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "D 940",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Allée Louis Labarre",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard Gambetta",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "D 940",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Promenade Jean Muselet",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Allée Louis Labarre",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Promenade Jean Muselet",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   772996103,
+   769085924,
+   769085923,
+   769085922,
+   742200707
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 19,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.723076,
+  "lon": 1.587708,
+  "x": -1154.0,
+  "z": 260.2,
+  "diametre_axe_m": 49.8,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue Auguste Huguet",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Constantine",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard Sarraz Bournet",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "primary",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard Sarraz Bournet",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "primary",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Constantine",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Auguste Huguet",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": null
+   }
+  ],
+  "osm": [
+   8333147
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 20,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.723332,
+  "lon": 1.615606,
+  "x": 819.8,
+  "z": 266.7,
+  "diametre_axe_m": 16.7,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 5,
+  "acces": [
+   {
+    "nom": "Rue Boucher de Perthes",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard du Prince Albert",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue d'Aumont",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue d'Aumont",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Eurvin",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Eurvin",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de la Porte Gayole",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de la Porte Gayole",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1360954983,
+   1360954353,
+   776874238,
+   779435678,
+   93703495
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 21,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.722721,
+  "lon": 1.595501,
+  "x": -603.5,
+  "z": 309.6,
+  "diametre_axe_m": 23.2,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 5,
+  "acces": [
+   {
+    "nom": "Boulevard du Bassin Napoléon",
+    "type": "primary",
+    "sens": "deux sens",
+    "voies": "2"
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard du Bassin Napoléon",
+    "type": "primary",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Nemours",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   780330476,
+   199003622
+  ],
+  "ilot": "minéral",
+  "verifie_satellite": "confirmé",
+  "id": 22,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.721938,
+  "lon": 1.598405,
+  "x": -399.6,
+  "z": 400.4,
+  "diametre_axe_m": 32.8,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard du Bassin Napoléon",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue Ferdinand Farjon",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "3"
+   },
+   {
+    "nom": "Rue Émile Sénéchal",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard du Bassin Napoléon",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Place de la République",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard du Bassin Napoléon",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": null
+   }
+  ],
+  "osm": [
+   956154301,
+   769085930,
+   199003360
+  ],
+  "ilot": "minéral",
+  "verifie_satellite": "confirmé",
+  "id": 23,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.72217,
+  "lon": 1.63148,
+  "x": 1940.4,
+  "z": 415.7,
+  "diametre_axe_m": 38.4,
+  "mini": false,
+  "voies_anneau": "1",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue François Boulanger",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "D 96",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue François Boulanger",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue Jacques Monod",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue François Boulanger",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   776264956,
+   776264955,
+   27508704,
+   776264954
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 24,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.720308,
+  "lon": 1.606056,
+  "x": 138.3,
+  "z": 591.7,
+  "diametre_axe_m": 14.1,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue Perrochel",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Daunou",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Daunou",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard de la Liane",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Daunou",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard de la Liane",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1079819689,
+   774855084,
+   772974125,
+   386397199,
+   772974124,
+   769126148
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 25,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.719823,
+  "lon": 1.593412,
+  "x": -757.0,
+  "z": 629.9,
+  "diametre_axe_m": 27.2,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue Alexandre Adam",
+    "type": "unclassified",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Saint-Vincent de Paul",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Verdun",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Alexandre Adam",
+    "type": "unclassified",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1040166350
+  ],
+  "ilot": "minéral",
+  "verifie_satellite": "confirmé",
+  "id": 26,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.719811,
+  "lon": 1.615212,
+  "x": 785.1,
+  "z": 658.4,
+  "diametre_axe_m": 16.9,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue de la Porte Gayole",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Nationale",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de la Porte Gayole",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Édouard Branly",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de Brequerecque",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Édouard Branly",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue de Brequerecque",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Nationale",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1083882536,
+   1083882535,
+   776236187,
+   1083882534,
+   93398103,
+   776874239,
+   776236189,
+   776236188
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 27,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.719206,
+  "lon": 1.597232,
+  "x": -488.0,
+  "z": 703.4,
+  "diametre_axe_m": 20.5,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 5,
+  "nb_sorties": 5,
+  "acces": [
+   {
+    "nom": "Rue d'Alsace",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "secondary",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "secondary",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Place de Capécure",
+    "type": "unclassified",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Solférino",
+    "type": "unclassified",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Place de Capécure",
+    "type": "unclassified",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Solférino",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue de Solférino",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1442637500,
+   1076133364,
+   776236165,
+   776236164
+  ],
+  "ilot": "minéral",
+  "verifie_satellite": "confirmé",
+  "id": 28,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.719024,
+  "lon": 1.60483,
+  "x": 49.1,
+  "z": 733.2,
+  "diametre_axe_m": 23.9,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard Diderot",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Diderot",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Diderot",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard de la Liane",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard de la Liane",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Diderot",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Ferdinand Buisson",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1442701799,
+   1079118103,
+   776236171,
+   779435676,
+   386247156,
+   776236170,
+   769126155
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 29,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.718412,
+  "lon": 1.593687,
+  "x": -740.3,
+  "z": 787.4,
+  "diametre_axe_m": 49.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Constantine",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de Constantine",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "unclassified",
+    "type": "unclassified",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Alexandre Adam",
+    "type": "unclassified",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "unclassified",
+    "type": "unclassified",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue Alexandre Adam",
+    "type": "unclassified",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   8333872
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 30,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.718115,
+  "lon": 1.612094,
+  "x": 561.1,
+  "z": 843.6,
+  "diametre_axe_m": 18.6,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard Auguste Comte",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard Auguste Comte",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard Beaucerf",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Daunou",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Daunou",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard Voltaire",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Beaucerf",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Voltaire",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   914801860,
+   914801859,
+   772974123,
+   914801858,
+   776236173,
+   914801857,
+   447306829,
+   776236174
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 31,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.716637,
+  "lon": 1.595141,
+  "x": -641.0,
+  "z": 987.1,
+  "diametre_axe_m": 52.7,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Boulevard Jean Jaurès",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Jean Jaurès",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "secondary",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "secondary",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Montesquieu",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Montesquieu",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1078896266,
+   1078896265,
+   1076133371,
+   776236156,
+   776236155,
+   208903366
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 32,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.716725,
+  "lon": 1.610194,
+  "x": 424.0,
+  "z": 996.1,
+  "diametre_axe_m": 15.3,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard Voltaire",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Voltaire",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard Voltaire",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Voltaire",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1025627694,
+   1025627688,
+   1025627687,
+   1025627685
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 33,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.714411,
+  "lon": 1.607274,
+  "x": 212.9,
+  "z": 1250.3,
+  "diametre_axe_m": 23.5,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard Diderot",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Diderot",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Diderot",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Pont Jean-Jacques Rousseau",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Diderot",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Pont Jean-Jacques Rousseau",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard Voltaire",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Voltaire",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1079819717,
+   1079819716,
+   90514041,
+   1079819715,
+   772974122,
+   926906068,
+   776236172,
+   769126173
+  ],
+  "ilot": "minéral",
+  "verifie_satellite": "confirmé",
+  "id": 34,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.713534,
+  "lon": 1.602849,
+  "x": -101.8,
+  "z": 1342.4,
+  "diametre_axe_m": 55.1,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Vauxhall",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue du Vauxhall",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard de l'Europe",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard de l'Europe",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   4116619
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 35,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.713619,
+  "lon": 1.611516,
+  "x": 511.5,
+  "z": 1343.9,
+  "diametre_axe_m": 13.9,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue Alexandre Guilmant",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue Gerhard Hansen",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue Gerhard Hansen",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": "2"
+   }
+  ],
+  "osm": [
+   1079819702
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 36,
+  "remarque": null
+ },
+ {
+  "commune": "Boulogne-sur-Mer",
+  "lat": 50.713271,
+  "lon": 1.600758,
+  "x": -250.3,
+  "z": 1369.2,
+  "diametre_axe_m": 47.8,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue d'Outreau",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue d'Outreau",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Jean-Jacques Rousseau",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 119",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 119",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard Jean-Jacques Rousseau",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard Montesquieu",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Montesquieu",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1078896273,
+   1078896272,
+   772974118,
+   781100737,
+   772974117,
+   772974116,
+   8347053,
+   781100736
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 37,
+  "remarque": null
+ },
+ {
+  "commune": "Le Portel",
+  "lat": 50.713925,
+  "lon": 1.585652,
+  "x": -1317.7,
+  "z": 1277.3,
+  "diametre_axe_m": 18.0,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard d'Arras",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard d'Arras",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Auguste Huguet",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Auguste Huguet",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue des Canadiens",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue des Canadiens",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue des Canadiens",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue des Canadiens",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1165652781,
+   1165652780,
+   1165652779,
+   1165652774,
+   1165652778,
+   95740206
+  ],
+  "ilot": "minéral",
+  "verifie_satellite": "confirmé",
+  "id": 38,
+  "remarque": null
+ },
+ {
+  "commune": "Le Portel",
+  "lat": 50.713302,
+  "lon": 1.583483,
+  "x": -1472.4,
+  "z": 1343.9,
+  "diametre_axe_m": 23.9,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Boulevard d'Arras",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard d'Arras",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard d'Arras",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard d'Arras",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue des Mineurs",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue des Mineurs",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1190273156,
+   1165653050,
+   1165653048,
+   1165653041,
+   1165653040,
+   8472781,
+   1165653049
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 39,
+  "remarque": null
+ },
+ {
+  "commune": "Le Portel",
+  "lat": 50.710482,
+  "lon": 1.579155,
+  "x": -1784.2,
+  "z": 1652.7,
+  "diametre_axe_m": 13.9,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 6,
+  "nb_sorties": 6,
+  "acces": [
+   {
+    "nom": "Rue de l'Abbé Boidin",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de l'Abbé Boidin",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   472688698
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 40,
+  "remarque": null
+ },
+ {
+  "commune": "Le Portel",
+  "lat": 50.708872,
+  "lon": 1.572433,
+  "x": -2263.0,
+  "z": 1823.4,
+  "diametre_axe_m": 12.4,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue Faidherbe",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Boulevard du Fort de Couppes",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Lieutenant Herbez",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Césaire Gournay",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Gournay Hédouin",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Fort de Couppes",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1080572100,
+   1080572092,
+   90045566
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 41,
+  "remarque": null
+ },
+ {
+  "commune": "Le Portel",
+  "lat": 50.706982,
+  "lon": 1.574529,
+  "x": -2118.5,
+  "z": 2036.7,
+  "diametre_axe_m": 13.4,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Place de l'Église",
+    "type": "tertiary",
+    "sens": "deux sens",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue Carnot",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Avenue du Maréchal Joffre",
+    "type": "tertiary",
+    "sens": "deux sens",
+    "voies": "2"
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue d'Outreau",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1078671827,
+   1078671819,
+   1078671817,
+   1078671818
+  ],
+  "ilot": "dôme ou pastille peinte",
+  "verifie_satellite": "confirmé",
+  "id": 42,
+  "remarque": null
+ },
+ {
+  "commune": "Outreau",
+  "lat": 50.71061,
+  "lon": 1.600083,
+  "x": -303.3,
+  "z": 1664.9,
+  "diametre_axe_m": 26.6,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard Jean-Jacques Rousseau",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Roger Salengro",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Jean-Jacques Rousseau",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard du 8 Mai",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Rue du Mont Neuf",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue du Mont Neuf",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard du 8 Mai",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue du Vauxhall",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "2"
+   }
+  ],
+  "osm": [
+   1078896286,
+   1078896285,
+   89679267,
+   772889685,
+   772889684,
+   772889683
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 43,
+  "remarque": null
+ },
+ {
+  "commune": "Outreau",
+  "lat": 50.704779,
+  "lon": 1.589878,
+  "x": -1036.9,
+  "z": 2301.7,
+  "diametre_axe_m": 20.6,
+  "mini": false,
+  "voies_anneau": "1",
+  "nb_entrees": 3,
+  "nb_sorties": 2,
+  "acces": [
+   {
+    "nom": "Rue de l'Europe",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue de l'Égalité",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Route du Portel",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue André Pantigny",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Route du Portel",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   779285994,
+   779285993,
+   779285988,
+   779285981,
+   90200405
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 44,
+  "remarque": null
+ },
+ {
+  "commune": "Outreau",
+  "lat": 50.70278,
+  "lon": 1.609162,
+  "x": 323.6,
+  "z": 2548.7,
+  "diametre_axe_m": 45.4,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard Industriel",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Industriel",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "Boulevard Industriel",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Industriel",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "N 1",
+    "type": "trunk",
+    "sens": "sortie",
+    "voies": "2"
+   }
+  ],
+  "osm": [
+   1087057295,
+   781029681,
+   781029680,
+   8332641,
+   781029679,
+   777170649
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 45,
+  "remarque": null
+ },
+ {
+  "commune": "Outreau",
+  "lat": 50.699655,
+  "lon": 1.608787,
+  "x": 291.0,
+  "z": 2896.4,
+  "diametre_axe_m": 47.4,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard Industriel",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Industriel",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Industriel",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "unclassified",
+    "type": "unclassified",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "unclassified",
+    "type": "unclassified",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue Camille Desmoulins",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Industriel",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Camille Desmoulins",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   966264209,
+   942676318,
+   781029685,
+   781029684,
+   777170655,
+   777170654,
+   777170653,
+   8332637
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 46,
+  "remarque": null
+ },
+ {
+  "commune": "Outreau",
+  "lat": 50.698067,
+  "lon": 1.580413,
+  "x": -1720.0,
+  "z": 3037.6,
+  "diametre_axe_m": 33.0,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard Raymond Splingard",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard de la Liberté",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Raymond Splingard",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard de la Liberté",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 119",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Raymond Splingard",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   777847913,
+   777847912,
+   772543619,
+   772543618,
+   772543617,
+   89891968
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 47,
+  "remarque": null
+ },
+ {
+  "commune": "Outreau",
+  "lat": 50.694733,
+  "lon": 1.578818,
+  "x": -1839.6,
+  "z": 3407.0,
+  "diametre_axe_m": 31.7,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue Jules Massenet",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Jules Massenet",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Raymond Splingard",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Raymond Splingard",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Raymond Splingard",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard Raymond Splingard",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1076911261,
+   775316285,
+   89891986,
+   772543615,
+   772543614,
+   772543613
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 48,
+  "remarque": null
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.731382,
+  "lon": 1.630258,
+  "x": 1871.7,
+  "z": -612.3,
+  "diametre_axe_m": 13.7,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Rue de Marlborough",
+    "type": "secondary",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue au Bois",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Wicardenne",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Denacre",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de la Colonne",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": null
+   }
+  ],
+  "osm": [
+   866410107,
+   776833917,
+   776833916,
+   91589573
+  ],
+  "ilot": null,
+  "verifie_satellite": "à confirmer",
+  "id": 49,
+  "remarque": "vue trop sombre, mini-giratoire probable"
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.73081,
+  "lon": 1.645764,
+  "x": 2967.2,
+  "z": -529.7,
+  "diametre_axe_m": 24.6,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Mont Joie",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Mont Joie",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   1086292370,
+   779575732
+  ],
+  "ilot": "minéral",
+  "verifie_satellite": "confirmé",
+  "id": 50,
+  "remarque": null
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.730558,
+  "lon": 1.662226,
+  "x": 4130.9,
+  "z": -481.7,
+  "diametre_axe_m": 88.2,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 5,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "unclassified",
+    "type": "unclassified",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "trunk_link",
+    "type": "trunk_link",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "trunk_link",
+    "type": "trunk_link",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue Pierre Martin",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Le Blanc Pignon",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "trunk_link",
+    "type": "trunk_link",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "unclassified",
+    "type": "unclassified",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue Pierre Martin",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   780031825,
+   780031824,
+   779720760,
+   779720752,
+   724127075,
+   779720751
+  ],
+  "ilot": "boisé",
+  "verifie_satellite": "confirmé",
+  "id": 51,
+  "remarque": "grand anneau d’échangeur au-dessus de la route de Saint-Omer"
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.728658,
+  "lon": 1.650845,
+  "x": 3322.4,
+  "z": -283.7,
+  "diametre_axe_m": 60.0,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 5,
+  "nb_sorties": 5,
+  "acces": [
+   {
+    "nom": "N 42",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "N 42",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "track",
+    "type": "track",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Chemin de Pelinghen",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "N 42",
+    "type": "trunk",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "Chemin de Pelinghen",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "N 42",
+    "type": "trunk",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1263444300,
+   1086292363,
+   1086292361,
+   779720745,
+   1086292362
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 52,
+  "remarque": null
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.728111,
+  "lon": 1.646824,
+  "x": 3037.0,
+  "z": -227.7,
+  "diametre_axe_m": 60.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "N 42",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "2"
+   },
+   {
+    "nom": "N 42",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "D 341",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "D 341",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "entrée",
+    "voies": "2"
+   }
+  ],
+  "osm": [
+   1086292366,
+   1086292365,
+   1086292364,
+   779575740
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 53,
+  "remarque": null
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.727747,
+  "lon": 1.644045,
+  "x": 2839.8,
+  "z": -190.4,
+  "diametre_axe_m": 47.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "D 341",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Mont Joie",
+    "type": "unclassified",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de Saint-Omer",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de Saint-Omer",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de la Plaine Saint-Martin",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de la Plaine Saint-Martin",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue du Mont Joie",
+    "type": "unclassified",
+    "sens": "entrée",
+    "voies": "2"
+   },
+   {
+    "nom": "D 341",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   935536020,
+   779575737,
+   779575734,
+   13061374,
+   779575736,
+   779575735
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 54,
+  "remarque": null
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.722456,
+  "lon": 1.635323,
+  "x": 2212.7,
+  "z": 388.5,
+  "diametre_axe_m": 22.9,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Giraux Sannier",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Giraux Sannier",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Giraux Sannier",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Giraux Sannier",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   776858374,
+   776858373,
+   776858372,
+   91589553
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 55,
+  "remarque": null
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.721671,
+  "lon": 1.646788,
+  "x": 3022.2,
+  "z": 490.0,
+  "diametre_axe_m": 41.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 3,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de Desvres",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de la Croix Abot",
+    "type": "unclassified",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue de la Croix Abot",
+    "type": "unclassified",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de Desvres",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de Desvres",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de Desvres",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "2"
+   }
+  ],
+  "osm": [
+   1084064377,
+   1084064376,
+   1084064375,
+   1084064374,
+   776327807
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 56,
+  "remarque": null
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.721328,
+  "lon": 1.648851,
+  "x": 3167.4,
+  "z": 530.6,
+  "diametre_axe_m": 41.2,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Route de Desvres",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Chemin de Pelinghen",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Chemin de Pelinghen",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Route de Desvres",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Route de Desvres",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Route de Desvres",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "primary_link",
+    "type": "primary_link",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1084064372,
+   1084064371,
+   1084064370,
+   503222393
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 57,
+  "remarque": null
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.716902,
+  "lon": 1.626453,
+  "x": 1574.6,
+  "z": 996.5,
+  "diametre_axe_m": 11.8,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 1,
+  "nb_sorties": 1,
+  "acces": [
+   {
+    "nom": "Résidence les Campanules",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   93146453
+  ],
+  "ilot": null,
+  "verifie_satellite": "faux",
+  "id": 58,
+  "remarque": "raquette de retournement"
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.716724,
+  "lon": 1.625133,
+  "x": 1480.8,
+  "z": 1014.7,
+  "diametre_axe_m": 17.5,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Résidence Chopin",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "deux sens",
+    "voies": null
+   }
+  ],
+  "osm": [
+   503217362
+  ],
+  "ilot": null,
+  "verifie_satellite": "faux",
+  "id": 59,
+  "remarque": "raquette de retournement"
+ },
+ {
+  "commune": "Saint-Martin-Boulogne",
+  "lat": 50.705329,
+  "lon": 1.613592,
+  "x": 642.1,
+  "z": 2270.1,
+  "diametre_axe_m": 37.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Boulevard d'Alembert",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Boulevard d'Alembert",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de Paris",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de Paris",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Apolline",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Apolline",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "D 940",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 940",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1087057306,
+   1087057305,
+   776991657,
+   776991656,
+   273505818,
+   779202158,
+   776991655,
+   778669096
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 60,
+  "remarque": null
+ },
+ {
+  "commune": "Wimereux",
+  "lat": 50.77068,
+  "lon": 1.607431,
+  "x": 334.6,
+  "z": -5019.6,
+  "diametre_axe_m": 16.7,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 1,
+  "nb_sorties": 1,
+  "acces": [
+   {
+    "nom": "Quai Hazebrouck",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Quai Hazebrouck",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1289338302,
+   1165659148,
+   159973154
+  ],
+  "ilot": null,
+  "verifie_satellite": "faux",
+  "id": 61,
+  "remarque": "raquette de retournement en bout de quai"
+ },
+ {
+  "commune": "Wimereux",
+  "lat": 50.761581,
+  "lon": 1.606411,
+  "x": 244.6,
+  "z": -4006.9,
+  "diametre_axe_m": 31.2,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 4,
+  "nb_sorties": 5,
+  "acces": [
+   {
+    "nom": "D 940",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 940",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Carnot",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Avenue du Maréchal Foch",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue du Camping",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue de Schmallenberg",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Carnot",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   1303076372,
+   1303076371,
+   1192172969,
+   1192172967,
+   1192172968,
+   1227233535,
+   1082525825
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 62,
+  "remarque": null
+ },
+ {
+  "commune": "Wimereux",
+  "lat": 50.748243,
+  "lon": 1.59865,
+  "x": -330.3,
+  "z": -2530.4,
+  "diametre_axe_m": 49.0,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "D 96",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 940",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 96",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "D 940",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 940",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "D 940",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   }
+  ],
+  "osm": [
+   767657994,
+   767657993,
+   767657992,
+   27349783
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 63,
+  "remarque": null
+ },
+ {
+  "commune": "Wimille",
+  "lat": 50.77129,
+  "lon": 1.645737,
+  "x": 3042.7,
+  "z": -5040.5,
+  "diametre_axe_m": 28.1,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Route de la Trésorerie",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Route de la Trésorerie",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "D 242",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "D 242",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Rue Gutenberg",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Gutenberg",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "service",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   27473927
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 64,
+  "remarque": null
+ },
+ {
+  "commune": "Wimille",
+  "lat": 50.77112,
+  "lon": 1.649305,
+  "x": 3294.5,
+  "z": -5017.2,
+  "diametre_axe_m": 117.7,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 6,
+  "nb_sorties": 6,
+  "acces": [
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "Route de la Trésorerie",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Route de Calais",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Route de Calais",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Route de la Trésorerie",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 242",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "D 233 E3",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "D 242",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "D 233 E3",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   781300737,
+   781300736,
+   781300735,
+   781300733,
+   781300734,
+   781300732,
+   121953666,
+   781300731
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 65,
+  "remarque": null
+ },
+ {
+  "commune": "Wimille",
+  "lat": 50.769423,
+  "lon": 1.614925,
+  "x": 861.7,
+  "z": -4870.2,
+  "diametre_axe_m": 23.0,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "D 233",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Quai Théophile Dobelle",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Quai Théophile Dobelle",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "D 233",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Viaduc",
+    "type": "residential",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Viaduc",
+    "type": "residential",
+    "sens": "sortie",
+    "voies": null
+   }
+  ],
+  "osm": [
+   28589475
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 66,
+  "remarque": null
+ },
+ {
+  "commune": "Wimille",
+  "lat": 50.765382,
+  "lon": 1.618955,
+  "x": 1138.6,
+  "z": -4414.9,
+  "diametre_axe_m": 16.9,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Rue Jean-François Pilâtre de Rozier",
+    "type": "residential",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Raoul Lebeurre",
+    "type": "tertiary",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue Raoul Lebeurre",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue Raoul Lebeurre",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   958639891,
+   774684091,
+   774684090
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 67,
+  "remarque": null
+ },
+ {
+  "commune": "Wimille",
+  "lat": 50.765329,
+  "lon": 1.637642,
+  "x": 2459.2,
+  "z": -4386.0,
+  "diametre_axe_m": 60.1,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 3,
+  "nb_sorties": 3,
+  "acces": [
+   {
+    "nom": "Route de Calais",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Lieutenant Dely",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Lieutenant Dely",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "D 233",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Route de Calais",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "D 233",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   295395852,
+   295395850,
+   28589077,
+   295395849
+  ],
+  "ilot": "planté ou décoré",
+  "verifie_satellite": "confirmé",
+  "id": 68,
+  "remarque": null
+ },
+ {
+  "commune": "Wimille",
+  "lat": 50.748698,
+  "lon": 1.628153,
+  "x": 1756.4,
+  "z": -2544.4,
+  "diametre_axe_m": 117.8,
+  "mini": false,
+  "voies_anneau": "2",
+  "nb_entrees": 5,
+  "nb_sorties": 5,
+  "acces": [
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "motorway_link",
+    "type": "motorway_link",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "D 96",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "D 96",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "unclassified",
+    "type": "unclassified",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "unclassified",
+    "type": "unclassified",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "primary",
+    "type": "primary",
+    "sens": "sortie",
+    "voies": "1"
+   },
+   {
+    "nom": "primary",
+    "type": "primary",
+    "sens": "entrée",
+    "voies": "1"
+   },
+   {
+    "nom": "Chemin de Biauville",
+    "type": "service",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Chemin de Biauville",
+    "type": "service",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   781141927,
+   781141926,
+   774651123,
+   774651122,
+   27348109,
+   774651121
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 69,
+  "remarque": null
+ },
+ {
+  "commune": "Wimille",
+  "lat": 50.740304,
+  "lon": 1.626465,
+  "x": 1620.8,
+  "z": -1611.1,
+  "diametre_axe_m": 30.5,
+  "mini": false,
+  "voies_anneau": null,
+  "nb_entrees": 4,
+  "nb_sorties": 4,
+  "acces": [
+   {
+    "nom": "Route de Calais",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Route de Calais",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "tertiary",
+    "type": "tertiary",
+    "sens": "entrée",
+    "voies": null
+   },
+   {
+    "nom": "tertiary",
+    "type": "tertiary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "D 96",
+    "type": "secondary",
+    "sens": "sortie",
+    "voies": null
+   },
+   {
+    "nom": "Avenue de la Colonne",
+    "type": "track",
+    "sens": "deux sens",
+    "voies": null
+   },
+   {
+    "nom": "Rue du Bon Secours",
+    "type": "secondary",
+    "sens": "entrée",
+    "voies": null
+   }
+  ],
+  "osm": [
+   773879941,
+   773879940,
+   27759295,
+   773879939
+  ],
+  "ilot": "herbe",
+  "verifie_satellite": "confirmé",
+  "id": 70,
+  "remarque": null
+ }
+]
