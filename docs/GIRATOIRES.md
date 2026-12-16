@@ -150,3 +150,19 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 6 (allée Kodiak / rue du Maréchal Davout)
 - Propre à lui (`giratoires/g6.ts`) : pastille de pavés, triangles, petits arbres des trottoirs, bornes noires.
 - Sources : orthophoto IGN presque entièrement dans l'ombre (tracé surtout d'après les vues de rue), Street View juin 2025 (4 points). Jour et nuit contrôlés. Précision du tracé moindre.
+
+## Giratoire n° 7 (rue d'Audresselles / rue du Maréchal Ney)
+- Propre à lui (`giratoires/g7.ts`) : pastille de pavés clairs, îlots pavés, dents de ralentisseur, bornes noires.
+- Sources : orthophoto IGN, Street View 2025, 2023 et 2014 (la vue 2014 est ancienne).
+
+## Giratoire n° 8 (rue d'Ambleteuse / rue du Chemin Vert)
+- Propre à lui (`giratoires/g8.ts`) : pastille saumon à tirets blancs, terre-pleins étroits, clôture, panneau de promotion (2021, peut-être retiré depuis).
+- Sources : orthophoto IGN, Street View 2025 et 2021.
+
+## Giratoire n° 11 (rue Henri Barbusse / Bomarsund / Flotille)
+- Propre à lui (`giratoires/g11.ts`) : pastille de pavés bruns cerclée de blanc, carrefour en pente, poteaux béton.
+- Sources : orthophoto IGN, Street View juin 2025 (3 points).
+
+## Giratoire n° 12 (« Albert » : Baudelocque / Gosselin / Vasseur)
+- Propre à lui (`giratoires/g12.ts`) : petit îlot surélevé avec flèche bleue et poteaux, goutte peinte, cédez-le-passage.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Écarts : voitures en stationnement non posées.
