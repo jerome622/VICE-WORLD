@@ -22,6 +22,10 @@ import { g7 } from './giratoires/g7.ts'
 import { g8 } from './giratoires/g8.ts'
 import { g11 } from './giratoires/g11.ts'
 import { g12 } from './giratoires/g12.ts'
+import { g14 } from './giratoires/g14.ts'
+import { g15 } from './giratoires/g15.ts'
+import { g16 } from './giratoires/g16.ts'
+import { g17 } from './giratoires/g17.ts'
 import { g29 } from './giratoires/g29.ts'
 
 type P = [number, number]
@@ -34,7 +38,7 @@ export type Giratoire = {
   dessin: (mesh: Mesh, sector: Sector, road: number, outils: Pinceau) => void
   equipements: (sector: Sector) => { trees: Array<Objet & { size: number; kind: number; turn: number }>; lamps: Array<Objet & { angle: number; real: boolean }>; obstacles: Array<[number, number, number]> }
 }
-const TOUS: Giratoire[] = typeof location !== 'undefined' && location.search.includes('giratoires=non') ? [] : [g1, g2, g5, g6, g7, g8, g11, g12, g10, g13, g20, g23, g26, g29, g30, g31, g32, g33, g35, g36]
+const TOUS: Giratoire[] = typeof location !== 'undefined' && location.search.includes('giratoires=non') ? [] : [g1, g2, g5, g6, g7, g8, g11, g12, g14, g15, g16, g17, g10, g13, g20, g23, g26, g29, g30, g31, g32, g33, g35, g36]
 const a = (x: number, z: number) => TOUS.find((g) => Math.hypot(x - g.centre[0], z - g.centre[1]) < g.rayon)
 const baisse = (g: Giratoire) => (r: { h: number; mat: string }, x: number, z: number) => lowered(r, x, z, g.zebras, g.place)
 export const inGiratoire = (x: number, z: number) => Boolean(a(x, z))

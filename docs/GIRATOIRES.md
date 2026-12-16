@@ -166,3 +166,19 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 12 (« Albert » : Baudelocque / Gosselin / Vasseur)
 - Propre à lui (`giratoires/g12.ts`) : petit îlot surélevé avec flèche bleue et poteaux, goutte peinte, cédez-le-passage.
 - Sources : orthophoto IGN, Street View juin 2025 (4 points). Écarts : voitures en stationnement non posées.
+
+## Giratoire n° 14 (« Dernier Sou »)
+- Propre à lui (`giratoires/g14.ts`) : pastille de pavés bruns cerclée de blanc, bac rond en pierre avec arbuste, mât de directions, jardinière fleurie, barrières à croisillons.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Écart : teinte des pavés plus rose que la réalité, textes des panneaux absents.
+
+## Giratoire n° 15 (place Navarin)
+- Propre à lui (`giratoires/g15.ts`) : grand disque de pavés en cercles concentriques au ras du sol, trottoirs pavés, potelet.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points).
+
+## Giratoire n° 16 (Porte Neuve / Mariette / Eurvin)
+- Propre à lui (`giratoires/g16.ts`) : couronne de pavés bruns, ligne blanche, massif de lierre et grand pin, flèche bleue, potelets.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Écart : teinte des pavés plus rose que la réalité.
+
+## Giratoire n° 17 (Victor Hugo / Coquelin)
+- Propre à lui (`giratoires/g17.ts`) : petite pastille claire à tirets, triangles peints, îlot pavé, barrières aux quatre angles.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points).
