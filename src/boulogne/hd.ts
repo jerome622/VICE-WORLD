@@ -607,7 +607,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   await pause()
   // lot 1 de la rue de Lille : pas de panneau automatique plaqué sur les façades reconstruites
   const rebuilt = LOT1.filter((i) => lot1On(sector.id, i)).map((i) => footprint(sector.buildings[i]!.ring).points)
-  const enseignesAffichees = () => enseignes(sector.id, city.signs.filter((s) => s.kind === 'rue' || !rebuilt.some((r) => r.some((q, i) => { const n = r[(i + 1) % r.length]!, dx = n.x - q.x, dz = n.y - q.y, t = Math.max(0, Math.min(1, ((s.x - q.x) * dx + (s.z - q.y) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(s.x - q.x - dx * t, s.z - q.y - dz * t) < 0.6 }))))
+  const enseignesAffichees = () => enseignes(sector.id, city.signs.filter((s) => !inGiratoire(s.x, s.z)).filter((s) => s.kind === 'rue' || !rebuilt.some((r) => r.some((q, i) => { const n = r[(i + 1) % r.length]!, dx = n.x - q.x, dz = n.y - q.y, t = Math.max(0, Math.min(1, ((s.x - q.x) * dx + (s.z - q.y) * dz) / (dx * dx + dz * dz || 1))); return Math.hypot(s.x - q.x - dx * t, s.z - q.y - dz * t) < 0.6 }))))
   const enseignesVisibles = () => enseignesAffichees().map((e) => e.s)
   let boards = signBoards(enseignesVisibles())
   if (boards) root.add(boards)
