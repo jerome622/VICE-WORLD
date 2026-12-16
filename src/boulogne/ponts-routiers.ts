@@ -8,7 +8,7 @@ export type Pont = {
   largeur?: number            // largeur réelle du tablier (m) quand la donnée est trop étroite : chaussée, marquages et collisions en tiennent compte
   couleurTrottoir?: string
   lampes: number              // espacement des lampadaires de fonte (m), un côté puis l'autre
-  garde: { haut: number; lisse: string; grille: string; glissiere?: boolean } // garde-corps : hauteur, couleur des lisses, couleur du grillage
+  garde: { haut: number; lisse: string; grille: string; glissiere?: boolean; mur?: boolean } // garde-corps : hauteur, couleur des lisses, couleur du grillage
 }
 
 export const PONTS: Record<string, Pont> = {
@@ -36,6 +36,9 @@ export const PONTS: Record<string, Pont> = {
   // même rampe, parties sur remblai (niveau 0 dans la donnée) : glissières seules
   '1198_14139:1': { trottoir: 0, fascia: 0, lampes: 60, garde: { haut: 0.8, lisse: '#9aa3a8', grille: '#9aa3a8', glissiere: true } },
   '1198_14139:4': { trottoir: 0, fascia: 0, lampes: 60, garde: { haut: 0.8, lisse: '#9aa3a8', grille: '#9aa3a8', glissiere: true } },
+  // N416 (Saint-Léonard) : Street View juin 2025, pano 50,6989571 ; 1,6133601. Muret de béton bas (~0,8 m) de chaque côté de la bretelle ; écran anti-bruit à l'est NON reproduit.
+  '1203_14135:11': { trottoir: 0, fascia: 0.6, lampes: 80, garde: { haut: 0.8, lisse: '#8f8d86', grille: '#8f8d86', mur: true } },
+  '1203_14135:30': { trottoir: 0, fascia: 0.6, lampes: 80, garde: { haut: 0.8, lisse: '#8f8d86', grille: '#8f8d86', mur: true } },
 }
 
 export const PONTS_OFF = typeof location !== 'undefined' && location.search.includes('ponts=non')

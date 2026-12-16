@@ -202,7 +202,8 @@ function habillerPont(mesh: Mesh, road: Road, from: number, to: number, p: Pont)
       const [tx0, tz0] = at(side * (half - p.trottoir / 2)), [gx, gz] = at(side * (half - 0.05))
       if (p.bande) { const [bx, bz] = at(side * (half - p.garde.haut * 0 - p.bande.largeur / 2 - 0.15)); mesh.boxes.push([bx, y + 0.05, bz, len + 0.03, 0.05, p.bande.largeur, ang, p.bande.couleur]) }
       if (p.trottoir > 0) mesh.boxes.push([tx0, y + 0.07, tz0, len + 0.03, 0.15, p.trottoir, ang, p.couleurTrottoir ?? '#8f8b82'])
-      if (p.garde.glissiere) {
+      if (p.garde.mur) mesh.boxes.push([gx, y + 0.15 + p.garde.haut / 2, gz, len + 0.03, p.garde.haut, 0.3, ang, p.garde.lisse]) // muret plein
+      else if (p.garde.glissiere) {
         mesh.boxes.push([gx, y + 0.15 + p.garde.haut - 0.2, gz, len + 0.03, 0.3, 0.07, ang, p.garde.lisse]) // lisse en tôle ondulée
         mesh.boxes.push([gx, y + 0.15 + p.garde.haut / 2 - 0.1, gz, 0.1, p.garde.haut - 0.2, 0.1, ang, p.garde.lisse]) // poteau
       } else {

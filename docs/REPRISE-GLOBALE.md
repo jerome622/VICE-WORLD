@@ -263,3 +263,9 @@ Prochain secteur : voisinage immediat (rue Nationale cote est/ouest) a documente
 - Fait : option `glissiere` (lisse en tôle + poteaux) ; PONTS['1198_14139:3', ':5', ':1', ':4'] ; rues.ts : une route de niveau 0 est habillée seulement si elle est listée (fascia 0).
 - NON fait / écarts : l'accotement de béton, la nature réelle de l'ouvrage (la donnée est découpée en tronçons de niveau 1 de 12 et 20 m, la structure réelle n'est pas établie), les lampadaires de la rampe, le dessous ; les glissières suivent la pente par marches (boîtes à plat) ; le mur gris visible derrière la glissière (au sud) existait déjà, non identifié ; nuit non vérifiée pour ce site.
 - Vérifié par captures sans fenêtre (jour seulement).
+
+## Chantier routes et ponts : bretelle de la N416, Saint-Léonard (16/12, nuit, suite 6)
+- Site : secteur 1203_14135, tronçons 11 et 30 (5 m, niveau 1, y 27 m). Street View juin 2025, pano exact 50,6989571 ; 1,6133601 = jeu (613,2 ; 2979,8) (sv-k-planche.jpg). Avant/après : cmp-kk.jpg (haut : &ponts=non, bas : avec habillage).
+- Observé : muret de béton bas (~0,8 m) de chaque côté de la bretelle ; écran anti-bruit (panneaux gris sur poteaux blancs) à l'est ; lampadaires verts.
+- Fait : option `mur` (muret plein de 0,8 m, 30 cm d'épaisseur) ; PONTS['1203_14135:11'] et [':30'].
+- NON fait : l'écran anti-bruit, le reste de la bretelle (les tronçons habillés ne font que 15 à 20 m), le dessous ; jour seulement, nuit non vérifiée.
