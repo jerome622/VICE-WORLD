@@ -219,3 +219,11 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 37 (Montesquieu / rue d'Outreau)
 - Propre à lui (`giratoires/g37.ts`) : grande pelouse, arbres en fuseau, grand conifère, bordure claire, flèches bleues.
 - Sources : orthophoto IGN, Street View juin 2025. Écart : pistes cyclables vertes et rouges non posées.
+
+## Le Portel : n° 38 à 42 (un fichier propre chacun)
+- 38 (Canadiens / D236) : couronne de pavés, pot noir planté, mâts bleus. Street View 2025 et 2023.
+- 39 (D236 / Mineurs) : rocaille, colonne rouillée, collerette de pavés, mâts bleus. Street View 2025.
+- 40 (parking commercial) : disque rouge peint, grand arbre en fuseau. Street View 2025, 2023 et 2019.
+- 41 (rue du Fort) : îlot à deux pins parasols, haies. Street View 2025, 2023 et 2019.
+- 42 (place de l'Église) : pastille claire, flèches peintes, blocs de pierre, potelets. Street View 2025 et 2023.
+- Sources communes : orthophoto IGN. Hauteurs estimées.
