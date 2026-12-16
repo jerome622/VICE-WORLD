@@ -182,3 +182,19 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 17 (Victor Hugo / Coquelin)
 - Propre à lui (`giratoires/g17.ts`) : petite pastille claire à tirets, triangles peints, îlot pavé, barrières aux quatre angles.
 - Sources : orthophoto IGN, Street View juin 2025 (4 points).
+
+## Giratoire n° 18 (boulevard Eurvin / rue Framery)
+- Propre à lui (`giratoires/g18.ts`) : disque au ras du sol cerclé de blanc, neuf bacs carrés en bois à jeunes arbres, flèche bleue.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points).
+
+## Giratoire n° 21 (Eurvin / Porte Gayole)
+- Propre à lui (`giratoires/g21.ts`) : couronne de pavés, jardinière ronde en brique, deux flèches bleues, quatre îlots pointus.
+- Sources : orthophoto IGN, Street View juin 2025 (et une vue de 2008, ancienne). Écart : teinte des pavés plus rose que la réalité.
+
+## Giratoire n° 22 (Capécure, bassin Napoléon / Nemours)
+- Propre à lui (`giratoires/g22.ts`) : disque couleur sable à peine bombé, sans bordure ni panneau.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Écart : haies du parvis non posées.
+
+## Giratoire n° 24 (Jacques Monod / François Boulanger)
+- Propre à lui (`giratoires/g24.ts`) : grand îlot engazonné et boisé, bordure pierre, tour d'enrobé rouge, hauts mâts.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Écart : boisement simplifié, panneaux publicitaires non posés.
