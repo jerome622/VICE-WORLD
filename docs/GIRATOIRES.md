@@ -227,3 +227,12 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 - 41 (rue du Fort) : îlot à deux pins parasols, haies. Street View 2025, 2023 et 2019.
 - 42 (place de l'Église) : pastille claire, flèches peintes, blocs de pierre, potelets. Street View 2025 et 2023.
 - Sources communes : orthophoto IGN. Hauteurs estimées.
+
+## Outreau : n° 43 à 48 (un fichier propre chacun)
+- 43 (8 Mai / D52) : brique rouge, massif, grand mât. Street View 2025.
+- 44 (Europe / D235) : pavés, petite tour en treillis fleurie. Street View 2025.
+- 45 (N1 / boulevard Industriel) : grande pelouse, arbustes bas. Street View 2025.
+- 46 (N1 / D901E3) : grande pelouse, bouquet d'arbres, panneaux. Street View 2025, 2023, 2024.
+- 47 (Liberté / Splingard) : massif et arbres touffus. Street View 2025, 2023.
+- 48 (Splingard) : voilier à deux mâts sur pelouse (forme simplifiée). Street View 2023, 2020.
+- Sources communes : orthophoto IGN. Écarts : textes des panneaux, pistes cyclables et lettres du 47 non posés ; hauteurs estimées.
