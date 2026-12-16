@@ -13,7 +13,9 @@ export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enro
 // Mission 28 : `largeur` peut dépasser la largeur physique (jusqu'à +6 m) : seule la peinture s'élargit, jamais Road.w ni les collisions ; un côté avec trottoir ou bande cyclable garde sa limite physique. `matiere: 'rouge'` = revêtement rouge-brun délavé (enrobe_rouge). `sureleve` (m, 0 à 0,06) : relève la chaussée peinte au-dessus d'un sol qui la masque.
 // Fiche d'une rue comparée vue par vue : remplace le mobilier et le stationnement automatiques par ce qui a été observé.
 // Objets : P poteau béton, PL poteau avec lampe, M lampe sur façade, B borne, G garde-corps, S panneau, T bac roulant, C mur de culée en béton (2 m de long, passage sous pont).
-export type Fiche = { largeur?: number; caniveau?: 'paves' | 'beton'; rives?: true; stationnement?: Array<[cote: number, de: number, a: number]>; objets: Array<[type: 'P' | 'PL' | 'M' | 'B' | 'G' | 'S' | 'T' | 'C', s: number, cote: number]> }
+// Clôtures (le long du trottoir) : H haie, M muret de pierre, B muret de brique, W muret blanc, C barrière blanche à barreaux, G grillage vert, V panneaux verts, D panneaux sombres.
+export type Cloture = [cote: number, type: 'H' | 'M' | 'B' | 'W' | 'C' | 'G' | 'V' | 'D', de: number, a: number]
+export type Fiche = { clotures?: Cloture[]; velos?: Array<[s: number, cote: number]>; largeur?: number; caniveau?: 'paves' | 'beton'; rives?: true; stationnement?: Array<[cote: number, de: number, a: number]>; objets: Array<[type: 'P' | 'PL' | 'M' | 'B' | 'G' | 'S' | 'T' | 'C', s: number, cote: number]> }
 export type Releve = { fiche?: Fiche; chaussee?: Chaussee; enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
   '1202_14140': {

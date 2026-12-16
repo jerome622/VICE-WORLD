@@ -14,7 +14,7 @@ import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
 import { commerceObstacles, commerceSigns } from './commerces.ts'
 import { espaces, espacesObstacles } from './espaces.ts'
 import { appliquer, batimentsMasques, capturer, deplaces, editeurOn, enseignes, maillage, obstaclesLampadaires, pieces, pourSecteur, routesMasquees } from './mes-objets.ts'
-import { ROAD, frame, street, streetNetwork, type Obstacle, type Road } from './rues.ts'
+import { ROAD, frame, street, streetNetwork, walkWidth, type Obstacle, type Road } from './rues.ts'
 
 const CHUNK = 80 // m : taille d'un îlot de chargement
 export const HD_NEAR = 130, MID_FAR = 420 // détail sous 130 m, volumes texturés jusqu'à 420 m, silhouettes au-delà
@@ -467,6 +467,18 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     nearWater: (x, y) => water.some((w) => [0, 1, 2, 3, 4, 5, 6, 7].some((k) => inside(w, x + 80 * Math.cos(k * Math.PI / 4), y + 80 * Math.sin(k * Math.PI / 4)))),
     streets: sector.roads.filter((r) => r.kind !== 'Sentier' && r.kind !== 'Escalier').flatMap((r) => Array.from({ length: r.pts.length / 3 - 1 }, (_, i) => [r.pts[i * 3]! / 10, r.pts[i * 3 + 2]! / 10, r.pts[i * 3 + 3]! / 10, r.pts[i * 3 + 5]! / 10])),
   }
+  // rue à fiche qui sort du secteur : sans le relief du voisin, elle passerait sous son sol
+  const lent = new Set<string>()
+  for (const [i, r] of Object.entries(FICHES_OFF ? {} : RELEVES[sector.id] ?? {})) if (r.fiche) {
+    const pts = sector.roads[Number(i)]?.pts ?? []
+    for (let k = 0; k < pts.length; k += 3) lent.add(`${Math.floor((pts[k]! / 10 + 601250) / 500)}_${Math.floor((7070750 - pts[k + 2]! / 10) / 500)}`)
+  }
+  lent.delete(sector.id)
+  if (!FICHES_OFF && Object.values(RELEVES[sector.id] ?? {}).some((r) => r.fiche)) sector.emprunte = true
+  if (lent.size) {
+    const voisins = await Promise.all([...lent].map((id) => fetch(`/data/boulogne/${id}.json`).then((r) => (r.ok ? r.json() as Promise<Sector> : null)).catch(() => null)))
+    sector.beside = [...(sector.beside ?? []), ...voisins.filter((v) => v !== null)]
+  }
   const net = streetNetwork(sector, context)
   type Slice = [Road, number, number]
   type Chunk = { x: number; z: number; ids: number[]; slices: Slice[]; far: THREE.Group | null; near: THREE.Group | null; obstacles: Obstacle[]; mesh: { near?: Mesh; far?: Mesh } }
@@ -556,6 +568,14 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     city.lamps.splice(0, city.lamps.length, ...city.lamps.filter((l) => axe.every((f) => Math.hypot(l.x - f.x, l.z - f.z) > road.w / 2 + 3)))
   }
   for (const { road, fiche } of fiches) {
+    const axe = Array.from({ length: Math.ceil(road.length / 4) + 1 }, (_, i) => frame(road, Math.min(road.length, i * 4)))
+    items.trees = items.trees.filter((t) => axe.every((f) => Math.hypot(t.x - f.x, t.z - f.z) > road.w / 2 + 1.8))
+    items.props = items.props.filter((t) => axe.every((f, i) => { const side = (t.x - f.x) * f.nx + (t.z - f.z) * f.nz > 0 ? 1 : -1; return Math.hypot(t.x - f.x, t.z - f.z) > road.w / 2 + Math.max(1.3, walkWidth(net, road, i * 4, side)) + 0.6 }))
+    for (const [type, s] of fiche.objets) if (type === 'C') { const f = frame(road, s); items.trees = items.trees.filter((t) => Math.hypot(t.x - f.x, t.z - f.z) > 10) } // la cime traversait le mur du pont
+    for (const [side, type, de, a] of fiche.clotures ?? []) if (type === 'H') for (let s = de; s < Math.min(a, road.length); s += 0.6) {
+      const f = frame(road, s), o = side * (road.w / 2 + Math.max(1.3, walkWidth(net, road, s, side)) + 0.6), x = f.x + f.nx * o, z = f.z + f.nz * o
+      if (!net.inBuilding(x, z) && !net.onRoad(x, z, road.id, 2)) items.props.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.abs(Math.sin(s * 12.9898) * 43758.5453) % 6.28, kind: 'haie' })
+    }
     for (const [type, s, side] of fiche.objets) if (type === 'PL' || type === 'M') {
       const f = frame(road, s), o = side * (road.w / 2 + 0.3), x = f.x + f.nx * o, z = f.z + f.nz * o
       city.lamps.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.atan2(-side * f.nx, -side * f.nz), real: true, haut: type === 'PL' ? 1.9 : 0.2 })

@@ -416,6 +416,23 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       for (let s = Math.ceil(from / 2) * 2; s < to; s += 2) if (s >= de && s < a && clearOf(s + 0.5, 6)) mark(s, s + 1, side * (half - 2), side * (half - 1.9))
       for (let s = de; s <= a; s += 11) if (s >= from && s < to && clearOf(s, 6)) mark(s, s + 0.1, side * (half - 2), side * (half - 0.35))
     }
+    for (const [s, side] of fiche.velos ?? []) if (s >= from && s < to) { // pictogramme vélo : deux roues et le cadre, au bord de la voie
+      const o = side * (half - 0.75)
+      for (const u of [s, s + 0.9]) { for (const v of [u, u + 0.5]) mark(v, v + 0.07, o - 0.28, o + 0.28); for (const k of [-0.28, 0.21]) mark(u, u + 0.57, o + k, o + k + 0.07) }
+      mark(s + 0.5, s + 0.95, o - 0.035, o + 0.035)
+    }
+    const BORD = { H: ['#33442a', 1.15, 0.5], M: ['#9a9284', 0.8, 0.25], B: ['#9b5a43', 0.85, 0.22], W: ['#dcd9d1', 0.9, 0.22], C: ['#eceae4', 1.0, 0.07], G: ['#2f5a41', 1.3, 0.04], V: ['#1f6b4c', 1.5, 0.08], D: ['#3d424c', 1.5, 0.1] } as const
+    for (const [side, type, de, a] of fiche.clotures ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
+      const long = Math.min(2, a - s), c = s + long / 2, o = side * (half + Math.max(1.3, walkWidth(net, road, c, side)) + 0.25)
+      const f = frame(road, c), x = f.x + f.nx * o, z = f.z + f.nz * o
+      if (!clearOf(c, 4) || net.inBuilding(x, z) || net.onRoad(x, z, road.id, 2)) continue // portails des carrefours, façades et autres voies
+      const [tone, h, ep] = BORD[type]
+      if (type === 'C' || type === 'G') { // ajouré : lisses et poteaux
+        for (let k = 0; k < long; k += type === 'C' ? 0.25 : 2) box(s + k, o, h / 2, type === 'C' ? 0.07 : 0.05, h, ep, tone)
+        for (const y of type === 'C' ? [0.35, 0.85] : [0.25, 0.75, h]) box(c, o, y, long, 0.05, 0.04, tone)
+      } else if (type !== 'H') box(c, o, h / 2, long, h, ep, tone) // les haies sont en feuillage (hd.ts)
+      obstacle(c, o, 0.2)
+    }
     const poteaux = fiche.objets.filter(([t]) => t === 'P' || t === 'PL')
     for (const [type, s, side] of fiche.objets) {
       if (s < from || s >= to) continue
@@ -429,7 +446,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       } else if (type === 'B') { box(s, bord, top + 0.3, 0.2, 0.6, 0.2, '#1f4c9a'); box(s, bord, top + 0.66, 0.28, 0.12, 0.28, '#1f4c9a'); obstacle(s, bord, 0.12) }
       else if (type === 'G') { for (const k of [-0.9, 0, 0.9]) box(s + k, bord, top + 0.55, 0.06, 1.1, 0.06, '#2456a8'); for (const h of [0.65, 1.08]) box(s, bord, top + h, 1.85, 0.06, 0.05, '#2456a8') }
       else if (type === 'S') { box(s, bord, top + 1.2, 0.07, 2.4, 0.07, '#8d9297'); box(s, bord, top + 2.3, 0.05, 0.6, 0.6, '#1f55a8'); obstacle(s, bord, 0.06) }
-      else if (type === 'C') { const o = side * (half + 1.75); box(s, o, 2.3, 2.05, 4.6, 0.35, '#a6a196'); obstacle(s, o, 0.9) }
+      else if (type === 'C') { const o = side * (half + 1.75); box(s, o, 2.3, 2.05, 4.6, 0.35, '#a6a196'); obstacle(s, side * (half + 2.4), 0.9) }
       else if (type === 'T') { box(s, mur - side * 0.25, top + 0.52, 0.6, 0.98, 0.55, '#3c3f43'); box(s, mur - side * 0.25, top + 1.05, 0.66, 0.08, 0.62, '#55595e') }
     }
   }

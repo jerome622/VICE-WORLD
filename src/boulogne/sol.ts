@@ -8,7 +8,7 @@ import type { Mesh } from './batiments.ts'
 const within = (s: Sector, x: number, z: number) => x * 10 >= s.x && x * 10 <= s.x + s.size && z * 10 >= s.z && z * 10 <= s.z + s.size
 export function terrainOf(sector: Sector, x: number, z: number): Sector | null {
   if (within(sector, x, z)) return sector
-  return drapeAt(sector.id, x, z) ? sector.beside?.find((s) => within(s, x, z)) ?? null : null
+  return sector.emprunte || drapeAt(sector.id, x, z) ? sector.beside?.find((s) => within(s, x, z)) ?? null : null
 }
 export const soilAt = (sector: Sector, x: number, z: number) => surfaceAt(terrainOf(sector, x, z) ?? sector, x, z)
 
@@ -69,7 +69,7 @@ export function drape(out: Mesh, raw: Mesh['surfaces'], sector: Sector, drop = 0
         return [x, z, s.positions[i * 3 + 1]! - soilAt(sector, x, z), s.uvs[i * 2]!, s.uvs[i * 2 + 1]!, s.colors[i * 3]!, s.colors[i * 3 + 1]!, s.colors[i * 3 + 2]!]
       })
       const inside = tri.every((p) => terrainOf(sector, p[0]!, p[1]!))
-      const here = inside && drapeAt(sector.id, (tri[0]![0]! + tri[1]![0]! + tri[2]![0]!) / 3, (tri[0]![1]! + tri[1]![1]! + tri[2]![1]!) / 3)
+      const here = inside && (sector.emprunte || drapeAt(sector.id, (tri[0]![0]! + tri[1]![0]! + tri[2]![0]!) / 3, (tri[0]![1]! + tri[1]![1]! + tri[2]![1]!) / 3))
       if (!here) {
         for (let i = k; i < k + 3; i++) { to.positions.push(...s.positions.slice(i * 3, i * 3 + 3)); to.uvs.push(s.uvs[i * 2]!, s.uvs[i * 2 + 1]!); to.colors.push(...s.colors.slice(i * 3, i * 3 + 3)) }
         continue
