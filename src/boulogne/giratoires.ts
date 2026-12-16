@@ -46,6 +46,16 @@ import { g45 } from './giratoires/g45.ts'
 import { g46 } from './giratoires/g46.ts'
 import { g47 } from './giratoires/g47.ts'
 import { g48 } from './giratoires/g48.ts'
+import { g49 } from './giratoires/g49.ts'
+import { g50 } from './giratoires/g50.ts'
+import { g51 } from './giratoires/g51.ts'
+import { g52 } from './giratoires/g52.ts'
+import { g53 } from './giratoires/g53.ts'
+import { g54 } from './giratoires/g54.ts'
+import { g55 } from './giratoires/g55.ts'
+import { g56 } from './giratoires/g56.ts'
+import { g57 } from './giratoires/g57.ts'
+import { g60 } from './giratoires/g60.ts'
 import { g29 } from './giratoires/g29.ts'
 
 type P = [number, number]
@@ -58,7 +68,7 @@ export type Giratoire = {
   dessin: (mesh: Mesh, sector: Sector, road: number, outils: Pinceau) => void
   equipements: (sector: Sector) => { trees: Array<Objet & { size: number; kind: number; turn: number }>; lamps: Array<Objet & { angle: number; real: boolean }>; obstacles: Array<[number, number, number]> }
 }
-const TOUS: Giratoire[] = typeof location !== 'undefined' && location.search.includes('giratoires=non') ? [] : [g1, g2, g5, g6, g7, g8, g11, g12, g14, g15, g16, g17, g18, g21, g22, g24, g25, g27, g28, g34, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48, g10, g13, g20, g23, g26, g29, g30, g31, g32, g33, g35, g36]
+const TOUS: Giratoire[] = typeof location !== 'undefined' && location.search.includes('giratoires=non') ? [] : [g1, g2, g5, g6, g7, g8, g11, g12, g14, g15, g16, g17, g18, g21, g22, g24, g25, g27, g28, g34, g37, g38, g39, g40, g41, g42, g43, g44, g45, g46, g47, g48, g49, g50, g51, g52, g53, g54, g55, g56, g57, g60, g10, g13, g20, g23, g26, g29, g30, g31, g32, g33, g35, g36]
 const a = (x: number, z: number) => TOUS.find((g) => Math.hypot(x - g.centre[0], z - g.centre[1]) < g.rayon)
 const baisse = (g: Giratoire) => (r: { h: number; mat: string }, x: number, z: number) => lowered(r, x, z, g.zebras, g.place)
 export const inGiratoire = (x: number, z: number) => Boolean(a(x, z))

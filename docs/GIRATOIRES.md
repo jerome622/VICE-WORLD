@@ -236,3 +236,9 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 - 47 (Liberté / Splingard) : massif et arbres touffus. Street View 2025, 2023.
 - 48 (Splingard) : voilier à deux mâts sur pelouse (forme simplifiée). Street View 2023, 2020.
 - Sources communes : orthophoto IGN. Écarts : textes des panneaux, pistes cyclables et lettres du 47 non posés ; hauteurs estimées.
+
+## Saint-Martin-Boulogne : n° 49 à 57 et 60 (un fichier propre chacun)
+- 49 : mini-giratoire à pastille rouge (confirmé : il existe). 50 : îlot de terre et graviers. 51 : très grand anneau sous la voie rapide.
+- 52 : buissons touffus. 53 : jardin à graviers. 54 : collerette beige et arbres. 55 : petit massif. 56 : parterre en étoile.
+- 57 : parterre à quatre carrés. 60 : bouquet d'arbres.
+- Sources : orthophoto IGN, Street View 2025 (mai à août). Écarts : panneaux sans texte, végétation simplifiée, hauteurs estimées.
