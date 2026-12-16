@@ -122,3 +122,15 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 - Propre à lui (`giratoires/g32.ts`) : grand dôme de pelouse, couronne de pavés et bordure, portique vert en treillis, ancre, massifs en arc, flèche et panneau.
 - Sources : orthophoto IGN (moitié sud dans l'ombre : positions du portique déduites des vues de rue), Street View juin 2025 (4 points). Jour et nuit contrôlés.
 - Défaut connu : à l'entrée nord-est, le terrain IGN descend de 5 m vers le viaduc ; quelques éclats gris percent encore la chaussée. Portique plus simple que le vrai.
+
+## Giratoire n° 33 (boulevard Voltaire)
+- Propre à lui (`giratoires/g33.ts`) : mini-giratoire à petit arbre, anneau blanc festonné, flèches peintes, buis en boule sur les terre-pleins, passages, panneaux d'affichage.
+- Sources : orthophoto IGN, Street View juin 2025 et avril 2023. Jour et nuit contrôlés. Écarts : pictogrammes vélo absents, arbre simplifié.
+
+## Giratoire n° 35 (« de l'Europe », N1 / rue du Vauxhall, sous le viaduc)
+- Propre à lui (`giratoires/g35.ts`) : pavés rouges, muret de béton, friche à rochers et arbustes, flèches bleues, îlots brun-rouge. Le viaduc vient du module des ponts.
+- Sources : orthophoto IGN (nord de l'île caché par le tablier), Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : piles du viaduc non modifiées, pavés rectangulaires au lieu d'hexagonaux.
+
+## Giratoire n° 36 (rue Gerhard Hansen / rue de la Madeleine)
+- Propre à lui (`giratoires/g36.ts`) : pastille d'enrobé, bordure et cercle peint, zébras, cédez-le-passage, poteaux béton et fils.
+- Sources : orthophoto IGN, Street View juin 2025 (3 points). Jour et nuit contrôlés.
