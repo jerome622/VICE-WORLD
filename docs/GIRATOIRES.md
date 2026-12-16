@@ -242,3 +242,10 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 - 52 : buissons touffus. 53 : jardin à graviers. 54 : collerette beige et arbres. 55 : petit massif. 56 : parterre en étoile.
 - 57 : parterre à quatre carrés. 60 : bouquet d'arbres.
 - Sources : orthophoto IGN, Street View 2025 (mai à août). Écarts : panneaux sans texte, végétation simplifiée, hauteurs estimées.
+
+## Wimereux et Wimille : n° 62 à 70 (un fichier propre chacun)
+- 62 : monument de pierre à bassin. 63 : grande pelouse, panneaux. 64 : petite pelouse ronde. 66 : jardin de graviers près du viaduc.
+- 67 : mini-giratoire fleuri. 68 : butte d'herbes hautes. 70 : pelouse sèche.
+- 65 et 69 : très grands anneaux de l'échangeur A16 ; seuls l'anneau, les bords et la végétation latérale sont dessinés.
+- Sources : orthophoto IGN, Street View 2025 (et 2019 pour 62 et 65).
+- DÉFAUT CONNU (65, 69) : le jeu dessine des tabliers noirs en hauteur là où l'anneau franchit l'autoroute, et le reste de l'anneau suit le terrain. À reprendre avec les ponts.
