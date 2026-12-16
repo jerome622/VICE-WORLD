@@ -269,3 +269,9 @@ Prochain secteur : voisinage immediat (rue Nationale cote est/ouest) a documente
 - Observé : muret de béton bas (~0,8 m) de chaque côté de la bretelle ; écran anti-bruit (panneaux gris sur poteaux blancs) à l'est ; lampadaires verts.
 - Fait : option `mur` (muret plein de 0,8 m, 30 cm d'épaisseur) ; PONTS['1203_14135:11'] et [':30'].
 - NON fait : l'écran anti-bruit, le reste de la bretelle (les tronçons habillés ne font que 15 à 20 m), le dessous ; jour seulement, nuit non vérifiée.
+
+## Chantier routes et ponts : boulevard de la Liberté sur la rue Saint-Michel, Outreau (16/12, nuit, suite 7)
+
+- Source : Street View juin 2025 (pano 50,699787 ; 1,579715) et satellite 20z. Pont D236E2 de 16 m : chaussée ~7 m (donnée : 5,5 m), trottoirs gris ~1,5 m avec bordure, garde-corps à barreaux fins vert-olive, glissière galvanisée côté est.
+- Fait : entrée `1198_14135:22` dans `ponts-routiers.ts` (largeur 7, trottoir 1,5, garde-corps olive 1,1 m, lampes). Avant/après `&ponts=non` en captures sans fenêtre ; nuit 23 h vue : tablier sombre entre les lampes, marquage blanc visible.
+- Non fait : bandes rouges d'avertissement des bords de chaussée, dessous (rue Saint-Michel, mur), glissière galvanisée côté est. Rien testé à la main en jeu.

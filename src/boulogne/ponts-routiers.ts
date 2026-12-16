@@ -30,6 +30,8 @@ export const PONTS: Record<string, Pont> = {
   // trottoir de pavés rouges, lampadaires verts. Largeurs estimées sur les photos.
   '1203_14136:21': { trottoir: 1.3, couleurTrottoir: '#7a4a3e', fascia: 0.9, lampes: 30, garde: { haut: 1.05, lisse: '#d8d0b8', grille: '#cfc6ae' } },
   '1203_14136:31': { trottoir: 1.3, couleurTrottoir: '#7a4a3e', fascia: 0.9, lampes: 30, garde: { haut: 1.05, lisse: '#d8d0b8', grille: '#cfc6ae' } },
+  // boulevard de la Liberté sur la rue Saint-Michel (Outreau), D236E2 : Street View juin 2025, pano 50,699787 ; 1,579715. Chaussée ~7 m, trottoirs gris ~1,5 m avec bordure, garde-corps à barreaux fins vert-olive, glissière galvanisée côté est.
+  '1198_14135:22': { trottoir: 1.5, largeur: 7, fascia: 0.9, lampes: 30, garde: { haut: 1.1, lisse: '#8d8a6a', grille: '#8d8a6a' } },
   // rue du Petit Port (Le Portel), rampe en béton : Street View juin 2025, pano 50,7159067 ; 1,5756359. Glissières métalliques galvanisées de chaque côté, accotement de béton clair.
   '1198_14139:3': { trottoir: 0, fascia: 0.8, lampes: 60, garde: { haut: 0.8, lisse: '#9aa3a8', grille: '#9aa3a8', glissiere: true } },
   '1198_14139:5': { trottoir: 0, fascia: 0.8, lampes: 60, garde: { haut: 0.8, lisse: '#9aa3a8', grille: '#9aa3a8', glissiere: true } },
