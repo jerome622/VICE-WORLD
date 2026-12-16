@@ -1,0 +1,20 @@
+# Unreal : fichiers générés, jamais versionnés
+LesQuais-PC/Binaries/
+LesQuais-PC/Intermediate/
+LesQuais-PC/Saved/
+LesQuais-PC/DerivedDataCache/
+LesQuais-PC/*.bak
+# Contenu lourd : à échanger hors Git (ou Git LFS plus tard)
+LesQuais-PC/Content/
+LesQuais-PC/SourceAssets/
+Imports_Tripo/
+# Données et sorties des scripts, journaux, captures
+_outils/ign/
+_outils/*.log
+_outils/*.jpg
+_outils/*.png
+_outils/__pycache__/
+*.log
+# Secrets
+.env
+.cursor/mcp.json
