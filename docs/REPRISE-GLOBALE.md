@@ -256,3 +256,10 @@ Prochain secteur : voisinage immediat (rue Nationale cote est/ouest) a documente
 - Fait : PONTS['1203_14136:21'] et ['…:31'] : balustrade crème (1,05 m), trottoirs de 1,3 m en brique foncée, fascia 90 cm, lampes du jeu tous les 30 m.
 - NON fait / écarts : lampadaires verts (lampe du jeu générique), marquage « N1 » peint, pavés de brique (aplat), espace entre les deux chaussées, piles (la Liane passe dessous, aucune vue du dessous) ; nuit : tablier très sombre près de la caméra (lampes espacées de 30 m, une seule éclaire au loin) ; largeurs de trottoir estimées.
 - Vérifié par captures sans fenêtre (jour et nuit) ; non testé : conduite, collisions.
+
+## Chantier routes et ponts : rampe de la rue du Petit Port, Le Portel (16/12, nuit, suite 5)
+- Site : secteur 1198_14139, tronçons 3 et 5 (niveau 1, 12 et 20 m) + tronçons 1 et 4 (niveau 0, remblai de la rampe, y 13 à 14 m). Street View juin 2025, pano exact 50,7159067 ; 1,5756359 = jeu (-2022,3 ; 1043,7) (sv-j-planche.jpg). Dans le jeu : cmp-jj.jpg (avant), cmp-jj2.jpg (après).
+- Observé : rampe en béton gris clair avec glissières métalliques galvanisées des deux côtés et large accotement de béton. AVANT : aucune glissière, aucun lampadaire sur la rampe.
+- Fait : option `glissiere` (lisse en tôle + poteaux) ; PONTS['1198_14139:3', ':5', ':1', ':4'] ; rues.ts : une route de niveau 0 est habillée seulement si elle est listée (fascia 0).
+- NON fait / écarts : l'accotement de béton, la nature réelle de l'ouvrage (la donnée est découpée en tronçons de niveau 1 de 12 et 20 m, la structure réelle n'est pas établie), les lampadaires de la rampe, le dessous ; les glissières suivent la pente par marches (boîtes à plat) ; le mur gris visible derrière la glissière (au sud) existait déjà, non identifié ; nuit non vérifiée pour ce site.
+- Vérifié par captures sans fenêtre (jour seulement).

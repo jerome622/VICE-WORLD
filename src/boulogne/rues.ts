@@ -197,16 +197,21 @@ function habillerPont(mesh: Mesh, road: Road, from: number, to: number, p: Pont)
     if (len < 0.05 || Math.abs(b.y - a.y) / len > 0.15) continue
     const cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2, y = (a.y + b.y) / 2, tx = (b.x - a.x) / len, tz = (b.z - a.z) / len, nx = -tz, nz = tx, ang = Math.atan2(-tz, tx)
     const at = (off: number): [number, number] => [cx + nx * off, cz + nz * off]
-    mesh.boxes.push([cx, y - p.fascia / 2 - 0.02, cz, len + 0.05, p.fascia, road.w + 0.5, ang, '#7d7a74'])
+    if (p.fascia > 0) mesh.boxes.push([cx, y - p.fascia / 2 - 0.02, cz, len + 0.05, p.fascia, road.w + 0.5, ang, '#7d7a74'])
     for (const side of p.cotes ?? [-1, 1]) {
       const [tx0, tz0] = at(side * (half - p.trottoir / 2)), [gx, gz] = at(side * (half - 0.05))
       if (p.bande) { const [bx, bz] = at(side * (half - p.garde.haut * 0 - p.bande.largeur / 2 - 0.15)); mesh.boxes.push([bx, y + 0.05, bz, len + 0.03, 0.05, p.bande.largeur, ang, p.bande.couleur]) }
       if (p.trottoir > 0) mesh.boxes.push([tx0, y + 0.07, tz0, len + 0.03, 0.15, p.trottoir, ang, p.couleurTrottoir ?? '#8f8b82'])
-      mesh.boxes.push([gx, y + 0.15 + p.garde.haut - 0.03, gz, len + 0.03, 0.07, 0.07, ang, p.garde.lisse])
-      mesh.boxes.push([gx, y + 0.15 + 0.3, gz, len + 0.03, 0.06, 0.06, ang, p.garde.lisse])
-      mesh.boxes.push([gx, y + 0.15 + 0.7, gz, len + 0.03, 0.05, 0.05, ang, p.garde.lisse])
-      for (const t of [-0.4, -0.2, 0, 0.2, 0.4]) mesh.boxes.push([gx + tx * len * t, y + 0.15 + p.garde.haut * 0.5, gz + tz * len * t, 0.03, p.garde.haut - 0.15, 0.03, ang, p.garde.grille]) // barreaux : le grillage laisse voir à travers
-      mesh.boxes.push([gx, y + 0.15 + p.garde.haut / 2, gz, 0.09, p.garde.haut, 0.09, ang, p.garde.lisse]) // poteau tous les 1,5 m
+      if (p.garde.glissiere) {
+        mesh.boxes.push([gx, y + 0.15 + p.garde.haut - 0.2, gz, len + 0.03, 0.3, 0.07, ang, p.garde.lisse]) // lisse en tôle ondulée
+        mesh.boxes.push([gx, y + 0.15 + p.garde.haut / 2 - 0.1, gz, 0.1, p.garde.haut - 0.2, 0.1, ang, p.garde.lisse]) // poteau
+      } else {
+        mesh.boxes.push([gx, y + 0.15 + p.garde.haut - 0.03, gz, len + 0.03, 0.07, 0.07, ang, p.garde.lisse])
+        mesh.boxes.push([gx, y + 0.15 + 0.3, gz, len + 0.03, 0.06, 0.06, ang, p.garde.lisse])
+        mesh.boxes.push([gx, y + 0.15 + 0.7, gz, len + 0.03, 0.05, 0.05, ang, p.garde.lisse])
+        for (const t of [-0.4, -0.2, 0, 0.2, 0.4]) mesh.boxes.push([gx + tx * len * t, y + 0.15 + p.garde.haut * 0.5, gz + tz * len * t, 0.03, p.garde.haut - 0.15, 0.03, ang, p.garde.grille]) // barreaux : le grillage laisse voir à travers
+        mesh.boxes.push([gx, y + 0.15 + p.garde.haut / 2, gz, 0.09, p.garde.haut, 0.09, ang, p.garde.lisse]) // poteau tous les 1,5 m
+      }
     }
   }
 }
@@ -218,7 +223,7 @@ export function street(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Ro
   const here = frame(road, (from + to) / 2), middle = frame(road, road.length / 2)
   // remparts : trois niveaux à 3 mm d'écart (test-rues : jamais plus de 2 cm sous la chaussée), pour que deux voies qui se croisent ne scintillent pas
   const drop = pilotAt(net.sector.id, here.x, here.z) ? (streetDistance(middle.x, middle.z) > 2 ? 0.006 : 0) : wallsAt(net.sector.id, here.x, here.z) ? road.id % 3 * 0.003 : 0
-  const pont = PONTS_OFF || !near || road.level <= 0 ? undefined : PONTS[`${net.sector.id}:${road.index}`]
+  const pont = PONTS_OFF || !near ? undefined : PONTS[`${net.sector.id}:${road.index}`] // une route de niveau 0 n'est habillée que si elle est listée (glissières sur remblai)
   if (pont) habillerPont(mesh, road, from, to, pont)
   if (road.level > 0) for (const [name, s] of raw.surfaces) { const t = surfaceOf(mesh, name); t.positions.push(...s.positions); t.uvs.push(...s.uvs); t.colors.push(...s.colors) }
   else drape(mesh, raw.surfaces, net.sector, drop)

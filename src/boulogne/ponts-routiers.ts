@@ -8,7 +8,7 @@ export type Pont = {
   largeur?: number            // largeur réelle du tablier (m) quand la donnée est trop étroite : chaussée, marquages et collisions en tiennent compte
   couleurTrottoir?: string
   lampes: number              // espacement des lampadaires de fonte (m), un côté puis l'autre
-  garde: { haut: number; lisse: string; grille: string } // garde-corps : hauteur, couleur des lisses, couleur du grillage
+  garde: { haut: number; lisse: string; grille: string; glissiere?: boolean } // garde-corps : hauteur, couleur des lisses, couleur du grillage
 }
 
 export const PONTS: Record<string, Pont> = {
@@ -30,6 +30,12 @@ export const PONTS: Record<string, Pont> = {
   // trottoir de pavés rouges, lampadaires verts. Largeurs estimées sur les photos.
   '1203_14136:21': { trottoir: 1.3, couleurTrottoir: '#7a4a3e', fascia: 0.9, lampes: 30, garde: { haut: 1.05, lisse: '#d8d0b8', grille: '#cfc6ae' } },
   '1203_14136:31': { trottoir: 1.3, couleurTrottoir: '#7a4a3e', fascia: 0.9, lampes: 30, garde: { haut: 1.05, lisse: '#d8d0b8', grille: '#cfc6ae' } },
+  // rue du Petit Port (Le Portel), rampe en béton : Street View juin 2025, pano 50,7159067 ; 1,5756359. Glissières métalliques galvanisées de chaque côté, accotement de béton clair.
+  '1198_14139:3': { trottoir: 0, fascia: 0.8, lampes: 60, garde: { haut: 0.8, lisse: '#9aa3a8', grille: '#9aa3a8', glissiere: true } },
+  '1198_14139:5': { trottoir: 0, fascia: 0.8, lampes: 60, garde: { haut: 0.8, lisse: '#9aa3a8', grille: '#9aa3a8', glissiere: true } },
+  // même rampe, parties sur remblai (niveau 0 dans la donnée) : glissières seules
+  '1198_14139:1': { trottoir: 0, fascia: 0, lampes: 60, garde: { haut: 0.8, lisse: '#9aa3a8', grille: '#9aa3a8', glissiere: true } },
+  '1198_14139:4': { trottoir: 0, fascia: 0, lampes: 60, garde: { haut: 0.8, lisse: '#9aa3a8', grille: '#9aa3a8', glissiere: true } },
 }
 
 export const PONTS_OFF = typeof location !== 'undefined' && location.search.includes('ponts=non')
