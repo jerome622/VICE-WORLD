@@ -198,3 +198,24 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 24 (Jacques Monod / François Boulanger)
 - Propre à lui (`giratoires/g24.ts`) : grand îlot engazonné et boisé, bordure pierre, tour d'enrobé rouge, hauts mâts.
 - Sources : orthophoto IGN, Street View juin 2025 (4 points). Écart : boisement simplifié, panneaux publicitaires non posés.
+
+## Giratoire n° 25 (Daunou / Liane)
+- Propre à lui (`giratoires/g25.ts`) : petit disque de pavés gris à plat, cercle blanc, rien au centre.
+- Sources : orthophoto IGN, Street View juin 2025 (une vue de 2018, ancienne).
+
+## Giratoire n° 27 (Gayole)
+- Propre à lui (`giratoires/g27.ts`) : couronne de pavés, bac bleu à palmiers, deux flèches, massifs fleuris.
+- Sources : orthophoto IGN, Street View juin 2025, avril 2023 et juillet 2021.
+
+## Giratoire n° 28 (Solférino / Alsace)
+- Propre à lui (`giratoires/g28.ts`) : disque beige à plat, grands îlots triangulaires, massifs bas.
+- Sources : orthophoto IGN, Street View juin 2025.
+
+## Giratoire n° 34 (D940 sur le viaduc Jean-Jacques Rousseau)
+- Propre à lui (`giratoires/g34.ts`) : large disque bas, flèches bleues, glissières.
+- Sources : orthophoto IGN, Street View juin 2025 et juillet 2021.
+- DÉFAUT CONNU : le sol du jeu est le terrain IGN sans ouvrages ; la chaussée ondule et fait des bosses (jusqu'à plusieurs mètres à l'ouest). À reprendre avec un tablier plat.
+
+## Giratoire n° 37 (Montesquieu / rue d'Outreau)
+- Propre à lui (`giratoires/g37.ts`) : grande pelouse, arbres en fuseau, grand conifère, bordure claire, flèches bleues.
+- Sources : orthophoto IGN, Street View juin 2025. Écart : pistes cyclables vertes et rouges non posées.
