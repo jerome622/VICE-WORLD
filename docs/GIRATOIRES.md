@@ -134,3 +134,19 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 36 (rue Gerhard Hansen / rue de la Madeleine)
 - Propre à lui (`giratoires/g36.ts`) : pastille d'enrobé, bordure et cercle peint, zébras, cédez-le-passage, poteaux béton et fils.
 - Sources : orthophoto IGN, Street View juin 2025 (3 points). Jour et nuit contrôlés.
+
+## Giratoire n° 1 (boulevard Sainte-Beuve / rue d'Ambleteuse, front de mer)
+- Propre à lui (`giratoires/g1.ts`) : mini à herbe sèche et pavés clairs, îlots, piste rouge, barrière de bois côté mer, flèche, borne, panneaux.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : dents de ralentisseur et textes des panneaux absents.
+
+## Giratoire n° 2 (rue du Chemin Vert / D96E1)
+- Propre à lui (`giratoires/g2.ts`) : île de palmiers et d'arbustes, couronne brune, ligne blanche, flèches bleues, mâts verts.
+- Sources : orthophoto IGN (sud dans l'ombre), Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : végétation simplifiée.
+
+## Giratoire n° 5 (allée Kodiak / rue du Maréchal Soult)
+- Propre à lui (`giratoires/g5.ts`) : pastille de pavés au ras du sol, triangles d'approche, bornes noires, borne « Le Relais ».
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : triangles peints au lieu de pavés.
+
+## Giratoire n° 6 (allée Kodiak / rue du Maréchal Davout)
+- Propre à lui (`giratoires/g6.ts`) : pastille de pavés, triangles, petits arbres des trottoirs, bornes noires.
+- Sources : orthophoto IGN presque entièrement dans l'ombre (tracé surtout d'après les vues de rue), Street View juin 2025 (4 points). Jour et nuit contrôlés. Précision du tracé moindre.
