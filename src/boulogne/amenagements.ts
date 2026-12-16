@@ -64,7 +64,7 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
     const peuple = zone.nature === 'Peupleraie', lande = zone.nature === 'Lande ligneuse', verger = zone.nature === 'Verger', conifere = /conifères/.test(zone.nature)
     scatter(zone.ring, hedge ? 1.1 : peuple ? 4 : lande ? 2.6 : verger ? 6.5 : conifere ? 4.5 : 5.5, n, (x, z, random) => {
       if (hedge) {
-        if (clear(x, z, 0.6, 0.6) && free(x, z, 0.4) && !(!rempartsOff() && inRemparts(x, z) && onPath(x, z, 0.9))) { props.push({ x, y: surfaceAt(sector, x, z), z, angle: random() * 6.28, kind: 'haie' }); take(x, z, 0.4) }
+        if (clear(x, z, 0.6, 1) && free(x, z, 0.4) && !(!rempartsOff() && inRemparts(x, z) && onPath(x, z, 0.9))) { props.push({ x, y: surfaceAt(sector, x, z), z, angle: random() * 6.28, kind: 'haie' }); take(x, z, 0.4) }
       } else if (lande) { if (clear(x, z, 1.5, 1) && free(x, z, 0.8)) plant(x, z, 0.7 + random() * 0.8, 8, random) }
       else if (peuple) { if (clear(x, z, 2, 1.5) && free(x, z, 1.4)) plant(x, z, 1 + random() * 0.4, 7, random) }
       else if (verger) { if (clear(x, z, 2, 1.5) && free(x, z, 1.5)) plant(x, z, 0.55 + random() * 0.2, Math.floor(random() * 3), random) }
@@ -126,6 +126,10 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
     const kept = trees.filter((t) => !inRemparts(t.x, t.z))
     trees.splice(0, trees.length, ...kept, ...arbresMesures(sector, (x, z) => inRemparts(x, z) && !net.inBuilding(x, z) && !net.onRoad(x, z, -1, 0.3) && !onPath(x, z, 1)))
   }
+  // aucun arbre, haie ni mobilier en travers d'un sentier : il doit rester praticable à pied
+  for (const list of [trees, props] as Array<Array<{ x: number; z: number }>>) list.splice(0, list.length, ...list.filter((o) => !onPath(o.x, o.z)))
+  cars.splice(0, cars.length, ...cars.filter((c) => !onPath(c.x, c.z, 1)))
+  props.splice(0, props.length, ...props.filter((p) => p.kind !== 'haie' || !(net.onWalk(p.x, p.z) > 0)))
   return { trees, cars, props }
 }
 
@@ -176,7 +180,8 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
   const around = (radius: number) => [[0, 0], [radius, 0], [-radius, 0], [0, radius], [0, -radius], [radius * 0.7, radius * 0.7], [-radius * 0.7, radius * 0.7], [radius * 0.7, -radius * 0.7], [-radius * 0.7, -radius * 0.7]]
   const wall = (x: number, z: number, radius: number) => around(radius).some(([dx, dz]) => context.neighbours(x + dx!, z + dz!, -1).length > 0)
   const blocked = (x: number, z: number, radius: number) => {
-    if (wall(x, z, radius)) return 'bâtiment'
+    // un mur qui déborde sur le milieu d'une rue ou sur un trottoir ne bloque pas (emprise BD TOPO et largeur de voie se chevauchent)
+    if (wall(x, z, radius) && !net.onRoad(x, z, -1, -0.8) && !(net.onWalk(x, z) > 0 && !net.inBuilding(x, z))) return 'bâtiment'
     // la mer et les bassins, sauf sur une chaussée qui les franchit
     if (around(radius).some(([dx, dz]) => wet(x + dx!, z + dz!)) && !net.onRoad(x, z) && net.deck(x, z, 0.3) === null) return 'eau'
     for (let i = Math.floor((x - 2) / 8); i <= Math.floor((x + 2) / 8); i++) for (let j = Math.floor((z - 2) / 8); j <= Math.floor((z + 2) / 8); j++)

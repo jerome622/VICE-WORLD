@@ -390,7 +390,9 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   // remparts, voie étroite : le mobilier posé automatiquement (sans aucune référence) arrêtait les voitures
   const tight = (s: number) => { const f = frame(road, s); return road.w <= 4.5 && wallsAt(sector.id, f.x, f.z) }
   const box = (s: number, offset: number, up: number, w: number, h: number, d: number, tone: string) => { if (manual(s, offset)) return; const f = frame(road, s); const p = point(s, offset, lilleAt(sector.id, f.x, f.z) && up > 0.2 ? up - KERB : up); mesh.boxes.push([p[0], p[1], p[2], w, h, d, frame(road, s).angle, tone]) }
-  const obstacle = (s: number, offset: number, radius: number) => { if (manual(s, offset)) return; const p = point(s, offset, 0); obstacles.push([p[0], p[2], radius]) }
+  // trottoir étroit : le poteau reste visible mais ne bouche pas le passage
+  const narrow = (s: number, offset: number) => { const w = Math.abs(offset) > road.w / 2 ? walkWidth(net, road, s, Math.sign(offset)) : 0; return w > 0 && w < 1.4 }
+  const obstacle = (s: number, offset: number, radius: number) => { if (manual(s, offset) || narrow(s, offset)) return; const p = point(s, offset, 0); obstacles.push([p[0], p[2], radius]) }
   const mark = (a: number, b: number, o1: number, o2: number) => strip('peinture', a, b, o1, o2, ROAD + 0.012)
   // lot 6 : lignes de bordure relevées (releves-routes.ts) ; blanche seulement côté campagne (sans trottoir), jaune seulement au pied d'un trottoir ; coupées aux carrefours et passages
   if (releve?.rive && !path && !stony) for (let s = from; s < to; s += 3) {
