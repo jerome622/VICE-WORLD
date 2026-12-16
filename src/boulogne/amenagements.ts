@@ -188,13 +188,20 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
   circles.forEach(add)
   const around = (radius: number) => [[0, 0], [radius, 0], [-radius, 0], [0, radius], [0, -radius], [radius * 0.7, radius * 0.7], [-radius * 0.7, radius * 0.7], [radius * 0.7, -radius * 0.7], [-radius * 0.7, -radius * 0.7]]
   const wall = (x: number, z: number, radius: number) => around(radius).some(([dx, dz]) => context.neighbours(x + dx!, z + dz!, -1).length > 0)
+  // au milieu d'un sentier tracé, un mur n'arrête pas : passages sous porche
+  const trail = (x: number, z: number) => net.roads.some((r) => r.kind === 'Sentier' && r.level <= 0 && r.pts.some((a, i) => {
+    const b = r.pts[i + 1]
+    if (!b) return false
+    const dx = b[0] - a[0], dz = b[2] - a[2], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[2]) * dz) / (dx * dx + dz * dz || 1)))
+    return Math.hypot(x - a[0] - dx * t, z - a[2] - dz * t) < 1.2
+  }))
   const blocked = (x: number, z: number, radius: number) => {
     // un mur qui déborde sur le milieu d'une rue ou sur un trottoir ne bloque pas (emprise BD TOPO et largeur de voie se chevauchent)
-    if (wall(x, z, radius) && !net.onRoad(x, z, -1, -0.8) && !(net.onWalk(x, z) > 0 && !net.inBuilding(x, z))) return 'bâtiment'
+    if (wall(x, z, radius) && !net.onRoad(x, z, -1, -0.8) && !(net.onWalk(x, z) > 0 && !net.inBuilding(x, z)) && !trail(x, z)) return 'bâtiment'
     // la mer et les bassins, sauf sur une chaussée qui les franchit
     if (around(radius).some(([dx, dz]) => wet(x + dx!, z + dz!)) && !net.onRoad(x, z) && net.deck(x, z, 0.3) === null) return 'eau'
     for (let i = Math.floor((x - 2) / 8); i <= Math.floor((x + 2) / 8); i++) for (let j = Math.floor((z - 2) / 8); j <= Math.floor((z + 2) / 8); j++)
-      for (const [a, b, r] of cells.get(`${i},${j}`) ?? []) if ((a - x) ** 2 + (b - z) ** 2 < (r + radius) ** 2 && !((r === 0.9 || r === TOUR_R) && net.onRonde(x, z))) return 'obstacle' // shortcut: r = 0,9 identifie les hautes courtines ; sur leur chemin de ronde elles ne bloquent pas
+      for (const [a, b, r] of cells.get(`${i},${j}`) ?? []) if ((a - x) ** 2 + (b - z) ** 2 < (r + radius) ** 2 && !((r === 0.9 || r === TOUR_R) && net.onRonde(x, z)) && !(r <= 0.15 && net.onWalk(x, z) > 0)) return 'obstacle' // shortcut: r = 0,9 identifie les hautes courtines ; sur leur chemin de ronde elles ne bloquent pas
     return null
   }
   // hauteur du sol sous les pieds : relief, chaussée ou trottoir
