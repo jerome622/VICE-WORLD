@@ -7,6 +7,7 @@ import { createNature } from './nature.ts'
 import { dayGlow, glow, litWindows, neutralRoad, night, weather } from './graphismes.ts'
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
+import { giratoire, giratoireDetails, inGiratoire, SECTOR as GIRATOIRE } from './giratoires.ts'
 import { inPlace, placeDetails, placeMesh, placeNear, placeOn, saintJeanDetails } from './place.ts'
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
 import { commerceObstacles, commerceSigns } from './commerces.ts'
@@ -492,6 +493,23 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     city.obstacles.push(...added.obstacles)
     const shape = emptyMesh()
     gambetta(shape, sector, ROAD)
+    fixe(shape)
+  }
+  // giratoires tracés : rien d'automatique dans leur emprise (elle peut déborder sur le secteur voisin)
+  const hors = (x: number, z: number) => !inGiratoire(x, z)
+  items.cars = items.cars.filter((c) => hors(c.x, c.z))
+  items.trees = items.trees.filter((c) => hors(c.x, c.z))
+  items.props = items.props.filter((c) => hors(c.x, c.z))
+  city.boxes.splice(0, city.boxes.length, ...city.boxes.filter((b) => hors(b[0], b[2])))
+  city.obstacles.splice(0, city.obstacles.length, ...city.obstacles.filter((o) => hors(o[0], o[1])))
+  city.lamps.splice(0, city.lamps.length, ...city.lamps.filter((l) => hors(l.x, l.z)))
+  if (sector.id === GIRATOIRE && inGiratoire(49, 733)) {
+    const added = giratoireDetails(sector)
+    items.trees.push(...added.trees)
+    city.lamps.push(...added.lamps)
+    city.obstacles.push(...added.obstacles)
+    const shape = emptyMesh()
+    giratoire(shape, sector, ROAD)
     fixe(shape)
   }
   const placeCars = new Set<unknown>(), rueCars = new Set<unknown>() // rueCars : voitures fixes de la rue Saint-Jean, jamais rendues conduisibles

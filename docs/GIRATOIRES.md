@@ -78,3 +78,9 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 | 68 | Wimille | 2459.2 | -4386.0 | 50.765329, 1.637642 | 60.1 | 3/3 | planté ou décoré | confirmé | D 233, Route de Calais, Rue du Lieutenant Dely |
 | 69 | Wimille | 1756.4 | -2544.4 | 50.748698, 1.628153 | 117.8 | 5/5 | herbe | confirmé | Chemin de Biauville, D 96, motorway_link, primary, unclassified |
 | 70 | Wimille | 1620.8 | -1611.1 | 50.740304, 1.626465 | 30.5 | 4/4 | herbe | confirmé | Avenue de la Colonne, D 96, Route de Calais, Rue du Bon Secours, tertiary |
+
+## Giratoire n° 29 reconstruit (boulevard Diderot / boulevard de la Liane, 16/12/2026)
+- Tracé : orthophoto IGN 20 px/m ; équipements : Street View juin 2025, 4 entrées. Code : `src/boulogne/giratoires.ts` (`&giratoires=non` = avant) ; pinceau partagé avec `gambetta.ts`.
+- Comparaison (hors dépôt) : F:\VICE-WORLD-tests\giratoires\g29-compare.jpg ; contrôle des poteaux : controle.py.
+- Estimé : hauteurs, matières, position du mobilier (±1 m). Non reproduits : arbres et haies des abords, clôtures noires, drapeaux, textes des panneaux, pictogramme piéton, dalle d'entrée nord-ouest.
+- Non validé : aucun essai à la main (marche, conduite, collisions), captures sans fenêtre seulement. À faire avant de répéter la méthode sur les autres giratoires.

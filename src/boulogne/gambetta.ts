@@ -70,11 +70,11 @@ export const inZone = (id: string, x: number, z: number) => manualOn(id) && (Mat
 // hauteur au-dessus de la chaussée de la surface en relief la plus haute sous le point
 export const raisedAt = (x: number, z: number) => RAISED.reduce((h, r) => { if (!inRing(r.ring, x, z)) return h; const v = lowered(r, x, z); return v > h ? v : h }, 0)
 // bordures abaissées à 2 cm au droit des passages piétons (pente d'environ un mètre)
-export function lowered(r: { h: number; mat: string }, x: number, z: number) {
+export function lowered(r: { h: number; mat: string }, x: number, z: number, zebras: number[][] = ZEBRAS, place = at) {
   if (r.mat === 'herbe' || r.mat === 'allee' || r.h < 0.1) return r.h
   let d = Infinity
-  for (const [x1, y1, x2, y2] of ZEBRAS) {
-    const [ax, az] = at([x1!, y1!]), [bx, bz] = at([x2!, y2!]), dx = bx - ax, dz = bz - az
+  for (const [x1, y1, x2, y2] of zebras) {
+    const [ax, az] = place([x1!, y1!]), [bx, bz] = place([x2!, y2!]), dx = bx - ax, dz = bz - az
     const t = Math.max(0, Math.min(1, ((x - ax) * dx + (z - az) * dz) / (dx * dx + dz * dz || 1)))
     d = Math.min(d, Math.hypot(x - ax - dx * t, z - az - dz * t))
   }
@@ -122,14 +122,15 @@ export function triangles(ring: P[]) {
   return ShapeUtils.triangulateShape(ring.map((p) => new Vector2(p[0], p[1])), []).map((t) => t.map((i) => ring[i]!) as [P, P, P])
 }
 
-export function gambetta(mesh: Mesh, sector: Sector, road: number) {
+// outils de tracé partagés avec les autres giratoires (giratoires.ts) ; `baisse` = hauteur d'une bordure au droit des passages
+export function pinceau(mesh: Mesh, sector: Sector, road: number, baisse: (r: { h: number; mat: string }, x: number, z: number) => number) {
   const y = (x: number, z: number, lift: number) => surfaceAt(sector, x, z) + road + lift
   const push = (name: string, points: number[][]) => {
     const s = surfaceOf(mesh, name)
     for (const p of points) { s.positions.push(...p); s.uvs.push(p[0]!, p[2]!); s.colors.push(1, 1, 1) }
   }
   // triangle tourné vers le haut, découpé tant qu'un côté dépasse 2 m pour suivre le relief
-  const flat = (name: string, a: P, b: P, c: P, lift: number, kerb?: (typeof RAISED)[number]) => {
+  const flat = (name: string, a: P, b: P, c: P, lift: number, kerb?: { h: number; mat: string }) => {
     const sides = [[a, b, c], [b, c, a], [c, a, b]].map((t) => ({ t, l: Math.hypot(t[0]![0] - t[1]![0], t[0]![1] - t[1]![1]) })).sort((p, q) => q.l - p.l)
     if (sides[0]!.l > 2) {
       const [p, q, r] = sides[0]!.t as [P, P, P], m: P = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]
@@ -137,27 +138,41 @@ export function gambetta(mesh: Mesh, sector: Sector, road: number) {
       return
     }
     const up = (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]) > 0
-    push(name, (up ? [a, b, c] : [a, c, b]).map(([x, z]) => [x, y(x, z, kerb ? lowered(kerb, x, z) : lift), z]))
+    push(name, (up ? [a, b, c] : [a, c, b]).map(([x, z]) => [x, y(x, z, kerb ? baisse(kerb, x, z) : lift), z]))
   }
-  const fill = (name: string, ring: P[], lift: number, kerb?: (typeof RAISED)[number]) => triangles(ring).forEach(([a, b, c]) => flat(name, a, b, c, lift, kerb))
-  fill('asphalte', ASPHALT, 0.004)
-  for (const r of RAISED) {
+  const fill = (name: string, ring: P[], lift: number, kerb?: { h: number; mat: string }) => triangles(ring).forEach(([a, b, c]) => flat(name, a, b, c, lift, kerb))
+  // surfaces en relief et leur bordure
+  const relief = (list: typeof RAISED) => { for (const r of list) {
     fill(r.mat, r.ring, r.h, r)
     // bordure : face verticale visible des deux côtés
     r.ring.forEach((a, i) => {
       const b = r.ring[(i + 1) % r.ring.length]!, steps = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2) || 1
       for (let k = 0; k < steps; k++) {
         const [p, q] = [k, k + 1].map((n): P => [a[0] + (b[0] - a[0]) * n / steps, a[1] + (b[1] - a[1]) * n / steps]) as [P, P]
-        const v = [[p[0], y(p[0], p[1], 0), p[1]], [q[0], y(q[0], q[1], 0), q[1]], [q[0], y(q[0], q[1], lowered(r, q[0], q[1])), q[1]], [p[0], y(p[0], p[1], lowered(r, p[0], p[1])), p[1]]]
+        const v = [[p[0], y(p[0], p[1], 0), p[1]], [q[0], y(q[0], q[1], 0), q[1]], [q[0], y(q[0], q[1], baisse(r, q[0], q[1])), q[1]], [p[0], y(p[0], p[1], baisse(r, p[0], p[1])), p[1]]]
         push('bordure', [v[0]!, v[1]!, v[2]!, v[0]!, v[2]!, v[3]!, v[0]!, v[2]!, v[1]!, v[0]!, v[3]!, v[2]!])
       }
     })
-  }
+  } }
   const band = (a: P, b: P, width: number) => {
     const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / l * width / 2, nz = (b[0] - a[0]) / l * width / 2
     flat('peinture', [a[0] + nx, a[1] + nz], [b[0] + nx, b[1] + nz], [b[0] - nx, b[1] - nz], 0.016)
     flat('peinture', [a[0] + nx, a[1] + nz], [b[0] - nx, b[1] - nz], [a[0] - nx, a[1] - nz], 0.016)
   }
+  const box = (x: number, z: number, up: number, w: number, h: number, d: number, tone: string, turn = 0) => mesh.boxes.push([x, y(x, z, up), z, w, h, d, turn, tone])
+  const board = (name: string, x: number, z: number, nx: number, nz: number, points: number[][]) => {
+    // triangle vertical, tourné vers les voitures qui arrivent, visible des deux côtés
+    const l = Math.hypot(nx, nz), tx = -nz / l, tz = nx / l, out = name === 'peinture' ? 0.012 : 0
+    const v = points.map(([s, h]) => [x + tx * s! + nx / l * out, y(x, z, h!), z + tz * s! + nz / l * out])
+    push(name, [v[0]!, v[1]!, v[2]!, v[0]!, v[2]!, v[1]!])
+  }
+  return { y, fill, relief, band, box, board }
+}
+
+export function gambetta(mesh: Mesh, sector: Sector, road: number) {
+  const { y, fill, relief, band, box, board } = pinceau(mesh, sector, road, lowered)
+  fill('asphalte', ASPHALT, 0.004)
+  relief(RAISED)
   for (const [x1, y1, x2, y2, w] of [...ZEBRAS, ...LINES]) band(at([x1!, y1!]), at([x2!, y2!]), w! / 20)
   for (const { p } of GIVEWAY) band([p[0] - 0.22, p[1]], [p[0] + 0.22, p[1]], 0.4)
   fill('peinture', PAINTED, 0.016)
@@ -166,13 +181,6 @@ export function gambetta(mesh: Mesh, sector: Sector, road: number) {
   for (let i = 0; i < CARS.length; i++) for (const side of i === 0 || i === 8 ? [-1, 1] : [1]) {
     const [u, v] = CARS[i]!
     band(at([u! + side * 11 - 42, v! + side * 27 + 15]), at([u! + side * 11 + 42, v! + side * 27 - 15]), 0.1)
-  }
-  const box = (x: number, z: number, up: number, w: number, h: number, d: number, tone: string, turn = 0) => mesh.boxes.push([x, y(x, z, up), z, w, h, d, turn, tone])
-  const board = (name: string, x: number, z: number, nx: number, nz: number, points: number[][]) => {
-    // triangle vertical, tourné vers les voitures qui arrivent, visible des deux côtés
-    const l = Math.hypot(nx, nz), tx = -nz / l, tz = nx / l, out = name === 'peinture' ? 0.012 : 0
-    const v = points.map(([s, h]) => [x + tx * s! + nx / l * out, y(x, z, h!), z + tz * s! + nz / l * out])
-    push(name, [v[0]!, v[1]!, v[2]!, v[0]!, v[2]!, v[1]!])
   }
   for (const [u, v, nx, nz] of GIVE_SIGNS) {
     const [x, z] = at([u!, v!])
