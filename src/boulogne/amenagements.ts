@@ -3,6 +3,7 @@
 import { surfaceAt, type Sector } from './data.ts'
 import { step2 } from './lille.ts'
 import { arbresMesures } from './espaces-arbres.ts'
+import { RELEVES, ROUTES_OFF } from './releves-routes.ts'
 import DEBORDS from './debords.json' with { type: 'json' }
 import { inRemparts, rempartsOff } from './remparts.ts'
 import { TOUR_R } from './ronde.ts'
@@ -101,13 +102,24 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
   })
   for (const road of net.roads) {
     const lane = road.oneway ? 4 : 6
-    if (road.kind !== 'Route à 1 chaussée' || road.w - 2 < lane || road.level) continue
+    if (road.kind !== 'Route à 1 chaussée' || road.w - 2 < lane || road.level || (!ROUTES_OFF && RELEVES[sector.id]?.[road.index]?.fiche)) continue
     const side = road.oneway < 0 ? -1 : 1, random = seeded(road.id, 17)
     const busy = [...(net.junctions.get(road.id) ?? []), ...(net.crossings.get(road.id) ?? []).map((c) => c.at)]
     for (let s = 2.6; s < road.length - 2.6; s += 5.2) {
       if (busy.some((b) => Math.abs(b - s) < 11) || random() < 0.35) continue
       const f = frame(road, s), o = side * (road.w / 2 - 1.05), x = f.x + f.nx * o, z = f.z + f.nz * o
       if (!net.onRoad(x, z, road.id)) park(x, z, f.angle + (road.oneway < 0 ? Math.PI : 0), random)
+    }
+  }
+
+  // rues à fiche : voitures garées du côté et sur la portion observés (environ deux places sur trois occupées)
+  for (const road of net.roads) {
+    const random = seeded(road.id, 29)
+    const busy = [...(net.junctions.get(road.id) ?? []), ...(net.crossings.get(road.id) ?? []).map((c) => c.at)]
+    for (const [side, de, a] of (!ROUTES_OFF && RELEVES[sector.id]?.[road.index]?.fiche?.stationnement) || []) for (let s = de + 3; s < Math.min(a, road.length - 3); s += 5.5) {
+      if (busy.some((b) => Math.abs(b - s) < 8) || random() < 0.35) continue
+      const f = frame(road, s), o = side * (road.w / 2 - 0.95), x = f.x + f.nx * o, z = f.z + f.nz * o
+      park(x, z, f.angle + (road.oneway < 0 ? Math.PI : 0), random)
     }
   }
 

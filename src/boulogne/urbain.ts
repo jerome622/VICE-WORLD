@@ -13,7 +13,7 @@ export type Osm = {
   points: Array<{ x: number; z: number; highway?: string; amenity?: string; shop?: string; barrier?: string; natural?: string; historic?: string; man_made?: string; tourism?: string; name?: string; building?: string }>
   lines: Array<{ highway?: string; barrier?: string; natural?: string; man_made?: string; name?: string; segments: number[][] }>
 }
-export type Lamp = { x: number; y: number; z: number; angle: number; real: boolean }
+export type Lamp = { x: number; y: number; z: number; angle: number; real: boolean; haut?: number } // haut : mètres de plus pour la tête (poteaux de fiche)
 export type Sign = { x: number; y: number; z: number; angle: number; text: string; kind: 'commerce' | 'public' | 'rue'; width: number }
 
 // voie la plus proche : abscisse, côté et distance à l'axe

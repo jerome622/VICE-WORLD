@@ -1,5 +1,6 @@
 // Rendu des bâtiments détaillés : matériaux partagés, détail près du joueur, volumes texturés plus loin.
 import * as THREE from 'three'
+import { RELEVES, ROUTES_OFF as FICHES_OFF } from './releves-routes.ts'
 import { surfaceAt, type Ground, type Sector } from './data.ts'
 import { detailed, emptyMesh, footprint, inside, occupancy, simple, type Attributes, type Box, type Context, type Mesh } from './batiments.ts'
 import { drivable, furnish, solids, world, type Decor } from './amenagements.ts'
@@ -349,7 +350,7 @@ function createLights() {
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3()
     for (const [geometry, material] of [[pole, metal], [arm, metal], [head, lamp], ...(dark ? [[disc, pool] as const] : [])] as const) {
       const mesh = new THREE.InstancedMesh(geometry, material, lamps.length)
-      lamps.forEach((l, i) => mesh.setMatrixAt(i, m.compose(v.set(l.x, l.y, l.z), q.setFromAxisAngle(up, l.angle), one)))
+      lamps.forEach((l, i) => mesh.setMatrixAt(i, m.compose(v.set(l.x, l.y + (material === pool ? 0 : l.haut ?? 0), l.z), q.setFromAxisAngle(up, l.angle), one)))
       mesh.computeBoundingSphere()
       mesh.userData = { shared: true, pool: material === pool, noAO: material === pool }
       if (material === pool) mesh.visible = false
@@ -547,6 +548,19 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   // objets posés à la main avec l'éditeur (après les filtres : rien n'est retiré)
   const miens = pourSecteur(sector, net)
   // éléments du jeu : photographiés tels quels, puis corrigés (déplacés, tournés, retirés) d'après mes-objets.json
+  // rues à fiche : les lampadaires sont ceux observés (poteaux à lampe PL, lampes de façade M), pas ceux de la règle
+  // d'abord tout retirer, puis poser : un tronçon ne doit pas effacer les lampes de son voisin
+  const fiches = FICHES_OFF ? [] : net.roads.flatMap((road) => { const fiche = RELEVES[sector.id]?.[road.index]?.fiche; return fiche ? [{ road, fiche }] : [] })
+  for (const { road } of fiches) {
+    const axe = Array.from({ length: Math.ceil(road.length / 4) + 1 }, (_, i) => frame(road, Math.min(road.length, i * 4)))
+    city.lamps.splice(0, city.lamps.length, ...city.lamps.filter((l) => axe.every((f) => Math.hypot(l.x - f.x, l.z - f.z) > road.w / 2 + 3)))
+  }
+  for (const { road, fiche } of fiches) {
+    for (const [type, s, side] of fiche.objets) if (type === 'PL' || type === 'M') {
+      const f = frame(road, s), o = side * (road.w / 2 + 0.3), x = f.x + f.nx * o, z = f.z + f.nz * o
+      city.lamps.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.atan2(-side * f.nx, -side * f.nz), real: true, haut: type === 'PL' ? 1.9 : 0.2 })
+    }
+  }
   const registre = capturer(items.trees, items.props, items.cars, city.lamps)
   const origine = { trees: [...items.trees], props: [...items.props], cars: [...items.cars], lamps: [...city.lamps] }
   const yAt = (x: number, z: number) => surfaceAt(sector, x, z) + (net.onRoad(x, z) ? ROAD : net.onWalk(x, z))

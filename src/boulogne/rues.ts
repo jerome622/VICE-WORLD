@@ -21,7 +21,7 @@ export function streetNetwork(sector: Sector, context: Context) {
     const pts = Array.from({ length: r.pts.length / 3 }, (_, i) => [r.pts[i * 3]! / 10, r.pts[i * 3 + 1]! / 10, r.pts[i * 3 + 2]! / 10] as [number, number, number])
     const lengths = [0]
     for (let i = 1; i < pts.length; i++) lengths.push(lengths[i - 1]! + Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![2] - pts[i - 1]![2]))
-    return { ronde: (r as { ronde?: boolean }).ronde, id, pts, w: (!PONTS_OFF && PONTS[`${sector.id}:${r.index}`]?.largeur) || Math.max(r.kind === 'Sentier' ? 1.8 : 3, r.w), kind: r.kind, oneway: r.oneway, level: r.level, sol: r.sol, index: r.index, lengths, length: lengths.at(-1)! }
+    return { ronde: (r as { ronde?: boolean }).ronde, id, pts, w: (!PONTS_OFF && PONTS[`${sector.id}:${r.index}`]?.largeur) || (!ROUTES_OFF && RELEVES[sector.id]?.[r.index]?.fiche?.largeur) || Math.max(r.kind === 'Sentier' ? 1.8 : 3, r.w), kind: r.kind, oneway: r.oneway, level: r.level, sol: r.sol, index: r.index, lengths, length: lengths.at(-1)! }
   })
   const cells = new Map<string, Array<[Road, number]>>()
   for (const road of roads) for (let i = 1; i < road.pts.length; i++) {
@@ -407,9 +407,35 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     }
   }
   const main = road.kind === 'Route à 1 chaussée' || road.kind === 'Route à 2 chaussées'
+  const fiche = releve?.fiche
+  if (fiche) {
+    // par tronçons de 2 m : un seul quadrilatère couperait les courbes
+    for (const side of [-1, 1]) if (fiche.caniveau) for (let s = from; s < to; s += 2) strip(fiche.caniveau === 'paves' ? 'pave_gres' : 'caniveau', s, Math.min(to, s + 2), side * (half - 0.34), side * half, ROAD + 0.006)
+    if (fiche.rives) for (const side of [-1, 1]) for (let s = Math.ceil(from / 3) * 3; s < to; s += 3) if (clearOf(s + 0.75, 4)) mark(s, s + 1.5, side * (half - 1.25), side * (half - 1.15))
+    for (const [side, de, a] of fiche.stationnement ?? []) {
+      for (let s = Math.ceil(from / 2) * 2; s < to; s += 2) if (s >= de && s < a && clearOf(s + 0.5, 6)) mark(s, s + 1, side * (half - 2), side * (half - 1.9))
+      for (let s = de; s <= a; s += 11) if (s >= from && s < to && clearOf(s, 6)) mark(s, s + 0.1, side * (half - 2), side * (half - 0.35))
+    }
+    const poteaux = fiche.objets.filter(([t]) => t === 'P' || t === 'PL')
+    for (const [type, s, side] of fiche.objets) {
+      if (s < from || s >= to) continue
+      const bord = side * (half + 0.3), mur = side * (half + Math.max(0.6, walkWidth(net, road, s, side)) - 0.12)
+      if (type === 'P' || type === 'PL') {
+        box(s, bord, top + 4, 0.22, 8, 0.28, '#b4aea0'); box(s, bord, top + 7.7, 0.1, 0.12, 0.9, '#8e897d')
+        obstacle(s, bord, 0.14)
+        // fils jusqu'au poteau suivant du même côté
+        const suite = poteaux.filter((o) => o[2] === side && o[1] > s).sort((x, y) => x[1] - y[1])[0]
+        if (suite) for (let u = s; u < suite[1]; u += 4) for (const h of [7.45, 7.75]) box(Math.min(u + 2, suite[1]), bord, top + h, Math.min(4, suite[1] - u), 0.025, 0.025, '#26282a')
+      } else if (type === 'B') { box(s, bord, top + 0.3, 0.2, 0.6, 0.2, '#1f4c9a'); box(s, bord, top + 0.66, 0.28, 0.12, 0.28, '#1f4c9a'); obstacle(s, bord, 0.12) }
+      else if (type === 'G') { for (const k of [-0.9, 0, 0.9]) box(s + k, bord, top + 0.55, 0.06, 1.1, 0.06, '#2456a8'); for (const h of [0.65, 1.08]) box(s, bord, top + h, 1.85, 0.06, 0.05, '#2456a8') }
+      else if (type === 'S') { box(s, bord, top + 1.2, 0.07, 2.4, 0.07, '#8d9297'); box(s, bord, top + 2.3, 0.05, 0.6, 0.6, '#1f55a8'); obstacle(s, bord, 0.06) }
+      else if (type === 'C') { const o = side * (half + 1.75); box(s, o, 2.3, 2.05, 4.6, 0.35, '#a6a196'); obstacle(s, o, 0.9) }
+      else if (type === 'T') { box(s, mur - side * 0.25, top + 0.52, 0.6, 0.98, 0.55, '#3c3f43'); box(s, mur - side * 0.25, top + 1.05, 0.66, 0.08, 0.62, '#55595e') }
+    }
+  }
   // stationnement : du côté droit, seulement si la voie restante suffit
   const lane = road.oneway ? 3.5 : 5.5
-  const parkingSide = !sector.releves && road.kind === 'Route à 1 chaussée' && road.w - 2 >= lane && !ch?.largeur ? (road.oneway < 0 ? -1 : 1) : 0
+  const parkingSide = !fiche && !sector.releves && road.kind === 'Route à 1 chaussée' && road.w - 2 >= lane && !ch?.largeur ? (road.oneway < 0 ? -1 : 1) : 0
   // axe central (voies à double sens assez larges) ou files (grands sens uniques)
   const axis = parkingSide ? -parkingSide : 0
   const lanes = releve?.axe !== false && (!sector.releves || sector.releves.axes.includes(road.index))
@@ -434,7 +460,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       if (c.yield) for (let o = left; o + 0.5 <= right; o += 1) mark(s - 0.15, s + 0.15, o, o + 0.5)
       else mark(s - 0.2, s + 0.2, left, right)
     }
-    if (c.zebra === false) continue
+    if (c.zebra === false || fiche) continue
     // potelets de part et d'autre du passage, et panneau bleu
     for (const side of [-1, 1]) for (const d of [-3.4, -2.4, 2.4, 3.4]) {
       if (tight(c.at + d)) continue
@@ -485,7 +511,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   // mobilier tous les 14 m, un côté puis l'autre ; il reste toujours au moins 0,9 m de passage
   for (let s = Math.ceil(from / 14) * 14; s < to; s += 14) {
     const index = Math.round(s / 14), side = index % 2 ? 1 : -1, width = walkWidth(net, road, s, side)
-    if (width < 1.4 || !clearOf(s, 4) || tight(s)) continue
+    if (fiche || width < 1.4 || !clearOf(s, 4) || tight(s)) continue
     if (index % 4 < 2) { // lampadaire
       box(s, side * (half + 0.35), top + 2.6, 0.13, 5.2, 0.13, '#33383d')
       box(s, side * (half + 0.35), top + 0.25, 0.24, 0.5, 0.24, '#2b2f33')

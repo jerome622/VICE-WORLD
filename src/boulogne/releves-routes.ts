@@ -2,6 +2,7 @@
 // Clé : secteur -> index du tronçon dans <secteur>.json (champ roads). Tout ce qui n'est pas listé garde la règle automatique.
 // Statuts et sources : docs/ROUTES-SUIVI.md section 8. &routes=non : ancien rendu.
 // Trottoir d'UN côté. `force` (avec `largeur`) : pose le trottoir relevé même sans bâtiment voisin, sur la place libre (jamais dans un bâtiment ni sur une autre chaussée). Gauche/droite = dans le sens des points du tronçon (s croissant) : côté +1 = droite. Le cap compas du tronçon se lit avec tools/boulogne/sens-troncon.mjs.
+import { SAINT_MICHEL } from './rues-fiches/le-portel.ts'
 export type Cote = { aucun?: true; largeur?: number; force?: true; materiau?: 'paves' | 'brique' | 'enrobe' | 'dalles' }
 // Piste cyclable d'UN côté. `force` : la piste séparée est posée même sans trottoir naturel (sur la place libre, seulement entre `depuis` et `jusqua`). `depuis` / `jusqua` : la piste n'est relevée qu'entre ces distances (mètres depuis le début du tronçon). 'bande' : peinte sur la chaussée contre la bordure (largeur = bande peinte). 'separee' : surface propre au niveau du trottoir, entre la bordure et le trottoir, prise sur la largeur de trottoir libre (rien si ce côté n'a pas de trottoir).
 export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; largeur?: number; jusqua?: number; depuis?: number; force?: true; materiau?: 'enrobe' | 'beton'; couleur?: 'rouge' | 'vert' | 'bleu' | 'naturel' }
@@ -10,7 +11,10 @@ export type Piste = { cote: 'gauche' | 'droite'; type: 'bande' | 'separee'; larg
 // `matiere` : revêtement ('terre' = terre battue). `bord` : matière du bord laissé libre quand la chaussée est plus étroite que la donnée (rien par défaut : le terrain reste visible). `bandes` : nombre réel de bandes des passages piétons de ce tronçon.
 export type Chaussee = { largeur?: number; matiere?: 'terre' | 'gravier' | 'enrobe' | 'paves' | 'rouge'; bord?: 'terre' | 'herbe' | 'gravillon' | 'aucun'; bordCote?: 'gauche' | 'droite'; bordLargeur?: number; bordJusqua?: number; raccord?: number; bandes?: number; sureleve?: number }
 // Mission 28 : `largeur` peut dépasser la largeur physique (jusqu'à +6 m) : seule la peinture s'élargit, jamais Road.w ni les collisions ; un côté avec trottoir ou bande cyclable garde sa limite physique. `matiere: 'rouge'` = revêtement rouge-brun délavé (enrobe_rouge). `sureleve` (m, 0 à 0,06) : relève la chaussée peinte au-dessus d'un sol qui la masque.
-export type Releve = { chaussee?: Chaussee; enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
+// Fiche d'une rue comparée vue par vue : remplace le mobilier et le stationnement automatiques par ce qui a été observé.
+// Objets : P poteau béton, PL poteau avec lampe, M lampe sur façade, B borne, G garde-corps, S panneau, T bac roulant, C mur de culée en béton (2 m de long, passage sous pont).
+export type Fiche = { largeur?: number; caniveau?: 'paves' | 'beton'; rives?: true; stationnement?: Array<[cote: number, de: number, a: number]>; objets: Array<[type: 'P' | 'PL' | 'M' | 'B' | 'G' | 'S' | 'T' | 'C', s: number, cote: number]> }
+export type Releve = { fiche?: Fiche; chaussee?: Chaussee; enrobeM?: number; sol?: 'paves' | 'enrobe' | 'brique'; axe?: false; trottoir?: 'paves' | 'brique' | 'enrobe' | 'aucun'; rive?: 'blanche' | 'jaune'; gauche?: Cote; droite?: Cote; piste?: Piste }
 export const RELEVES: Record<string, Record<number, Releve>> = {
   '1202_14140': {
     132: { chaussee: { matiere: 'rouge' } }, // pont de l'Entente Cordiale, côté nord : bande piétons-cycles rouge (SV juin 2025)
@@ -38,6 +42,7 @@ Object.assign(RELEVES, {
     4: { trottoir: 'paves' }, // Wimille, rue de Ledinghen devant l'église : trottoir en pavés de grès, chaussée enrobée, passage piéton (SV juin 2025) ; côté du trottoir ESTIMÉ
   },
 })
+for (const rue of [SAINT_MICHEL]) for (const [id, troncons] of Object.entries(rue)) for (const [i, r] of Object.entries(troncons)) (RELEVES[id] ??= {})[Number(i)] = { ...RELEVES[id]?.[Number(i)], ...r }
 export const ROUTES_OFF = typeof location !== 'undefined' && location.search.includes('routes=non')
 
 // Résolution par côté (side = -1 gauche, +1 droite). Les relevés anciens (trottoir = un matériau pour les deux côtés) restent valables ; gauche/droite les précisent côté par côté.
