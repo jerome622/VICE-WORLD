@@ -200,6 +200,7 @@ function habillerPont(mesh: Mesh, road: Road, from: number, to: number, p: Pont)
     mesh.boxes.push([cx, y - p.fascia / 2 - 0.02, cz, len + 0.05, p.fascia, road.w + 0.5, ang, '#7d7a74'])
     for (const side of p.cotes ?? [-1, 1]) {
       const [tx0, tz0] = at(side * (half - p.trottoir / 2)), [gx, gz] = at(side * (half - 0.05))
+      if (p.bande) { const [bx, bz] = at(side * (half - p.garde.haut * 0 - p.bande.largeur / 2 - 0.15)); mesh.boxes.push([bx, y + 0.05, bz, len + 0.03, 0.05, p.bande.largeur, ang, p.bande.couleur]) }
       if (p.trottoir > 0) mesh.boxes.push([tx0, y + 0.07, tz0, len + 0.03, 0.15, p.trottoir, ang, '#8f8b82'])
       mesh.boxes.push([gx, y + 0.15 + p.garde.haut - 0.03, gz, len + 0.03, 0.07, 0.07, ang, p.garde.lisse])
       mesh.boxes.push([gx, y + 0.15 + 0.3, gz, len + 0.03, 0.06, 0.06, ang, p.garde.lisse])

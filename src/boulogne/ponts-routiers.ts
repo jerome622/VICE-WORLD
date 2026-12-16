@@ -4,6 +4,7 @@ export type Pont = {
   trottoir: number            // largeur de chaque trottoir surélevé (m)
   fascia: number              // épaisseur visible du tablier sous la chaussée (m)
   cotes?: Array<-1 | 1>       // côtés habillés (défaut : les deux) ; +1 = à gauche de l'axe, côté de la normale (-dz, dx)
+  bande?: { largeur: number; couleur: string } // bande de rive peinte (piste cyclable rouge) le long de chaque côté habillé
   lampes: number              // espacement des lampadaires de fonte (m), un côté puis l'autre
   garde: { haut: number; lisse: string; grille: string } // garde-corps : hauteur, couleur des lisses, couleur du grillage
 }
@@ -14,6 +15,10 @@ export const PONTS: Record<string, Pont> = {
   '1202_14140:22': { trottoir: 1.5, fascia: 0.6, lampes: 22, garde: { haut: 1.1, lisse: '#23272b', grille: '#30353a' } },
   // pont de l'Entente Cordiale (Boulogne) : Street View juin 2025, pano 50,721329 ; 1,601768. Côté nord : bande rouge piétons-cycles bordée d'un garde-corps argenté à lisses horizontales ; lampadaires noirs à bannière (non reproduite). La donnée n'a qu'un sentier de 4 m.
   '1202_14140:132': { trottoir: 0, fascia: 0.6, lampes: 25, cotes: [1], garde: { haut: 1.1, lisse: '#8e969b', grille: '#aab1b5' } },
+  // viaduc Jean Jaurès (Boulogne) : Street View juin 2025, pano 50,7178489 ; 1,5964607 = jeu (-545,2 ; 853,7), 4 directions. Garde-corps galvanisé à barreaux des deux côtés,
+  // bande de rive rouge de ~2 m (piste cyclable) de chaque côté, grands lampadaires. Largeurs et espacements estimés sur les photos.
+  '1201_14139:17': { trottoir: 0, fascia: 0.9, lampes: 30, bande: { largeur: 2, couleur: '#8f4944' }, garde: { haut: 1.2, lisse: '#aeb2b4', grille: '#9ea3a6' } },
+  '1201_14139:7': { trottoir: 0, fascia: 0.9, lampes: 30, bande: { largeur: 2, couleur: '#8f4944' }, garde: { haut: 1.2, lisse: '#aeb2b4', grille: '#9ea3a6' } },
 }
 
 export const PONTS_OFF = typeof location !== 'undefined' && location.search.includes('ponts=non')

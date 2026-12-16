@@ -234,3 +234,10 @@ Prochain secteur : voisinage immediat (rue Nationale cote est/ouest) a documente
 - Fait : PONTS['1202_14140:132'] (côté nord seulement : option `cotes`, trottoir 0) = garde-corps argenté + fascia + lampes du jeu tous les 25 m ; releves-routes.ts : bande rouge sur le tronçon 132 ('rouge', relevé Street View). Nuit : lampes allumées, marquages visibles.
 - NON fait / écarts : la largeur réelle de la chaussée (4 voies ?) n'est pas dans la donnée (9 m à sens unique) : NON modifiée, pas de plan ; le côté sud (chaussée jusqu'à l'auvent), les bannières, la forme des lampadaires, le dessous et les culées ne sont pas reproduits ; chaussée centrale sombre la nuit (lampes d'un seul côté).
 - Vérifié par captures sans fenêtre (jour et nuit) ; non testé : conduite, collisions du garde-corps.
+
+## Chantier routes et ponts : viaduc Jean Jaures (16/12, nuit, suite 2)
+- Site : Boulogne, secteur 1201_14139, tronçons 17 (12 m) et 7 (7 m, accès nord). Street View juin 2025, pano exact 50,7178489 ; 1,5964607 = jeu (-545,2 ; 853,7), tablier a 14 m (sol 6,2 m dessous), sv-f-planche.jpg. Dans le jeu : captures a 9,5 m du sol (= sur le tablier) : cmp-fg.jpg (avant : camera sous le viaduc, tablier = dalle noire sans garde-corps ni lampe), cmp-fg2.jpg (apres, 4 directions), cmp-fgn.jpg (nuit + dessous).
+- Observe : garde-corps galvanise a barreaux des deux cotes, bande de rive rouge (~2 m) de chaque cote, lignes blanches, grands lampadaires, entrepots le long du viaduc.
+- Fait : PONTS['1201_14139:17'] et ['1201_14139:7'] (garde-corps clair a 4 lisses et barreaux, fascia de 90 cm, bandes de rive rouges 2 m en nouvelle option `bande`, lampes du jeu tous les 30 m). Nuit : lampes et marquages visibles.
+- NON fait / ecarts : le reste de l'ouvrage (troncons 95, 105, bretelles de 3 m) ; piles et culees (aucune vue du dessous exploitable) ; le dessous reste tres sombre (boite de fascia peu eclairee) ; densite des barreaux et forme des lampadaires estimees ; largeur de bande 2 m estimee.
+- Verifie par captures sans fenetre uniquement.
