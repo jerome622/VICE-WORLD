@@ -9,6 +9,8 @@ import { g20 } from './giratoires/g20.ts'
 import { g23 } from './giratoires/g23.ts'
 import { g26 } from './giratoires/g26.ts'
 import { g30 } from './giratoires/g30.ts'
+import { g31 } from './giratoires/g31.ts'
+import { g32 } from './giratoires/g32.ts'
 import { g29 } from './giratoires/g29.ts'
 
 type P = [number, number]
@@ -17,10 +19,11 @@ export type Pinceau = ReturnType<typeof pinceau>
 export type Giratoire = {
   centre: P; rayon: number; secteur: string // secteur du centre : c'est lui qui dessine
   zebras: number[][]; place: (p: number[]) => P; relief: Array<{ ring: P[]; h: number; mat: string }>
+  hausse?: number // chaussée remontée quand le relief est en pente
   dessin: (mesh: Mesh, sector: Sector, road: number, outils: Pinceau) => void
   equipements: (sector: Sector) => { trees: Array<Objet & { size: number; kind: number; turn: number }>; lamps: Array<Objet & { angle: number; real: boolean }>; obstacles: Array<[number, number, number]> }
 }
-const TOUS: Giratoire[] = typeof location !== 'undefined' && location.search.includes('giratoires=non') ? [] : [g10, g13, g20, g23, g26, g29, g30]
+const TOUS: Giratoire[] = typeof location !== 'undefined' && location.search.includes('giratoires=non') ? [] : [g10, g13, g20, g23, g26, g29, g30, g31, g32]
 const a = (x: number, z: number) => TOUS.find((g) => Math.hypot(x - g.centre[0], z - g.centre[1]) < g.rayon)
 const baisse = (g: Giratoire) => (r: { h: number; mat: string }, x: number, z: number) => lowered(r, x, z, g.zebras, g.place)
 export const inGiratoire = (x: number, z: number) => Boolean(a(x, z))
@@ -29,4 +32,4 @@ export function giratoireRaised(x: number, z: number) {
   return g ? g.relief.reduce((h, r) => inRing(r.ring, x, z) ? Math.max(h, baisse(g)(r, x, z)) : h, 0) : 0
 }
 export const giratoiresDu = (id: string) => TOUS.filter((g) => g.secteur === id)
-export const dessiner = (g: Giratoire, mesh: Mesh, sector: Sector, road: number) => g.dessin(mesh, sector, road, pinceau(mesh, sector, road, baisse(g)))
+export const dessiner = (g: Giratoire, mesh: Mesh, sector: Sector, road: number) => g.dessin(mesh, sector, road, pinceau(mesh, sector, road + (g.hausse ?? 0), baisse(g)))

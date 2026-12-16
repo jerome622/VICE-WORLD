@@ -113,3 +113,12 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 30 (« Gare de la Marée » : N1 / Alexandre Adam / Constantine)
 - Propre à lui (`giratoires/g30.ts`) : couronne de pavés rouges entre bordure et double ligne blanche, pelouse, massifs en deux bandes obliques, arbustes en boule, flèches bleues, panneaux directionnels.
 - Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : feuillage simplifié, textes des panneaux absents.
+
+## Giratoire n° 31 (boulevard Beaucerf / Voltaire / Daunou / Auguste Comte)
+- Propre à lui (`giratoires/g31.ts`) : mini-giratoire à petit palmier, anneau clair et ligne blanche, terre-pleins plantés, barrières noires, cédez-le-passage.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : marquages vélo et flèches d'approche absents, mur de brique non refait.
+
+## Giratoire n° 32 (viaduc Jean Jaurès / boulevard Montesquieu)
+- Propre à lui (`giratoires/g32.ts`) : grand dôme de pelouse, couronne de pavés et bordure, portique vert en treillis, ancre, massifs en arc, flèche et panneau.
+- Sources : orthophoto IGN (moitié sud dans l'ombre : positions du portique déduites des vues de rue), Street View juin 2025 (4 points). Jour et nuit contrôlés.
+- Défaut connu : à l'entrée nord-est, le terrain IGN descend de 5 m vers le viaduc ; quelques éclats gris percent encore la chaussée. Portique plus simple que le vrai.
