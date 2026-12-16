@@ -24,6 +24,8 @@ export const PONTS: Record<string, Pont> = {
   // viaduc Jean-Jacques Rousseau (Boulogne, au-dessus de la Liane) : Street View juin 2025, pano 50,7141406 ; 1,6060239 = jeu (124 ; 1278,9). Largeur ~14 m mesurée sur le satellite 20z
   // (échelle 10 m = 135 px) contre 6 m dans la donnée. Balustrade de béton beige à barreaux des deux côtés, trottoir surélevé, grands lampadaires sombres.
   '1202_14138:10': { largeur: 14, trottoir: 1.8, couleurTrottoir: '#a8a49a', fascia: 0.9, lampes: 28, garde: { haut: 1.05, lisse: '#cfc7b3', grille: '#c6bda8' } },
+  '1202_14138:18': { largeur: 14, trottoir: 1.8, couleurTrottoir: '#a8a49a', fascia: 0.9, lampes: 28, garde: { haut: 1.05, lisse: '#cfc7b3', grille: '#c6bda8' } },
+  '1202_14138:9': { largeur: 14, trottoir: 1.8, couleurTrottoir: '#a8a49a', fascia: 0.9, lampes: 28, garde: { haut: 1.05, lisse: '#cfc7b3', grille: '#c6bda8' } },
 }
 
 export const PONTS_OFF = typeof location !== 'undefined' && location.search.includes('ponts=non')
