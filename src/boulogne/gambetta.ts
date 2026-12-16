@@ -211,9 +211,20 @@ export function gambetta(mesh: Mesh, sector: Sector, road: number) {
     for (const s of [-0.4, 0.4]) { box(x + s, z, 3.6, 0.1, 2.2, 0.1, '#b02a24'); box(x, z + s, 3.6, 0.1, 2.2, 0.1, '#b02a24') }
     box(x, z, 4.8, 1, 0.12, 1, '#b02a24')
   }
-  // plantes de la jardinière (visibles sur la photo, formes et hauteurs estimées)
-  for (let i = 0; i < 9; i++) {
-    const [x, z] = at([874 + i * 7.6 + (i % 2 ? 9 : -9), 806 + i * 21])
-    mesh.boxes.push([x, y(x, z, 0.52), z, 0.7, 0.32 + (i % 3) * 0.1, 0.7, i, ['#3f5a2c', '#55703a', '#4a6433'][i % 3]!])
+  // hautes graminées de la jardinière (Street View juin 2025) : brins fins, serrés
+  for (let i = 0; i < 420; i++) {
+    const t = (i % 30) / 29, k = Math.floor(i / 30) / 13, jit = (i * 37 % 11) / 11 - 0.5
+    // entre les quatre coins de la jardinière
+    const [x, z] = at([(862 + 40 * k) * (1 - t) + (915 + 40 * k) * t + jit * 6, (820 - 18 * k) * (1 - t) + (978 - 16 * k) * t + jit * 8])
+    mesh.boxes.push([x, y(x, z, 0.75 + jit * 0.2), z, 0.045, 0.8 + jit * 0.4, 0.045, i, ['#7a8a45', '#8e9a58', '#a7a66c', '#6c7c3c'][i % 4]!])
   }
+  // flèches bleues au bord de la pelouse et petit panneau blanc
+  for (const a of [-Math.PI / 2, 0.35, Math.PI * 0.6, Math.PI * 1.1]) {
+    const x = CENTRE[0] + Math.cos(a) * 7, z = CENTRE[1] + Math.sin(a) * 7, turn = Math.atan2(Math.cos(a), Math.sin(a))
+    box(x, z, 0.5, 0.08, 1, 0.08, '#6f757b')
+    box(x, z, 1.1, 0.55, 0.55, 0.05, '#1f55a8', turn)
+    box(x, z, 1.1, 0.34, 0.08, 0.07, '#f2f4f6', turn)
+  }
+  box(CENTRE[0] + 1.5, CENTRE[1] + 6, 0.55, 0.08, 1.1, 0.08, '#2b2f33')
+  box(CENTRE[0] + 1.5, CENTRE[1] + 6, 1.15, 0.5, 0.4, 0.04, '#e9e9e4')
 }

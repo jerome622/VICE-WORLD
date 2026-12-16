@@ -94,3 +94,6 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 - Propre à lui (`giratoires/g13.ts`) : 10 palmiers, agaves, rochers, sable et touffes de pelouse, panneau blanc, flèches bleues, anneau pavé, parvis beige avec potelets noirs, mât de direction.
 - Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés.
 - Écarts : palmes simplifiées, petit massif planté de l'entrée est non reproduit, immeubles alentour inchangés.
+
+## Giratoire n° 19 (boulevard Gambetta / allée Louis Labarre)
+- C'est le giratoire tracé à la main dès le 08/12 (`gambetta.ts`, orthophoto). Revu sur Street View juin 2025 : graminées hautes dans la jardinière, flèches bleues, panneau blanc, touffes d'herbe retirées des pavés. Jour et nuit contrôlés.

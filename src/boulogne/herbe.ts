@@ -6,6 +6,7 @@ type Ground = { x: number; z: number; image: CanvasImageSource & { width: number
 const RADIUS = 18, STEP = 0.42, MOVE = 4
 
 import { inGiratoire } from './giratoires.ts'
+import { CENTRE as GAMBETTA } from './gambetta.ts'
 
 export function createGrass(scene: THREE.Scene, find: (x: number, z: number) => Ground | null) {
   // une touffe : cinq fines lames qui s'écartent en éventail, pointes courbées vers l'extérieur (y de 0 à 1)
@@ -71,7 +72,7 @@ export function createGrass(scene: THREE.Scene, find: (x: number, z: number) => 
         const d = Math.hypot(px - x, pz - z)
         if (d > RADIUS) continue
         const g = find(px, pz)
-        if (!g || inGiratoire(px, pz) || !greenAt(g, px, pz)) continue
+        if (!g || inGiratoire(px, pz) || Math.hypot(px - GAMBETTA[0], pz - GAMBETTA[1]) < 13 || !greenAt(g, px, pz)) continue
         const fade = Math.min(1, (RADIUS - d) / 6), h = (0.2 + hash(gx + 3, gz) * 0.3) * fade
         q.setFromEuler(e.set(0, hash(gx, gz + 5) * 6.28, 0))
         m.compose(new THREE.Vector3(px, g.surface(px, pz), pz), q, new THREE.Vector3(1, h, 1))
