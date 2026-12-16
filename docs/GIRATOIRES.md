@@ -89,3 +89,8 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 - Propre à lui (`giratoires/g10.ts`) : dôme de gazon nervuré de pierre (2,3 m, estimé), anneau clair et large anneau pavé, blocs de béton et bande cyclable rouge côté mer, sphère de requins sur socle, 3 mâts, poteaux noirs à tête blanche.
 - Sources : orthophoto IGN ; Street View juin 2025 (et sept. 2017 pour l'entrée sud-ouest). Comparaisons jour/nuit hors dépôt (g10-compare-apres.jpg, g10-nuit.jpg).
 - Écarts : nervures en toile régulière (les vraies sont irrégulières), requins simplifiés, arbre du nord approché, inscriptions absentes.
+
+## Giratoire n° 13 (boulevard Gambetta / Sainte-Beuve / rue de Folkestone)
+- Propre à lui (`giratoires/g13.ts`) : 10 palmiers, agaves, rochers, sable et touffes de pelouse, panneau blanc, flèches bleues, anneau pavé, parvis beige avec potelets noirs, mât de direction.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés.
+- Écarts : palmes simplifiées, petit massif planté de l'entrée est non reproduit, immeubles alentour inchangés.
