@@ -5,6 +5,8 @@ export type Pont = {
   fascia: number              // épaisseur visible du tablier sous la chaussée (m)
   cotes?: Array<-1 | 1>       // côtés habillés (défaut : les deux) ; +1 = à gauche de l'axe, côté de la normale (-dz, dx)
   bande?: { largeur: number; couleur: string } // bande de rive peinte (piste cyclable rouge) le long de chaque côté habillé
+  largeur?: number            // largeur réelle du tablier (m) quand la donnée est trop étroite : chaussée, marquages et collisions en tiennent compte
+  couleurTrottoir?: string
   lampes: number              // espacement des lampadaires de fonte (m), un côté puis l'autre
   garde: { haut: number; lisse: string; grille: string } // garde-corps : hauteur, couleur des lisses, couleur du grillage
 }
@@ -19,6 +21,9 @@ export const PONTS: Record<string, Pont> = {
   // bande de rive rouge de ~2 m (piste cyclable) de chaque côté, grands lampadaires. Largeurs et espacements estimés sur les photos.
   '1201_14139:17': { trottoir: 0, fascia: 0.9, lampes: 30, bande: { largeur: 2, couleur: '#8f4944' }, garde: { haut: 1.2, lisse: '#aeb2b4', grille: '#9ea3a6' } },
   '1201_14139:7': { trottoir: 0, fascia: 0.9, lampes: 30, bande: { largeur: 2, couleur: '#8f4944' }, garde: { haut: 1.2, lisse: '#aeb2b4', grille: '#9ea3a6' } },
+  // viaduc Jean-Jacques Rousseau (Boulogne, au-dessus de la Liane) : Street View juin 2025, pano 50,7141406 ; 1,6060239 = jeu (124 ; 1278,9). Largeur ~14 m mesurée sur le satellite 20z
+  // (échelle 10 m = 135 px) contre 6 m dans la donnée. Balustrade de béton beige à barreaux des deux côtés, trottoir surélevé, grands lampadaires sombres.
+  '1202_14138:10': { largeur: 14, trottoir: 1.8, couleurTrottoir: '#a8a49a', fascia: 0.9, lampes: 28, garde: { haut: 1.05, lisse: '#cfc7b3', grille: '#c6bda8' } },
 }
 
 export const PONTS_OFF = typeof location !== 'undefined' && location.search.includes('ponts=non')

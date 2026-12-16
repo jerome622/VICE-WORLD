@@ -20,7 +20,7 @@ export function streetNetwork(sector: Sector, context: Context) {
     const pts = Array.from({ length: r.pts.length / 3 }, (_, i) => [r.pts[i * 3]! / 10, r.pts[i * 3 + 1]! / 10, r.pts[i * 3 + 2]! / 10] as [number, number, number])
     const lengths = [0]
     for (let i = 1; i < pts.length; i++) lengths.push(lengths[i - 1]! + Math.hypot(pts[i]![0] - pts[i - 1]![0], pts[i]![2] - pts[i - 1]![2]))
-    return { ronde: (r as { ronde?: boolean }).ronde, id, pts, w: Math.max(r.kind === 'Sentier' ? 1.8 : 3, r.w), kind: r.kind, oneway: r.oneway, level: r.level, sol: r.sol, index: r.index, lengths, length: lengths.at(-1)! }
+    return { ronde: (r as { ronde?: boolean }).ronde, id, pts, w: (!PONTS_OFF && PONTS[`${sector.id}:${r.index}`]?.largeur) || Math.max(r.kind === 'Sentier' ? 1.8 : 3, r.w), kind: r.kind, oneway: r.oneway, level: r.level, sol: r.sol, index: r.index, lengths, length: lengths.at(-1)! }
   })
   const cells = new Map<string, Array<[Road, number]>>()
   for (const road of roads) for (let i = 1; i < road.pts.length; i++) {
@@ -201,11 +201,11 @@ function habillerPont(mesh: Mesh, road: Road, from: number, to: number, p: Pont)
     for (const side of p.cotes ?? [-1, 1]) {
       const [tx0, tz0] = at(side * (half - p.trottoir / 2)), [gx, gz] = at(side * (half - 0.05))
       if (p.bande) { const [bx, bz] = at(side * (half - p.garde.haut * 0 - p.bande.largeur / 2 - 0.15)); mesh.boxes.push([bx, y + 0.05, bz, len + 0.03, 0.05, p.bande.largeur, ang, p.bande.couleur]) }
-      if (p.trottoir > 0) mesh.boxes.push([tx0, y + 0.07, tz0, len + 0.03, 0.15, p.trottoir, ang, '#8f8b82'])
+      if (p.trottoir > 0) mesh.boxes.push([tx0, y + 0.07, tz0, len + 0.03, 0.15, p.trottoir, ang, p.couleurTrottoir ?? '#8f8b82'])
       mesh.boxes.push([gx, y + 0.15 + p.garde.haut - 0.03, gz, len + 0.03, 0.07, 0.07, ang, p.garde.lisse])
       mesh.boxes.push([gx, y + 0.15 + 0.3, gz, len + 0.03, 0.06, 0.06, ang, p.garde.lisse])
       mesh.boxes.push([gx, y + 0.15 + 0.7, gz, len + 0.03, 0.05, 0.05, ang, p.garde.lisse])
-      for (const t of [-0.5, 0, 0.5]) mesh.boxes.push([gx + tx * len * t, y + 0.15 + p.garde.haut * 0.5, gz + tz * len * t, 0.03, p.garde.haut - 0.15, 0.03, ang, p.garde.grille]) // barreaux : le grillage laisse voir à travers
+      for (const t of [-0.4, -0.2, 0, 0.2, 0.4]) mesh.boxes.push([gx + tx * len * t, y + 0.15 + p.garde.haut * 0.5, gz + tz * len * t, 0.03, p.garde.haut - 0.15, 0.03, ang, p.garde.grille]) // barreaux : le grillage laisse voir à travers
       mesh.boxes.push([gx, y + 0.15 + p.garde.haut / 2, gz, 0.09, p.garde.haut, 0.09, ang, p.garde.lisse]) // poteau tous les 1,5 m
     }
   }

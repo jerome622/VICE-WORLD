@@ -241,3 +241,10 @@ Prochain secteur : voisinage immediat (rue Nationale cote est/ouest) a documente
 - Fait : PONTS['1201_14139:17'] et ['1201_14139:7'] (garde-corps clair a 4 lisses et barreaux, fascia de 90 cm, bandes de rive rouges 2 m en nouvelle option `bande`, lampes du jeu tous les 30 m). Nuit : lampes et marquages visibles.
 - NON fait / ecarts : le reste de l'ouvrage (troncons 95, 105, bretelles de 3 m) ; piles et culees (aucune vue du dessous exploitable) ; le dessous reste tres sombre (boite de fascia peu eclairee) ; densite des barreaux et forme des lampadaires estimees ; largeur de bande 2 m estimee.
 - Verifie par captures sans fenetre uniquement.
+
+## Chantier routes et ponts : viaduc Jean-Jacques Rousseau (16/12, nuit, suite 3)
+- Site : Boulogne, au-dessus de la Liane, secteur 1202_14138, tronçon 10 (213 m, 6 m dans la donnée, niveau 1). Street View juin 2025, pano exact 50,7141406 ; 1,6060239 = jeu (124 ; 1278,9), tablier à 12,3 m, sv-g-planche.jpg ; satellite 20z (sat-g.png) : largeur du tablier mesurée ~14 m (échelle 10 m = 135 px), axe de la donnée cohérent avec l'axe réel (écart < 1 m).
+- Observé : 4 voies, balustrade de béton beige à barreaux des deux côtés, trottoir surélevé séparé de la chaussée par des blocs de béton, grands lampadaires sombres. AVANT : ruban de 6 m, caméra au bord, pas de garde-corps ni de lampe (cmp-gg.jpg).
+- Fait : nouvelle option `largeur` (PONTS) qui élargit la chaussée elle-même (marquages et collisions suivent : rues.ts, streetNetwork) ; PONTS['1202_14138:10'] : largeur 14 m, trottoirs de 1,8 m, balustrade beige, fascia 90 cm, lampes tous les 28 m ; barreaux plus denses pour tous les ponts (5 par segment de 1,5 m). Captures : cmp-gg2.jpg, cmp-gg3.jpg (jour et nuit).
+- NON fait / écarts : les blocs de béton entre chaussée et trottoir, les pilastres de la balustrade, la forme des lampadaires, la bande centrale hachurée, les piles et culées (aucune vue du dessous) ; la largeur de 14 m est une mesure satellite à ±1 m, pas un plan.
+- Vérifié par captures sans fenêtre (jour et nuit) ; non testé : conduite sur le tablier élargi, collisions.
