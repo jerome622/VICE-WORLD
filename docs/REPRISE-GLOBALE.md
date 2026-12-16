@@ -275,3 +275,9 @@ Prochain secteur : voisinage immediat (rue Nationale cote est/ouest) a documente
 - Source : Street View juin 2025 (pano 50,699787 ; 1,579715) et satellite 20z. Pont D236E2 de 16 m : chaussée ~7 m (donnée : 5,5 m), trottoirs gris ~1,5 m avec bordure, garde-corps à barreaux fins vert-olive, glissière galvanisée côté est.
 - Fait : entrée `1198_14135:22` dans `ponts-routiers.ts` (largeur 7, trottoir 1,5, garde-corps olive 1,1 m, lampes). Avant/après `&ponts=non` en captures sans fenêtre ; nuit 23 h vue : tablier sombre entre les lampes, marquage blanc visible.
 - Non fait : bandes rouges d'avertissement des bords de chaussée, dessous (rue Saint-Michel, mur), glissière galvanisée côté est. Rien testé à la main en jeu.
+
+## Chantier routes et ponts : boulevard Jean Jaurès au-dessus de la rue Maryse Bastié, Boulogne (16/12, nuit, suite 8)
+
+- Source : Street View juin 2025 (pano 50,71698 ; 1,592926), satellite 19z. Tronçon `1200_14139:70` (24 m, niveau 1) : bandes de rive rouges (piste cyclable), balustrade métallique à barreaux gris clair sur muret de béton, trottoir gris étroit.
+- Fait : entrée dans `ponts-routiers.ts` (bande rouge 2,2 m, garde-corps 1,1 m, lampes). Le seuil de pente de l'habillage passe de 15 % à 22 % dans `rues.ts` (la rampe d'accès du viaduc fait ~16 % et laissait des trous). Captures jour et nuit sans fenêtre.
+- Non fait : une seule bande rouge très large côté sud-ouest (on en met deux de 2,2 m), bollards, trottoir gris côté nord-est, dessous. Les bandes sont un peu décalées dans la courbe. Rien testé à la main en jeu.

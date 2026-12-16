@@ -194,7 +194,7 @@ function habillerPont(mesh: Mesh, road: Road, from: number, to: number, p: Pont)
   const half = road.w / 2
   for (let s = from, k = 0; s < to - 0.01; s += 1.5, k++) {
     const e = Math.min(s + 1.5, to), a = frame(road, s), b = frame(road, e), len = Math.hypot(b.x - a.x, b.z - a.z)
-    if (len < 0.05 || Math.abs(b.y - a.y) / len > 0.15) continue
+    if (len < 0.05 || Math.abs(b.y - a.y) / len > 0.22) continue
     const cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2, y = (a.y + b.y) / 2, tx = (b.x - a.x) / len, tz = (b.z - a.z) / len, nx = -tz, nz = tx, ang = Math.atan2(-tz, tx)
     const at = (off: number): [number, number] => [cx + nx * off, cz + nz * off]
     if (p.fascia > 0) mesh.boxes.push([cx, y - p.fascia / 2 - 0.02, cz, len + 0.05, p.fascia, road.w + 0.5, ang, '#7d7a74'])
