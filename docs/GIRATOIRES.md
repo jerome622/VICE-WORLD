@@ -109,3 +109,7 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 26 (rue Alexandre Adam / rue de Verdun)
 - Propre à lui (`giratoires/g26.ts`) : petit îlot surélevé brun-rosé, candélabre central à quatre lanternes, flèches bleues, cédez-le-passage, triangles peints, garde-corps blanc côté parking.
 - Sources : orthophoto IGN, Street View juin 2025 (3 points) et juin 2019 (1 point). Jour et nuit contrôlés. Écarts : alignement d'arbres de 2019 non posé (absent en 2025).
+
+## Giratoire n° 30 (« Gare de la Marée » : N1 / Alexandre Adam / Constantine)
+- Propre à lui (`giratoires/g30.ts`) : couronne de pavés rouges entre bordure et double ligne blanche, pelouse, massifs en deux bandes obliques, arbustes en boule, flèches bleues, panneaux directionnels.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : feuillage simplifié, textes des panneaux absents.
