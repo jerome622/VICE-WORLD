@@ -101,3 +101,7 @@ confirmé : 63 ; à confirmer : 3 ; faux : 4
 ## Giratoire n° 20 (boulevard Sarraz Bournet / N1 / rue de Constantine)
 - Propre à lui (`giratoires/g20.ts`) : monument aux mouettes (14 mâts argentés sur socle), haies taillées en bandes, pelouse, bloc de pierre, double bordure, ligne blanche, 5 branches avec passages.
 - Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : haies plus carrées, mouettes simplifiées, monument non éclairé la nuit (éclairage réel non connu).
+
+## Giratoire n° 23 (boulevard du Bassin Napoléon / place de la République)
+- Propre à lui (`giratoires/g23.ts`) : îlot minéral nu en gravier légèrement bombé, bordure et ligne blanche, îlots et trottoirs rouge-brun, deux mâts de direction, dos de panneau, potelets. Aucun décor ajouté : il n'y en a pas sur les photos.
+- Sources : orthophoto IGN, Street View juin 2025 (4 points). Jour et nuit contrôlés. Écarts : poteaux de bois à contrefiches et textes des panneaux non reproduits.
