@@ -1,4 +1,5 @@
 // node tools/boulogne/test-largeur-visuelle.mjs — largeur VISUELLE de chaussée (mission 26) : rues étroites, grand axe, raccords, carrefours, trottoirs/pistes, passages piétons, et collisions inchangées.
+import './sans-giratoires.mjs'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { emptyMesh, footprint, occupancy } from '../../src/boulogne/batiments.ts'
