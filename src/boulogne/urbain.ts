@@ -5,6 +5,7 @@ import { frame, type Network, type Road } from './rues.ts'
 import type { Footprint, Mesh } from './batiments.ts'
 import { inRemparts, rempartsOff } from './remparts.ts'
 import { ARBRES_RELEVES } from './arbres-releves.ts'
+import { PONTS, PONTS_OFF } from './ponts-routiers.ts'
 import { CABINES_ANGLE, CABINES_PLAGE } from './cabines-releves.ts'
 import { ARBRES_PARCS, BOIS_PARCS, HAIES_PARCS, MASSIFS_PARCS } from './parcs-releves.ts'
 
@@ -84,6 +85,16 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
   for (const p of osm.points) if (p.highway === 'street_lamp') {
     const q = aside(p.x, p.z)
     if (q) { lamps.push({ ...q, y: y(q.x, q.z), angle: facing(q.x, q.z), real: true }); add('lampadaires relevés') }
+  }
+  // ponts habillés (ponts-routiers.ts) : lampadaires du jeu posés sur le tablier, un côté puis l'autre, hors rampes d'accès
+  if (!PONTS_OFF) for (const road of net.roads) {
+    const sp = PONTS[`${sector.id}:${road.index}`]
+    if (!sp) continue
+    for (let s = sp.lampes / 2, k = 0; s < road.length - 6; s += sp.lampes, k++) {
+      if (s < 6) continue
+      const f = frame(road, s), side = k % 2 ? 1 : -1, x = f.x + f.nx * side * (road.w / 2 - 0.35), z = f.z + f.nz * side * (road.w / 2 - 0.35)
+      lamps.push({ x, y: f.y + 0.15, z, angle: Math.atan2(f.x - x, f.z - z), real: true }); add('lampadaires de pont')
+    }
   }
   const real = lamps.length
   for (const road of net.roads) {
