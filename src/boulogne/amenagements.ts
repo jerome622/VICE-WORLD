@@ -3,6 +3,7 @@
 import { surfaceAt, type Sector } from './data.ts'
 import { step2 } from './lille.ts'
 import { arbresMesures } from './espaces-arbres.ts'
+import DEBORDS from './debords.json' with { type: 'json' }
 import { inRemparts, rempartsOff } from './remparts.ts'
 import { TOUR_R } from './ronde.ts'
 import { drawnAt } from './sol.ts'
@@ -130,6 +131,14 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
   for (const list of [trees, props] as Array<Array<{ x: number; z: number }>>) list.splice(0, list.length, ...list.filter((o) => !onPath(o.x, o.z)))
   cars.splice(0, cars.length, ...cars.filter((c) => !onPath(c.x, c.z, 1)))
   props.splice(0, props.length, ...props.filter((p) => p.kind !== 'haie' || !(net.onWalk(p.x, p.z) > 0)))
+  // rues des secteurs voisins qui passent chez celui-ci (tools/boulogne/debords.mjs)
+  const spill = (DEBORDS as Record<string, number[][]>)[sector.id] ?? []
+  const voisine = (o: { x: number; z: number }, margin: number) => spill.some(([ax, az, bx, bz, half]) => {
+    const dx = bx! - ax!, dz = bz! - az!, t = Math.max(0, Math.min(1, ((o.x - ax!) * dx + (o.z - az!) * dz) / (dx * dx + dz * dz || 1)))
+    return Math.hypot(o.x - ax! - dx * t, o.z - az! - dz * t) < half! + margin
+  })
+  for (const list of [trees, props] as Array<Array<{ x: number; z: number }>>) list.splice(0, list.length, ...list.filter((o) => !voisine(o, 0.6)))
+  cars.splice(0, cars.length, ...cars.filter((c) => !voisine(c, 1)))
   return { trees, cars, props }
 }
 
