@@ -249,3 +249,10 @@ Prochain secteur : voisinage immediat (rue Nationale cote est/ouest) a documente
 - NON fait / écarts : les blocs de béton entre chaussée et trottoir, les pilastres de la balustrade, la forme des lampadaires, la bande centrale hachurée, les piles et culées (aucune vue du dessous) ; la largeur de 14 m est une mesure satellite à ±1 m, pas un plan.
 - Vérifié par captures sans fenêtre (jour et nuit) ; non testé : conduite sur le tablier élargi, collisions.
 - Suite ouest du viaduc Rousseau (16/12) : tronçons 18 et 9 du même secteur (1202_14138) habillés avec le même profil (14 m, balustrade beige, trottoirs, lampes). Street View : pano 50,7134853 ; 1,6026872 = jeu (-113,4 ; 1347,7), mêmes caractéristiques (sv-h-planche.jpg). Captures : cmp-hh.jpg (sur le tablier), v-hh2-t.jpg (vue de haut : tablier droit, habillage continu, rond-point en dessous). Nuit non refaite (même réglage que le tronçon 10).
+
+## Chantier routes et ponts : pont de la N1 sur la Liane, Outreau (16/12, nuit, suite 4)
+- Site : secteur 1203_14136, tronçons 21 (nord) et 31 (sud), deux chaussées séparées de 7 m, tablier à 8,2 m. Street View juin 2025, pano exact 50,7024212 ; 1,6101977 = jeu (396,2 ; 2589,9) (sv-i-planche.jpg). Dans le jeu : cmp-ii.jpg (avant avec &ponts=non en haut, après en bas), cmp-ii2.jpg (jour et nuit).
+- Observé : balustrade crème à barreaux des deux côtés de chaque chaussée, trottoir de pavés rouges, lampadaires verts, marquage « N1 » au sol. AVANT : rubans nus, aucun garde-corps, aucune lampe.
+- Fait : PONTS['1203_14136:21'] et ['…:31'] : balustrade crème (1,05 m), trottoirs de 1,3 m en brique foncée, fascia 90 cm, lampes du jeu tous les 30 m.
+- NON fait / écarts : lampadaires verts (lampe du jeu générique), marquage « N1 » peint, pavés de brique (aplat), espace entre les deux chaussées, piles (la Liane passe dessous, aucune vue du dessous) ; nuit : tablier très sombre près de la caméra (lampes espacées de 30 m, une seule éclaire au loin) ; largeurs de trottoir estimées.
+- Vérifié par captures sans fenêtre (jour et nuit) ; non testé : conduite, collisions.

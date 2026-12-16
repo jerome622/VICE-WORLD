@@ -26,6 +26,10 @@ export const PONTS: Record<string, Pont> = {
   '1202_14138:10': { largeur: 14, trottoir: 1.8, couleurTrottoir: '#a8a49a', fascia: 0.9, lampes: 28, garde: { haut: 1.05, lisse: '#cfc7b3', grille: '#c6bda8' } },
   '1202_14138:18': { largeur: 14, trottoir: 1.8, couleurTrottoir: '#a8a49a', fascia: 0.9, lampes: 28, garde: { haut: 1.05, lisse: '#cfc7b3', grille: '#c6bda8' } },
   '1202_14138:9': { largeur: 14, trottoir: 1.8, couleurTrottoir: '#a8a49a', fascia: 0.9, lampes: 28, garde: { haut: 1.05, lisse: '#cfc7b3', grille: '#c6bda8' } },
+  // pont de la N1 sur la Liane (Outreau) : Street View juin 2025, pano 50,7024212 ; 1,6101977. Deux chaussées séparées de 7 m, balustrade crème à barreaux des deux côtés de chacune,
+  // trottoir de pavés rouges, lampadaires verts. Largeurs estimées sur les photos.
+  '1203_14136:21': { trottoir: 1.3, couleurTrottoir: '#7a4a3e', fascia: 0.9, lampes: 30, garde: { haut: 1.05, lisse: '#d8d0b8', grille: '#cfc6ae' } },
+  '1203_14136:31': { trottoir: 1.3, couleurTrottoir: '#7a4a3e', fascia: 0.9, lampes: 30, garde: { haut: 1.05, lisse: '#d8d0b8', grille: '#cfc6ae' } },
 }
 
 export const PONTS_OFF = typeof location !== 'undefined' && location.search.includes('ponts=non')
