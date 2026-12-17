@@ -29,3 +29,14 @@ export const SAINT_MICHEL: Record<string, Record<number, Releve>> = {
     20: { fiche: { largeur: 7, caniveau: 'beton', objets: [] } },
   },
 }
+
+// Chemin de Gravois (Outreau / Équihen), Street View 2024 : campagne, aucun passage piéton sur les vues ; grands lampadaires au nord.
+const G = (objets: Releve['fiche'] extends infer F ? F extends { objets: infer O } ? O : never : never = []): Releve => ({ fiche: { sansPassages: true, objets } })
+export const GRAVOIS: Record<string, Record<number, Releve>> = {
+  '1198_14133': {
+    4: G([['L', 10, -1]]), 5: G(), 8: G(), 9: G(), 10: G([['L', 20, -1], ['L', 60, -1], ['L', 100, -1]]), 11: G([['L', 30, -1], ['L', 70, -1]]),
+    15: G([['L', 28, -1]]), 17: G(), 20: G([['L', 40, -1], ['L', 90, -1]]), 22: G(), 23: G(),
+  },
+  '1199_14131': { 4: G() },
+  '1199_14132': { 0: G() },
+}

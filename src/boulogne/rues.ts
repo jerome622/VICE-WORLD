@@ -446,6 +446,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       } else if (type === 'B') { box(s, bord, top + 0.3, 0.2, 0.6, 0.2, '#1f4c9a'); box(s, bord, top + 0.66, 0.28, 0.12, 0.28, '#1f4c9a'); obstacle(s, bord, 0.12) }
       else if (type === 'G') { for (const k of [-0.9, 0, 0.9]) box(s + k, bord, top + 0.55, 0.06, 1.1, 0.06, '#2456a8'); for (const h of [0.65, 1.08]) box(s, bord, top + h, 1.85, 0.06, 0.05, '#2456a8') }
       else if (type === 'S') { box(s, bord, top + 1.2, 0.07, 2.4, 0.07, '#8d9297'); box(s, bord, top + 2.3, 0.05, 0.6, 0.6, '#1f55a8'); obstacle(s, bord, 0.06) }
+      else if (type === 'L') { const o = side * (half + 1); box(s, o, 4, 0.14, 8, 0.14, '#9aa0a3'); obstacle(s, o, 0.2) }
       else if (type === 'C') { const o = side * (half + 1.75); box(s, o, 2.3, 2.05, 4.6, 0.35, '#a6a196'); obstacle(s, side * (half + 2.4), 0.9) }
       else if (type === 'T') { box(s, mur - side * 0.25, top + 0.52, 0.6, 0.98, 0.55, '#3c3f43'); box(s, mur - side * 0.25, top + 1.05, 0.66, 0.08, 0.62, '#55595e') }
     }
@@ -464,7 +465,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   }
   for (const c of crossings.filter((x) => x.at >= from && x.at < to)) {
     const cl = ch?.largeur ? vhalf(c.at) : half, cr = cl
-    if (c.zebra !== false) {
+    if (c.zebra !== false && !fiche?.sansPassages) {
       // nombre réel de bandes relevé (`chaussee.bandes`) : réparties sur toute la largeur ; sinon une bande par mètre
       const n = ch?.bandes
       if (n && n > 1) { const pitch = (2 * cl - 0.8 - 0.5) / (n - 1), bw = Math.min(0.5, pitch * 0.55); for (let k = 0; k < n; k++) { const o = -cl + 0.45 + pitch * k; mark(c.at - 1.5, c.at + 1.5, o, o + bw) } }
@@ -520,7 +521,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     box(s, side * (half - 0.17), ROAD + 0.012, 0.7, 0.01, 0.3, '#2a2c2e')
     for (const k of [-0.2, 0, 0.2]) box(s + k, side * (half - 0.17), ROAD + 0.02, 0.06, 0.008, 0.24, '#0d0e0f')
   }
-  for (let s = Math.ceil(from / 31) * 31; s < to; s += 31) {
+  for (let s = Math.ceil(from / 31) * 31; s < to && !fiche?.sansPassages; s += 31) {
     const p = point(s, (random() - 0.5) * road.w * 0.5, ROAD + 0.008)
     if (inGiratoire(p[0], p[2]) || inZone(sector.id, p[0], p[2]) || inPlace(sector.id, p[0], p[2])) continue
     mesh.discs.push([p[0], p[1], p[2], 0.75, 0.012, 0.75, random() * 3, '#ffffff'])

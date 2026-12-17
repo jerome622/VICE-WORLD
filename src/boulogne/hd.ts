@@ -576,9 +576,9 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
       const f = frame(road, s), o = side * (road.w / 2 + Math.max(1.3, walkWidth(net, road, s, side)) + 0.6), x = f.x + f.nx * o, z = f.z + f.nz * o
       if (!net.inBuilding(x, z) && !net.onRoad(x, z, road.id, 2)) items.props.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.abs(Math.sin(s * 12.9898) * 43758.5453) % 6.28, kind: 'haie' })
     }
-    for (const [type, s, side] of fiche.objets) if (type === 'PL' || type === 'M') {
-      const f = frame(road, s), o = side * (road.w / 2 + 0.3), x = f.x + f.nx * o, z = f.z + f.nz * o
-      city.lamps.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.atan2(-side * f.nx, -side * f.nz), real: true, haut: type === 'PL' ? 1.9 : 0.2 })
+    for (const [type, s, side] of fiche.objets) if (type === 'PL' || type === 'M' || type === 'L') {
+      const f = frame(road, s), o = side * (road.w / 2 + (type === 'L' ? 1 : 0.3)), x = f.x + f.nx * o, z = f.z + f.nz * o
+      city.lamps.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.atan2(-side * f.nx, -side * f.nz), real: true, haut: type === 'L' ? 3.5 : type === 'PL' ? 1.9 : 0.2 })
     }
   }
   const registre = capturer(items.trees, items.props, items.cars, city.lamps)
