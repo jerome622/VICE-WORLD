@@ -8,8 +8,8 @@ Fiches : src/boulogne/rues-fiches/<commune>.ts (largeur, caniveau, stationnement
 
 | Rue | État | Points comparés | Reste à corriger |
 |---|---|---|---|
-| Rue Saint-Michel (1,3 km, 15 tronçons) | corrigée ; **défauts restants documentés** | 31 points, deux sens, avril 2023 ; nuit aux points 4, 15, 23, 26 | portes de garage non dessinées sur les façades (bordures abaissées seulement, positions à quelques mètres) ; dessous du pont plus sombre qu'en vrai ; îlot (point 25) absent ; grands peupliers après le pont absents ; hauteurs des haies et murets estimées ; resserrement d'1 m entre deux potelets au carrefour (x -1838, z 2854) |
-| Chemin de Gravois (1,5 km, 13 tronçons) | corrigé ; **défauts restants documentés** | 32 points, deux sens, Street View 2020 à 2024 ; nuit aux points 0 et 12 | panneaux de l'îlot nord illisibles sur les vues, non reproduits ; hachures de l'îlot en aplat gris ; bandes grises aux carrefours du nord ; talus de terre brune (avril 2023) rendu en herbe et gris ; clôture et lampadaires à quelques mètres près ; hauteur d'herbe estimée |
+| Rue Saint-Michel (1,3 km, 15 tronçons) | corrigée ; **défauts restants documentés** | 31 points, deux sens, avril 2023 ; nuit aux points 4, 15, 23, 26 | portes de garage non dessinées sur les façades (bordures abaissées seulement, positions à quelques mètres) ; dessous du pont plus sombre qu'en vrai ; hauteurs des haies et murets estimées ; resserrement d'1 m entre deux potelets au carrefour (x -1838, z 2854) ; ajoutés le 17/12 : rangée de peupliers après le pont et îlot peint du point 25 |
+| Chemin de Gravois (1,5 km, 13 tronçons) | corrigé ; **défauts restants documentés** | 32 points, deux sens, Street View 2020 à 2024 ; nuit aux points 0 et 12 | panneaux de l'îlot nord illisibles sur les vues, non reproduits ; deux pointes d'îlot hachurées ajoutées le 17/12, le reste de l'îlot en aplat gris ; bandes grises aux carrefours du nord ; talus de terre brune ajouté le 17/12 (teinte plus claire que sur les vues) ; clôture et lampadaires à quelques mètres près ; hauteur d'herbe estimée |
 
 ## Outreau
 

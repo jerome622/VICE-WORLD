@@ -23,7 +23,7 @@ export const SAINT_MICHEL: Record<string, Record<number, Releve>> = {
     3: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { herbe: [[1, 4, 74, 6]], velos: [[12, 1]], clotures: [[-1, 'M', 16, 32], [-1, 'G', 56, 74]], largeur: 5.6, caniveau: 'beton', rives: true, objets: [['PL', 8, -1], ['G', 28, 1], ['G', 32, 1], ['PL', 48, -1], ['P', 70, 1]] } },
   },
   '1199_14135': {
-    24: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[112, 1, 4], [150, 1, 3.5], [206, 1, 18]], herbe: [[-1, 4, 166, 9], [-1, 180, 250, 7], [1, 4, 90, 6], [1, 226, 250, 4]], passage: { s: 172.9, long: 8.4, haut: 4 }, velos: [[30, -1], [150, -1], [228, -1]], clotures: [[1, 'G', 4, 88], [1, 'W', 100, 165], [1, 'W', 190, 214]], largeur: 5.6, caniveau: 'beton', rives: true, stationnement: [[1, 90, 170]], objets: [['PL', 72, 1], ['S', 80, 1], ['PL', 120, 1], ['P', 125, 1], ['PL', 165, 1], ['PL', 206, 1]] } },
+    24: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[112, 1, 4], [150, 1, 3.5], [206, 1, 18]], herbe: [[-1, 4, 166, 9], [-1, 180, 250, 7], [1, 4, 90, 6], [1, 226, 250, 4]], passage: { s: 172.9, long: 8.4, haut: 4 }, arbres: [[-1, 4, 100, 5, 7.5, 1.7, 6]], velos: [[30, -1], [150, -1], [228, -1]], clotures: [[1, 'G', 4, 88], [1, 'W', 100, 165], [1, 'W', 190, 214]], largeur: 5.6, caniveau: 'beton', rives: true, stationnement: [[1, 90, 170]], objets: [['PL', 72, 1], ['S', 80, 1], ['PL', 120, 1], ['P', 125, 1], ['PL', 165, 1], ['PL', 206, 1]] } },
     55: { fiche: { herbe: [[-1, 0, 28, 5]], largeur: 6, caniveau: 'beton', objets: [['PL', 18, -1]] } },
     56: { fiche: { largeur: 6, caniveau: 'beton', objets: [] } },
     20: { fiche: { largeur: 7, caniveau: 'beton', objets: [] } },
@@ -34,7 +34,7 @@ export const SAINT_MICHEL: Record<string, Record<number, Releve>> = {
 const G = (objets: NonNullable<Releve['fiche']>['objets'] = [], plus: Partial<NonNullable<Releve['fiche']>> = {}, long = 600): Releve => ({ fiche: { sansPassages: true, objets, herbe: [[-1, 0, long, 6], [1, 0, long, 6]], ...plus } })
 export const GRAVOIS: Record<string, Record<number, Releve>> = {
   '1198_14133': {
-    4: G([['L', 10, -1]], { clotures: [[1, 'F', 0, 20]], panneaux: [[3, 1, ['BOULOGNE', 'Service des Mines C.A.T.']]] }), 5: G(), 8: G(), 9: G(), 10: G([['L', 20, -1], ['L', 60, -1], ['L', 100, -1]]), 11: G([['L', 30, -1], ['L', 70, -1]], { clotures: [[-1, 'F', 0, 80]] }),
+    4: G([['L', 10, -1]], { clotures: [[1, 'F', 0, 20]], panneaux: [[3, 1, ['BOULOGNE', 'Service des Mines C.A.T.']]] }), 5: G(), 8: G(), 9: G(), 10: G([['L', 20, -1], ['L', 60, -1], ['L', 100, -1]]), 11: G([['L', 30, -1], ['L', 70, -1]], { clotures: [[-1, 'F', 0, 80]], herbe: [[-1, 0, 600, 6], [1, 0, 600, 16, 0, 'terre_battue']] }),
     15: G([['L', 28, -1]]), 17: G(), 20: G([['L', 40, -1], ['L', 90, -1]]), 22: G(), 23: G(),
   },
   '1199_14131': { 4: G() },
