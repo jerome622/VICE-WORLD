@@ -59,3 +59,21 @@ export const ECAULT: Record<string, Record<number, Releve>> = {
       [['P', 460, -1], ['P', 500, -1], ['P', 540, -1], ['PL', 580, -1]]),
   },
 }
+
+// Rue Jules Massenet (D236) : accotements d'herbe et chemin piéton stabilisé beige d'un seul côté (photo aérienne IGN et Street View, 2013 à 2023).
+function massenet(long: number, chemin: 1 | -1, clotures: NonNullable<Fiche['clotures']> = [], objets: Fiche['objets'] = []): Releve {
+  return { rive: 'blanche', [chemin > 0 ? 'droite' : 'gauche']: { aucun: true }, fiche: { objets, clotures, herbe: [[-1, 0, long, 6], [1, 0, long, 6], [chemin, 0, long, 2.4, 1.2, 'terre_battue']] } }
+}
+// le même chemin, que l'IGN dessine comme une petite route à côté de la chaussée
+const chemin: Releve = { chaussee: { matiere: 'terre', largeur: 2.4 }, trottoir: 'aucun', fiche: { sansPassages: true, objets: [], herbe: [[-1, 0, 600, 1.5], [1, 0, 600, 1.5]] } }
+export const MASSENET: Record<string, Record<number, Releve>> = {
+  '1198_14136': { 65: massenet(134, -1), 76: chemin },
+  '1198_14135': {
+    34: chemin, 36: chemin, 42: massenet(122, 1), 16: massenet(83, 1),
+    17: massenet(90, 1, [[-1, 'H', 0, 90]]),
+    18: massenet(77, 1, [], [['P', 20, -1], ['P', 60, -1]]),
+    10: massenet(87, 1, [[-1, 'W', 0, 87]], [['P', 30, -1], ['PL', 70, -1]]),
+    1: massenet(133, 1, [], [['L', 20, -1], ['L', 60, -1], ['L', 100, -1]]),
+  },
+  '1198_14134': { 40: chemin, 6: massenet(96, 1, [], [['L', 20, -1], ['L', 60, -1]]) },
+}

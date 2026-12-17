@@ -447,13 +447,13 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       obstacle(c, o, 0.2)
     }
     // herbe des accotements et talus : posée sur le relief (la photo aérienne y donne un aplat gris)
-    for (const [side, de, a, large] of fiche.herbe ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
+    for (const [side, de, a, large, ecart = 0, matiere = 'herbe'] of fiche.herbe ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
       const fin = Math.min(a, s + 2)
-      const coin = (v: number, plus: number): Corner => { const f = frame(road, v), o = side * (half + (walkWidth(net, road, v, side) || 0.25) + 0.05 + plus), x = f.x + f.nx * o, z = f.z + f.nz * o; return [x, soilAt(sector, x, z) + 0.05, z] }
+      const coin = (v: number, plus: number): Corner => { const f = frame(road, v), o = side * (half + (walkWidth(net, road, v, side) || 0.25) + 0.05 + ecart + plus), x = f.x + f.nx * o, z = f.z + f.nz * o; return [x, soilAt(sector, x, z) + (matiere === 'herbe' ? 0.05 : 0.08), z] }
       for (let k = 0; k < large; k += 2) {
         const q = [coin(s, k), coin(s, Math.min(large, k + 2)), coin(fin, Math.min(large, k + 2)), coin(fin, k)] as const
         if (q.some(([x, , z]) => net.inBuilding(x, z) || net.onRoad(x, z, road.id, 1))) break
-        if (side > 0) quad(mesh, 'herbe', q[0], q[1], q[2], q[3]); else quad(mesh, 'herbe', q[3], q[2], q[1], q[0])
+        if (side > 0) quad(mesh, matiere, q[0], q[1], q[2], q[3]); else quad(mesh, matiere, q[3], q[2], q[1], q[0])
       }
     }
     for (const [s, side] of fiche.panneaux ?? []) if (s >= from && s < to) { const o = side * (half + Math.max(1.3, walkWidth(net, road, s, side)) + 0.1); box(s, o, 1.35, 0.09, 2.7, 0.09, '#3f5c52'); obstacle(s, o, 0.15) }
