@@ -477,7 +477,10 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   // rues au sol qui sortent du secteur : sans le relief du voisin, elles passeraient sous son sol (486 voies sur 8 792 à plus de 30 cm) ; &bords=non : revoir avant
   if (!(typeof location !== 'undefined' && location.search.includes('bords=non'))) {
     const lent = new Set<string>()
-    for (const r of sector.roads) if (!r.level) for (let k = 0; k < r.pts.length; k += 3) lent.add(`${Math.floor((r.pts[k]! / 10 + 601250) / 500)}_${Math.floor((7070750 - r.pts[k + 2]! / 10) / 500)}`)
+    for (const [i, r] of sector.roads.entries()) if (!r.level) { // champs larges des fiches compris : ils débordent plus loin que la chaussée
+      const large = Math.max(0, ...(RELEVES[sector.id]?.[i]?.fiche?.herbe ?? []).map((h) => h[3] + (h[4] ?? 0)))
+      for (let k = 0; k < r.pts.length; k += 3) for (const [dx, dz] of large > 4 ? [[-large, 0], [large, 0], [0, -large], [0, large]] as const : [[0, 0]] as const) lent.add(`${Math.floor((r.pts[k]! / 10 + dx + 601250) / 500)}_${Math.floor((7070750 - r.pts[k + 2]! / 10 - dz) / 500)}`)
+    }
     lent.delete(sector.id)
     for (const v of sector.beside ?? []) lent.delete(v.id)
     const voisins = (await Promise.all([...lent].map(voisin))).filter((v) => v !== null)

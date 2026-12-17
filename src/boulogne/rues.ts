@@ -426,6 +426,22 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       for (let s = Math.ceil(from / 2) * 2; s < to; s += 2) if (s >= de && s < a && clearOf(s + 0.5, 6)) mark(s, s + 1, side * (half - 2), side * (half - 1.9))
       for (let s = de; s <= a; s += 11) if (s >= from && s < to && clearOf(s, 6)) mark(s, s + 0.1, side * (half - 2), side * (half - 0.35))
     }
+    if (fiche.usure && ch?.matiere === 'terre') for (const o of [-0.95, 0.95]) for (let s = from; s < to; s += 2) { // ornières boueuses
+      const b = Math.min(to, s + 2)
+      quad(mesh, 'terre_battue', point(s, o - 0.28, ROAD + 0.01), point(s, o + 0.28, ROAD + 0.01), point(b, o + 0.28, ROAD + 0.01), point(b, o - 0.28, ROAD + 0.01), 0.68)
+    }
+    for (const [de, a, trous, flaques] of fiche.usure ?? []) for (let k = Math.ceil(from / 10); k * 10 < to; k++) { // tirage fixe par case de 10 m
+      const rnd = seeded(road.id + 977, k)
+      for (const [nombre, name, tint, allonge] of [[trous, 'terre_battue', 0.5, 1.2], [flaques, 'vitrage', 0.45, 2.6]] as const) {
+        const n = Math.floor(nombre + rnd()) // nombre fractionnaire : une case sur 1/nombre en reçoit un
+        for (let i = 0; i < n; i++) {
+          const s = k * 10 + rnd() * 10, r = (name === 'vitrage' ? 0.3 : 0.18) + rnd() * 0.35, o = (rnd() - 0.5) * Math.max(0, road.w - 1.2 - r)
+          if (s < de || s >= a || s >= road.length) continue
+          const bord = Array.from({ length: 8 }, (_, j) => { const t = j * Math.PI / 4, g = r * (0.7 + rnd() * 0.5); return point(Math.max(0, Math.min(road.length, s + Math.sin(t) * g * allonge)), o + Math.cos(t) * g, ROAD + (name === 'vitrage' ? 0.02 : 0.016)) })
+          for (let j = 1; j < 6; j += 2) quad(mesh, name, bord[0]!, bord[j]!, bord[j + 1]!, bord[j + 2]!, tint)
+        }
+      }
+    }
     for (const [s, side] of fiche.velos ?? []) if (s >= from && s < to) { // pictogramme vélo : deux roues et le cadre, au bord de la voie
       const o = side * (half - 0.75)
       for (const u of [s, s + 0.9]) { for (const v of [u, u + 0.5]) mark(v, v + 0.07, o - 0.28, o + 0.28); for (const k of [-0.28, 0.21]) mark(u, u + 0.57, o + k, o + k + 0.07) }

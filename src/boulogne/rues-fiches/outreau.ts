@@ -48,13 +48,23 @@ export const SPLINGARD: Record<string, Record<number, Releve>> = {
 const champ = (gauche: number, droite: number, long: number, clotures: NonNullable<Fiche['clotures']> = [], objets: Fiche['objets'] = []): Releve =>
   ({ fiche: { sansPassages: true, objets, clotures, herbe: [[-1, 0, long, gauche], [1, 0, long, droite]] } })
 
+// chemin de terre du milieu (photos d'avril 2023) : flaques et nids-de-poule ; enrobé rapiécé à l'ouest et au sud
+const terre = (r: Releve, usure: NonNullable<Fiche['usure']>): Releve => ({ chaussee: { matiere: 'terre' }, fiche: { ...r.fiche!, usure } })
+const rapiece = (r: Releve, usure: NonNullable<Fiche['usure']> = []): Releve => ({ sol: 'enrobe', fiche: { ...r.fiche!, usure } })
+// labour ou terre nue au-delà de l'accotement
+const labour = (r: Releve, cote: number, de: number, a: number, large = 16): Releve => ({ ...r, fiche: { ...r.fiche!, herbe: [...r.fiche!.herbe!, [cote, de, a, large, 4, 'terre_battue']] } })
+const labours = (r: Releve, long: number): Releve => labour(labour(r, -1, 0, long), 1, 0, long)
+
 export const ECAULT: Record<string, Record<number, Releve>> = {
-  '1199_14131': { 6: champ(4, 4, 28), 3: champ(4, 4, 165), 1: champ(4, 4, 66), 2: champ(4, 4, 126) },
-  '1200_14132': {
-    0: champ(20, 20, 550, [[1, 'F', 40, 440], [1, 'H', 440, 550]]),
-    1: champ(20, 20, 291, [[1, 'H', 0, 60], [1, 'F', 60, 220]]),
+  '1199_14131': {
+    6: labours(rapiece(champ(4, 4, 28)), 28), 3: labours(rapiece(champ(4, 4, 165), [[70, 150, 1.5, 0]]), 165), 1: labours(rapiece(champ(4, 4, 66)), 66),
+    2: terre(champ(36, 36, 126), [[0, 126, 0.7, 0.3]]),
   },
-  '1200_14133': { 1: champ(8, 8, 100), 0: champ(3, 20, 561, [[1, 'F', 180, 560]]) },
+  '1200_14132': {
+    0: labour(terre(champ(36, 36, 550, [[1, 'F', 40, 440], [1, 'H', 440, 550]]), [[0, 210, 0.6, 0.5], [210, 480, 0.6, 2.8], [480, 550, 1.2, 1.5]]), -1, 210, 300),
+    1: terre(champ(36, 36, 291, [[1, 'H', 0, 60], [1, 'F', 60, 240]]), [[0, 200, 2, 0.6], [200, 291, 1.5, 0]]),
+  },
+  '1200_14133': { 1: champ(8, 8, 100), 0: labour(labour(champ(3, 20, 561, [[1, 'F', 180, 560]]), -1, 380, 540), -1, 0, 120) },
   '1201_14134': {
     1: champ(3, 3, 657, [[1, 'F', 120, 320], [1, 'H', 330, 400], [-1, 'H', 360, 400], [1, 'M', 400, 440], [1, 'M', 560, 600]],
       [['P', 460, -1], ['P', 500, -1], ['P', 540, -1], ['PL', 580, -1]]),
