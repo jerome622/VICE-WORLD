@@ -8,23 +8,23 @@ const COTE = { largeur: 1.3, force: true } as const
 // Rue Saint-Michel (Le Portel puis Outreau), Street View avril 2023
 export const SAINT_MICHEL: Record<string, Record<number, Releve>> = {
   '1198_14137': {
-    83: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { clotures: [[-1, 'B', 4, 18], [1, 'M', 36, 60], [-1, 'H', 62, 84], [1, 'H', 72, 80], [-1, 'H', 106, 118]], largeur: 5.4, caniveau: 'paves', stationnement: [[1, 8, 150]], objets: [['M', 28, -1], ['P', 52, 1], ['M', 70, -1], ['M', 100, 1], ['M', 135, -1], ['T', 108, -1], ['B', 108, 1], ['B', 111, 1], ['B', 114, 1], ['PL', 150, 1]] } },
+    83: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[28, -1, 3.2], [45, 1, 6]], clotures: [[-1, 'B', 4, 18], [1, 'M', 36, 60], [-1, 'H', 62, 84], [1, 'H', 72, 80], [-1, 'H', 106, 118]], largeur: 5.4, caniveau: 'paves', stationnement: [[1, 8, 150]], objets: [['M', 28, -1], ['P', 52, 1], ['M', 70, -1], ['M', 100, 1], ['M', 135, -1], ['T', 108, -1], ['B', 108, 1], ['B', 111, 1], ['B', 114, 1], ['PL', 150, 1]] } },
   },
   '1198_14136': {
     14: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { clotures: [[1, 'D', 62, 76]], largeur: 5.4, caniveau: 'paves', stationnement: [[-1, 6, 78]], objets: [['P', 20, -1], ['M', 40, 1], ['M', 68, 1]] } },
     25: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { clotures: [[-1, 'H', 24, 58], [1, 'H', 30, 100], [-1, 'C', 60, 90], [-1, 'M', 100, 116], [1, 'M', 106, 126]], largeur: 5.2, caniveau: 'beton', objets: [['PL', 8, -1], ['PL', 45, -1], ['P', 70, -1], ['P', 88, -1], ['P', 108, -1], ['PL', 124, 1]] } },
-    40: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { clotures: [[-1, 'B', 6, 26], [1, 'H', 10, 34]], largeur: 5.2, caniveau: 'beton', objets: [['PL', 30, -1]] } },
-    54: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { clotures: [[1, 'W', 20, 60], [-1, 'H', 6, 42]], largeur: 5.2, caniveau: 'beton', objets: [['PL', 30, 1]] } },
-    50: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { clotures: [[-1, 'H', 20, 58], [1, 'W', 20, 44], [-1, 'C', 8, 18], [1, 'M', 58, 72], [-1, 'H', 58, 70]], largeur: 5.2, caniveau: 'beton', objets: [['PL', 45, -1], ['P', 68, -1]] } },
+    40: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[8, 1, 6], [6, -1, 3.2], [32, 1, 3]], clotures: [[-1, 'B', 6, 26], [1, 'H', 10, 34]], largeur: 5.2, caniveau: 'beton', objets: [['PL', 30, -1]] } },
+    54: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[36, -1, 3.2]], clotures: [[1, 'W', 20, 60], [-1, 'H', 6, 42]], largeur: 5.2, caniveau: 'beton', objets: [['PL', 30, 1]] } },
+    50: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[38, 1, 3.2]], clotures: [[-1, 'H', 20, 58], [1, 'W', 20, 44], [-1, 'C', 8, 18], [1, 'M', 58, 72], [-1, 'H', 58, 70]], largeur: 5.2, caniveau: 'beton', objets: [['PL', 45, -1], ['P', 68, -1]] } },
   },
   '1198_14135': {
-    23: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { clotures: [[1, 'M', 20, 46], [-1, 'M', 60, 90], [1, 'G', 60, 76], [-1, 'H', 100, 130], [1, 'C', 104, 116], [1, 'M', 120, 140], [-1, 'M', 142, 164], [1, 'H', 144, 162]], largeur: 5.2, caniveau: 'beton', objets: [['P', 8, 1], ['PL', 30, 1], ['PL', 68, 1], ['P', 108, 1], ['P', 126, 1]] } },
-    41: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { clotures: [[-1, 'H', 20, 56], [-1, 'H', 60, 96], [1, 'V', 100, 126]], largeur: 5.2, caniveau: 'beton', objets: [['P', 35, -1], ['P', 52, 1], ['G', 64, 1], ['G', 68, 1], ['P', 75, 1], ['PL', 85, 1], ['PL', 112, 1]] } },
-    3: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { velos: [[12, 1]], clotures: [[-1, 'M', 16, 32], [-1, 'G', 56, 74]], largeur: 5.6, caniveau: 'beton', rives: true, objets: [['PL', 8, -1], ['G', 28, 1], ['G', 32, 1], ['PL', 48, -1], ['P', 70, 1]] } },
+    23: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[154, 1, 3.5]], herbe: [[-1, 0, 40, 6]], clotures: [[1, 'M', 20, 46], [-1, 'M', 60, 90], [1, 'G', 60, 76], [-1, 'H', 100, 130], [1, 'C', 104, 116], [1, 'M', 120, 140], [-1, 'M', 142, 164], [1, 'H', 144, 162]], largeur: 5.2, caniveau: 'beton', objets: [['P', 8, 1], ['PL', 30, 1], ['PL', 68, 1], ['P', 108, 1], ['P', 126, 1]] } },
+    41: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[86, -1, 6]], clotures: [[-1, 'H', 20, 56], [-1, 'H', 60, 96], [1, 'V', 100, 126]], largeur: 5.2, caniveau: 'beton', objets: [['P', 35, -1], ['P', 52, 1], ['G', 64, 1], ['G', 68, 1], ['P', 75, 1], ['PL', 85, 1], ['PL', 112, 1]] } },
+    3: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { herbe: [[1, 4, 74, 6]], velos: [[12, 1]], clotures: [[-1, 'M', 16, 32], [-1, 'G', 56, 74]], largeur: 5.6, caniveau: 'beton', rives: true, objets: [['PL', 8, -1], ['G', 28, 1], ['G', 32, 1], ['PL', 48, -1], ['P', 70, 1]] } },
   },
   '1199_14135': {
-    24: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { velos: [[30, -1], [150, -1], [228, -1]], clotures: [[1, 'G', 4, 88], [1, 'W', 100, 165], [1, 'W', 190, 214]], largeur: 6, caniveau: 'beton', rives: true, stationnement: [[1, 90, 170]], objets: [['PL', 72, 1], ['S', 80, 1], ['PL', 120, 1], ['P', 125, 1], ['PL', 165, 1], ...[169, 171, 173, 175, 177].flatMap((s) => [['C', s, -1], ['C', s, 1]] as Array<['C', number, number]>), ['PL', 206, 1]] } },
-    55: { fiche: { largeur: 6, caniveau: 'beton', objets: [['PL', 18, -1]] } },
+    24: { trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche: { garages: [[112, 1, 4], [150, 1, 3.5], [206, 1, 18]], herbe: [[-1, 4, 166, 9], [-1, 180, 250, 7], [1, 4, 90, 6], [1, 226, 250, 4]], passage: { s: 172.9, long: 8.4, haut: 4 }, velos: [[30, -1], [150, -1], [228, -1]], clotures: [[1, 'G', 4, 88], [1, 'W', 100, 165], [1, 'W', 190, 214]], largeur: 5.6, caniveau: 'beton', rives: true, stationnement: [[1, 90, 170]], objets: [['PL', 72, 1], ['S', 80, 1], ['PL', 120, 1], ['P', 125, 1], ['PL', 165, 1], ['PL', 206, 1]] } },
+    55: { fiche: { herbe: [[-1, 0, 28, 5]], largeur: 6, caniveau: 'beton', objets: [['PL', 18, -1]] } },
     56: { fiche: { largeur: 6, caniveau: 'beton', objets: [] } },
     20: { fiche: { largeur: 7, caniveau: 'beton', objets: [] } },
   },
@@ -40,3 +40,6 @@ export const GRAVOIS: Record<string, Record<number, Releve>> = {
   '1199_14131': { 4: G() },
   '1199_14132': { 0: G() },
 }
+
+// zones à dégager (x, z, rayon) : végétation automatique d'un secteur voisin qui mord sur une rue à fiche
+export const DEGAGE: Array<[number, number, number]> = [[-1770, 2851, 9], [-1756, 2850.5, 4.5]]

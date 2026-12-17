@@ -128,7 +128,7 @@ export function streetNetwork(sector: Sector, context: Context) {
       const offset = ((x - a[0]) * -dz + (z - a[2]) * dx) / Math.sqrt(l), d = Math.abs(offset) - road.w / 2
       if (d < 0 || d > FILL) continue
       const s = road.lengths[i - 1]! + t * Math.sqrt(l)
-      if (d <= walkWidth(net, road, s, Math.sign(offset))) return kerbAt(net, road, s) + ROAD
+      if (d <= walkWidth(net, road, s, Math.sign(offset))) return kerbAt(net, road, s, Math.sign(offset)) + ROAD
     }
     return 0
   }
@@ -137,7 +137,9 @@ export function streetNetwork(sector: Sector, context: Context) {
 export type Network = ReturnType<typeof streetNetwork>
 
 // bordure abaissée à 2 cm au droit des passages, avec une pente d'un mètre de chaque côté
-export function kerbAt(net: Network, road: Road, s: number) {
+export function kerbAt(net: Network, road: Road, s: number, side?: number) {
+  const garages = side && !ROUTES_OFF ? RELEVES[net.sector.id]?.[road.index]?.fiche?.garages : undefined
+  if (garages?.some(([g, c, large]) => c === side && Math.abs(g - s) < large / 2)) return 0.025 // bateau devant un garage
   const d = Math.min(Infinity, ...(net.crossings.get(road.id) ?? []).filter((c) => c.zebra !== false).map((c) => Math.abs(c.at - s)))
   return 0.02 + (KERB - 0.02) * Math.max(0, Math.min(1, d - 1.6))
 }
@@ -199,7 +201,14 @@ function habillerPont(mesh: Mesh, road: Road, from: number, to: number, p: Pont)
     if (len < 0.05 || Math.abs(b.y - a.y) / len > 0.22) continue
     const cx = (a.x + b.x) / 2, cz = (a.z + b.z) / 2, y = (a.y + b.y) / 2, tx = (b.x - a.x) / len, tz = (b.z - a.z) / len, nx = -tz, nz = tx, ang = Math.atan2(-tz, tx)
     const at = (off: number): [number, number] => [cx + nx * off, cz + nz * off]
-    if (p.fascia > 0) mesh.boxes.push([cx, y - p.fascia / 2 - 0.02, cz, len + 0.05, p.fascia, road.w + 0.5, ang, '#7d7a74'])
+    if (p.fascia > 0 && !p.sousFace) mesh.boxes.push([cx, y - p.fascia / 2 - 0.02, cz, len + 0.05, p.fascia, road.w + 0.5, ang, '#7d7a74'])
+    else if (p.fascia > 0) { // dalle visible d'en dessous : faces inclinées d'un seul tenant (des boîtes à plat feraient des marches)
+      const w = half + 0.25, bas = p.fascia + 0.02
+      const c = (f: typeof a, o: number, dy: number): Corner => [f.x + nx * o, f.y - dy, f.z + nz * o]
+      quad(mesh, 'caniveau', c(a, -w, bas), c(b, -w, bas), c(b, w, bas), c(a, w, bas), 0.95)
+      quad(mesh, 'caniveau', c(a, w, bas), c(b, w, bas), c(b, -w, bas), c(a, -w, bas), 0.95)
+      for (const o of [-w, w]) { quad(mesh, 'caniveau', c(a, o, bas), c(b, o, bas), c(b, o, 0.02), c(a, o, 0.02), 1, true); quad(mesh, 'caniveau', c(a, o, 0.02), c(b, o, 0.02), c(b, o, bas), c(a, o, bas), 1, true) }
+    }
     for (const side of p.cotes ?? [-1, 1]) {
       const [tx0, tz0] = at(side * (half - p.trottoir / 2)), [gx, gz] = at(side * (half - 0.05))
       if (p.bande) { const [bx, bz] = at(side * (half - p.garde.haut * 0 - p.bande.largeur / 2 - 0.15)); mesh.boxes.push([bx, y + 0.05, bz, len + 0.03, 0.05, p.bande.largeur, ang, p.bande.couleur]) }
@@ -275,9 +284,9 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   const widths = [-1, 1].map((side) => Array.from({ length: steps + 1 }, (_, i) => walkWidth(net, road, from + (to - from) * i / steps, side)))
   // pilote, haut de la rue de Lille (photo 20 : trottoir bas) : bordure de 3 cm (hauteur estimée) pour ne plus monter dans les portes
   const middle = frame(road, road.length / 2), lille = streetDistance(middle.x, middle.z) <= 2
-  const kerb = (v: number) => { const f = frame(road, v); return lille && pilotAt(sector.id, f.x, f.z) && step2(sector.id, f.x, f.z) ? Math.min(0.03, kerbAt(net, road, v)) : kerbAt(net, road, v) }
+  const kerb = (v: number, side?: number) => { const f = frame(road, v); return lille && pilotAt(sector.id, f.x, f.z) && step2(sector.id, f.x, f.z) ? Math.min(0.03, kerbAt(net, road, v)) : kerbAt(net, road, v, side) }
   const top = ROAD + (lille && pilotAt(sector.id, middle.x, middle.z) && step2(sector.id, middle.x, middle.z) ? 0.03 : KERB)
-  const lifted = (v: number) => ROAD + kerb(v)
+  const lifted = (v: number, side?: number) => ROAD + kerb(v, side)
   for (let i = 0; i < steps; i++) {
     const a = from + (to - from) * i / steps, b = from + (to - from) * (i + 1) / steps
     const here = frame(road, (a + b) / 2)
@@ -318,7 +327,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
         if (w1) { to1 = inside; w2 = w } else { from1 = inside; w1 = w }
       }
       if (manual((from1 + to1) / 2, side * (half + 0.5))) continue
-      const inner = side * (half + 0.15), la = lifted(from1), lb = lifted(to1)
+      const inner = side * (half + 0.15), la = lifted(from1, side), lb = lifted(to1, side)
       if (paved((from1 + to1) / 2, side * (half + 0.5))) { quad(mesh, 'pave_lille', point(from1, side * half, ROAD), point(from1, side * (half + w1), ROAD), point(to1, side * (half + w2), ROAD), point(to1, side * half, ROAD)); continue }
       const pv = pavementOf(side), lane = pisteDe(releve, side)?.type === 'separee' && dansPortee(pisteDe(releve, side)!, (from1 + to1) / 2) ? pisteDe(releve, side) : undefined
       // piste cyclable séparée : surface propre entre la bordure et le trottoir, filet de séparation, puis le trottoir restant
@@ -433,6 +442,28 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       } else if (type !== 'H') box(c, o, h / 2, long, h, ep, tone) // les haies sont en feuillage (hd.ts)
       obstacle(c, o, 0.2)
     }
+    // herbe des accotements et talus : posée sur le relief (la photo aérienne y donne un aplat gris)
+    for (const [side, de, a, large] of fiche.herbe ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
+      const fin = Math.min(a, s + 2)
+      const coin = (v: number, plus: number): Corner => { const f = frame(road, v), o = side * (half + Math.max(1.3, walkWidth(net, road, v, side)) + 0.05 + plus), x = f.x + f.nx * o, z = f.z + f.nz * o; return [x, soilAt(sector, x, z) + 0.05, z] }
+      for (let k = 0; k < large; k += 2) {
+        const q = [coin(s, k), coin(s, Math.min(large, k + 2)), coin(fin, Math.min(large, k + 2)), coin(fin, k)] as const
+        if (q.some(([x, , z]) => net.inBuilding(x, z) || net.onRoad(x, z, road.id, 1))) break
+        if (side > 0) quad(mesh, 'herbe', q[0], q[1], q[2], q[3]); else quad(mesh, 'herbe', q[3], q[2], q[1], q[0])
+      }
+    }
+    const sous = fiche.passage
+    if (sous) { // culées en béton (joints de coffrage) et murs en aile ; la dalle est celle du pont (ponts-routiers.ts)
+      const debut = sous.s - sous.long / 2, fin = sous.s + sous.long / 2
+      for (let s = Math.max(Math.ceil(from), Math.floor(debut - 4)); s < Math.min(to, fin + 4); s++) {
+        const c = s + 0.5, hors = Math.max(0, debut - c, c - fin), h = sous.haut - (sous.haut - 1.1) * Math.min(1, hors / 4)
+        for (const side of [-1, 1]) {
+          box(c, side * (half + 1.75), (h + 0.2) / 2, 1.02, h + 0.2, 0.4, s % 2 ? '#bdb8ab' : '#b6b1a4')
+          if (s % 2 === 0) box(s, side * (half + 1.53), h / 2, 0.05, h, 0.03, '#8d887d')
+          obstacle(c, side * (half + 2.4), 0.9)
+        }
+      }
+    }
     const poteaux = fiche.objets.filter(([t]) => t === 'P' || t === 'PL')
     for (const [type, s, side] of fiche.objets) {
       if (s < from || s >= to) continue
@@ -447,7 +478,6 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       else if (type === 'G') { for (const k of [-0.9, 0, 0.9]) box(s + k, bord, top + 0.55, 0.06, 1.1, 0.06, '#2456a8'); for (const h of [0.65, 1.08]) box(s, bord, top + h, 1.85, 0.06, 0.05, '#2456a8') }
       else if (type === 'S') { box(s, bord, top + 1.2, 0.07, 2.4, 0.07, '#8d9297'); box(s, bord, top + 2.3, 0.05, 0.6, 0.6, '#1f55a8'); obstacle(s, bord, 0.06) }
       else if (type === 'L') { const o = side * (half + 1); box(s, o, 4, 0.14, 8, 0.14, '#9aa0a3'); obstacle(s, o, 0.2) }
-      else if (type === 'C') { const o = side * (half + 1.75); box(s, o, 2.3, 2.05, 4.6, 0.35, '#a6a196'); obstacle(s, side * (half + 2.4), 0.9) }
       else if (type === 'T') { box(s, mur - side * 0.25, top + 0.52, 0.6, 0.98, 0.55, '#3c3f43'); box(s, mur - side * 0.25, top + 1.05, 0.66, 0.08, 0.62, '#55595e') }
     }
   }
