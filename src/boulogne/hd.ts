@@ -1,4 +1,5 @@
 // Rendu des bâtiments détaillés : matériaux partagés, détail près du joueur, volumes texturés plus loin.
+import { SANS_TOUFFES, caseTouffe } from './herbe.ts'
 import * as THREE from 'three'
 import { DEGAGE } from './rues-fiches/le-portel.ts'
 import { RELEVES, ROUTES_OFF as FICHES_OFF } from './releves-routes.ts'
@@ -583,6 +584,14 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     }
   }
   if (!FICHES_OFF) { const libre = (o: { x: number; z: number }) => DEGAGE.every(([x, z, r]) => Math.hypot(o.x - x, o.z - z) > r); items.trees = items.trees.filter(libre); items.props = items.props.filter(libre) }
+  for (const { road, fiche } of fiches) for (const [s, side, textes] of fiche.panneaux ?? []) {
+    const f = frame(road, s), o = side * (road.w / 2 + Math.max(1.3, walkWidth(net, road, s, side)) + 0.1), x = f.x + f.nx * o, z = f.z + f.nz * o
+    textes.forEach((text, i) => { for (const retour of [0, Math.PI]) city.signs.push({ x, y: surfaceAt(sector, x, z) + 2.55 - i * 0.28, z, angle: Math.atan2(f.dx, f.dz) + retour, text, kind: 'public', width: 1.8 }) })
+  }
+  for (const { road } of fiches) for (let s = 0; s < road.length; s += 0.4) {
+    const f = frame(road, s)
+    for (let o = -road.w / 2 - 0.3; o <= road.w / 2 + 0.3; o += 0.4) SANS_TOUFFES.add(caseTouffe(f.x + f.nx * o, f.z + f.nz * o))
+  }
   const registre = capturer(items.trees, items.props, items.cars, city.lamps)
   const origine = { trees: [...items.trees], props: [...items.props], cars: [...items.cars], lamps: [...city.lamps] }
   const yAt = (x: number, z: number) => surfaceAt(sector, x, z) + (net.onRoad(x, z) ? ROAD : net.onWalk(x, z))

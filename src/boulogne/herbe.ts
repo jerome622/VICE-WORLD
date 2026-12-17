@@ -1,5 +1,6 @@
 // Herbe en volume autour du joueur : des touffes (3 lames croisées) posées seulement là où le sol photo est vert.
 // shortcut: lecture du vert sur une image de 256 px par secteur (2 m par pixel), les pelouses de moins de 4 m n'ont pas de touffes.
+import { HERBE_HAUTE } from './rues-fiches/le-portel.ts'
 import * as THREE from 'three'
 
 type Ground = { x: number; z: number; image: CanvasImageSource & { width: number; height: number }; size: number; surface: (x: number, z: number) => number }
@@ -7,6 +8,10 @@ const RADIUS = 18, STEP = 0.42, MOVE = 4
 
 import { inGiratoire } from './giratoires.ts'
 import { CENTRE as GAMBETTA } from './gambetta.ts'
+
+// cases de 0,5 m couvertes par la chaussée d'une rue à fiche : pas de touffes dessus (la photo aérienne est décalée)
+export const SANS_TOUFFES = new Set<string>()
+export const caseTouffe = (x: number, z: number) => `${Math.round(x * 2)},${Math.round(z * 2)}`
 
 export function createGrass(scene: THREE.Scene, find: (x: number, z: number) => Ground | null) {
   // une touffe : cinq fines lames qui s'écartent en éventail, pointes courbées vers l'extérieur (y de 0 à 1)
@@ -55,7 +60,7 @@ export function createGrass(scene: THREE.Scene, find: (x: number, z: number) => 
     const o = (j * N + i) * 4, r = data[o]!, gr = data[o + 1]!, b = data[o + 2]!
     return gr > 35 && gr >= r * 0.98 && gr > b * 1.1
   }
-  let retry = 0
+  let retry = 0, connues = 0
   const at = new THREE.Vector2(1e9, 1e9), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), color = new THREE.Color()
   const hash = (a: number, b: number) => { const v = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return v - Math.floor(v) }
   return {
@@ -65,17 +70,19 @@ export function createGrass(scene: THREE.Scene, find: (x: number, z: number) => 
       mesh.visible = wanted
       if (!wanted) return
       const { x, z } = camera.position
-      if (Math.hypot(x - at.x, z - at.y) < MOVE || now < retry) return
+      if ((Math.hypot(x - at.x, z - at.y) < MOVE && SANS_TOUFFES.size === connues) || now < retry) return
+      connues = SANS_TOUFFES.size // une chaussée vient d'être dessinée : on repose l'herbe
       let n = 0
       for (let gx = Math.floor((x - RADIUS) / STEP); gx <= Math.floor((x + RADIUS) / STEP) && n < MAX; gx++) for (let gz = Math.floor((z - RADIUS) / STEP); gz <= Math.floor((z + RADIUS) / STEP) && n < MAX; gz++) {
         const px = (gx + hash(gx, gz)) * STEP, pz = (gz + hash(gz, gx + 9)) * STEP
         const d = Math.hypot(px - x, pz - z)
         if (d > RADIUS) continue
         const g = find(px, pz)
-        if (!g || inGiratoire(px, pz) || Math.hypot(px - GAMBETTA[0], pz - GAMBETTA[1]) < 13 || !greenAt(g, px, pz)) continue
+        if (!g || SANS_TOUFFES.has(caseTouffe(px, pz)) || inGiratoire(px, pz) || Math.hypot(px - GAMBETTA[0], pz - GAMBETTA[1]) < 13 || !greenAt(g, px, pz)) continue
         const fade = Math.min(1, (RADIUS - d) / 6), h = (0.2 + hash(gx + 3, gz) * 0.3) * fade
+        const haute = HERBE_HAUTE.some(([x0, z0]) => Math.hypot(px - x0, pz - z0) < 26) ? 1.35 : 1 // accotements non fauchés (relevé)
         q.setFromEuler(e.set(0, hash(gx, gz + 5) * 6.28, 0))
-        m.compose(new THREE.Vector3(px, g.surface(px, pz), pz), q, new THREE.Vector3(1, h, 1))
+        m.compose(new THREE.Vector3(px, g.surface(px, pz), pz), q, new THREE.Vector3(1, h * haute, 1))
         mesh.setMatrixAt(n, m)
         mesh.setColorAt(n, color.setHSL(0.2 + hash(gz, gx) * 0.07, 0.65 + hash(gx, gx + gz) * 0.2, 0.08 + hash(gx + gz, gz) * 0.08))
         n++

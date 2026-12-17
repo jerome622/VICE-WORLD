@@ -31,10 +31,10 @@ export const SAINT_MICHEL: Record<string, Record<number, Releve>> = {
 }
 
 // Chemin de Gravois (Outreau / Équihen), Street View 2024 : campagne, aucun passage piéton sur les vues ; grands lampadaires au nord.
-const G = (objets: Releve['fiche'] extends infer F ? F extends { objets: infer O } ? O : never : never = []): Releve => ({ fiche: { sansPassages: true, objets } })
+const G = (objets: NonNullable<Releve['fiche']>['objets'] = [], plus: Partial<NonNullable<Releve['fiche']>> = {}, long = 600): Releve => ({ fiche: { sansPassages: true, objets, herbe: [[-1, 0, long, 6], [1, 0, long, 6]], ...plus } })
 export const GRAVOIS: Record<string, Record<number, Releve>> = {
   '1198_14133': {
-    4: G([['L', 10, -1]]), 5: G(), 8: G(), 9: G(), 10: G([['L', 20, -1], ['L', 60, -1], ['L', 100, -1]]), 11: G([['L', 30, -1], ['L', 70, -1]]),
+    4: G([['L', 10, -1]], { clotures: [[1, 'F', 0, 20]], panneaux: [[3, 1, ['BOULOGNE', 'Service des Mines C.A.T.']]] }), 5: G(), 8: G(), 9: G(), 10: G([['L', 20, -1], ['L', 60, -1], ['L', 100, -1]]), 11: G([['L', 30, -1], ['L', 70, -1]], { clotures: [[-1, 'F', 0, 80]] }),
     15: G([['L', 28, -1]]), 17: G(), 20: G([['L', 40, -1], ['L', 90, -1]]), 22: G(), 23: G(),
   },
   '1199_14131': { 4: G() },
@@ -43,3 +43,8 @@ export const GRAVOIS: Record<string, Record<number, Releve>> = {
 
 // zones à dégager (x, z, rayon) : végétation automatique d'un secteur voisin qui mord sur une rue à fiche
 export const DEGAGE: Array<[number, number, number]> = [[-1770, 2851, 9], [-1756, 2850.5, 4.5]]
+
+// herbe non fauchée des accotements (Chemin de Gravois, points de relevé tous les 40 m)
+export const HERBE_HAUTE: Array<[number, number]> = [[-1940, 3810], [-1931, 3856], [-1913, 3904], [-1898, 3941], [-1881, 3977], [-1871, 4001], [-1857, 4039], [-1843, 4076], [-1829, 4113], [-1812, 4158], [-1798, 4196], [-1784, 4233], [-1771, 4271], [-1758, 4309], [-1737, 4369], [-1725, 4407], [-1714, 4446], [-1706, 4485], [-1699, 4524], [-1692, 4578], [-1689, 4617], [-1685, 4657], [-1682, 4697], [-1678, 4737], [-1674, 4777], [-1669, 4816], [-1663, 4856], [-1658, 4896], [-1653, 4935], [-1646, 4975], [-1634, 5013], [-1618, 5050]]
+// passages piétons dessinés par les données sur des voies voisines, absents de Street View
+export const SANS_PASSAGES: Array<[number, number, number]> = [[-1931.5, 3856.6, 60], [-1940.3, 3810.1, 60]]
