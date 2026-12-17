@@ -468,7 +468,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       const coin = (v: number, plus: number): Corner => { const f = frame(road, v), o = side * (half + (walkWidth(net, road, v, side) || 0.25) + 0.05 + ecart + plus), x = f.x + f.nx * o, z = f.z + f.nz * o; return [x, soilAt(sector, x, z) + (matiere === 'herbe' ? 0.05 : 0.08), z] }
       for (let k = 0; k < large; k += 2) {
         const q = [coin(s, k), coin(s, Math.min(large, k + 2)), coin(fin, Math.min(large, k + 2)), coin(fin, k)] as const
-        if (q.some(([x, , z]) => net.inBuilding(x, z) || net.onRoad(x, z, road.id, 1))) break
+        if (q.some(([x, , z]) => net.inBuilding(x, z) || net.onRoad(x, z, road.id, large < 2 ? 0 : 1))) break // bande étroite : elle peut longer une autre voie
         if (side > 0) quad(mesh, matiere, q[0], q[1], q[2], q[3]); else quad(mesh, matiere, q[3], q[2], q[1], q[0])
       }
     }
