@@ -584,8 +584,8 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     items.trees = items.trees.filter((t) => axe.every((f) => Math.hypot(t.x - f.x, t.z - f.z) > road.w / 2 + 1.8))
     items.props = items.props.filter((t) => axe.every((f, i) => { const side = (t.x - f.x) * f.nx + (t.z - f.z) * f.nz > 0 ? 1 : -1; return Math.hypot(t.x - f.x, t.z - f.z) > road.w / 2 + Math.max(1.3, walkWidth(net, road, i * 4, side)) + 0.6 }))
     if (fiche.passage) { const f = frame(road, fiche.passage.s); items.trees = items.trees.filter((t) => Math.hypot(t.x - f.x, t.z - f.z) > 11) } // la cime traversait le mur du pont
-    for (const [side, type, de, a] of fiche.clotures ?? []) if (type === 'H') for (let s = de; s < Math.min(a, road.length); s += 0.6) {
-      const f = frame(road, s), o = side * (road.w / 2 + Math.max(1.3, walkWidth(net, road, s, side)) + 0.6), x = f.x + f.nx * o, z = f.z + f.nz * o
+    for (const [side, type, de, a, ecart = 0] of fiche.clotures ?? []) if (type === 'H') for (let s = de; s < Math.min(a, road.length); s += 0.6) {
+      const f = frame(road, s), o = side * (road.w / 2 + Math.max(1.3, walkWidth(net, road, s, side)) + 0.6 + ecart), x = f.x + f.nx * o, z = f.z + f.nz * o
       if (!net.inBuilding(x, z) && !net.onRoad(x, z, road.id, 2)) items.props.push({ x, y: surfaceAt(sector, x, z), z, angle: Math.abs(Math.sin(s * 12.9898) * 43758.5453) % 6.28, kind: 'haie' })
     }
     for (const [type, s, side] of fiche.objets) if (type === 'PL' || type === 'M' || type === 'L') {

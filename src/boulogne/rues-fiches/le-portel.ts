@@ -73,3 +73,33 @@ export const CAP: Record<string, Record<number, Releve>> = {
     68: bourg({ objets: [['L', 20, 1], ['L', 60, 1]], clotures: [[1, 'M', 10, 40], [-1, 'W', 40, 70]] }),
   },
 }
+
+// Boulevard de la Liberté, partie sud (Outreau puis Le Portel), Street View juin 2025, deux sens : pointillés le long des bords, herbe puis trottoir décalé.
+type H = NonNullable<F['herbe']>
+type C = NonNullable<F['clotures']>
+// côté : herbe, trottoir d'enrobé en retrait, herbe
+const bande = (long: number): H => [-1, 1].flatMap((c): H => [[c, 0, long, 2, 0.7], [c, 0, long, 1.6, 2.7, 'allee'], [c, 0, long, 5, 4.3]])
+const lib = (long: number, clotures: C = [], plus: Partial<F> = {}): Releve => ({ trottoir: 'aucun', axe: false, chaussee: { largeur: 7 }, fiche: { rives: true, objets: [['L', long / 2, -1]], herbe: bande(long), clotures, ...plus } })
+const parc = (long: number): C[number] => [-1, 'G', 0, long, 3.2]
+const haie = (long: number): C[number] => [1, 'H', 0, long, 3]
+const glissieres = (de: number, a: number): C => [[-1, 'Q', de, a], [1, 'Q', de, a]]
+
+export const LIBERTE: Record<string, Record<number, Releve>> = {
+  '1198_14136': {
+    47: lib(83, [parc(83), [1, 'W', 0, 83, 3]]),
+    45: lib(105, [haie(105)], { velos: [[55, 1], [90, -1]] }),
+    38: lib(40, [parc(40), haie(40)]),
+    1: lib(31, [parc(31), [1, 'H', 9, 31, 3]]),
+    22: lib(53, [[1, 'H', 0, 44, 3]]),
+    18: lib(93, [haie(93)]),
+    4: lib(34, [[1, 'B', 0, 34, 3]]),
+  },
+  '1198_14135': { 15: lib(102, [...glissieres(40, 102), parc(102)]) },
+  '1199_14135': {
+    33: lib(105, [...glissieres(0, 30), haie(105)]),
+    19: { fiche: { objets: [['A', 15, -1], ['A', 28, 1], ['A', 40, -1], ['A', 52, 1]], herbe: [[-1, 0, 61, 6], [1, 0, 61, 6]] } },
+  },
+  '1199_14137': {
+    55: lib(193, [[-1, 'D', 130, 193, 3], [1, 'C', 60, 180, 3]], { rives: true, objets: [['L', 40, -1], ['L', 90, -1], ['L', 150, -1]], arbres: [[1, 2, 130, 9, 6.5, 1.5]] }),
+  },
+}

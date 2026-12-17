@@ -447,9 +447,9 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       for (const u of [s, s + 0.9]) { for (const v of [u, u + 0.5]) mark(v, v + 0.07, o - 0.28, o + 0.28); for (const k of [-0.28, 0.21]) mark(u, u + 0.57, o + k, o + k + 0.07) }
       mark(s + 0.5, s + 0.95, o - 0.035, o + 0.035)
     }
-    const BORD = { H: ['#33442a', 1.15, 0.5], M: ['#9a9284', 0.8, 0.25], B: ['#9b5a43', 0.85, 0.22], W: ['#dcd9d1', 0.9, 0.22], C: ['#eceae4', 1.0, 0.07], G: ['#2f5a41', 1.3, 0.04], V: ['#1f6b4c', 1.5, 0.08], D: ['#3d424c', 1.5, 0.1], F: ['#7a6a4c', 1.1, 0.14], R: ['#7a5f42', 1.0, 0.1] } as const
-    for (const [side, type, de, a] of fiche.clotures ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
-      const long = Math.min(2, a - s), c = s + long / 2, o = side * (half + Math.max(1.3, walkWidth(net, road, c, side)) + 0.25)
+    const BORD = { H: ['#33442a', 1.15, 0.5], M: ['#9a9284', 0.8, 0.25], B: ['#9b5a43', 0.85, 0.22], W: ['#dcd9d1', 0.9, 0.22], C: ['#eceae4', 1.0, 0.07], G: ['#2f5a41', 1.3, 0.04], V: ['#1f6b4c', 1.5, 0.08], D: ['#3d424c', 1.5, 0.1], F: ['#7a6a4c', 1.1, 0.14], R: ['#7a5f42', 1.0, 0.1], Q: ['#b9bec2', 0.75, 0.08] } as const
+    for (const [side, type, de, a, ecart = 0] of fiche.clotures ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
+      const long = Math.min(2, a - s), c = s + long / 2, o = side * (half + Math.max(1.3, walkWidth(net, road, c, side)) + 0.25 + ecart)
       const f = frame(road, c), x = f.x + f.nx * o, z = f.z + f.nz * o
       if (!clearOf(c, 4) || net.inBuilding(x, z) || net.onRoad(x, z, road.id, type === 'F' ? 0.2 : 2)) continue // portails des carrefours, façades et autres voies
       const [tone, h, ep] = BORD[type]
@@ -459,6 +459,8 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       } else if (type === 'R') { // poteaux de bois et deux lisses
         box(s, o, h / 2, 0.14, h, 0.14, tone)
         for (const y of [0.45, 0.9]) box(c, o, y, long, 0.1, 0.06, tone)
+      } else if (type === 'Q') { // glissière : poteaux et une lame
+        box(s, o, 0.35, 0.08, 0.7, 0.08, tone); box(c, o, 0.6, long, 0.3, 0.05, tone)
       } else if (type === 'C' || type === 'G') { // ajouré : lisses et poteaux
         for (let k = 0; k < long; k += type === 'C' ? 0.25 : 2) box(s + k, o, h / 2, type === 'C' ? 0.07 : 0.05, h, ep, tone)
         for (const y of type === 'C' ? [0.35, 0.85] : [0.25, 0.75, h]) box(c, o, y, long, 0.05, 0.04, tone)
