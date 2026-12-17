@@ -11,6 +11,7 @@ import { dayGlow, glow, litWindows, neutralRoad, night, weather } from './graphi
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
 import { dessiner, giratoiresDu, inGiratoire } from './giratoires.ts'
+import { marques, rangees } from './marques.ts'
 import { inPlace, placeDetails, placeMesh, placeNear, placeOn, saintJeanDetails } from './place.ts'
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
 import { commerceObstacles, commerceSigns } from './commerces.ts'
@@ -529,6 +530,10 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     dessiner(g, shape, sector, ROAD)
     fixe(shape)
   }
+  items.trees.push(...rangees(net, sector))
+  const peint = emptyMesh()
+  marques(peint, sector)
+  if (peint.surfaces.size) fixe(peint)
   const placeCars = new Set<unknown>(), rueCars = new Set<unknown>() // rueCars : voitures fixes de la rue Saint-Jean, jamais rendues conduisibles
   if (placeOn(sector.id)) {
     // place de la Résistance tracée à la main : plus rien d'automatique à l'intérieur (voitures, arbres, mobilier, passants)

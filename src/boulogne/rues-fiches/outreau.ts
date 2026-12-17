@@ -12,6 +12,7 @@ const deux = (large: number): NonNullable<Fiche['herbe']> => [[-1, 0, 600, large
 const rouge = (cote: 'gauche' | 'droite'): Releve['piste'] => ({ cote, type: 'separee', largeur: 1.8, couleur: 'rouge', force: true })
 const sombre: Releve['piste'] = { cote: 'droite', type: 'bande', largeur: 1.5 }
 // boulevard à deux chaussées : piste à droite du sens de marche, terre-plein en herbe ; une seule des deux chaussées porte les lampadaires
+const tailles = (de: number, a: number): Fiche['objets'] => Array.from({ length: Math.floor((a - de) / 10) + 1 }, (_, i) => ['A', de + i * 10, 1] as ['A', number, number])
 const moitie = (long: number, plus: Partial<Fiche> = {}, lampadaires = true): Releve => t(lampadaires ? lampes(-1, long) : [], deux(4), { rive: 'blanche', piste: sombre, ...plus })
 
 export const SPLINGARD: Record<string, Record<number, Releve>> = {
@@ -21,25 +22,25 @@ export const SPLINGARD: Record<string, Record<number, Releve>> = {
     12: t(lampes(-1, 70), deux(4), { rive: 'blanche', piste: null }),
     18: t(lampes(1, 20), deux(4), { rive: 'blanche' }),
     9: t(lampes(1, 214), deux(4), { rive: 'blanche', clotures: [[1, 'F', 0, 214]] }),
-    0: moitie(86, { clotures: [[1, 'H', 0, 86]] }), 15: moitie(94, {}, false),
+    0: moitie(86, { clotures: [[1, 'H', 0, 86]], objets: [...lampes(-1, 86), ...tailles(6, 86)] }), 15: moitie(94, {}, false),
   },
-  '1198_14135': { 32: moitie(158, { clotures: [[1, 'G', 0, 40], [1, 'W', 40, 80], [1, 'H', 80, 158]] }), 39: moitie(37), 40: moitie(159, {}, false), 14: t(lampes(-1, 35), deux(3), { piste: rouge('droite') }) },
+  '1198_14135': { 32: moitie(158, { objets: [...lampes(-1, 158), ...tailles(104, 156)], clotures: [[1, 'G', 0, 40], [1, 'W', 40, 80], [1, 'H', 80, 158]] }), 39: moitie(37), 40: moitie(159, {}, false), 14: t(lampes(-1, 35), deux(3), { piste: rouge('droite') }) },
   '1199_14135': {
     17: t(lampes(-1, 88), deux(4), { rive: 'blanche' }),
     // quartier des tours : piste rouge à droite, grand talus d'herbe
-    54: t(lampes(-1, 150), [[1, 0, 150, 8]], { largeur: 9, piste: { cote: 'droite', type: 'bande', largeur: 1.8, couleur: 'rouge' } }),
+    54: t(lampes(-1, 150), [[1, 0, 150, 8]], { arbres: [[1, 8, 45, 9, 9, 1.9], [-1, 0, 40, 10, 9, 1.7]], largeur: 9, piste: { cote: 'droite', type: 'bande', largeur: 1.8, couleur: 'rouge' } }),
     20: t(lampes(-1, 18), [[1, 0, 18, 6]], { largeur: 7, caniveau: 'beton' }),
-    29: t(lampes(-1, 117), [[1, 0, 117, 6]], { largeur: 6.5, rives: true }),
-    5: t(lampes(-1, 89), [[1, 0, 89, 6]], { largeur: 6.5, rives: true }),
+    29: t(lampes(-1, 117), [[1, 0, 117, 6]], { arbres: [[1, 0, 117, 10, 6.5, 1.7]], largeur: 6.5, rives: true }),
+    5: t(lampes(-1, 89), [[1, 0, 89, 6]], { arbres: [[1, 0, 89, 12, 7, 1.6]], largeur: 6.5, rives: true }),
   },
   '1199_14136': {
-    27: t(lampes(-1, 96), deux(4), { largeur: 6.5, piste: rouge('droite'), clotures: [[-1, 'H', 0, 96]] }),
-    28: t(lampes(-1, 41), deux(4), { largeur: 6.5 }),
+    27: t(lampes(-1, 96), deux(4), { arbres: [[1, 4, 96, 11, 6, 1.8]], largeur: 6.5, piste: rouge('droite'), clotures: [[-1, 'H', 0, 96]] }),
+    28: t(lampes(-1, 41), deux(4), { arbres: [[-1, 4, 41, 13, 7, 1.5], [1, 6, 41, 14, 7, 1.5]], largeur: 6.5 }),
   },
   // entrée de ville : piste rouge à gauche, barrières bleues au carrefour
   '1200_14136': {
     57: t([...lampes(1, 179), ...Array.from({ length: 12 }, (_, i) => ['G', 4 + i * 2.4, -1] as ['G', number, number]), ...Array.from({ length: 12 }, (_, i) => ['G', 4 + i * 2.4, 1] as ['G', number, number])],
-      [[-1, 90, 179, 4]]),
+      [[-1, 90, 179, 4]], { arbres: [[-1, 90, 170, 12, 5.5, 1.2]] }),
   },
 }
 

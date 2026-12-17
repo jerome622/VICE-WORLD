@@ -482,6 +482,15 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       } else if (type === 'B') { box(s, bord, top + 0.3, 0.2, 0.6, 0.2, '#1f4c9a'); box(s, bord, top + 0.66, 0.28, 0.12, 0.28, '#1f4c9a'); obstacle(s, bord, 0.12) }
       else if (type === 'G') { for (const k of [-0.9, 0, 0.9]) box(s + k, bord, top + 0.55, 0.06, 1.1, 0.06, '#2456a8'); for (const h of [0.65, 1.08]) box(s, bord, top + h, 1.85, 0.06, 0.05, '#2456a8') }
       else if (type === 'S') { box(s, bord, top + 1.2, 0.07, 2.4, 0.07, '#8d9297'); box(s, bord, top + 2.3, 0.05, 0.6, 0.6, '#1f55a8'); obstacle(s, bord, 0.06) }
+      else if (type === 'A') { // platane taillé : tronc nu et charpentières courtes terminées par des têtes
+        const o = side * (half + 4)
+        box(s, o, 1.6, 0.34, 3.2, 0.34, '#6b604d')
+        for (const [ds, dv, h] of [[-0.9, -0.2, 4.6], [-0.35, 0.45, 5.1], [0.3, -0.5, 5.3], [0.85, 0.25, 4.8], [0.05, 0.05, 5.6]] as const) {
+          for (let k = 0; k < 6; k++) { const t = (k + 0.5) / 6; box(s + ds * t, o + dv * t, 3.1 + (h - 3.1) * t, 0.13, (h - 3.1) / 6 + 0.12, 0.13, '#5d5342') }
+          box(s + ds, o + dv, h, 0.24, 0.22, 0.24, '#4e4536')
+        }
+        obstacle(s, o, 0.25)
+      }
       else if (type === 'L') { const o = side * (half + 1); box(s, o, 4, 0.14, 8, 0.14, '#9aa0a3'); obstacle(s, o, 0.2) }
       else if (type === 'T') { box(s, mur - side * 0.25, top + 0.52, 0.6, 0.98, 0.55, '#3c3f43'); box(s, mur - side * 0.25, top + 1.05, 0.66, 0.08, 0.62, '#55595e') }
     }

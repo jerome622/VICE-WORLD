@@ -1,0 +1,65 @@
+// Marquages relevés à leur place exacte sur la photo aérienne IGN, et grands arbres en rangée des fiches de rue.
+// Z zigzag jaune d'arrêt de bus, V bande verte à triangles (traversée cyclable), C pictogramme vélo et flèche, F flèche « tourne à gauche ».
+import type { Mesh } from './batiments.ts'
+import { surfaceAt, type Sector } from './data.ts'
+import { drape, soilAt } from './sol.ts'
+import { RELEVES } from './releves-routes.ts'
+import { ROAD, frame, type Network } from './rues.ts'
+
+type Marque = [genre: 'Z' | 'V' | 'C' | 'F', x1: number, z1: number, x2: number, z2: number]
+export const MARQUES: Record<string, Marque[]> = {
+// début relevés
+  '1198_14134': [['Z', -1896.8, 3547.5, -1901.8, 3557.9], ['Z', -1857.9, 3479.4, -1864.2, 3492.4], ['F', -1923.0, 3618.0, -1922.0, 3615.2], ['C', -1827.2, 3374.9, -1828.0, 3377.8], ['C', -1841.8, 3386.2, -1842.6, 3389.1], ['C', -1825.0, 3323.5, -1825.2, 3326.5], ['C', -1819.0, 3295.8, -1819.2, 3298.8], ['C', -1818.8, 3268.2, -1819.0, 3271.2]],
+  '1198_14135': [['V', -1766.0, 3131.1, -1763.2, 3135.6], ['C', -1817.0, 3240.7, -1817.2, 3243.7], ['C', -1813.3, 3213.8, -1813.8, 3216.8], ['C', -1807.2, 3187.6, -1808.2, 3190.4], ['C', -1783.6, 3129.7, -1785.0, 3132.4], ['C', -1775.7, 3117.1, -1777.5, 3119.5]],
+  '1199_14135': [['Z', -1561.7, 2928.1, -1557.4, 2924.8], ['Z', -1554.2, 2921.4, -1549.7, 2917.9], ['V', -1709.1, 3059.7, -1701.2, 3052.2], ['V', -1673.1, 3015.2, -1669.0, 3023.9], ['V', -1673.0, 3017.6, -1669.4, 3024.1], ['V', -1644.8, 3009.3, -1652.2, 3016.1], ['V', -1518.5, 2894.7, -1526.0, 2901.4], ['V', -1427.7, 2816.5, -1417.7, 2807.8], ['V', -1427.6, 2815.8, -1420.1, 2809.8]],
+  '1199_14136': [['V', -1323.7, 2714.4, -1330.0, 2721.4], ['V', -1336.7, 2718.9, -1341.2, 2723.7]],
+// fin relevés
+}
+
+export function marques(mesh: Mesh, sector: Sector) {
+  const raw = new Map() as Mesh['surfaces']
+  for (const [genre, x1, z1, x2, z2] of MARQUES[sector.id] ?? []) {
+    const long = Math.hypot(x2 - x1, z2 - z1), ux = (x2 - x1) / long, uz = (z2 - z1) / long
+    // u : le long du marquage, v : en travers (positif à droite du sens)
+    const at = (u: number, v: number) => [x1 + ux * u - uz * v, z1 + uz * u + ux * v] as const
+    const tri = (name: string, lift: number, ...p: Array<readonly [number, number]>) => {
+      const s = raw.get(name) ?? raw.set(name, { positions: [], uvs: [], colors: [] }).get(name)!
+      const [a, b, c] = p as [readonly [number, number], readonly [number, number], readonly [number, number]]
+      for (const [x, z] of (b[1] - a[1]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[1] - a[1]) > 0 ? [a, b, c] : [a, c, b]) { s.positions.push(x, soilAt(sector, x, z) + ROAD + lift, z); s.uvs.push(x, z); s.colors.push(1, 1, 1) }
+    }
+    // bande de (u1, v1) à (u2, v2), coupée tous les 2 m pour suivre le relief
+    const bande = (name: string, u1: number, v1: number, u2: number, v2: number, large: number, lift = 0.016) => {
+      const l = Math.hypot(u2 - u1, v2 - v1), n = Math.ceil(l / 2), pu = -(v2 - v1) / l * large / 2, pv = (u2 - u1) / l * large / 2
+      for (let i = 0; i < n; i++) {
+        const [a, b] = [i / n, (i + 1) / n].map((t) => [u1 + (u2 - u1) * t, v1 + (v2 - v1) * t]) as [number[], number[]]
+        const q = [at(a[0]! + pu, a[1]! + pv), at(b[0]! + pu, b[1]! + pv), at(b[0]! - pu, b[1]! - pv), at(a[0]! - pu, a[1]! - pv)] as const
+        tri(name, lift, q[0], q[1], q[2]); tri(name, lift, q[0], q[2], q[3])
+      }
+    }
+    if (genre === 'Z') {
+      const n = Math.max(2, Math.round(long / 2.4))
+      bande('peinture_jaune', 0, -1, long, -1, 0.1)
+      for (let i = 0; i < n; i++) bande('peinture_jaune', long * i / n, i % 2 ? 1 : -1, long * (i + 1) / n, i % 2 ? -1 : 1, 0.12)
+    } else if (genre === 'V') {
+      bande('velo_vert', 0, 0, long, 0, 2, 0.012)
+      for (let u = 0.3; u + 0.5 < long; u += 1.2) for (const v of [-0.5, 0.5]) tri('peinture', 0.018, at(u, v - 0.3), at(u, v + 0.3), at(u + 0.5, v))
+    } else if (genre === 'F') {
+      bande('peinture', 0, 0, 3, 0, 0.18); tri('peinture', 0.016, at(3, -0.4), at(4, 0), at(3, 0.4))
+      bande('peinture', 1.2, 0, 1.9, -0.7, 0.18); tri('peinture', 0.016, at(1.6, -1), at(2.4, -1.2), at(2.2, -0.4))
+    } else { // vélo (deux roues et le cadre) puis flèche
+      for (const u of [0, 0.9]) { for (const v of [u, u + 0.5]) bande('peinture', v, -0.3, v, 0.3, 0.08); for (const k of [-0.27, 0.27]) bande('peinture', u, k, u + 0.55, k, 0.07) }
+      bande('peinture', 0.5, 0, 0.95, 0, 0.08)
+      bande('peinture', 2, 0, 2.7, 0, 0.12); tri('peinture', 0.016, at(2.7, -0.3), at(3.3, 0), at(2.7, 0.3))
+    }
+  }
+  drape(mesh, raw, sector)
+}
+
+// rangées d'arbres des fiches (`arbres` : côté, de, à, pas, distance à l'axe, taille) ; jamais dans un bâtiment ni sur une autre voie
+export function rangees(net: Network, sector: Sector) {
+  return net.roads.flatMap((road) => (RELEVES[sector.id]?.[road.index]?.fiche?.arbres ?? []).flatMap(([cote, de, a, pas, ecart, taille]) =>
+    Array.from({ length: Math.floor((Math.min(a, road.length) - de) / pas) + 1 }, (_, i) => {
+      const f = frame(road, de + i * pas), x = f.x + f.nx * cote * ecart, z = f.z + f.nz * cote * ecart
+      return { x, y: surfaceAt(sector, x, z), z, size: taille * (0.9 + (i % 3) * 0.1), kind: i % 3, turn: i * 2.4 }
+    }).filter((t) => !net.inBuilding(t.x, t.z) && !net.onRoad(t.x, t.z, road.id, 0.5))))
+}
