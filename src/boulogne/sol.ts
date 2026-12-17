@@ -69,7 +69,8 @@ export function drape(out: Mesh, raw: Mesh['surfaces'], sector: Sector, drop = 0
         return [x, z, s.positions[i * 3 + 1]! - soilAt(sector, x, z), s.uvs[i * 2]!, s.uvs[i * 2 + 1]!, s.colors[i * 3]!, s.colors[i * 3 + 1]!, s.colors[i * 3 + 2]!]
       })
       const inside = tri.every((p) => terrainOf(sector, p[0]!, p[1]!))
-      const here = inside && (sector.emprunte || drapeAt(sector.id, (tri[0]![0]! + tri[1]![0]! + tri[2]![0]!) / 3, (tri[0]![1]! + tri[1]![1]! + tri[2]![1]!) / 3))
+      const cx = (tri[0]![0]! + tri[1]![0]! + tri[2]![0]!) / 3, cz = (tri[0]![1]! + tri[1]![1]! + tri[2]![1]!) / 3
+      const here = inside && (sector.recoupe || (sector.emprunte && !within(sector, cx, cz)) || drapeAt(sector.id, cx, cz))
       if (!here) {
         for (let i = k; i < k + 3; i++) { to.positions.push(...s.positions.slice(i * 3, i * 3 + 3)); to.uvs.push(s.uvs[i * 2]!, s.uvs[i * 2 + 1]!); to.colors.push(...s.colors.slice(i * 3, i * 3 + 3)) }
         continue

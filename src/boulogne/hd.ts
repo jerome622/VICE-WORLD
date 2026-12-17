@@ -456,6 +456,10 @@ const release = (group: THREE.Group) => {
   group.removeFromParent()
 }
 
+// relief d'un secteur voisin, lu une seule fois pour tous (hors de la zone couverte : null)
+const relief = new Map<string, Promise<Sector | null>>()
+const voisin = (id: string) => relief.get(id) ?? relief.set(id, fetch(`/data/boulogne/${id}.json`).then((r) => (r.ok ? r.json() as Promise<Sector> : null)).catch(() => null)).get(id)!
+
 export async function createDistrict(sector: Sector, ground: Ground, attributes: Attributes[], materials: Materials, decor: Decor, reserve?: { x: number; z: number; count: number }, osm: Osm = { points: [], lines: [] }, pause: () => Promise<unknown> = async () => {}, site: { hidden: Set<number>; obstacles: Obstacle[] } = { hidden: new Set(), obstacles: [] }) {
   const root = new THREE.Group()
   // maillages dessinés une seule fois (place, rond-point, espaces) : gardés pour pouvoir les redessiner après une correction
@@ -469,18 +473,16 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     nearWater: (x, y) => water.some((w) => [0, 1, 2, 3, 4, 5, 6, 7].some((k) => inside(w, x + 80 * Math.cos(k * Math.PI / 4), y + 80 * Math.sin(k * Math.PI / 4)))),
     streets: sector.roads.filter((r) => r.kind !== 'Sentier' && r.kind !== 'Escalier').flatMap((r) => Array.from({ length: r.pts.length / 3 - 1 }, (_, i) => [r.pts[i * 3]! / 10, r.pts[i * 3 + 2]! / 10, r.pts[i * 3 + 3]! / 10, r.pts[i * 3 + 5]! / 10])),
   }
-  // rue à fiche qui sort du secteur : sans le relief du voisin, elle passerait sous son sol
-  const lent = new Set<string>()
-  for (const [i, r] of Object.entries(FICHES_OFF ? {} : RELEVES[sector.id] ?? {})) if (r.fiche) {
-    const pts = sector.roads[Number(i)]?.pts ?? []
-    for (let k = 0; k < pts.length; k += 3) lent.add(`${Math.floor((pts[k]! / 10 + 601250) / 500)}_${Math.floor((7070750 - pts[k + 2]! / 10) / 500)}`)
+  // rues au sol qui sortent du secteur : sans le relief du voisin, elles passeraient sous son sol (486 voies sur 8 792 à plus de 30 cm) ; &bords=non : revoir avant
+  if (!(typeof location !== 'undefined' && location.search.includes('bords=non'))) {
+    const lent = new Set<string>()
+    for (const r of sector.roads) if (!r.level) for (let k = 0; k < r.pts.length; k += 3) lent.add(`${Math.floor((r.pts[k]! / 10 + 601250) / 500)}_${Math.floor((7070750 - r.pts[k + 2]! / 10) / 500)}`)
+    lent.delete(sector.id)
+    for (const v of sector.beside ?? []) lent.delete(v.id)
+    const voisins = (await Promise.all([...lent].map(voisin))).filter((v) => v !== null)
+    if (voisins.length) { sector.beside = [...(sector.beside ?? []), ...voisins]; sector.emprunte = true }
   }
-  lent.delete(sector.id)
-  if (!FICHES_OFF && Object.values(RELEVES[sector.id] ?? {}).some((r) => r.fiche)) sector.emprunte = true
-  if (lent.size) {
-    const voisins = await Promise.all([...lent].map((id) => fetch(`/data/boulogne/${id}.json`).then((r) => (r.ok ? r.json() as Promise<Sector> : null)).catch(() => null)))
-    sector.beside = [...(sector.beside ?? []), ...voisins.filter((v) => v !== null)]
-  }
+  if (!FICHES_OFF && Object.values(RELEVES[sector.id] ?? {}).some((r) => r.fiche)) sector.recoupe = true
   const net = streetNetwork(sector, context)
   type Slice = [Road, number, number]
   type Chunk = { x: number; z: number; ids: number[]; slices: Slice[]; far: THREE.Group | null; near: THREE.Group | null; obstacles: Obstacle[]; mesh: { near?: Mesh; far?: Mesh } }
