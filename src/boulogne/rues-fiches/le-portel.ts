@@ -45,6 +45,31 @@ export const GRAVOIS: Record<string, Record<number, Releve>> = {
 export const DEGAGE: Array<[number, number, number]> = [[-1770, 2851, 9], [-1756, 2850.5, 4.5]]
 
 // herbe non fauchée des accotements (Chemin de Gravois, points de relevé tous les 40 m)
-export const HERBE_HAUTE: Array<[number, number]> = [[-1940, 3810], [-1931, 3856], [-1913, 3904], [-1898, 3941], [-1881, 3977], [-1871, 4001], [-1857, 4039], [-1843, 4076], [-1829, 4113], [-1812, 4158], [-1798, 4196], [-1784, 4233], [-1771, 4271], [-1758, 4309], [-1737, 4369], [-1725, 4407], [-1714, 4446], [-1706, 4485], [-1699, 4524], [-1692, 4578], [-1689, 4617], [-1685, 4657], [-1682, 4697], [-1678, 4737], [-1674, 4777], [-1669, 4816], [-1663, 4856], [-1658, 4896], [-1653, 4935], [-1646, 4975], [-1634, 5013], [-1618, 5050]]
+export const HERBE_HAUTE: Array<[number, number]> = [[-1940, 3810], [-1931, 3856], [-1913, 3904], [-1898, 3941], [-1881, 3977], [-1871, 4001], [-1857, 4039], [-1843, 4076], [-1829, 4113], [-1812, 4158], [-1798, 4196], [-1784, 4233], [-1771, 4271], [-1758, 4309], [-1737, 4369], [-1725, 4407], [-1714, 4446], [-1706, 4485], [-1699, 4524], [-1692, 4578], [-1689, 4617], [-1685, 4657], [-1682, 4697], [-1678, 4737], [-1674, 4777], [-1669, 4816], [-1663, 4856], [-1658, 4896], [-1653, 4935], [-1646, 4975], [-1634, 5013], [-1618, 5050], [-2714, 2983], [-2675, 2990], [-2635, 2996], [-2596, 3000], [-2556, 2993]]
 // passages piétons dessinés par les données sur des voies voisines, absents de Street View
 export const SANS_PASSAGES: Array<[number, number, number]> = [[-1931.5, 3856.6, 60], [-1940.3, 3810.1, 60]]
+
+// Rue du Cap (Le Portel), Street View juin 2019 et avril 2023 : chemin étroit sans marquage vers le phare, puis village.
+type F = NonNullable<Releve['fiche']>
+const cap = (long: number, plus: Partial<F> = {}): Releve => ({ chaussee: { matiere: 'enrobe', bord: 'herbe' }, fiche: { sansPassages: true, objets: [], herbe: [[-1, 0, long, 7], [1, 0, long, 7]], ...plus } })
+const rochers = (cote: number, ...s: number[]): F['objets'] => s.map((v) => ['R', v, cote])
+const bourg = (fiche: F): Releve => ({ trottoir: 'enrobe', gauche: COTE, droite: COTE, fiche })
+
+export const CAP: Record<string, Record<number, Releve>> = {
+  '1196_14135': {
+    0: cap(59, { clotures: [[-1, 'M', 0, 59], [-1, 'H', 0, 59], [1, 'R', 0, 59]] }),
+    9: cap(151, { clotures: [[-1, 'M', 110, 151], [-1, 'H', 110, 151], [-1, 'R', 80, 110], [1, 'R', 0, 151]], objets: rochers(-1, 8, 14, 22, 44, 52, 60, 68) }),
+  },
+  '1197_14135': {
+    8: cap(321, { clotures: [[1, 'M', 4, 90], [1, 'H', 4, 90], [-1, 'F', 0, 110]], herbe: [[-1, 0, 150, 16, 0, 'terre_battue'], [-1, 150, 321, 8], [1, 0, 130, 8], [1, 130, 180, 16, 0, 'terre_battue'], [1, 180, 321, 8]], objets: rochers(1, 96, 101, 107, 113) }),
+    0: cap(57, { clotures: [[1, 'F', 0, 57]] }),
+    1: cap(285, { clotures: [[1, 'H', 6, 285], [-1, 'F', 0, 170], [-1, 'W', 172, 250], [-1, 'M', 250, 285]] }),
+  },
+  '1197_14136': {
+    51: { fiche: { sansPassages: true, objets: [], clotures: [[-1, 'M', 0, 58], [1, 'H', 0, 58]], herbe: [[-1, 0, 58, 5]] } },
+    49: bourg({ objets: [['L', 20, -1], ['L', 55, -1]], clotures: [[-1, 'C', 4, 40]] }),
+  },
+  '1198_14136': {
+    68: bourg({ objets: [['L', 20, 1], ['L', 60, 1]], clotures: [[1, 'M', 10, 40], [-1, 'W', 40, 70]] }),
+  },
+}
