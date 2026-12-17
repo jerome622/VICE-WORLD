@@ -42,3 +42,20 @@ export const SPLINGARD: Record<string, Record<number, Releve>> = {
       [[-1, 90, 179, 4]]),
   },
 }
+
+// Chemin d'Écault : chemin de campagne. Cultures vertes en bandes larges, piquets et fils, haies ; au village murs et poteaux (Street View 2013 à 2023, 62 points).
+const champ = (gauche: number, droite: number, long: number, clotures: NonNullable<Fiche['clotures']> = [], objets: Fiche['objets'] = []): Releve =>
+  ({ fiche: { sansPassages: true, objets, clotures, herbe: [[-1, 0, long, gauche], [1, 0, long, droite]] } })
+
+export const ECAULT: Record<string, Record<number, Releve>> = {
+  '1199_14131': { 6: champ(4, 4, 28), 3: champ(4, 4, 165), 1: champ(4, 4, 66), 2: champ(4, 4, 126) },
+  '1200_14132': {
+    0: champ(20, 20, 550, [[1, 'F', 40, 440], [1, 'H', 440, 550]]),
+    1: champ(20, 20, 291, [[1, 'H', 0, 60], [1, 'F', 60, 220]]),
+  },
+  '1200_14133': { 1: champ(8, 8, 100), 0: champ(3, 20, 561, [[1, 'F', 180, 560]]) },
+  '1201_14134': {
+    1: champ(3, 3, 657, [[1, 'F', 120, 320], [1, 'H', 330, 400], [-1, 'H', 360, 400], [1, 'M', 400, 440], [1, 'M', 560, 600]],
+      [['P', 460, -1], ['P', 500, -1], ['P', 540, -1], ['PL', 580, -1]]),
+  },
+}

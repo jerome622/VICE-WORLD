@@ -16,6 +16,7 @@ Fiches : src/boulogne/rues-fiches/<commune>.ts (largeur, caniveau, stationnement
 | Rue | État | Points comparés | Reste à corriger |
 |---|---|---|---|
 | Boulevard Raymond Splingard (2 km, 28 tronçons) | corrigé en partie ; **non terminé, défauts documentés** | 39 points, deux sens, Street View 2019 à 2025 ; nuit sur les 39 points (contrôlés 8 à 15, 34 à 37) | bandes vertes aux traversées, flèches et zigzags jaunes d'arrêt de bus ; lampadaires à deux têtes rendus à une ; fossés, platanes taillés, grands arbres (points 26 à 33) et muret du talus (point 24) ; piste rouge des tours dessinée sur la chaussée et non au niveau du trottoir ; haies et clôtures seulement sur une partie des maisons ; ronds-points non repris ici |
+| Chemin d'Écault (2,5 km, 9 tronçons) | corrigé ; **défauts restants documentés** | 62 points, deux sens, Street View 2013 à 2023 ; nuit aux points 56 à 61 | nids-de-poule, flaques et plaques de réparation non dessinés ; blés et labours rendus en herbe verte ou laissés gris au-delà de l'accotement ; lampadaire solaire du carrefour (point 45) absent ; grillage vert du réservoir (point 56) absent ; positions des clôtures et haies estimées à quelques dizaines de mètres |
 
 ## Relief aux limites de secteurs (17/12/2026)
 

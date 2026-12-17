@@ -386,7 +386,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     const at = (x: number, z: number): Corner => [x, soilAt(sector, x, z) + ROAD - (drapeAt(sector.id, x, z) ? 0.012 : 0.006), z]
     arms.forEach((a, k) => { const b = arms[(k + 1) % arms.length]!; quad(mesh, pave22(sector.id, f.x, f.z) ? 'pave_lille' : surface, at(f.x, f.z), at(a[0]!, a[1]!), at(b[0]!, b[1]!), at(f.x, f.z)) })
   }
-  if (!near || path || stony) return
+  if (!near || ((path || stony) && !releve?.fiche)) return // un chemin relevé garde son herbe et ses clôtures
   for (const space of net.spaces.get(road.id) ?? []) {
     if (space.at < from || space.at >= to || manual(space.at, 0)) continue
     const r = space.ring
