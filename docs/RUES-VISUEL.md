@@ -24,3 +24,6 @@ Fiches : src/boulogne/rues-fiches/<commune>.ts (largeur, caniveau, stationnement
 ## Relief aux limites de secteurs (17/12/2026)
 
 Corrigé dans le moteur (hd.ts, sol.ts) : 486 voies au sol sur 8 792 passaient à plus de 30 cm sous le relief voisin. Vérifié à cinq limites (1202_14148, 1208_14153, 1211_14147, 1204_14157, 1201_14141) et sur les deux rues ci-dessus ; coût non mesurable (+0,3 % de triangles). &bords=non pour revoir avant. Non vérifié : les autres voies concernées une à une.
+
+## Boulevard de la Liberté, suite (18/12/2026)
+Points 26 à 63 faits (mail planté, village, allée verte, platanes taillés puis peupliers), second zigzag de bus au point 33. Marche à pied : 0 défaut sur les secteurs touchés ; haies de l'allée raccourcies au carrefour (points 54-55). Vérifié de nuit sur les points 0 à 25 seulement. Restent à comparer : les points 38 à 50 (village) changent peu, les rues latérales du boulevard, la nuit sur les points 26 à 63.

@@ -103,3 +103,15 @@ export const LIBERTE: Record<string, Record<number, Releve>> = {
     55: lib(193, [[-1, 'D', 130, 193, 3], [1, 'C', 60, 180, 3]], { rives: true, objets: [['L', 40, -1], ['L', 90, -1], ['L', 150, -1]], arbres: [[1, 2, 130, 9, 6.5, 1.5]] }),
   },
 }
+
+// Suite du boulevard (juin 2025, avril 2023) : mail planté d'arbres étroits, village, allée verte, platanes taillés puis peupliers vers Boulogne.
+const mail = (long: number): Releve => ({ trottoir: 'aucun', axe: false, chaussee: { largeur: 6.5, matiere: 'enrobe' }, fiche: { objets: [['L', long / 2, 1]], herbe: bande(long), arbres: [[-1, 4, long, 13, 4.6, 1.1, 6], [1, 10, long, 13, 4.6, 1.1, 6]] } })
+const village = (long: number, cotes: number[] = [-1]): Releve => ({ trottoir: 'enrobe', gauche: COTE, droite: COTE, axe: false, chaussee: { matiere: 'enrobe' }, fiche: { objets: Array.from({ length: Math.floor(long / 35) + 1 }, (_, i): F['objets'][number] => ['P', 6 + i * 35, 1]).filter((o) => o[1] < long), arbres: cotes.map((c) => [c, 8, long, 14, 4.2, 1.2] as const).map((a) => [...a]) as NonNullable<F['arbres']> } })
+const allee = (long: number, plus: Partial<F> = {}): Releve => ({ trottoir: 'aucun', axe: false, chaussee: { largeur: 6.5 }, fiche: { objets: [['L', long / 2, -1]], herbe: bande(long), clotures: [haie(long), [-1, 'H', 0, long, 3]], arbres: [[-1, 4, long, 12, 4.6, 1.2, 0], [1, 10, long, 12, 4.6, 1.2, 0]], ...plus } })
+const tetards = (long: number): Releve => lib(long, [haie(long)], { rives: undefined, objets: Array.from({ length: Math.floor((long - 4) / 12) + 1 }, (_, i): F['objets'][number] => ['A', 4 + i * 12, 1]) })
+const peupliers = (long: number): Releve => ({ trottoir: 'enrobe', gauche: COTE, axe: false, fiche: { objets: [['P', long / 2, -1]], herbe: [[1, 0, long, 10]], arbres: [[1, 6, long, 18, 6, 2, 6]] } })
+
+Object.assign(LIBERTE['1199_14137']!, { 41: mail(90), 49: mail(42), 33: mail(117), 15: mail(56), 0: mail(92) })
+LIBERTE['1200_14137'] = { 7: mail(95), 59: village(30), 37: village(70, [-1, 1]) }
+LIBERTE['1200_14138'] = { 56: village(110), 52: village(105), 8: village(70, [-1, 1]), 70: village(55), 3: village(32), 18: allee(20), 61: allee(112, { rives: true, clotures: [[1, 'H', 0, 100, 3], [-1, 'H', 0, 100, 3]] }), 60: allee(66, { clotures: [[1, 'H', 10, 66, 3], [-1, 'H', 10, 66, 3]] }), 1: tetards(29) }
+LIBERTE['1200_14139'] = { 39: tetards(117), 44: peupliers(20), 37: peupliers(113) }
