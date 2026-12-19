@@ -3,6 +3,7 @@
 ## Accueil (`index.html`, `src/accueil/`)
 - 3 mondes en cartes : Monde normal (`/monde.html`, copie de l'ancien accueil), Boulogne-sur-Mer (`/boulogne.html?boulogne=1&jeu=1`), World 6 (pas encore disponible, bouton « BIENTÔT »).
 - Le fond change au clic sur une carte. Scène 1672×941 mise à l'échelle selon la fenêtre.
+- Logo du haut : un par monde, en fondu (Monde normal = texte néon, Boulogne = château et dôme, World 6 = manette d’arcade).
 - Boutons autour de JOUER : à gauche le mode de commande (logo : manette + clavier = Automatique, clavier, manette ; un clic change), à droite la roue dentée des Réglages.
 - Clavier : flèches gauche/droite, Entrée.
 

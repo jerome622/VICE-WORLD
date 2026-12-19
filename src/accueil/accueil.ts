@@ -12,6 +12,7 @@ const MONDES: Record<string, string | null> = {
 
 const scene = document.querySelector<HTMLElement>('#scene')!
 const cartes = [...document.querySelectorAll<HTMLButtonElement>('.carte')]
+const logos = [...document.querySelectorAll<HTMLElement>('#logo img')]
 const fonds = [...document.querySelectorAll<HTMLElement>('.fond')]
 const jouer = document.querySelector<HTMLButtonElement>('#jouer')!
 const info = document.querySelector<HTMLElement>('#info')!
@@ -29,6 +30,7 @@ function choisir(monde: string) {
     c.setAttribute('aria-checked', String(on))
   }
   for (const f of fonds) f.classList.toggle('actif', f.dataset.monde === monde)
+  for (const l of logos) l.classList.toggle('actif', l.dataset.monde === monde)
   const dispo = MONDES[monde] !== null
   jouer.disabled = !dispo
   jouer.textContent = dispo ? 'JOUER' : 'BIENTÔT'

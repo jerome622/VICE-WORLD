@@ -14,7 +14,11 @@
       <div class="fond" data-monde="world6"></div>
     </div>
     <main id="scene" aria-label="Accueil VICE WORLD">
-      <h1 id="logo"><img src="/ui/logo-arcade.png" alt="VICE WORLD" draggable="false" /></h1>
+      <h1 id="logo" aria-label="VICE WORLD">
+        <img data-monde="normal" src="/ui/logo.png" alt="" draggable="false" />
+        <img data-monde="boulogne" src="/ui/logo-boulogne.png" alt="" draggable="false" />
+        <img data-monde="world6" src="/ui/logo-arcade.png" alt="" draggable="false" />
+      </h1>
       <div id="cartes" role="radiogroup" aria-label="Choix du monde">
         <button class="carte" type="button" role="radio" data-monde="normal" aria-checked="false">
           <img src="/ui/fond-normal.jpg" alt="" draggable="false" />

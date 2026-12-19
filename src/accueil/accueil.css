@@ -14,8 +14,13 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #120b22; fon
   position: fixed; left: 50%; top: 50%; width: 1672px; height: 941px;
   transform: translate(-50%, -50%) scale(var(--echelle, 1));
 }
-#logo { position: absolute; left: 646px; top: 22px; width: 380px; margin: 0; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45)); }
-#logo img { display: block; width: 100%; height: auto; }
+/* un logo par monde, centré, en fondu ; chacun a sa largeur selon sa forme */
+#logo { position: absolute; left: 836px; top: 22px; width: 0; height: 380px; margin: 0; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45)); }
+#logo img { position: absolute; top: 0; left: 0; height: auto; transform: translateX(-50%); opacity: 0; transition: opacity 0.6s ease; }
+#logo img.actif { opacity: 1; }
+#logo img[data-monde=normal] { width: 780px; top: 50px; }
+#logo img[data-monde=boulogne] { width: 740px; top: 10px; }
+#logo img[data-monde=world6] { width: 380px; }
 
 #cartes { position: absolute; left: 214px; top: 402px; width: 1244px; height: 283px; display: flex; align-items: center; justify-content: space-between; }
 
@@ -71,4 +76,4 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: #120b22; fon
 
 #info { position: absolute; left: 0; width: 100%; top: 880px; margin: 0; text-align: center; font-size: 22px; color: #e8ecff; text-shadow: 0 2px 8px #000; min-height: 30px; }
 
-@media (prefers-reduced-motion: reduce) { .fond, .carte, #jouer, .carte .nom { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .fond, #logo img, .carte, #jouer, .carte .nom { transition: none; } }
