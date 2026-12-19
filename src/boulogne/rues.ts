@@ -410,6 +410,11 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     if (!clearOf(c, 6)) continue
     for (const side of [-1, 1]) {
       const walk = walkWidth(net, road, c, side) > 0
+      if (releve.rive === 'mixte') { // continue au pied de la piste ou du trottoir, tirets de 1,2 m côté campagne
+        if (walk) strip('peinture', s, end, side * (half - 0.45), side * (half - 0.33), ROAD + 0.012)
+        else strip('peinture', s, Math.min(end, s + 1.2), side * (vhalf(c) - 0.45), side * (vhalf(c) - 0.33), ROAD + 0.012)
+        continue
+      }
       if (releve.rive === 'blanche' ? walk : !walk) continue
       const hh = walk ? half : vhalf(c)
       if (releve.rive === 'blanche') strip('peinture', s, end, side * (hh - 0.45), side * (hh - 0.33), ROAD + 0.012)
@@ -447,7 +452,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       for (const u of [s, s + 0.9]) { for (const v of [u, u + 0.5]) mark(v, v + 0.07, o - 0.28, o + 0.28); for (const k of [-0.28, 0.21]) mark(u, u + 0.57, o + k, o + k + 0.07) }
       mark(s + 0.5, s + 0.95, o - 0.035, o + 0.035)
     }
-    const BORD = { H: ['#33442a', 1.15, 0.5], M: ['#9a9284', 0.8, 0.25], B: ['#9b5a43', 0.85, 0.22], W: ['#dcd9d1', 0.9, 0.22], C: ['#eceae4', 1.0, 0.07], G: ['#2f5a41', 1.3, 0.04], V: ['#1f6b4c', 1.5, 0.08], D: ['#3d424c', 1.5, 0.1], F: ['#7a6a4c', 1.1, 0.14], R: ['#7a5f42', 1.0, 0.1], Q: ['#b9bec2', 0.75, 0.08] } as const
+    const BORD = { H: ['#33442a', 1.15, 0.5], M: ['#9a9284', 0.8, 0.25], B: ['#9b5a43', 0.85, 0.22], W: ['#dcd9d1', 0.9, 0.22], C: ['#eceae4', 1.0, 0.07], G: ['#2f5a41', 1.3, 0.04], V: ['#1f6b4c', 1.5, 0.08], D: ['#3d424c', 1.5, 0.1], F: ['#7a6a4c', 1.1, 0.14], R: ['#7a5f42', 1.0, 0.1], Q: ['#b9bec2', 0.75, 0.08], X: ['#8f8777', 1.7, 0.4], P: ['#8e9193', 1.2, 0.04] } as const
     for (const [side, type, de, a, ecart = 0] of fiche.clotures ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
       const long = Math.min(2, a - s), c = s + long / 2, o = side * (half + Math.max(1.3, walkWidth(net, road, c, side)) + 0.25 + ecart)
       const f = frame(road, c), x = f.x + f.nx * o, z = f.z + f.nz * o
@@ -459,6 +464,8 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       } else if (type === 'R') { // poteaux de bois et deux lisses
         box(s, o, h / 2, 0.14, h, 0.14, tone)
         for (const y of [0.45, 0.9]) box(c, o, y, long, 0.1, 0.06, tone)
+      } else if (type === 'P') { // palissade de planches grises entre poteaux de bois
+        box(s, o, (h + 0.25) / 2, 0.12, h + 0.25, 0.12, '#6b5a44'); box(c, o, h / 2 + 0.05, long, h, ep, tone)
       } else if (type === 'Q') { // glissière : poteaux et une lame
         box(s, o, 0.35, 0.08, 0.7, 0.08, tone); box(c, o, 0.6, long, 0.3, 0.05, tone)
       } else if (type === 'C' || type === 'G') { // ajouré : lisses et poteaux
@@ -468,13 +475,13 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       obstacle(c, o, 0.2)
     }
     // herbe des accotements et talus : posée sur le relief (la photo aérienne y donne un aplat gris)
-    for (const [side, de, a, large, ecart = 0, matiere = 'herbe'] of fiche.herbe ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
+    for (const [side, de, a, large, ecart = 0, matiere = 'herbe', teinte = 1] of fiche.herbe ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
       const fin = Math.min(a, s + 2)
       const coin = (v: number, plus: number): Corner => { const f = frame(road, v), o = side * (half + (walkWidth(net, road, v, side) || 0.25) + 0.05 + ecart + plus), x = f.x + f.nx * o, z = f.z + f.nz * o; return [x, soilAt(sector, x, z) + (matiere === 'herbe' ? 0.05 : 0.08), z] }
       for (let k = 0; k < large; k += 2) {
         const q = [coin(s, k), coin(s, Math.min(large, k + 2)), coin(fin, Math.min(large, k + 2)), coin(fin, k)] as const
         if (q.some(([x, , z]) => net.inBuilding(x, z) || net.onRoad(x, z, road.id, large < 2 ? 0 : 1))) break // bande étroite : elle peut longer une autre voie
-        if (side > 0) quad(mesh, matiere, q[0], q[1], q[2], q[3]); else quad(mesh, matiere, q[3], q[2], q[1], q[0])
+        if (side > 0) quad(mesh, matiere, q[0], q[1], q[2], q[3], teinte); else quad(mesh, matiere, q[3], q[2], q[1], q[0], teinte)
       }
     }
     for (const [s, side] of fiche.panneaux ?? []) if (s >= from && s < to) { const o = side * (half + Math.max(1.3, walkWidth(net, road, s, side)) + 0.1); box(s, o, 1.35, 0.09, 2.7, 0.09, '#3f5c52'); obstacle(s, o, 0.15) }
@@ -514,6 +521,13 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       }
       else if (type === 'R') { const o = side * (half + 1.3), g = 0.5 + 0.3 * Math.abs(Math.sin(s * 7)); box(s, o, g * 0.35, g * 1.4, g * 0.7, g, '#a39c8e'); box(s + 0.15, o, g * 0.75, g * 0.8, g * 0.35, g * 0.6, '#b0a99a'); obstacle(s, o, g * 0.6) }
       else if (type === 'L') { const o = side * (half + 1); box(s, o, 4, 0.14, 8, 0.14, '#9aa0a3'); obstacle(s, o, 0.2) }
+      else if (type === 'U') { const o = side * (half + 1); box(s, o, 2.6, 0.12, 5.2, 0.12, '#a8292a'); box(s, o - side * 0.4, 5.25, 0.07, 0.07, 0.9, '#a8292a'); obstacle(s, o, 0.2) } // mât rouge d'éclairage
+      else if (type === 'N') { // dos d'un panneau rond rouge sur poteau rouge : disque en tranches
+        const o = side * (half + Math.max(1.3, walkWidth(net, road, s, side)) + 1.2)
+        box(s, o, 1.1, 0.07, 2.2, 0.07, '#a8292a')
+        for (const [y, w] of [[2.55, 0.34], [2.45, 0.56], [2.35, 0.66], [2.25, 0.7], [2.15, 0.66], [2.05, 0.56], [1.95, 0.34]] as const) box(s, o, y, 0.03, 0.11, w, '#b3262a')
+        obstacle(s, o, 0.06)
+      }
       else if (type === 'T') { box(s, mur - side * 0.25, top + 0.52, 0.6, 0.98, 0.55, '#3c3f43'); box(s, mur - side * 0.25, top + 1.05, 0.66, 0.08, 0.62, '#55595e') }
     }
   }

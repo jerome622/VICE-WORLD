@@ -118,17 +118,17 @@ LIBERTE['1200_14139'] = { 39: tetards(117), 44: peupliers(20), 37: peupliers(113
 
 // Rue du Cimetière (Le Portel), Street View avril 2023, 31 points : piste en béton à gauche, clôture à fils et champs au nord ; puis chemin ordinaire n° 105, étroit, entre champs verts et labours.
 const champs = (long: number, plus: H = []): H => [[-1, 0, long, 36], [1, 0, long, 36], ...plus]
-const labourer = (cote: number, de: number, a: number): H[number] => [cote, de, a, 16, 4, 'terre_battue']
+const labourer = (cote: number, de: number, a: number): H[number] => [cote, de, a, 16, 1.5, 'terre_battue', 0.62] // terre brune humide, au ras de l'herbe du bord
 const chemin105 = (clotures: C, herbe: H, usure: NonNullable<F['usure']>): Releve => ({ chaussee: { matiere: 'enrobe', bord: 'herbe', largeur: 3.6 }, axe: false, trottoir: 'aucun', fiche: { sansPassages: true, objets: [], clotures, usure, herbe: champs(796, herbe) } })
 export const CIMETIERE: Record<string, Record<number, Releve>> = {
   '1198_14132': {
-    0: { trottoir: 'aucun', axe: false, rive: 'blanche', piste: { cote: 'gauche', type: 'separee', largeur: 2, materiau: 'beton', force: true }, fiche: { sansPassages: true, objets: [], herbe: champs(398, [labourer(1, 150, 280)]), clotures: [[-1, 'F', 20, 340, 3.6], [1, 'F', 230, 290, 2.5]] } },
+    0: { trottoir: 'aucun', axe: false, rive: 'mixte', piste: { cote: 'gauche', type: 'separee', largeur: 2, materiau: 'beton', force: true }, fiche: { sansPassages: true, objets: [['N', 111, -1], ['U', 312, 1], ['N', 309, 1]], herbe: champs(398, [labourer(1, 150, 280), [1, 292, 360, 10, 0, 'asphalte']]), clotures: [[-1, 'F', 20, 340, 3.6], [1, 'F', 230, 290, 2.5], [1, 'X', 292, 360, 8.95], [1, 'H', 300, 360, 8.2]] } },
   },
   '1199_14132': { 1: chemin105([], [], []) },
   '1200_14132': {
     8: chemin105(
-      [[-1, 'H', 0, 60, 2], [-1, 'H', 280, 330, 2], [1, 'H', 320, 370, 5], [1, 'F', 400, 480, 2.5], [-1, 'F', 480, 600, 2.5], [1, 'F', 480, 600, 2.5], [-1, 'H', 590, 660, 2], [-1, 'H', 640, 690], [1, 'H', 690, 740, 3]],
-      [labourer(1, 0, 40), labourer(1, 40, 300), labourer(-1, 130, 300), labourer(1, 360, 400)],
+      [[-1, 'H', 0, 60, 2], [-1, 'H', 280, 330, 2], [1, 'H', 320, 370, 5], [1, 'F', 400, 480, 2.5], [-1, 'F', 480, 600, 2.5], [1, 'F', 480, 600, 2.5], [-1, 'H', 590, 660, 0.5], [-1, 'H', 640, 690], [1, 'H', 690, 740, 3], [1, 'P', 612, 655, 0.8]],
+      [labourer(1, 0, 40), labourer(1, 40, 400), labourer(-1, 130, 300)],
       [[0, 796, 0.7, 0.4], [180, 240, 1.5, 1.5], [700, 796, 2, 1.5]],
     ),
   },

@@ -6,7 +6,7 @@ import { drape, soilAt } from './sol.ts'
 import { RELEVES } from './releves-routes.ts'
 import { ROAD, frame, type Network } from './rues.ts'
 
-type Marque = [genre: 'Z' | 'V' | 'C' | 'F' | 'R' | 'I', x1: number, z1: number, x2: number, z2: number]
+type Marque = [genre: 'Z' | 'V' | 'C' | 'F' | 'R' | 'I' | 'L' | 'B', x1: number, z1: number, x2: number, z2: number]
 export const MARQUES: Record<string, Marque[]> = {
 // début relevés
   '1198_14133': [['I', -1938.9, 3820.6, -1935.6, 3830.6], ['I', -1888.2, 3958.9, -1892.0, 3946.9]],
@@ -18,6 +18,9 @@ export const MARQUES: Record<string, Marque[]> = {
   '1199_14137': [['Z', -1726.6, 2206.5, -1732.2, 2222.0], ['Z', -1401.0, 1896.2, -1391.5, 1892.5]],
 // fin relevés
 }
+
+// Rue du Cimetière (Le Portel), parking du cimetière à droite : traits de places (perpendiculaires, relevés sur la photo aérienne) et place bleue ; seul le bout dans la carte est posé
+MARQUES['1198_14132'] = [['B', -1945.6, 4738.9, -1949.2, 4735.5], ['L', -1934.2, 4726.7, -1938.0, 4723.4], ['L', -1935.8, 4728.5, -1939.5, 4725.1], ['L', -1937.6, 4730.4, -1941.2, 4727.0], ['L', -1939.4, 4732.3, -1943.0, 4728.9], ['L', -1941.1, 4734.2, -1944.8, 4730.8], ['L', -1942.9, 4736.1, -1946.6, 4732.7], ['L', -1944.7, 4738.0, -1948.3, 4734.6], ['L', -1946.5, 4739.9, -1950.1, 4736.5], ['L', -1948.2, 4741.8, -1951.9, 4738.4], ['L', -1950.0, 4743.7, -1953.7, 4740.3], ['L', -1951.8, 4745.6, -1955.4, 4742.2], ['L', -1953.6, 4747.6, -1957.4, 4744.2], ['L', -1955.3, 4749.5, -1959.1, 4746.2]]
 
 export function marques(mesh: Mesh, sector: Sector) {
   const raw = new Map() as Mesh['surfaces']
@@ -43,6 +46,10 @@ export function marques(mesh: Mesh, sector: Sector) {
       const n = Math.max(2, Math.round(long / 2.4))
       bande('peinture_jaune', 0, -1, long, -1, 0.1)
       for (let i = 0; i < n; i++) bande('peinture_jaune', long * i / n, i % 2 ? 1 : -1, long * (i + 1) / n, i % 2 ? -1 : 1, 0.12)
+    } else if (genre === 'L') {
+      bande('peinture', 0, 0, long, 0, 0.1) // trait blanc de place de stationnement
+    } else if (genre === 'B') {
+      bande('velo_bleu', 0, 0, long, 0, 2.6) // place réservée, fond bleu
     } else if (genre === 'V') {
       bande('velo_vert', 0, 0, long, 0, 2, 0.012)
       for (let u = 0.3; u + 0.5 < long; u += 1.2) for (const v of [-0.5, 0.5]) tri('peinture', 0.018, at(u, v - 0.3), at(u, v + 0.3), at(u + 0.5, v))
