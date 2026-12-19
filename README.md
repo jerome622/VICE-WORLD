@@ -6,11 +6,11 @@ Jeu en Three.js dans Boulogne-sur-Mer, à partir de données IGN et OpenStreetMa
 npm install
 npm run dev
 ```
-Puis http://localhost:5173/boulogne.html?boulogne=1&jeu=1
+Puis http://localhost:5173/ (accueil à 3 mondes) ou directement http://localhost:5173/boulogne.html?boulogne=1&jeu=1
 
 Attention : `npm run build` vide le dossier `dist`. Pour vérifier sans construire : `npx tsc --noEmit`, tests dans `tools/boulogne/test*.mjs`.
 
-# Où en est le projet (au 13/12/2026)
+# Où en est le projet (au 19/12/2026)
 
 Rien de ce qui suit n'a encore été jugé visuellement par le propriétaire du projet.
 
@@ -21,9 +21,10 @@ Rien de ce qui suit n'a encore été jugé visuellement par le propriétaire du 
 - **Train à la gare de Boulogne-Tintelleries** (15/12) : rame de 4 éléments à l'arrêt sur la voie ouest (motrice, 2 wagons, motrice retournée), barres d'attelage, 2,9 m de large pour 4,3 m de haut (sous le fil de contact à 5,5 m, sans toucher la voie voisine). Code : `src/boulogne/train.ts`, appelé depuis `main.ts` (`&train=non` le cache). Réglages dans l'adresse : `&trainL`, `&trainW`, `&trainH`, `&trainS`, `&trainR`, `&arrL`, `&arrN`, `&arrEcart`, `&arrSens`, `&arrR`, `&finR`. Les deux modèles GLB (`public/models/boulogne/train.glb` et `train-arriere.glb`) ne sont pas dans le dépôt. Le train ne roule pas, collisions et fluidité non testées ; barre d'attelage (hauteur, diamètre) estimée.
 - **Routes et chaussées** : asphalte, trottoirs, pavés, lignes de rive. 68 rues comparées sur 1 281 ; aucune commune terminée (`&routes=non` = avant). Suivi : `docs/ROUTES-SUIVI.md`.
 - **Éditeur d'objets** (`&editeur=1`) : on clique sur presque tout (arbres, bancs, voitures, pièces de façade, enseignes, bâtiments, voies, monuments, murs du rempart) pour le déplacer, le tourner (flèches et anneaux), l'agrandir, le dupliquer ou le masquer, et on peut poser ses propres objets et sols. Tout est noté à part dans `public/data/boulogne/mes-objets.json` (fichier personnel, non versionné). `&mesobjets=non` = jeu sans aucune modification. Mode d'emploi et limites : `docs/NOTE-EDITEUR.md`.
+- **Accueil, chargement, pause, réglages** (19/12) : page d'accueil à 3 mondes (`index.html` ; l'ancien monde est dans `monde.html`, World 6 pas encore disponible), écran de chargement Boulogne avec barre qui suit les vraies étapes et bouton retour, menu pause (Échap) par-dessus le jeu, réglages clavier / souris / qualité / mode de commande (automatique, clavier, manette). Sans toucher à `main.ts`. Détails : `docs/NOTE-ECRANS-ACCUEIL.md`.
 
 ## Non testé
-Vraie souris dans l'éditeur (essais faits par clics simulés), rotation d'un bâtiment ou d'une route déplacés, conduite réelle, FPS récents, nuit complète, iPad.
+Vraie souris dans l'éditeur (essais faits par clics simulés), rotation d'un bâtiment ou d'une route déplacés, conduite réelle, FPS récents, nuit complète, iPad. Accueil et réglages : vraie manette, souris avec pointeur verrouillé, Firefox, claviers non AZERTY.
 
 ## Question ouverte sur les routes
 Continuer toutes les rues une par une, seulement les axes principaux, ou arrêter.
