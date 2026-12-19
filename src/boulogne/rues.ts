@@ -472,8 +472,8 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
         for (let k = 0; k < long; k += type === 'C' ? 0.25 : 2) box(s + k, o, h / 2, type === 'C' ? 0.07 : 0.05, h, ep, tone)
         for (const y of type === 'C' ? [0.35, 0.85] : [0.25, 0.75, h]) box(c, o, y, long, 0.05, 0.04, tone)
       } else if (type === 'X') { // mur de moellons : noyau sombre (joints) et pierres une à une sur la face côté route, tailles et teintes variables
-        box(c, o, h / 2, long, h, ep - 0.04, '#8f7f63')
-        const face = o - side * (ep / 2 - 0.01), TONS = ['#d2bf98', '#decfad', '#bda884', '#e8dab8', '#a99572', '#f0e4c4', '#c8b48e', '#f8eed4']
+        box(c, o, h / 2, long, h, ep - 0.04, '#977f5c')
+        const face = o - side * (ep / 2 - 0.01), TONS = ['#dcc29a', '#e8d4ae', '#c9ac82', '#f0dfbd', '#b89c74', '#f4e6c6', '#d3b88e', '#fbf0d8']
         const alea = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v) }
         for (let y = 0.1, r = 0; y < h - 0.05; r++) {
           const hh = Math.min(0.17 + 0.1 * alea(s * 3 + r), h - y), dec = alea(r * 7 + s) * 0.3
@@ -484,12 +484,19 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
           }
           y += hh
         }
-      } else if (type === 'J') { // ajoncs : tas de volumes jaune doré, olive et vert sombre (mêmes boîtes que le mur : elles s'assombrissent la nuit)
-        const TJ = ['#e8d040', '#f2dc62', '#dcc23c', '#bcae3a', '#a0a03c', '#f6e478', '#80862e', '#d2b830']
-        for (let i = 0; i < 16; i++) {
-          const r = (n: number) => { const v = Math.sin((c * 41 + i * 31 + n * 17) * 12.9898) * 43758.5453; return v - Math.floor(v) }
-          const w = 0.3 + r(1) * 0.35, dx = (r(2) - 0.5) * 2.4, dz = (r(3) - 0.5) * 2.4, top = 1.6 - Math.hypot(dx / 1.3, dz / 1.3) * 0.85, hh = Math.max(0.35, top * (0.55 + r(4) * 0.45))
-          box(c + dx, o + dz, hh / 2 + r(6) * 0.15, w, hh, w * (0.8 + r(8) * 0.5), TJ[Math.floor(r(5) * 8)]!)
+      } else if (type === 'J') { // ajoncs : touffes irrégulières de boules aplaties (jaune doré en haut, olive dessous) et de tiges sombres tournées au hasard ; mêmes matières que le mur, donc sombres la nuit
+        const TJ = ['#c4a42a', '#cfb23a', '#b8932a', '#a48a28', '#908228', '#7c7e2a', '#68732a', '#556024'], TB = ['#5a4f2a', '#6b5a30', '#4d5026']
+        const pos = (ds: number, dz: number, up: number) => point(c + ds, o + dz, up)
+        for (const t0 of [-0.5, 0.5]) for (let i = 0; i < 34; i++) { // lames fines croisées : silhouette hérissée de branches fleuries
+          const r = (n: number) => { const v = Math.sin((c * 41 + t0 * 7 + i * 31 + n * 17) * 12.9898) * 43758.5453; return v - Math.floor(v) }
+          const ds = t0 + (r(2) - 0.5) * 1.6, dz = (r(3) - 0.5) * 3, rel = Math.hypot(ds / 1.2, dz / 1.6), top = Math.max(0.4, 2.4 - rel * 1.5 + (r(9) - 0.5) * 0.5)
+          const h = top * (0.45 + r(4) * 0.5), w = 0.35 + r(1) * 0.55, haut = h / top, tone = TJ[Math.max(0, Math.min(7, Math.floor((1.15 - haut - (r(5) - 0.5) * 0.4) * 8)))]!, p = pos(ds, dz, h / 2 + 0.05)
+          mesh.boxes.push([p[0], p[1], p[2], w, h, 0.03 + r(6) * 0.05, r(10) * 3.14, tone])
+        }
+        for (let i = 0; i < 9; i++) { // tiges
+          const r = (n: number) => { const v = Math.sin((c * 53 + i * 29 + n * 13) * 12.9898) * 43758.5453; return v - Math.floor(v) }
+          const ds = (r(2) - 0.5) * 2, dz = (r(3) - 0.5) * 2.2, h = 0.5 + r(4) * 0.7, p = pos(ds, dz, h * 0.5 + 0.55 - Math.hypot(ds / 1.1, dz / 1.2) * 0.4)
+          mesh.boxes.push([p[0], p[1], p[2], 0.04, h, 0.04, r(5) * 6.28, TB[Math.floor(r(6) * 3)]!])
         }
       } else if (type !== 'H') box(c, o, h / 2, long, h, ep, tone) // les haies et ajoncs sont en feuillage (hd.ts)
       obstacle(c, o, 0.2)

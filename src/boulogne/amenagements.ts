@@ -14,6 +14,8 @@ import { frame, ROAD, type Network } from './rues.ts'
 export type Decor = { vegetation: Array<{ nature: string; ring: number[] }>; parkings: Array<{ nature: string; ring: number[] }> }
 export type Tree = { x: number; y: number; z: number; size: number; kind: number; turn: number }
 export type Car = { x: number; y: number; z: number; angle: number; color: string }
+/** Haies automatiques (zones « Haie » de l'IGN et clôtures H des fiches de rues) : coupées le 19/12/2026, posées au hasard, à replacer une par une. Remettre à true pour les revoir. */
+export const HAIES_AUTO = false
 export type Prop = { x: number; y: number; z: number; angle: number; kind: 'haie' | 'jardiniere' | 'banc' | 'poubelle' }
 export const CAR = { length: 4.2, width: 1.76 }
 const PAINTS = ['#c8ccd0', '#22262b', '#8d9399', '#f1f1ee', '#7c1f22', '#233f66', '#3f4a41', '#b9b3a4', '#4d5156', '#1d1d20']
@@ -66,7 +68,7 @@ export function furnish(sector: Sector, net: Network, decor: Decor) {
     const peuple = zone.nature === 'Peupleraie', lande = zone.nature === 'Lande ligneuse', verger = zone.nature === 'Verger', conifere = /conifères/.test(zone.nature)
     scatter(zone.ring, hedge ? 1.1 : peuple ? 4 : lande ? 2.6 : verger ? 6.5 : conifere ? 4.5 : 5.5, n, (x, z, random) => {
       if (hedge) {
-        if (clear(x, z, 0.6, 1) && free(x, z, 0.4) && !(!rempartsOff() && inRemparts(x, z) && onPath(x, z, 0.9))) { props.push({ x, y: surfaceAt(sector, x, z), z, angle: random() * 6.28, kind: 'haie' }); take(x, z, 0.4) }
+        if (HAIES_AUTO && clear(x, z, 0.6, 1) && free(x, z, 0.4) && !(!rempartsOff() && inRemparts(x, z) && onPath(x, z, 0.9))) { props.push({ x, y: surfaceAt(sector, x, z), z, angle: random() * 6.28, kind: 'haie' }); take(x, z, 0.4) }
       } else if (lande) { if (clear(x, z, 1.5, 1) && free(x, z, 0.8)) plant(x, z, 0.7 + random() * 0.8, 8, random) }
       else if (peuple) { if (clear(x, z, 2, 1.5) && free(x, z, 1.4)) plant(x, z, 1 + random() * 0.4, 7, random) }
       else if (verger) { if (clear(x, z, 2, 1.5) && free(x, z, 1.5)) plant(x, z, 0.55 + random() * 0.2, Math.floor(random() * 3), random) }
