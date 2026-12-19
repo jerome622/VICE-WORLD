@@ -2,7 +2,7 @@
 // Clé : secteur -> index du tronçon dans <secteur>.json (champ roads). Tout ce qui n'est pas listé garde la règle automatique.
 // Statuts et sources : docs/ROUTES-SUIVI.md section 8. &routes=non : ancien rendu.
 // Trottoir d'UN côté. `force` (avec `largeur`) : pose le trottoir relevé même sans bâtiment voisin, sur la place libre (jamais dans un bâtiment ni sur une autre chaussée). Gauche/droite = dans le sens des points du tronçon (s croissant) : côté +1 = droite. Le cap compas du tronçon se lit avec tools/boulogne/sens-troncon.mjs.
-import { ECAULT, MASSENET, SPLINGARD } from './rues-fiches/outreau.ts'
+import { ECAULT, MASSENET, NINGLES, SPLINGARD } from './rues-fiches/outreau.ts'
 import { CAP, CIMETIERE, GRAVOIS, LIBERTE, SAINT_MICHEL } from './rues-fiches/le-portel.ts'
 export type Cote = { aucun?: true; largeur?: number; force?: true; materiau?: 'paves' | 'brique' | 'enrobe' | 'dalles' }
 // Piste cyclable d'UN côté. `force` : la piste séparée est posée même sans trottoir naturel (sur la place libre, seulement entre `depuis` et `jusqua`). `depuis` / `jusqua` : la piste n'est relevée qu'entre ces distances (mètres depuis le début du tronçon). 'bande' : peinte sur la chaussée contre la bordure (largeur = bande peinte). 'separee' : surface propre au niveau du trottoir, entre la bordure et le trottoir, prise sur la largeur de trottoir libre (rien si ce côté n'a pas de trottoir).
@@ -259,4 +259,4 @@ export const ASSOMBRIR_SOL: Record<string, { x: number; z: number; size: number;
 Object.assign(RELEVES['1207_14150'] ??= {}, { 7: { chaussee: { bord: 'gravillon', bordCote: 'gauche', bordLargeur: 3 } } })
 
 // fiches rue par rue : en dernier, les relevés ci-dessus remplacent des entrées entières
-for (const rue of [SAINT_MICHEL, GRAVOIS, SPLINGARD, ECAULT, MASSENET, CAP, LIBERTE, CIMETIERE]) for (const [id, troncons] of Object.entries(rue)) for (const [i, r] of Object.entries(troncons)) (RELEVES[id] ??= {})[Number(i)] = { ...RELEVES[id]?.[Number(i)], ...r }
+for (const rue of [SAINT_MICHEL, GRAVOIS, SPLINGARD, ECAULT, MASSENET, CAP, LIBERTE, CIMETIERE, NINGLES]) for (const [id, troncons] of Object.entries(rue)) for (const [i, r] of Object.entries(troncons)) (RELEVES[id] ??= {})[Number(i)] = { ...RELEVES[id]?.[Number(i)], ...r }

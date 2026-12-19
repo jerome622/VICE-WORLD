@@ -88,3 +88,12 @@ export const MASSENET: Record<string, Record<number, Releve>> = {
   },
   '1198_14134': { 40: chemin, 6: massenet(96, 1, [], [['L', 20, -1], ['L', 60, -1]]) },
 }
+
+// Chemin rural de Ningles (19/12/2026) : piste de terre claire à fossés à l'ouest (orthophoto seule, pas de Street View), chemin herbeux étroit au nord, enrobé gris usé à l'est (Street View avril 2023, points 8 à 18).
+// Champs en bandes larges, labour au nord de la piste (à partir du point 3) et à l'est du chemin du nord ; AUCUNE haie ni arbre automatique (à replacer à la main).
+const NINGLES_OUEST = labour({ chaussee: { matiere: 'gravier' }, fiche: { ...champ(36, 36, 348).fiche!, usure: [[0, 348, 0.5, 0.3]] } }, 1, 0, 240) // gravier clair vu sur l'orthophoto
+const NINGLES_NORD: Releve = { chaussee: { matiere: 'gravier' }, ...labour(champ(36, 36, 246), 1, 100, 230) }
+export const NINGLES: Record<string, Record<number, Releve>> = {
+  '1197_14134': { 0: rapiece(champ(36, 36, 6)), 1: NINGLES_OUEST, 2: NINGLES_NORD },
+  '1198_14134': { 36: rapiece(champ(36, 36, 263), [[0, 263, 0.6, 0.5]]), 45: rapiece(champ(36, 36, 96), [[0, 96, 0.6, 0.5]]) },
+}
