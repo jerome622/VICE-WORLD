@@ -452,7 +452,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       for (const u of [s, s + 0.9]) { for (const v of [u, u + 0.5]) mark(v, v + 0.07, o - 0.28, o + 0.28); for (const k of [-0.28, 0.21]) mark(u, u + 0.57, o + k, o + k + 0.07) }
       mark(s + 0.5, s + 0.95, o - 0.035, o + 0.035)
     }
-    const BORD = { H: ['#33442a', 1.15, 0.5], M: ['#9a9284', 0.8, 0.25], B: ['#9b5a43', 0.85, 0.22], W: ['#dcd9d1', 0.9, 0.22], C: ['#eceae4', 1.0, 0.07], G: ['#2f5a41', 1.3, 0.04], V: ['#1f6b4c', 1.5, 0.08], D: ['#3d424c', 1.5, 0.1], F: ['#7a6a4c', 1.1, 0.14], R: ['#7a5f42', 1.0, 0.1], Q: ['#b9bec2', 0.75, 0.08], X: ['#8f8777', 1.7, 0.4], P: ['#8e9193', 1.2, 0.04] } as const
+    const BORD = { H: ['#33442a', 1.15, 0.5], M: ['#9a9284', 0.8, 0.25], B: ['#9b5a43', 0.85, 0.22], W: ['#dcd9d1', 0.9, 0.22], C: ['#eceae4', 1.0, 0.07], G: ['#2f5a41', 1.3, 0.04], V: ['#1f6b4c', 1.5, 0.08], D: ['#3d424c', 1.5, 0.1], F: ['#7a6a4c', 1.1, 0.14], R: ['#7a5f42', 1.0, 0.1], Q: ['#b9bec2', 0.75, 0.08], X: ['#8f8777', 1.7, 0.4], P: ['#8e9193', 1.2, 0.04], J: ['#a89a2c', 1.6, 0.5] } as const
     for (const [side, type, de, a, ecart = 0] of fiche.clotures ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
       const long = Math.min(2, a - s), c = s + long / 2, o = side * (half + Math.max(1.3, walkWidth(net, road, c, side)) + 0.25 + ecart)
       const f = frame(road, c), x = f.x + f.nx * o, z = f.z + f.nz * o
@@ -471,7 +471,27 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       } else if (type === 'C' || type === 'G') { // ajouré : lisses et poteaux
         for (let k = 0; k < long; k += type === 'C' ? 0.25 : 2) box(s + k, o, h / 2, type === 'C' ? 0.07 : 0.05, h, ep, tone)
         for (const y of type === 'C' ? [0.35, 0.85] : [0.25, 0.75, h]) box(c, o, y, long, 0.05, 0.04, tone)
-      } else if (type !== 'H') box(c, o, h / 2, long, h, ep, tone) // les haies sont en feuillage (hd.ts)
+      } else if (type === 'X') { // mur de moellons : noyau sombre (joints) et pierres une à une sur la face côté route, tailles et teintes variables
+        box(c, o, h / 2, long, h, ep - 0.04, '#8f7f63')
+        const face = o - side * (ep / 2 - 0.01), TONS = ['#d2bf98', '#decfad', '#bda884', '#e8dab8', '#a99572', '#f0e4c4', '#c8b48e', '#f8eed4']
+        const alea = (n: number) => { const v = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v) }
+        for (let y = 0.1, r = 0; y < h - 0.05; r++) {
+          const hh = Math.min(0.17 + 0.1 * alea(s * 3 + r), h - y), dec = alea(r * 7 + s) * 0.3
+          for (let k = -dec; k < long; ) {
+            const w = 0.28 + 0.34 * alea(s * 13 + k * 5 + r * 17), a0 = Math.max(0, k), a1 = Math.min(long, k + w - 0.025)
+            if (a1 - a0 > 0.05) { const q = alea(s * 31 + k * 9 + r * 3); box(s + (a0 + a1) / 2, face, y + hh / 2, a1 - a0, hh - 0.025, 0.06 + 0.04 * alea(k * 11 + r), TONS[q > 0.93 ? 7 : Math.floor(q * 7 / 0.93) % 7]!) }
+            k += w
+          }
+          y += hh
+        }
+      } else if (type === 'J') { // ajoncs : tas de volumes jaune doré, olive et vert sombre (mêmes boîtes que le mur : elles s'assombrissent la nuit)
+        const TJ = ['#e8d040', '#f2dc62', '#dcc23c', '#bcae3a', '#a0a03c', '#f6e478', '#80862e', '#d2b830']
+        for (let i = 0; i < 16; i++) {
+          const r = (n: number) => { const v = Math.sin((c * 41 + i * 31 + n * 17) * 12.9898) * 43758.5453; return v - Math.floor(v) }
+          const w = 0.3 + r(1) * 0.35, dx = (r(2) - 0.5) * 2.4, dz = (r(3) - 0.5) * 2.4, top = 1.6 - Math.hypot(dx / 1.3, dz / 1.3) * 0.85, hh = Math.max(0.35, top * (0.55 + r(4) * 0.45))
+          box(c + dx, o + dz, hh / 2 + r(6) * 0.15, w, hh, w * (0.8 + r(8) * 0.5), TJ[Math.floor(r(5) * 8)]!)
+        }
+      } else if (type !== 'H') box(c, o, h / 2, long, h, ep, tone) // les haies et ajoncs sont en feuillage (hd.ts)
       obstacle(c, o, 0.2)
     }
     // herbe des accotements et talus : posée sur le relief (la photo aérienne y donne un aplat gris)
