@@ -504,12 +504,28 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
     // herbe des accotements et talus : posée sur le relief (la photo aérienne y donne un aplat gris)
     for (const [side, de, a, large, ecart = 0, matiere = 'herbe', teinte = 1] of fiche.herbe ?? []) for (let s = Math.max(de, Math.ceil(from / 2) * 2); s < Math.min(a, to); s += 2) {
       const fin = Math.min(a, s + 2)
-      const coin = (v: number, plus: number): Corner => { const f = frame(road, v), o = side * (half + (walkWidth(net, road, v, side) || 0.25) + 0.05 + ecart + plus), x = f.x + f.nx * o, z = f.z + f.nz * o; return [x, soilAt(sector, x, z) + (matiere === 'herbe' ? 0.02 : 0.03), z] }
+      const coin = (v: number, plus: number): Corner => {
+        const f = frame(road, v), o = side * (half + (walkWidth(net, road, v, side) || 0.25) + 0.05 + ecart + plus)
+        let x = f.x + f.nx * o, z = f.z + f.nz * o
+        if (fiche.champs && (v >= road.length - 0.01 || v <= 0.01)) { // bout de route : la bande déborde en éventail pour recouvrir le vide laissé avec la route voisine
+          const g = frame(road, v <= 0.01 ? 0.5 : road.length - 0.5), l = Math.hypot(f.x - g.x, f.z - g.z) || 1, ext = 0.4 + Math.abs(o) * 0.12
+          x += (f.x - g.x) / l * ext; z += (f.z - g.z) / l * ext
+        }
+        return [x, soilAt(sector, x, z) + (matiere === 'herbe' ? 0.02 : 0.03), z]
+      }
       for (let k = 0; k < large; k += 2) {
         const q = [coin(s, k), coin(s, Math.min(large, k + 2)), coin(fin, Math.min(large, k + 2)), coin(fin, k)] as const
-        if (q.some(([x, , z]) => net.inBuilding(x, z) || net.onRoad(x, z, road.id, large < 2 ? 0 : 1))) break // bande étroite : elle peut longer une autre voie
+        if (q.some(([x, , z]) => net.inBuilding(x, z) || net.onRoad(x, z, road.id, large < 2 ? 0 : 1))) { if (fiche.champs) continue; break } // bande étroite : elle peut longer une autre voie ; `champs` : grande bande qui doit continuer au-delà d'une autre route
         if (side > 0) quad(mesh, matiere, q[0], q[1], q[2], q[3], teinte); else quad(mesh, matiere, q[3], q[2], q[1], q[0], teinte)
       }
+    }
+    for (const [s0, o0, s1, o1, large, matiere = 'peinture'] of fiche.hachures ?? []) if (s0 >= from && s0 < to) { // bandes peintes obliques (zone hachurée) : [s, distance à l'axe] du début et de la fin, largeur
+      const l = Math.hypot(s1 - s0, o1 - o0) || 1, ds = -(o1 - o0) / l * large / 2, dv = (s1 - s0) / l * large / 2, up = ROAD + (matiere === 'peinture' ? 0.012 : 0.006)
+      if (matiere === 'asphalte') { quad(mesh, matiere, point(s0 - ds, o0 - dv, up), point(s0 + ds, o0 + dv, up), point(s1 + ds, o1 + dv, up), point(s1 - ds, o1 - dv, up)); continue }
+      // bandes peintes : repère droit local (la route courbe près du carrefour et ferait diverger les bandes en éventail)
+      const sm = (s0 + s1) / 2, f = frame(road, sm), g = frame(road, sm - 0.5), tl = Math.hypot(f.x - g.x, f.z - g.z) || 1, tx = (f.x - g.x) / tl, tz = (f.z - g.z) / tl
+      const at = (sa: number, oa: number): Corner => { const x = f.x + tx * (sa - sm) + f.nx * oa, z = f.z + tz * (sa - sm) + f.nz * oa; return [x, soilAt(sector, x, z) + ROAD + 0.012, z] }
+      quad(mesh, matiere, at(s0 - ds, o0 - dv), at(s0 + ds, o0 + dv), at(s1 + ds, o1 + dv), at(s1 - ds, o1 - dv))
     }
     for (const [s, side] of fiche.panneaux ?? []) if (s >= from && s < to) { const o = side * (half + Math.max(1.3, walkWidth(net, road, s, side)) + 0.1); box(s, o, 1.35, 0.09, 2.7, 0.09, '#3f5c52'); obstacle(s, o, 0.15) }
     const sous = fiche.passage
@@ -547,6 +563,18 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
         obstacle(s, o, 0.25)
       }
       else if (type === 'R') { const o = side * (dist ?? half + 1.3), g = taille ?? 0.5 + 0.3 * Math.abs(Math.sin(s * 7)); box(s, o, g * 0.35, g * 1.4, g * 0.7, g, '#a39c8e'); box(s + 0.15, o, g * 0.75, g * 0.8, g * 0.35, g * 0.6, '#b0a99a'); obstacle(s, o, g * 0.6) }
+      else if (type === 'K') { // rocher irrégulier : 5 à 7 blocs de tailles, orientations et teintes différentes, pierres claires (gris clair, beige, gris pierre)
+        const g = (taille ?? 0.8) * 1.3, oo = side * (dist ?? half + 1.3), TK = ['#c2bdb0', '#d0c6ae', '#aeab9f', '#d8cfba', '#9e9b91', '#c4b79a', '#b7b3a6']
+        const r = (n: number) => { const v = Math.sin((s * 37 + oo * 11 + n * 19.7) * 12.9898) * 43758.5453; return v - Math.floor(v) }
+        const n = 5 + Math.floor(r(0) * 3)
+        for (let i = 0; i < n; i++) {
+          const k = i === 0 ? 1 : 0.35 + r(i + 1) * 0.4, w = g * k * (0.9 + r(i + 20) * 0.7), d = g * k * (0.7 + r(i + 30) * 0.6), h = g * k * (0.45 + r(i + 40) * 0.5)
+          const px = i === 0 ? 0 : (r(i + 50) - 0.5) * g * 1.1, pz = i === 0 ? 0 : (r(i + 60) - 0.5) * g * 1.1, up = i === 0 || r(i + 70) < 0.5 ? h / 2 - 0.08 : g * 0.3 + h / 2 - 0.08
+          const p = point(s + px, oo + pz, up)
+          if (!manual(s, oo)) mesh.boxes.push([p[0], p[1], p[2], w, h, d, r(i + 80) * 3.14, TK[Math.floor(r(i + 90) * TK.length)]!])
+        }
+        obstacle(s, oo, g * 0.6)
+      }
       else if (type === 'I') { // poteau d'incendie rouge : fût, tête, deux prises latérales
         const o = side * (dist ?? half + 2)
         box(s, o, 0.4, 0.2, 0.8, 0.2, '#b8222a'); box(s, o, 0.86, 0.26, 0.1, 0.26, '#a81c24'); box(s, o, 0.95, 0.1, 0.08, 0.1, '#a81c24')
