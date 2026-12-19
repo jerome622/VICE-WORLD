@@ -12,6 +12,7 @@ import { createGame, SPAWN } from './jeu'
 import { createWorld } from './monde'
 import { createMonuments, type Monuments } from './monuments'
 import { createHorizon, quayEdges, type Horizon } from './bords'
+import { createEnceinte } from '../enceinte/mur'
 import type { Osm } from './urbain'
 import { rempartsOff, REMPARTS_SECTORS } from './remparts'
 import { ASSOMBRIR_SOL, ZONES_PAVES } from './releves-routes'
@@ -75,6 +76,7 @@ async function start() {
 
   const horizon = createHorizon(await (await fetch('/data/boulogne/horizon.json')).json() as Horizon, manifest.size, manifest.tiles)
   scene.add(horizon.root)
+  createEnceinte(scene, camera)
 
   step('monuments et port')
   // &monuments=0 : sans les monuments ni le port, pour comparer

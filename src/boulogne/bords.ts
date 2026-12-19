@@ -7,7 +7,7 @@ export type Horizon = { x: number; z: number; step: number; cols: number; rows: 
 
 // une case de 500 m par maillage, alignée sur les secteurs : cachée dès que le vrai secteur est chargé
 export function createHorizon(h: Horizon, size: number, tiles: Array<{ id: string; x: number; z: number }>) {
-  const root = new THREE.Group()
+  const root = new THREE.Group(); root.name = 'horizon'
   const material = new THREE.MeshStandardMaterial({ color: '#7d8f5a', roughness: 0.95, side: THREE.DoubleSide, flatShading: true })
   const ids = new Map(tiles.map((t) => [`${t.x},${t.z}`, t.id]))
   const cells = size / h.step

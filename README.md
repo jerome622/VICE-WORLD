@@ -10,7 +10,7 @@ Puis http://localhost:5173/ (accueil à 3 mondes) ou directement http://localhos
 
 Attention : `npm run build` vide le dossier `dist`. Pour vérifier sans construire : `npx tsc --noEmit`, tests dans `tools/boulogne/test*.mjs`.
 
-# Où en est le projet (au 19/12/2026)
+# Où en est le projet (au 20/12/2026)
 
 Rien de ce qui suit n'a encore été jugé visuellement par le propriétaire du projet.
 
@@ -22,9 +22,10 @@ Rien de ce qui suit n'a encore été jugé visuellement par le propriétaire du 
 - **Routes et chaussées** : asphalte, trottoirs, pavés, lignes de rive. 68 rues comparées sur 1 281 ; aucune commune terminée (`&routes=non` = avant). Suivi : `docs/ROUTES-SUIVI.md`.
 - **Éditeur d'objets** (`&editeur=1`) : on clique sur presque tout (arbres, bancs, voitures, pièces de façade, enseignes, bâtiments, voies, monuments, murs du rempart) pour le déplacer, le tourner (flèches et anneaux), l'agrandir, le dupliquer ou le masquer, et on peut poser ses propres objets et sols. Tout est noté à part dans `public/data/boulogne/mes-objets.json` (fichier personnel, non versionné). `&mesobjets=non` = jeu sans aucune modification. Mode d'emploi et limites : `docs/NOTE-EDITEUR.md`.
 - **Accueil, chargement, pause, réglages** (19/12) : page d'accueil à 3 mondes (`index.html` ; l'ancien monde est dans `monde.html`, World 6 pas encore disponible), écran de chargement Boulogne avec barre qui suit les vraies étapes et bouton retour, menu pause (Échap) par-dessus le jeu, réglages clavier / souris / qualité / mode de commande (automatique, clavier, manette). Sans toucher à `main.ts`. Détails : `docs/NOTE-ECRANS-ACCUEIL.md`.
+- **Enceinte énergétique** (19-20/12) : mur lumineux de 14 m autour de la carte (58,98 km, 3 686 piliers terrestres et marins, panneau hexagonal translucide cyan, rendu de jour et de nuit). Par défaut deux tronçons d'essai ; `&enceinte=tout` montre les 59 km (aperçu, activation permanente non validée), et retire alors tout ce qui est derrière le mur (`&exterieur=1` le remet). Code : `src/enceinte/`, appelé par deux lignes de `main.ts`. Détails : `docs/NOTE-ENCEINTE.md`.
 
 ## Non testé
-Vraie souris dans l'éditeur (essais faits par clics simulés), rotation d'un bâtiment ou d'une route déplacés, conduite réelle, FPS récents, nuit complète, iPad. Accueil et réglages : vraie manette, souris avec pointeur verrouillé, Firefox, claviers non AZERTY.
+Vraie souris dans l'éditeur (essais faits par clics simulés), rotation d'un bâtiment ou d'une route déplacés, conduite réelle, FPS récents, nuit complète, iPad. Enceinte : images par seconde non mesurées, tour complet des 59 km non fait. Accueil et réglages : vraie manette, souris avec pointeur verrouillé, Firefox, claviers non AZERTY.
 
 ## Question ouverte sur les routes
 Continuer toutes les rues une par une, seulement les axes principaux, ou arrêter.
@@ -115,4 +116,4 @@ Les points des parties 3 à 5 viennent des rapports de `docs/` et n'ont pas tous
 
 ## Sources et licences
 Données : © IGN (Licence Ouverte 2.0), © contributeurs OpenStreetMap (ODbL). Photos de référence : auteurs et licences dans
-`docs/pilote-lille/SOURCES.md`. Personnages : Microsoft Rocketbox (MIT). Sons : voir `docs/SONS-SPORT.md` et `docs/licences/`.
+`docs/pilote-lille/SOURCES.md`. Personnages : Microsoft Rocketbox (MIT). Sons : voir `docs/SONS-SPORT.md` et `docs/licences/`. Piliers de l'enceinte : modèles générés par IA fournis par le propriétaire, licence non confirmée.
