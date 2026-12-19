@@ -528,6 +528,12 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
         for (const [y, w] of [[2.55, 0.34], [2.45, 0.56], [2.35, 0.66], [2.25, 0.7], [2.15, 0.66], [2.05, 0.56], [1.95, 0.34]] as const) box(s, o, y, 0.03, 0.11, w, '#b3262a')
         obstacle(s, o, 0.06)
       }
+      else if (type === 'Y') { // panneau triangulaire de danger (bord rouge, fond blanc) sur poteau rouge, vu de face : tranches du bas (large) au sommet
+        const o = side * (half + Math.max(1.3, walkWidth(net, road, s, side)) + 1.2)
+        box(s, o, 1.1, 0.07, 2.2, 0.07, '#a8292a')
+        for (let k = 0; k < 6; k++) { const w = 0.78 * (1 - k / 6.5); box(s, o, 2.05 + k * 0.1, 0.03, 0.1, w, '#b3262a'); if (k < 5) box(s + 0.02, o, 2.05 + k * 0.1, 0.02, 0.1, w - 0.2 > 0.05 ? w - 0.2 : 0.05, '#ecebe6') }
+        obstacle(s, o, 0.06)
+      }
       else if (type === 'T') { box(s, mur - side * 0.25, top + 0.52, 0.6, 0.98, 0.55, '#3c3f43'); box(s, mur - side * 0.25, top + 1.05, 0.66, 0.08, 0.62, '#55595e') }
     }
   }

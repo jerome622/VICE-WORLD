@@ -122,7 +122,7 @@ const labourer = (cote: number, de: number, a: number): H[number] => [cote, de, 
 const chemin105 = (clotures: C, herbe: H, usure: NonNullable<F['usure']>): Releve => ({ chaussee: { matiere: 'enrobe', bord: 'herbe', largeur: 3.6 }, axe: false, trottoir: 'aucun', fiche: { sansPassages: true, objets: [], clotures, usure, herbe: champs(796, herbe) } })
 export const CIMETIERE: Record<string, Record<number, Releve>> = {
   '1198_14132': {
-    0: { trottoir: 'aucun', axe: false, rive: 'mixte', piste: { cote: 'gauche', type: 'separee', largeur: 2, materiau: 'beton', force: true }, fiche: { sansPassages: true, objets: [['N', 111, -1], ['U', 312, 1], ['N', 309, 1]], herbe: champs(398, [labourer(1, 150, 280), [1, 292, 360, 10, 0, 'asphalte']]), clotures: [[-1, 'F', 20, 340, 3.6], [1, 'F', 230, 290, 2.5], [1, 'X', 292, 360, 8.95], [1, 'H', 300, 360, 8.2]] } },
+    0: { trottoir: 'aucun', axe: false, rive: 'mixte', piste: { cote: 'gauche', type: 'separee', largeur: 2, materiau: 'beton', force: true }, fiche: { sansPassages: true, objets: [['N', 111, -1], ['U', 312, 1], ['N', 309, 1], ['Y', 205, -1], ['Y', 78, 1]], herbe: champs(398, [labourer(1, 150, 280), [1, 292, 360, 10, 0, 'asphalte']]), clotures: [[-1, 'F', 20, 340, 3.6], [1, 'F', 230, 290, 2.5], [1, 'X', 292, 360, 8.95], [1, 'H', 300, 360, 8.2]] } },
   },
   '1199_14132': { 1: chemin105([], [], []) },
   '1200_14132': {
