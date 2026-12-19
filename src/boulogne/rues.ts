@@ -525,7 +525,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       }
     }
     const poteaux = fiche.objets.filter(([t]) => t === 'P' || t === 'PL')
-    for (const [type, s, side] of fiche.objets) {
+    for (const [type, s, side, dist, taille] of fiche.objets) {
       if (s < from || s >= to) continue
       const bord = side * (half + 0.3), mur = side * (half + Math.max(0.6, walkWidth(net, road, s, side)) - 0.12)
       if (type === 'P' || type === 'PL') {
@@ -546,7 +546,18 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
         }
         obstacle(s, o, 0.25)
       }
-      else if (type === 'R') { const o = side * (half + 1.3), g = 0.5 + 0.3 * Math.abs(Math.sin(s * 7)); box(s, o, g * 0.35, g * 1.4, g * 0.7, g, '#a39c8e'); box(s + 0.15, o, g * 0.75, g * 0.8, g * 0.35, g * 0.6, '#b0a99a'); obstacle(s, o, g * 0.6) }
+      else if (type === 'R') { const o = side * (dist ?? half + 1.3), g = taille ?? 0.5 + 0.3 * Math.abs(Math.sin(s * 7)); box(s, o, g * 0.35, g * 1.4, g * 0.7, g, '#a39c8e'); box(s + 0.15, o, g * 0.75, g * 0.8, g * 0.35, g * 0.6, '#b0a99a'); obstacle(s, o, g * 0.6) }
+      else if (type === 'I') { // poteau d'incendie rouge : fût, tête, deux prises latérales
+        const o = side * (dist ?? half + 2)
+        box(s, o, 0.4, 0.2, 0.8, 0.2, '#b8222a'); box(s, o, 0.86, 0.26, 0.1, 0.26, '#a81c24'); box(s, o, 0.95, 0.1, 0.08, 0.1, '#a81c24')
+        for (const k of [-1, 1]) box(s + k * 0.15, o, 0.55, 0.1, 0.1, 0.1, '#a81c24')
+        obstacle(s, o, 0.15)
+      }
+      else if (type === 'Q') { // arceau rouge en U renversé, plan dans le sens de la route
+        const o = side * (dist ?? half + 2), l = taille ?? 0.75
+        for (const k of [-1, 1]) { box(s + k * l / 2, o, 0.45, 0.07, 0.9, 0.07, '#b8222a'); obstacle(s + k * l / 2, o, 0.07) }
+        box(s, o, 0.9, l + 0.07, 0.07, 0.07, '#b8222a')
+      }
       else if (type === 'L') { const o = side * (half + 1); box(s, o, 4, 0.14, 8, 0.14, '#9aa0a3'); obstacle(s, o, 0.2) }
       else if (type === 'U') { const o = side * (half + 1); box(s, o, 2.6, 0.12, 5.2, 0.12, '#a8292a'); box(s, o - side * 0.4, 5.25, 0.07, 0.07, 0.9, '#a8292a'); obstacle(s, o, 0.2) } // mât rouge d'éclairage
       else if (type === 'N') { // dos d'un panneau rond rouge sur poteau rouge : disque en tranches

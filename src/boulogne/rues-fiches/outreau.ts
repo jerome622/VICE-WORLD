@@ -91,9 +91,26 @@ export const MASSENET: Record<string, Record<number, Releve>> = {
 
 // Chemin rural de Ningles (19/12/2026) : piste de terre claire à fossés à l'ouest (orthophoto seule, pas de Street View), chemin herbeux étroit au nord, enrobé gris usé à l'est (Street View avril 2023, points 8 à 18).
 // Champs en bandes larges, labour au nord de la piste (à partir du point 3) et à l'est du chemin du nord ; AUCUNE haie ni arbre automatique (à replacer à la main).
-const NINGLES_OUEST = labour({ chaussee: { matiere: 'gravier' }, fiche: { ...champ(36, 36, 348).fiche!, usure: [[0, 348, 0.5, 0.3]] } }, 1, 0, 240) // gravier clair vu sur l'orthophoto
-const NINGLES_NORD: Releve = { chaussee: { matiere: 'gravier' }, ...labour(champ(36, 36, 246), 1, 100, 230) }
+// Positions relevées sur l'orthophoto du point 9 (20 px/m) puis projetées sur les tronçons : [type, s, côté, distance à l'axe, taille]
+const FOSSE = 0.42 // teinte sombre de la terre battue : fossé humide
+const fosses = (long: number, droite = 1.3, gauche = 0.6): NonNullable<Fiche['herbe']> => [[1, 0, long, droite, 0, 'terre_battue', FOSSE], [-1, 0, long, gauche, 0, 'terre_battue', FOSSE]]
+const NINGLES_OUEST = labour({ chaussee: { matiere: 'gravier' }, fiche: { ...champ(36, 36, 348, [], [
+  ['R', 13.4, -1, 3.2, 0.96], ['R', 10.5, -1, 3.2, 0.8], ['R', 8.4, -1, 3.3, 0.88],
+  ['R', 9.7, 1, 4.4, 0.96], ['R', 7.4, 1, 5.3, 0.8], ['R', 5.8, 1, 6, 0.72], ['R', 4.3, 1, 6.7, 0.88],
+]).fiche!, herbe: [...champ(36, 36, 348).fiche!.herbe!, [1, 0, 321, 1.3, 0, 'terre_battue', FOSSE], [1, 338, 348, 1.3, 0, 'terre_battue', FOSSE], [-1, 0, 348, 0.6, 0, 'terre_battue', FOSSE], [1, 321, 338, 2.6, 0, 'terre_battue', 1.1]], usure: [[0, 348, 0.5, 0.3]] } }, 1, 0, 240) // gravier clair vu sur l'orthophoto
+const NINGLES_NORD: Releve = { ...labour(rapiece(champ(36, 36, 246, [], [
+  ['R', 238.7, -1, 3.3, 0.96], ['R', 237.3, -1, 3.1, 0.8], ['R', 233.8, -1, 3, 1.04], ['R', 230.8, -1, 3, 0.8],
+]), [[0, 246, 0.5, 0.3]]), 1, 100, 230), }
+NINGLES_NORD.fiche!.herbe!.push([1, 0, 246, 1.2, 0, 'terre_battue', FOSSE])
+// massif dense à gauche du chemin (orthophoto points 21 à 23), quelques arbres à droite tout au bout
+NINGLES_NORD.fiche!.arbres = [[-1, 0, 60, 4, 2.4, 1.9], [-1, 0, 60, 5.5, 5.5, 1.6], [-1, 60, 130, 6, 3, 1.5], [1, 0, 35, 6, 3, 1.6]]
+// carrefour des points 8 et 9 : plateforme d'enrobé au nord de la route est, poteau d'incendie entre deux arceaux rouges (Street View avril 2023)
+const NINGLES_EST = rapiece(champ(36, 36, 263, [], [
+  ['R', 259.9, 1, 11, 0.96], ['R', 257.8, 1, 11, 0.8], ['R', 256, 1, 8.3, 0.88], ['R', 255.7, 1, 7.8, 1.12], ['R', 257.7, 1, 8.9, 0.72],
+  ['I', 259.5, 1, 5.8], ['Q', 257.9, 1, 5.8], ['Q', 261.1, 1, 5.8],
+]), [[0, 263, 0.6, 0.5]])
+NINGLES_EST.fiche!.herbe!.push(...fosses(250, 0.8, 0.8), [1, 254, 262.5, 7, 0, 'asphalte'])
 export const NINGLES: Record<string, Record<number, Releve>> = {
-  '1197_14134': { 0: rapiece(champ(36, 36, 6)), 1: NINGLES_OUEST, 2: NINGLES_NORD },
-  '1198_14134': { 36: rapiece(champ(36, 36, 263), [[0, 263, 0.6, 0.5]]), 45: rapiece(champ(36, 36, 96), [[0, 96, 0.6, 0.5]]) },
+  '1197_14134': { 0: rapiece(champ(36, 36, 6, [], [['R', 1.9, 1, 8.9, 0.8], ['R', 0.6, 1, 9.6, 1.12]])), 1: NINGLES_OUEST, 2: NINGLES_NORD },
+  '1198_14134': { 36: NINGLES_EST, 37: { chaussee: { matiere: 'terre', largeur: 2 }, trottoir: 'aucun', fiche: { sansPassages: true, objets: [], herbe: [] } }, 45: rapiece(champ(36, 36, 96), [[0, 96, 0.6, 0.5]]) },
 }
