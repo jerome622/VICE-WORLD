@@ -1,0 +1,15 @@
+/* Écran de chargement et menu pause de Boulogne-sur-Mer (posés autour du jeu) */
+
+/* Panneau de pause posé sur le jeu figé. Image 1024 × 1536 : chaque mesure du texte est donnée dans cette grille et suit la hauteur du panneau (--h) */
+#pause { position: fixed; inset: 0; z-index: 9000; display: none; background: rgba(0, 0, 0, 0.35); font-family: 'Segoe UI', system-ui, sans-serif; color: #fff; user-select: none; --h: min(100vh, 150vw); }
+#pause.ouvert { display: block; }
+#pause .panneau { position: absolute; left: 0; top: 0; height: var(--h); width: calc(var(--h) * 2 / 3); background: url('/ui/pause-panneau.png') center / 100% 100%;
+  -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); mask-image: linear-gradient(90deg, #000 78%, transparent); }
+#pause h2 { position: absolute; left: calc(var(--h) * 255 / 1536); top: calc(var(--h) * 238 / 1536); margin: 0; font-size: calc(var(--h) * 138 / 1536); line-height: 1; font-weight: 700; letter-spacing: 0.01em; text-shadow: 0 0 calc(var(--h) * 14 / 1536) rgba(255, 255, 255, 0.45); }
+#pause ul { position: absolute; left: calc(var(--h) * 255 / 1536); top: calc(var(--h) * 500 / 1536); margin: 0; padding: 0; list-style: none; }
+#pause li { display: block; margin: 0 0 calc(var(--h) * 38 / 1536); }
+#pause button { position: relative; display: block; width: calc(var(--h) * 500 / 1536); height: calc(var(--h) * 104 / 1536); padding: 0 calc(var(--h) * 10 / 1536); border: 0; background: none; color: #fff; font: 400 calc(var(--h) * 62 / 1536) / calc(var(--h) * 104 / 1536) 'Segoe UI', system-ui, sans-serif; text-align: left; cursor: pointer; opacity: 0.92; text-shadow: 0 0 calc(var(--h) * 10 / 1536) rgba(255, 255, 255, 0.35); }
+#pause button::after { content: ''; position: absolute; left: 0; bottom: calc(var(--h) * 2 / 1536); width: 0; height: calc(var(--h) * 9 / 1536); border-radius: 5px; background: linear-gradient(90deg, #00e5ff, #b64dff, #ff2d78); transition: width 0.2s ease; }
+#pause button.actif { opacity: 1; outline: none; }
+#pause button.actif::after { width: 100%; }
+@media (prefers-reduced-motion: reduce) { #pause button::after { transition: none; } }

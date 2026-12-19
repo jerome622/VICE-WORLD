@@ -1,0 +1,74 @@
+/* Scène de 1672 × 941 px (taille de la maquette), mise à l'échelle de la fenêtre par accueil.ts */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #120b22; font-family: 'Segoe UI', system-ui, sans-serif; color: #fff; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* un fond par monde, plein écran ; celui du monde choisi apparaît en fondu */
+#fonds { position: fixed; inset: 0; background: #120b22; }
+.fond { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 0.6s ease; }
+.fond.actif { opacity: 1; }
+.fond[data-monde=normal] { background-image: url('/ui/fond-normal.jpg'); }
+.fond[data-monde=boulogne] { background-image: url('/ui/fond-boulogne.jpg'); }
+.fond[data-monde=world6] { background-image: url('/ui/fond-world6.jpg'); }
+
+#scene {
+  position: fixed; left: 50%; top: 50%; width: 1672px; height: 941px;
+  transform: translate(-50%, -50%) scale(var(--echelle, 1));
+}
+#logo { position: absolute; left: 646px; top: 22px; width: 380px; margin: 0; filter: drop-shadow(0 4px 18px rgba(0, 0, 0, 0.45)); }
+#logo img { display: block; width: 100%; height: auto; }
+
+#cartes { position: absolute; left: 214px; top: 402px; width: 1244px; height: 283px; display: flex; align-items: center; justify-content: space-between; }
+
+.carte {
+  position: relative; box-sizing: border-box; width: 386px; height: 255px; padding: 0; overflow: hidden; cursor: pointer;
+  display: flex; flex-direction: column; border-radius: 22px; border: 2px solid rgba(190, 205, 230, 0.55);
+  background: rgba(22, 26, 44, 0.92); color: #fff; font: inherit;
+  transition: width 0.22s ease, height 0.22s ease, border-color 0.22s, box-shadow 0.22s, filter 0.22s;
+  filter: brightness(0.92);
+}
+.carte img { flex: 1; min-height: 0; width: 100%; object-fit: cover; display: block; }
+.carte .nom { flex: none; height: 66px; display: flex; align-items: center; justify-content: center; font-size: 31px; font-weight: 600; background: rgba(28, 32, 52, 0.94); letter-spacing: 0.2px; transition: height 0.22s; }
+.carte:hover { filter: brightness(1.08); border-color: rgba(220, 232, 255, 0.85); }
+.carte:focus-visible, #jouer:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+/* carte choisie : cadre dégradé cyan → magenta et lueur, un peu plus grande */
+.carte.choisie { width: 399px; height: 283px; border: 3px solid transparent; filter: none; cursor: default;
+  background: linear-gradient(#161a2c, #161a2c) padding-box, linear-gradient(135deg, #38e8ff, #e83cff) border-box;
+  box-shadow: 0 0 18px rgba(56, 232, 255, 0.55), 0 0 34px rgba(232, 60, 255, 0.45); }
+.carte.choisie .nom { height: 76px; font-size: 33px; }
+
+#jouer {
+  position: absolute; left: 614px; top: 760px; width: 444px; height: 100px; box-sizing: border-box; cursor: pointer;
+  border: 4px solid transparent; border-radius: 30px; font: 700 58px/1 'Segoe UI', system-ui, sans-serif; letter-spacing: 1px; color: #fff;
+  background: linear-gradient(rgba(14, 22, 40, 0.9), rgba(14, 22, 40, 0.9)) padding-box, linear-gradient(120deg, #38e8ff, #e83cff) border-box;
+  box-shadow: 0 0 16px rgba(56, 232, 255, 0.55), 0 0 30px rgba(232, 60, 255, 0.4);
+  transition: transform 0.15s, box-shadow 0.15s, filter 0.15s;
+}
+#jouer:hover { transform: scale(1.03); box-shadow: 0 0 22px rgba(56, 232, 255, 0.8), 0 0 42px rgba(232, 60, 255, 0.6); }
+#jouer:active { transform: scale(0.98); }
+#jouer:disabled { cursor: not-allowed; filter: grayscale(0.85) brightness(0.8); transform: none; box-shadow: none; font-size: 44px; }
+
+#reglages {
+  position: absolute; left: 1086px; top: 760px; width: 100px; height: 100px; box-sizing: border-box; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;
+  border: 4px solid transparent; border-radius: 30px;
+  background: linear-gradient(rgba(14, 22, 40, 0.9), rgba(14, 22, 40, 0.9)) padding-box, linear-gradient(120deg, #38e8ff, #e83cff) border-box;
+  box-shadow: 0 0 16px rgba(56, 232, 255, 0.55), 0 0 30px rgba(232, 60, 255, 0.4); transition: transform 0.15s, box-shadow 0.15s;
+}
+#reglages svg { display: block; transition: transform 0.4s ease; }
+#reglages:hover svg { transform: rotate(60deg); }
+#reglages:hover { transform: scale(1.04); box-shadow: 0 0 18px rgba(56, 232, 255, 0.75), 0 0 32px rgba(232, 60, 255, 0.5); }
+#reglages:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+#commande {
+  position: absolute; left: 486px; top: 760px; width: 100px; height: 100px; box-sizing: border-box; cursor: pointer; padding: 0; display: flex; align-items: center; justify-content: center;
+  border: 4px solid transparent; border-radius: 30px;
+  background: linear-gradient(rgba(14, 22, 40, 0.9), rgba(14, 22, 40, 0.9)) padding-box, linear-gradient(120deg, #38e8ff, #e83cff) border-box;
+  box-shadow: 0 0 16px rgba(56, 232, 255, 0.55), 0 0 30px rgba(232, 60, 255, 0.4); transition: transform 0.15s, box-shadow 0.15s;
+}
+#commande svg { display: block; }
+#commande:hover { transform: scale(1.04); box-shadow: 0 0 22px rgba(56, 232, 255, 0.8), 0 0 38px rgba(232, 60, 255, 0.6); }
+#commande:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+#info { position: absolute; left: 0; width: 100%; top: 880px; margin: 0; text-align: center; font-size: 22px; color: #e8ecff; text-shadow: 0 2px 8px #000; min-height: 30px; }
+
+@media (prefers-reduced-motion: reduce) { .fond, .carte, #jouer, .carte .nom { transition: none; } }

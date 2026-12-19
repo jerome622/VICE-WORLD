@@ -4,13 +4,32 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vice World — prototype Boulogne</title>
+  <link rel="preload" as="image" href="/ui/chargement-boulogne.jpg" />
+  <link rel="preload" as="image" href="/ui/logo-boulogne.png" />
   <style>
     body { margin: 0; overflow: hidden; font: 14px/1.5 system-ui, sans-serif; }
     #hud { position: fixed; left: 12px; top: 12px; padding: 10px 14px; border-radius: 8px; background: rgba(10, 25, 35, 0.8); color: #fff; }
+    #chargement { position: fixed; inset: 0; z-index: 10000; background: #14121f url('/ui/chargement-boulogne.jpg') center / cover; transition: opacity 0.7s ease; }
+    #chargement.fini { opacity: 0; pointer-events: none; }
+    #chargement .logo { position: absolute; left: 50vw; top: 4vh; width: min(34vw, 62vh * 2.5); transform: translateX(-50%); filter: drop-shadow(0 4px 20px rgba(0, 0, 0, 0.5)); pointer-events: none; }
+    #chargement .retour { position: absolute; left: 24px; top: 24px; width: 60px; height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 16px; border: 2px solid transparent; background: linear-gradient(rgba(14, 10, 28, 0.75), rgba(14, 10, 28, 0.75)) padding-box, linear-gradient(135deg, #38e8ff, #ff4fd8) border-box; box-shadow: 0 0 16px rgba(194, 100, 255, 0.55); cursor: pointer; padding: 0; }
+    #chargement .retour:hover, #chargement .retour:focus-visible { box-shadow: 0 0 24px rgba(56, 232, 255, 0.9); outline: none; }
+    #chargement .retour svg { display: block; width: 34px; height: 34px; }
+    #chargement::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 28%; background: linear-gradient(transparent, rgba(8, 6, 16, 0.78)); }
+    #chargement .suivi { position: absolute; left: 50%; bottom: 6%; width: min(640px, 72vw); transform: translateX(-50%); color: #fff; font: 600 20px/1.3 'Segoe UI', system-ui, sans-serif; text-shadow: 0 2px 8px #000; }
+    #chargement .ligne { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; }
+    #chargement .barre { position: relative; height: 12px; border-radius: 7px; background: rgba(255, 255, 255, 0.18); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); overflow: hidden; }
+    #chargement .rempli { position: relative; height: 100%; width: 2%; border-radius: 7px; background: linear-gradient(90deg, #38e8ff, #c264ff, #ff5a5a); box-shadow: 0 0 14px rgba(194, 100, 255, 0.8); transition: width 0.5s ease-out; overflow: hidden; }
+    #chargement .rempli::after { content: ''; position: absolute; top: 0; bottom: 0; width: 40%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent); animation: brille 1.3s linear infinite; }
+    @keyframes brille { 0% { left: -40%; } 100% { left: 100%; } }
+    @media (prefers-reduced-motion: reduce) { #chargement { transition: none; } #chargement .rempli { transition: none; } #chargement .rempli::after { animation: none; display: none; } }
   </style>
 </head>
 <body>
+  <div id="chargement"><button class="retour" id="ch-retour" type="button" aria-label="Retour à l’accueil" title="Retour à l’accueil"><svg viewBox="0 0 24 24" fill="none" stroke="#7fefff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5 3 12l7 7"/><path d="M3 12h11a7 7 0 0 1 7 7v1"/></svg></button><img class="logo" src="/ui/logo-boulogne.png" alt="Vice World — Boulogne-sur-Mer" draggable="false" /><div class="suivi"><div class="ligne"><span id="ch-texte">Démarrage…</span><span id="ch-pct">0 %</span></div><div class="barre"><div class="rempli"></div></div></div></div>
   <div id="hud">Chargement…</div>
+  <script type="module" src="/src/boulogne/ecrans.ts"></script>
   <script type="module" src="/src/boulogne/main.ts"></script>
+<script>document.getElementById('ch-retour').onclick = () => location.replace('/')</script>
 </body>
 </html>
