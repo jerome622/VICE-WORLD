@@ -1,6 +1,8 @@
+import { creerRetroviseursBus } from './retroviseurs-bus'
+import { creerCameraRecul } from './camera-recul'
 import * as THREE from 'three'
 import type { OsmRoadNetwork } from './osm-network'
-import { CAR_SPECS, baseStyle, carBody, carModelStand, carModelWheels, carPaint, carWheelMaterial, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
+import { busVolant, CAR_SPECS, baseStyle, carBody, carModelStand, carModelWheels, carPaint, carWheelMaterial, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
 import type { CarBox, CollisionWorld } from './collision'
 import { spring, type Drive } from './physique'
 import { createRider } from './pilote'
@@ -11,6 +13,7 @@ export class Vehicle {
   readonly root = new THREE.Group()
   private readonly body = new THREE.Group()
   stand: THREE.Mesh | null = null // béquille, cachée quand on conduit
+  volant: THREE.Group | null = null // volant du bus, descendu en vue conducteur (réglage F4)
   rider: THREE.Group | null = null // pilote de la trottinette, visible seulement quand on la conduit
   private readonly world: Pick<CollisionWorld, 'carBlocked' | 'circleBlocked'>
   readonly style: CarStyle
@@ -48,6 +51,14 @@ export class Vehicle {
     scene.add(this.root)
   }
 
+  // un point de la caisse (siège du conducteur) dans le monde, avec la suspension (roulis, tangage, rebond) mais sans la pente du sol ; et l'inclinaison de la suspension seule
+  seat(local: THREE.Vector3) {
+    this.body.updateMatrix()
+    const up = new THREE.Vector3(0, 1, 0), yaw = new THREE.Quaternion().setFromAxisAngle(up, this.root.rotation.y)
+    const world = local.clone().applyMatrix4(this.body.matrix).applyQuaternion(yaw).add(this.root.position)
+    return { world, tilt: yaw.clone().multiply(this.body.quaternion).multiply(yaw.clone().invert()) }
+  }
+
   setRoadNetwork(network: OsmRoadNetwork | null) {
     this.roadNetwork = network
   }
@@ -57,6 +68,8 @@ export class Vehicle {
     this.body.add(...partMeshes(carBody(this.style, true), this.paint))
     const standGeometry = carModelStand(this.style)
     if (standGeometry) { this.stand = partMeshes([[`model:${this.style}`, standGeometry]], this.paint)[0]!; this.body.add(this.stand) }
+    if (this.style === 'bus') this.body.add(...creerRetroviseursBus(), ...creerCameraRecul())
+    if (this.style === 'bus' && busVolant.length) { this.volant = new THREE.Group(); this.volant.add(...busVolant.map((v) => new THREE.Mesh(v.geometry, v.material))); this.body.add(this.volant) }
     if (baseStyle(this.style) === 'scooter') this.body.add(this.rider = createRider(this.style))
     const seat = new THREE.MeshStandardMaterial({ color: '#6e4a34', roughness: 0.7 })
     if (this.style === 'sport') for (const side of [-1, 1]) {
@@ -81,7 +94,7 @@ export class Vehicle {
       axle.add(spin)
       this.spinningWheels.push(spin)
       const mesh = partMeshes([[`model:${this.style}`, w.geometry]], this.paint)[0]!
-      const tyre = carWheelMaterial(this.style)
+      const tyre = w.material ?? carWheelMaterial(this.style)
       if (tyre) mesh.material = tyre // la roue a sa propre texture
       mesh.rotation.z = -Math.PI / 2 // remet le maillage (défini dans le repère de la voiture) dans le repère de l'axe
       spin.add(mesh)

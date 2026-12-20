@@ -13,6 +13,8 @@ const PROFILES: Record<BaseStyle, { order: number; waves: number[]; cut: number;
   wagon: { order: 2, waves: [1, 0.55, 0.3, 0.18, 0.1, 0.06], cut: 1500, gain: 0.7, knock: 0.05, hiss: 0.1 },
   van: { order: 2.5, waves: [1, 0.8, 0.45, 0.25, 0.12], cut: 1000, gain: 0.85, knock: 0.5, hiss: 0.2 },
   suv: { order: 3, waves: [1, 0.9, 0.4, 0.2, 0.1], cut: 900, gain: 0.9, knock: 0.6, hiss: 0.3 },
+  bus: { order: 3, waves: [1, 0.9, 0.5, 0.3, 0.15], cut: 650, gain: 1, knock: 0.8, hiss: 0.3 },
+  truck: { order: 3, waves: [1, 0.9, 0.5, 0.3, 0.15], cut: 650, gain: 1, knock: 0.8, hiss: 0.3 },
 }
 
 export type SoundState = { style: CarStyle; rpm: number; gear: number; shifting: boolean; throttle: number; kmh: number; slip: number; rough: boolean; distance: number; pan: number }
@@ -24,7 +26,7 @@ export function createSounds() {
   let nodes: ReturnType<typeof build> | null = null
   let sport: ReturnType<typeof createSportSamples> | null = null
   let engine: ReturnType<typeof createEngineSamples> | null = null
-  const PITCH: Record<string, number> = { sedan: 1, compact: 1.12, wagon: 0.97, suv: 0.88, van: 0.8 }
+  const PITCH: Record<string, number> = { sedan: 1, compact: 1.12, wagon: 0.97, suv: 0.88, van: 0.8, truck: 0.6, bus: 0.6 }
   const synthOnly = new URLSearchParams(location.search).get('son') === 'ancien'
   let style: CarStyle | null = null, gear = 1, rpm = 900, started = 0, clock = 0
   const volume = { moteurs: stored('son-moteurs'), effets: stored('son-effets') }

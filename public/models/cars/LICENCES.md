@@ -51,3 +51,11 @@ Deux fichiers, `angwatt-cadre.glb` (cadre, guidon, bras de roue) et `angwatt-rou
 ## Cyclomoteur « Motobécane AV88 » (ajouté le 14/12/2026)
 
 `motobecane-av88-cadre.glb` (cadre, selle, guidon, moteur, garde-boue, béquille), `motobecane-av88-roue-arriere.glb` (roue avec pignon) et `motobecane-av88-roue-avant.glb` (roue avant) : fichiers fournis par le propriétaire du projet (`scooter.glb`, `bicycle_wheel.glb`, `bicycle_wheel(1).glb`, 1 million de faces chacun, compressés en Draco). Simplifiés (120 000 et 80 000 faces) puis dépliés et recuits avec Blender (textures 3072 et 2048 px). Ce ne sont pas des modèles officiels Motobécane. Source et droits des fichiers d'origine non vérifiés : à confirmer avant tout usage hors de ce projet.
+
+## Poids lourd plateau « Scania » (ajouté le 14/12/2026)
+
+`scania-plateau-cadre.glb` (cabine, châssis, plateau, grue de dépannage), `scania-plateau-roue-avant.glb` (roue avant) et `scania-plateau-roue-arriere.glb` (pneu large des 4 roues arrière jumelées) : fichiers fournis par le propriétaire du projet (`scania_truck.glb`, `truck_wheel.glb`, `truck_tire.glb`, environ 1 million de faces chacun, compressés en Draco). Simplifiés (150 000 et 60 000 faces) puis dépliés et recuits avec Blender (textures 2048 et 1024 px). Le modèle est mis à l'échelle à 6,4 m de long, 2,55 m de large, 3,6 m de haut. Ce n'est pas un modèle officiel Scania. Source et droits des fichiers d'origine non vérifiés : à confirmer avant tout usage hors de ce projet.
+
+## Autobus urbain (ajouté le 20/12/2026)
+
+`bus-carrosserie.glb` (carrosserie sans roues, 13 matières), `bus-pneu.glb` et `bus-jante.glb` (jante n° 4 de la série `rim_truck_001` à `014`, choisie parmi les 14 fournies) : fichiers fournis par le propriétaire du projet (`bus2_frag_hi.glb`, `tyre_truck_001_hi.glb`, `rim_truck_004_hi.glb`, dossier `F:\map\bus`). Origine et licence NON vérifiées : les noms de fichiers (`_frag_hi`, `_hi`, nœuds `wheel_lf_link`) ressemblent à ceux d'un jeu vidéo du commerce. À contrôler avant toute publication du dépôt.

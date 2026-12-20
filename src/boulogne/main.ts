@@ -9,6 +9,9 @@ import { createWeather } from './meteo'
 import type { Attributes } from './batiments'
 import type { Decor } from './amenagements'
 import { createGame, SPAWN } from './jeu'
+import { installerEcranBus } from './ecran-bus'
+import { installerReglageConducteur } from './poste-conduite'
+import { installerReglageRetros } from './reglage-retros'
 import { createWorld } from './monde'
 import { createMonuments, type Monuments } from './monuments'
 import { createHorizon, quayEdges, type Horizon } from './bords'
@@ -18,6 +21,10 @@ import { rempartsOff, REMPARTS_SECTORS } from './remparts'
 import { ASSOMBRIR_SOL, ZONES_PAVES } from './releves-routes'
 import { chargerMesObjets, constructions, correctionsMonuments, editeurOn, inclines } from './mes-objets'
 import { batir, batirInclines } from './constructions'
+import { chargerFacade } from './facade-modele'
+import { chargerTrain } from './train'
+import { chargerRails } from './rails'
+import { chargerRailsHistoriques } from './rails-historique'
 import { createEditeur } from './editeur'
 import { createGraphics, night, water, ground, soilDetail, QUALITIES, type QualityName } from './graphismes'
 
@@ -438,7 +445,7 @@ async function start() {
         }
         if (entry.district && de > DETAIL() + 150) simplify(entry)
         if (entry.district && entry.plain) {
-          const on = hd && d < MID_FAR
+          const on = hd && de < MID_FAR
           if (on) entry.district.update(camera.position, speedNow, QUALITIES[level].hd)
           entry.district.root.visible = on && entry.district.ready()
           entry.plain.visible = !entry.district.root.visible
@@ -546,6 +553,19 @@ async function start() {
   step('programmes graphiques')
   await warmUp(renderer, scene, camera, materials, [material, sea.material])
   const weather = createWeather(scene, camera, renderer, [materials.near, materials.far], (level) => graphics.setRain(level))
+  const solSiCharge = (x: number, z: number) => { // hauteur du sol, ou null tant que le secteur n'est pas chargé
+    const here = [...loaded.values()].find(({ data }) => x * 10 >= data.x && x * 10 < data.x + data.size && z * 10 >= data.z && z * 10 < data.z + data.size)
+    return here ? (here.district?.world ? here.district.world.height(x, z) : heightAt(here.data, x, z)) : null
+  }
+  if (!editeurOn() && !query.has('facade')) chargerFacade(scene, renderer, solSiCharge).catch((e) => console.error('façade', e)) // bâtiments modélisés ; &facade=non pour les cacher
+  if (!editeurOn()) chargerTrain(scene, solSiCharge).catch((e) => console.error('train', e)) // train à la gare de Tintelleries ; &train=non pour le cacher
+  if (!editeurOn() && query.get('rails') !== 'non') chargerRails(scene, solSiCharge).catch((e) => console.error('rails', e)) // réseau ferroviaire ; &rails=non pour le cacher
+  // anciennes voies ferrées (couche historique, indépendante du réseau actuel) : cachées par défaut ; &histo=oui, ou le réglage « Anciennes voies » en jeu
+  const railsHisto = chargerRailsHistoriques(scene, solSiCharge)
+  if (!editeurOn() && (query.get('histo') === 'oui' || (!query.has('histo') && localStorage.getItem('boulogne-rails-historiques') === 'oui'))) railsHisto.activer(true)
+  const railsIncertain = chargerRailsHistoriques(scene, solSiCharge, { incertain: true }) // complexe de l'Ave-Maria : statut non confirmé, &incertain=oui
+  if (!editeurOn() && (query.get('incertain') === 'oui' || (!query.has('incertain') && localStorage.getItem('boulogne-rails-incertains') === 'oui'))) railsIncertain.activer(true)
+  Object.assign(window, { __histo: (on: boolean) => railsHisto.activer(on), __incertain: (on: boolean) => railsIncertain.activer(on) })
   if (editeurOn() && !playing) {
     // hauteur du sol : relief réel du secteur chargé (rues et trottoirs compris quand le quartier détaillé est prêt)
     const groundAt = (x: number, z: number) => {
@@ -580,6 +600,31 @@ async function start() {
       choice.blur() // sinon les touches changent la liste au lieu de conduire
     })
     document.body.append(choice)
+    const histo = document.createElement('select')
+    histo.title = 'Anciennes voies ferrées (couche historique)'
+    histo.style.cssText = 'position:fixed;right:12px;top:104px;padding:8px;border-radius:8px;background:rgba(10,25,35,.85);color:#fff;border:0;font-weight:700'
+    histo.add(new Option('Anciennes voies : cachées', 'non', false, !railsHisto.actif()))
+    histo.add(new Option('Anciennes voies : affichées', 'oui', false, railsHisto.actif()))
+    histo.addEventListener('change', () => {
+      localStorage.setItem('boulogne-rails-historiques', histo.value)
+      railsHisto.activer(histo.value === 'oui')
+      histo.blur() // sinon les touches changent la liste au lieu de conduire
+    })
+    document.body.append(histo)
+    const incertain = document.createElement('select')
+    incertain.title = 'Voies au statut ferroviaire non confirmé (complexe de l\'Ave-Maria, Le Portel)'
+    incertain.style.cssText = 'position:fixed;right:12px;top:150px;padding:8px;border-radius:8px;background:rgba(10,25,35,.85);color:#fff;border:0;font-weight:700'
+    incertain.add(new Option('Statut non confirmé : caché', 'non', false, !railsIncertain.actif()))
+    incertain.add(new Option('Statut non confirmé : affiché', 'oui', false, railsIncertain.actif()))
+    incertain.addEventListener('change', () => {
+      localStorage.setItem('boulogne-rails-incertains', incertain.value)
+      railsIncertain.activer(incertain.value === 'oui')
+      incertain.blur()
+    })
+    document.body.append(incertain)
+    installerEcranBus(() => game.driven)
+  installerReglageConducteur(() => game.driven)
+  installerReglageRetros(() => game.driven)
     Object.assign(window, { __son: () => game.sounds.probe(), __cap: (v: number) => game.look(v), __zoom: (v: number) => game.zoom(v), __auto: (x: number, z: number, h: number) => game.cars[0]?.place(x, z, h), __tp: (x: number, z: number, heading: number) => game.player.setPose(new THREE.Vector3(x, 0, z), heading), __voitures: () => game.cars.map((car) => ({ x: car.position.x, y: car.position.y, z: car.position.z, heading: car.heading, kmh: car.speedKmh, box: car.box() })), __jeu: () => ({ driving: game.driven ? game.cars.indexOf(game.driven) : -1,  pos: game.player.position.toArray(), visible: game.player.root.visible, camera: camera.position.toArray(), arm: game.arm }) })
   }
 

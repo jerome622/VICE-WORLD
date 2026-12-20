@@ -2,7 +2,11 @@
 // Sans affichage ni Three.js. Repère voiture : u vers l'avant, w vers la droite, r > 0 = tourne à droite.
 export type Spec = { mass: number; a: number; b: number; cg: number; grip: number; torque: number; drive: 'arriere' | 'avant' | '4x4'; wheel: number; rear?: number; gears?: number[] }
 export const SPORT: Spec = { mass: 1450, a: 1.35, b: 1.45, cg: 0.46, grip: 1.15, torque: 390, drive: 'arriere', wheel: 0.43 }
-export const SPECS: Record<'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter', Spec> = {
+export const SPECS: Record<'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter' | 'truck' | 'bus', Spec> = {
+  // poids lourd plateau (≈ 12 t) : boîte à 5 rapports longs, vitesse de pointe autour de 105 km/h, accélère et freine lentement
+  truck: { mass: 12000, a: 1.45, b: 1.8, cg: 1.1, grip: 0.85, torque: 500, drive: 'arriere', wheel: 0.495, rear: 1.1, gears: [13, 8, 5.4, 4, 3.2] },
+  // autobus urbain (≈ 14 t) : mêmes rapports que le poids lourd, empattement 7,45 m
+  bus: { mass: 14000, a: 3.97, b: 3.48, cg: 1.2, grip: 0.85, torque: 520, drive: 'arriere', wheel: 0.52, rear: 1.1, gears: [13, 8, 5.4, 4, 3.2] },
   // trottinette électrique (scooter + pilote ≈ 100 kg), un seul rapport, vitesse de pointe autour de 60 km/h
   scooter: { mass: 100, a: 0.42, b: 0.42, cg: 0.75, grip: 1.0, torque: 8, drive: 'arriere', wheel: 0.108, gears: [1] },
   sport: SPORT,

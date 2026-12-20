@@ -562,6 +562,8 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     shape.boxes.push(...rue.boxes)
     fixe(shape)
   }
+  // plus aucune voiture dans le monde (demande du 20/12) : trottinettes, monoroue, Motobécane et Scania restent
+  items.cars = []
   // places laissées aux voitures conduisibles : retirées du décor fixe
   const reserved: typeof items.cars = []
   // près de la place seules les voitures rangées dans une place tracée sont retenues (pas de voiture de rue posée au milieu des pavés)
@@ -610,7 +612,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   const yAt = (x: number, z: number) => surfaceAt(sector, x, z) + (net.onRoad(x, z) ? ROAD : net.onWalk(x, z))
   const refaire = () => {
     const absents = appliquer(registre, yAt), reste = <T,>(l: T[]) => l.filter((q) => !absents.has(q as never))
-    items.trees = [...reste(origine.trees), ...miens.trees]; items.props = [...reste(origine.props), ...miens.props]; items.cars = [...reste(origine.cars), ...miens.cars]
+    items.trees = [...reste(origine.trees), ...miens.trees]; items.props = [...reste(origine.props), ...miens.props]; items.cars = [] // voitures retirées (les objets de mes-objets.json ne sont pas touchés)
     city.lamps.splice(0, city.lamps.length, ...reste(origine.lamps), ...miens.lamps)
   }
   refaire()

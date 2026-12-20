@@ -135,7 +135,7 @@ if (query.get('boulogne') === '1') {
     let verrouille = false
     document.addEventListener('pointerlockchange', () => {
       const v = Boolean(document.pointerLockElement)
-      if (verrouille && !v) mettreEnPause()
+      if (verrouille && !v && !etatReglages.panneauOuvert) mettreEnPause()
       verrouille = v
     })
     addEventListener('keydown', (e) => {

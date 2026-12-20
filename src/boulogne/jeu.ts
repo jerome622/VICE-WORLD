@@ -6,6 +6,9 @@ import { MovementInput } from '../controls'
 import { Player } from '../player'
 import { createRig, place, type Blocks } from './camera'
 import { createCars } from './voitures'
+import { poste } from './poste-conduite'
+import { miroirs } from '../retroviseurs-bus'
+import { recul } from '../camera-recul'
 import { createPassants } from './passants'
 import type { World } from './monde'
 import type { createDistrict } from './hd'
@@ -29,6 +32,12 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
   let cars: ReturnType<typeof createCars> = []
   let driven: (typeof cars)[number] | null = null
   let idle = 0 // temps sans toucher à la souris
+  // bus : vue du poste de conduite (par défaut en montant) ou vue de derrière ; touche V pour passer de l'une à l'autre
+  let cockpit = false, reculJusqua = 0
+  addEventListener('keydown', (e) => {
+    if (e.code !== 'KeyV' || e.repeat || driven?.style !== 'bus') return
+    cockpit = !cockpit; pitch = cockpit ? 0.03 : 0.24; yaw = driven.heading
+  })
   let shade: boolean | null = null
   const casters: THREE.Object3D[] = []
   let started = false
@@ -77,12 +86,17 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
           player.setPose(exit.setY(0), driven.heading)
           player.root.visible = true
           driven = null
+          cockpit = false
+          pitch = 0.24
           pivotY = ground.height(exit.x, exit.z)
         }
       } else if (close) {
         driven = close
+        carRig.length = close.style === 'bus' ? 15 : 7.5 // l'autobus mesure 12,7 m : la caméra recule
         player.root.visible = false
         yaw = close.heading
+        cockpit = close.style === 'bus'
+        if (cockpit) pitch = 0.03
       }
     }
 
@@ -102,14 +116,14 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
     }
     const to = { x: player.position.x, z: player.position.z }
     speedometer.innerHTML = driven
-      ? `<span style="font-size:38px">${Math.round(Math.abs(driven.speedKmh))}</span> km/h${driven.sim ? ` · ${driven.speedKmh < -0.5 ? 'R' : driven.sim.s.gear} · NOUVELLE PHYSIQUE` : ''}<br><small>${driven.speedKmh < -0.5 ? 'MARCHE ARRIÈRE' : 'E · descendre · Espace : frein à main'}</small>`
+      ? `<span style="font-size:38px">${Math.round(Math.abs(driven.speedKmh))}</span> km/h${driven.sim ? ` · ${driven.speedKmh < -0.5 ? 'R' : driven.sim.s.gear} · NOUVELLE PHYSIQUE` : ''}<br><small>${driven.speedKmh < -0.5 ? 'MARCHE ARRIÈRE' : (driven.style === 'bus' ? 'E · descendre · V : vue · M : écran · F3 : rétros · F4 : siège · Espace : frein à main' : 'E · descendre · Espace : frein à main')}</small>`
       : close ? 'E · MONTER EN VOITURE' : ''
     speedometer.style.display = driven || close ? '' : 'none'
 
     // pivot de la caméra : la hauteur est lissée pour que les bordures ne la fassent pas trembler
     const height = driven ? driven.position.y : player.position.y
     pivotY += (height - pivotY) * (1 - Math.exp(-dt * 12))
-    pivot.set(to.x, pivotY + (driven ? 1.9 : 1.6), to.z)
+    pivot.set(to.x, pivotY + (driven ? (driven.style === 'bus' ? 3.2 : 1.9) : 1.6), to.z)
     // ce qui cache la vue autour du personnage : bâtiments, sol, troncs, feuillages et voitures garées
     const trees = ground.trees(to.x, to.z, 9)
     const parked = ground.parked(to.x, to.z, 8)
@@ -120,13 +134,28 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
         return flat < (0.2 * t.size + 0.15) ** 2 || distance > 1 && flat + (y - t.y - 4.2 * t.size) ** 2 < (1.7 * t.size) ** 2
       })
     const around: Blocks = (x, y, z, distance) => blocks(x, y, z, distance) || cars.some((car) => car !== driven && y < car.position.y + 1.7 && Math.hypot(car.position.x - x, car.position.z - z) < 1.3)
-    const eye = place(driven ? carRig : rig, around, pivot.x, pivot.y, pivot.z, yaw, pitch, dt)
-    camera.position.set(eye.x, eye.y, eye.z)
-    camera.lookAt(pivot)
+    // caméra de recul : marche arrière engagée (tenue 1,5 s après l'arrêt pour ne pas clignoter), vue conducteur seulement
+    if (driven && driven.speedKmh < -0.3) reculJusqua = performance.now() + 1500
+    recul.regler(!!driven && cockpit && driven.style === 'bus' && performance.now() < reculJusqua)
+    miroirs.regler(!!driven && cockpit && driven.style === 'bus')
+    // cabine : hauteur lissée (le sol et la suspension ne secouent pas la tête), ni penchement en virage ni champ élargi à la vitesse
+    for (const car of cars) if (car.volant) car.volant.position.y = poste.volant
+    if (driven && cockpit) {
+      // la tête est collée au siège : elle suit la caisse (suspension, roulis, tangage, pente) sans lissage, avec la suspension de la caisse (pas la pente du sol)
+      const seat = driven.seat(new THREE.Vector3(poste.x, poste.y, poste.z))
+      const ex = seat.world.x, ey = seat.world.y, ez = seat.world.z
+      camera.position.set(ex, ey, ez)
+      camera.lookAt(ex - Math.sin(yaw) * Math.cos(pitch), ey - Math.sin(pitch), ez - Math.cos(yaw) * Math.cos(pitch)) // même sens de regard que la caméra de derrière
+      camera.quaternion.premultiply(seat.tilt)
+    } else {
+      const eye = place(driven ? carRig : rig, around, pivot.x, pivot.y, pivot.z, yaw, pitch, dt)
+      camera.position.set(eye.x, eye.y, eye.z)
+      camera.lookAt(pivot)
+    }
     // à la vitesse, le champ s'élargit un peu ; en virage la vue penche à peine
-    const fov = 60 + (driven?.sim ? Math.min(12, Math.abs(driven.speedKmh) / 12) : 0)
+    const fov = 60 + (driven?.sim && !cockpit ? Math.min(12, Math.abs(driven.speedKmh) / 12) : 0)
     if (Math.abs(camera.fov - fov) > 0.05) { camera.fov += (fov - camera.fov) * (1 - Math.exp(-dt * 4)); camera.updateProjectionMatrix() }
-    if (driven?.sim) camera.rotateZ(THREE.MathUtils.clamp(-driven.sim.s.ay * 0.0022, -0.025, 0.025))
+    if (driven?.sim && !cockpit) camera.rotateZ(THREE.MathUtils.clamp(-driven.sim.s.ay * 0.0022, -0.025, 0.025))
     sounds.update(driven ? listen(driven, ground) : null, dt)
     // seulement s'il n'y a vraiment aucune place, pour ne pas voir l'intérieur du personnage
     for (const child of player.root.children) child.visible = rig.arm > 0.6

@@ -55,7 +55,7 @@ export function createCars(scene: THREE.Scene, district: District, ground: World
     const f = frame(road, s), d = Math.hypot(f.x - ahead.x, f.z - ahead.z)
     if (road.kind.startsWith('Route à') && (!first || d < first.d)) first = { x: f.x, z: f.z, d, heading: Math.atan2(-f.dx, -f.dz) + (road.oneway < 0 ? Math.PI : 0) }
   }
-  if (first) add(first.x, first.z, first.heading)
+  // la voiture de départ est retirée (plus de voitures) ; first sert encore de repère de stationnement
   // la Dualtron Aminia est garée près du point d'apparition, sur le premier endroit libre
   const right = { x: Math.cos(spawn.heading), z: -Math.sin(spawn.heading) }
   // d'abord sur la chaussée, derrière la première voiture (la place devant reste libre), sinon près du joueur
@@ -78,6 +78,12 @@ export function createCars(scene: THREE.Scene, district: District, ground: World
   // la Motobécane AV88 est garée derrière le monoroue
   const moped = first && ([[-19.5, 0], [-19.5, 1.5], [-19.5, -1.5], [-21, 0]] as const).map(([d, side]) => [first.x - Math.sin(first.heading) * d + Math.cos(first.heading) * side, first.z - Math.cos(first.heading) * d - Math.sin(first.heading) * side] as const).find(([x, z]) => ground.blocked(x, z, 0.8) === null && !ground.water(x, z))
   if (first && moped) add(moped[0], moped[1], first.heading, 'scooter6', '#d9dcde')
+  // le poids lourd plateau Scania (6,4 m) est garé derrière la Motobécane
+  const truck = first && ([[-25.5, 0], [-25.5, 1.5], [-25.5, -1.5], [-28, 0]] as const).map(([d, side]) => [first.x - Math.sin(first.heading) * d + Math.cos(first.heading) * side, first.z - Math.cos(first.heading) * d - Math.sin(first.heading) * side] as const).find(([x, z]) => ground.blocked(x, z, 1.6) === null && !ground.water(x, z))
+  if (first && truck) add(truck[0], truck[1], first.heading, 'truck', '#d9dcde')
+  // l'autobus (12,7 m) est garé devant les trottinettes : au-delà du repère de stationnement, dans le sens de la marche
+  const bus = first && ([[9, 0], [9, 1.5], [9, -1.5], [11, 0], [13, 0]] as const).map(([d, side]) => [first.x - Math.sin(first.heading) * d + Math.cos(first.heading) * side, first.z - Math.cos(first.heading) * d - Math.sin(first.heading) * side] as const).find(([x, z]) => ground.blocked(x, z, 2) === null && !ground.water(x, z))
+  if (first && bus) add(bus[0], bus[1], first.heading, 'bus', '#d9dcde')
   // les autres occupent de vraies places de stationnement (retirées du décor fixe)
   for (const spot of district.reserved) add(spot.x, spot.z, spot.angle - Math.PI / 2)
   return cars

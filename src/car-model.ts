@@ -4,7 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 
 // Voiture procédurale partagée : l'avant regarde -Z, le sol est à y = 0.
-export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter'
+export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter' | 'truck' | 'bus'
 // variantes : autres modèles (autre couleur d'origine) de la même carrosserie ; mêmes cotes, même physique, même son
 export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv', scooter2: 'scooter', scooter3: 'scooter', scooter4: 'scooter', scooter5: 'scooter', scooter6: 'scooter' } as const satisfies Record<string, BaseStyle>
 export type CarStyle = BaseStyle | keyof typeof VARIANTS
@@ -27,8 +27,12 @@ const BASE_SPECS: Record<BaseStyle, Spec> = {
   wagon: { width: 1.84, length: 4.65, wheel: 0.35, axle: 1.4, nose: 0.74, hood: 0.92, belt: 1.02, roof: 1.5, deck: 1.3, cabin: [-0.95, -0.25, 1.55, 2.2] },
   suv: { width: 1.86, length: 4.5, wheel: 0.37, axle: 1.35, nose: 0.9, hood: 1.08, belt: 1.12, roof: 1.65, deck: 1.15, cabin: [-0.9, -0.35, 1.4, 2.1] },
   // trottinette électrique debout (Dualtron Aminia) : cotes du modèle 3D, 1,17 m de long, guidon 0,66 m
+  // autobus urbain (modèle fourni, taille réelle) : 12,74 m de long, 2,6 m de large sans rétros, 3,33 m de haut, roues de 1,04 m ; empattement 7,45 m
+  bus: { width: 2.6, length: 12.74, wheel: 0.52, axle: 3.725, nose: 1.2, hood: 1.5, belt: 1.5, roof: 3.33, deck: 2.5, cabin: [-5.5, -5, 5.5, 6] },
   scooter: { width: 0.66, length: 1.17, wheel: 0.108, axle: 0.42, nose: 0.5, hood: 0.5, belt: 0.5, roof: 1.15, deck: 0.2, cabin: [0, 0, 0, 0] },
   van: { width: 2.05, length: 5.4, wheel: 0.36, axle: 1.7, nose: 0.9, hood: 1.05, belt: 1.3, roof: 2.3, deck: 2.25, cabin: [-1.6, -1.1, -0.2, 0.0] },
+  // poids lourd plateau (Scania, modèle fourni) : 6,4 m de long, 2,55 m de large, 3,6 m de haut, roues de 0,99 m ; empattement avant → milieu des essieux arrière 3,25 m
+  truck: { width: 2.55, length: 6.4, wheel: 0.495, axle: 1.62, nose: 0.9, hood: 1.05, belt: 1.3, roof: 3.6, deck: 2.25, cabin: [-1.6, -1.1, -0.2, 0.0] },
 }
 export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])), scooter2: { ...BASE_SPECS.scooter, width: 0.7, length: 1.16, wheel: 0.116, axle: 0.46, roof: 1.12, deck: 0.27 }, scooter6: { ...BASE_SPECS.scooter, width: 0.66, length: 1.45, wheel: 0.29, axle: 0.555, roof: 1.18, deck: 0.3 }, scooter5: { ...BASE_SPECS.scooter, width: 0.58, length: 0.6, wheel: 0.21, axle: 0.21, roof: 0.61, deck: 0.15 }, scooter4: { ...BASE_SPECS.scooter, width: 0.56, length: 1.1, wheel: 0.14, axle: 0.395, roof: 1.15, deck: 0.28 }, scooter3: { ...BASE_SPECS.scooter, width: 0.64, length: 1.18, wheel: 0.11, axle: 0.482, roof: 1.12, deck: 0.254 } } as Record<CarStyle, Spec>
 
@@ -264,8 +268,8 @@ tameSpecular(carMaterials.chrome, 0.3)
 // Vrais modèles de véhicules (CC0, voir public/models/cars/LICENCES.md) : carrosserie et roues dans un seul maillage.
 // Les styles sans modèle gardent la carrosserie générée plus haut. yaw : le modèle regarde +Z, la voiture du jeu -Z.
 const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', scooter: 'electric-stand-up-scooter-unfolded',  sport: 'white-compact-coupe', sedan2: 'red-sedan-car', sedan3: 'navy-blue-sedan-car', compact2: 'burgundy-hatchback-car', compact3: 'beige-hatchback-car', suv2: 'red-crossover-suv', suv3: 'blue-crossover-suv', suv4: 'silver-crossover-suv' }
-type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number }
-const models = new Map<CarStyle, { geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; stand?: THREE.BufferGeometry; material: THREE.MeshStandardMaterial; wheelMaterial?: THREE.MeshStandardMaterial }>()
+type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number; material?: THREE.MeshStandardMaterial }
+const models = new Map<CarStyle, { materials?: THREE.Material[]; geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; stand?: THREE.BufferGeometry; material: THREE.MeshStandardMaterial; wheelMaterial?: THREE.MeshStandardMaterial }>()
 export const carModelWheels = (style: CarStyle) => models.get(style)?.wheels ?? []
 // béquille séparée du modèle (trottinette à béquille), cachée quand on conduit
 export const carModelStand = (style: CarStyle) => models.get(style)?.stand
@@ -351,7 +355,7 @@ function mergeColoured(meshes: THREE.Mesh[]) {
 // Mesures (en mètres) dans le repère du fichier du cadre : avant vers -x, sol à y = 0 pour le bas du cadre, largeur sur z, axes aux bouts des bras.
 // wheel : rayon voulu pour la roue (la roue du fichier fait 0,085 de rayon, wheelFile) ; top : haut du guidon ; at : [x, z] de chaque roue dans le fichier du cadre.
 type StandBox = { x0: number; x1: number; y1: number; zmin: number } // zone (repère du fichier) où se trouve la béquille
-const SCOOTERS: Record<string, { files: readonly string[]; axleY: number; front: number; rear: number; side: number; wheel: number; top: number; wheelFile: number; at: readonly (readonly [number, number, number?])[]; stand?: StandBox; turn?: number; inward?: boolean; frontWheel?: number; wheelTurn?: number }> = {
+const SCOOTERS: Record<string, { files: readonly string[]; axleY: number; front: number; rear: number; side: number; wheel: number; top: number; wheelFile: number; at: readonly (readonly [number, number, number?])[]; stand?: StandBox; turn?: number; inward?: boolean; frontWheel?: number; wheelTurn?: number; frontMaterial?: boolean }> = {
   scooter2: { files: ['angwatt-cadre', 'angwatt-roue'], axleY: 0.018, front: -0.48, rear: 0.333, side: 0, wheel: 0.102, top: 0.9, wheelFile: 0.085, at: [[-0.48, 0, 1.3], [0.333, 0, 2.4]] },
   // Begode Future 14 (monoroue) : une seule roue au milieu du corps, qui dépasse sous la coque (repose-pieds à 12 cm du sol) ; fichiers à l'échelle libre, avant sur +z
   scooter5: { files: ['begode-future14-corps', 'begode-future14-roue'], turn: -Math.PI / 2, axleY: -0.62, front: 0.07, rear: 0.07, side: 0, wheel: 0.8, top: 0.916, wheelFile: 1, at: [[0.07, 0, 0.55]] },
@@ -360,6 +364,9 @@ const SCOOTERS: Record<string, { files: readonly string[]; axleY: number; front:
   scooter6: { files: ['motobecane-av88-cadre', 'motobecane-av88-roue-arriere', 'motobecane-av88-roue-avant'], turn: -Math.PI / 2, axleY: -0.405, front: -0.83, rear: 0.7, side: 0, wheel: 0.43, frontWheel: 0.4, top: 0.795, wheelFile: 1, wheelTurn: Math.PI, at: [[-0.83, 0], [0.7, 0]], stand: { x0: 0.08, x1: 0.21, y1: -0.47, zmin: 0.1 } },
   // Langfeite GT3 : trois roues (deux devant sous les ailes, une seule derrière entre les bras) ; le fichier a l'avant sur +z, d'où turn
   scooter4: { files: ['langfeite-gt3-cadre', 'langfeite-gt3-roue'], turn: -Math.PI / 2, axleY: -0.945, front: -0.78, rear: 0.74, side: 0, wheel: 0.27, top: 0.999, wheelFile: 0.951, at: [[-0.78, -0.335], [-0.78, 0.335], [0.74, 0, 0.9]], inward: true },
+  // Scania plateau : 3 essieux (1 avant, 2 arrière à roues jumelées, fichier de pneu large) ; 3 fichiers (cadre, pneu arrière, roue avant), chacun avec sa texture (frontMaterial)
+  // mesures dans le fichier du cadre (avant sur +z) : essieu avant z 0,655, arrière z -0,21 et -0,515, moyeux à y -0,445, rayon de roue 0,155
+  truck: { files: ['scania-plateau-cadre', 'scania-plateau-roue-arriere', 'scania-plateau-roue-avant'], turn: -Math.PI / 2, axleY: -0.445, front: -0.655, rear: 0.3625, side: 0, wheel: 0.155, frontWheel: 0.155, top: 0.529, wheelFile: 1, frontMaterial: true, at: [[-0.655, -0.325], [-0.655, 0.325], [0.21, -0.29], [0.21, 0.29], [0.515, -0.29], [0.515, 0.29]] },
   scooter3: { files: ['ootd-t30-cadre', 'angwatt-roue'], axleY: 0.072, front: -0.412, rear: 0.379, side: 0, wheel: 0.09, top: 0.9, wheelFile: 0.085, at: [[-0.412, 0, 2.1], [0.379, 0.147], [0.379, -0.147]], stand: { x0: -0.02, x1: 0.045, y1: 0.13, zmin: 0.075 } },
 }
 async function loadScooter(style: CarStyle, loader: GLTFLoader, base: string, environment: THREE.Texture) {
@@ -404,8 +411,366 @@ async function loadScooter(style: CarStyle, loader: GLTFLoader, base: string, en
   const tyre = tyreOf(wheelMesh, a.wheel), tyreFront = wheelFrontMesh && tyreOf(wheelFrontMesh, a.frontWheel!)
   const tyreRight = tyre.clone().rotateY(Math.PI) // la roue de droite montre sa belle face vers l'extérieur
   const paint = (m: THREE.Material) => { const s = m as THREE.MeshStandardMaterial; s.side = THREE.FrontSide; s.vertexColors = false; s.envMap = environment; s.envMapIntensity = 0.35; return s }
-  const wheels = a.at.map(([x, z, wide = 1]) => { const front = !!tyreFront && x === a.front, t = front ? tyreFront : tyre; return { geometry: wide === 1 ? ((z < 0) !== !!a.inward ? (front ? tyreFront : tyreRight) : t) : t.clone().scale(wide, 1, 1), x: -(z - a.side) * k, y: (front ? a.frontWheel! : a.wheel) * k, z: (x - centre) * k } })
+  const frontMaterial = a.frontMaterial && wheelFrontMesh ? paint(Array.isArray(wheelFrontMesh.material) ? wheelFrontMesh.material[0]! : wheelFrontMesh.material) : undefined
+  const wheels = a.at.map(([x, z, wide = 1]) => { const front = !!tyreFront && x === a.front, t = front ? tyreFront : tyre; return { geometry: wide === 1 ? ((z < 0) !== !!a.inward ? (front ? tyreFront : tyreRight) : t) : t.clone().scale(wide, 1, 1), x: -(z - a.side) * k, y: (front ? a.frontWheel! : a.wheel) * k, z: (x - centre) * k, ...(front && frontMaterial ? { material: frontMaterial } : {}) } })
   models.set(style as CarStyle, { geometry: body, body, stand, wheels, material: paint(Array.isArray(frameMesh.material) ? frameMesh.material[0]! : frameMesh.material), wheelMaterial: paint(Array.isArray(wheelMesh.material) ? wheelMesh.material[0]! : wheelMesh.material) })
+}
+
+// Autobus : carrosserie du fichier (13 matières, avant sur -z, sol à y = -0,978) + une seule roue (pneu + jante) copiée sur les quatre.
+// Mesures dans le fichier : essieux à z = -4,05 et 3,40, moyeux à y = -0,458, arche de 1,12 m ; la roue du fichier (pneu de 0,865 de rayon) est réduite à 0,52.
+// Dans le fichier de roue la face extérieure (goujons) regarde -x : roue gauche telle quelle, roue droite retournée.
+const BUS = { radius: 0.52, tyreFile: 0.865, axle: 3.725, track: 0.98 }
+// Compteurs du poste de conduite (pièce geom_034) : l'export n'a pas de coordonnées de texture pour elle. On repère ses deux plus grands disques
+// (îlots de triangles reliés), vus du conducteur (qui regarde vers -z), et on y projette le compteur de vitesse et le compte-tours de la planche color19.
+// [u0, v0, largeur, hauteur] de chaque cadran dans la planche (1024 x 512), gauche = vitesse, droite = tours
+const GAUGES: [number, number, number, number][] = [[0.005, 0.02, 0.3, 0.55], [0.305, 0, 0.31, 0.57]]
+function gaugeUv(g: THREE.BufferGeometry) {
+  const pos = g.attributes.position!, normal = g.attributes.normal!, uv = g.attributes.uv as THREE.BufferAttribute, index = g.index
+  if (!index) return
+  const parent = Int32Array.from({ length: pos.count }, (_, i) => i)
+  const find = (a: number): number => { while (parent[a] !== a) { parent[a] = parent[parent[a]!]!; a = parent[a]! } return a }
+  for (let t = 0; t < index.count; t += 3) { const a = find(index.getX(t)); parent[find(index.getX(t + 1))] = a; parent[find(index.getX(t + 2))] = a }
+  const islands = new Map<number, number[]>()
+  for (let i = 0; i < pos.count; i++) { const r = find(i); islands.set(r, [...(islands.get(r) ?? []), i]) }
+  const round = [...islands.values()].filter((list) => list.length >= 12).map((list) => {
+    const box = new THREE.Box3()
+    for (const i of list) box.expandByPoint(new THREE.Vector3().fromBufferAttribute(pos, i))
+    return { list, box, size: box.getSize(new THREE.Vector3()).length() }
+  })
+  // l'îlot le plus à droite est l'écran de bord (rectangle), pas un cadran
+  const screen = round.reduce((best, d) => (d.box.max.x > best.box.max.x ? d : best), round[0]!)
+  const discs = round.filter((d) => d !== screen).sort((a, b) => b.size - a.size).slice(0, 2).sort((a, b) => a.box.min.x - b.box.min.x)
+  discs.forEach(({ list, box }, k) => {
+    const n = new THREE.Vector3()
+    for (const i of list) n.add(new THREE.Vector3().fromBufferAttribute(normal, i))
+    n.normalize(); if (n.z < 0) n.negate() // face tournée vers le conducteur
+    const right = new THREE.Vector3(0, 1, 0).cross(n).normalize(), up = n.clone().cross(right), c = box.getCenter(new THREE.Vector3()), p = new THREE.Vector3()
+    let ext = 1e-6
+    for (const i of list) { p.fromBufferAttribute(pos, i).sub(c); ext = Math.max(ext, Math.abs(p.dot(right)), Math.abs(p.dot(up))) }
+    const [u0, v0, du, dv] = GAUGES[k]!
+    for (const i of list) { p.fromBufferAttribute(pos, i).sub(c); uv.setXY(i, u0 + (p.dot(right) / (2 * ext) + 0.5) * du, v0 + (1 - (p.dot(up) / (2 * ext) + 0.5)) * dv) }
+  })
+}
+// parquet gris-brun du plancher (photo de référence) : lames le long de l'axe x de la texture, dessinées ici car l'export n'a que du cyan uni
+function plankTexture() {
+  const size = 512, planks = 8, canvas = document.createElement('canvas'); canvas.width = canvas.height = size
+  const g = canvas.getContext('2d')!, h = size / planks
+  for (let k = 0; k < planks; k++) {
+    const t = 0.5 + 0.5 * Math.sin(k * 12.9898), shade = 92 + Math.round(t * 22)
+    g.fillStyle = `rgb(${shade + 8},${shade},${shade - 6})`; g.fillRect(0, k * h, size, h)
+    for (let i = 0; i < 26; i++) { const y = k * h + ((i * 37 + k * 11) % h), len = 80 + ((i * 53 + k * 29) % 260), x = (i * 97 + k * 61) % size; g.fillStyle = `rgba(40,30,28,${0.05 + (i % 4) * 0.02})`; g.fillRect(x, y, len, 1) }
+    g.fillStyle = 'rgba(20,16,14,0.55)'; g.fillRect(0, k * h, size, 1.5)
+    const cut = (k * 173) % size; g.fillRect(cut, k * h, 1.5, h)
+  }
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.wrapS = texture.wrapT = THREE.RepeatWrapping; texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 4
+  return texture
+}
+// Sépare une pièce en îlots (triangles reliés par des sommets communs) et les range par classe selon leur taille et leur hauteur.
+function splitIslands(g: THREE.BufferGeometry, classify: (size: THREE.Vector3, box: THREE.Box3) => string | null) {
+  const index = g.index, pos = g.attributes.position as THREE.BufferAttribute
+  if (!index) return new Map<string, THREE.BufferGeometry>()
+  const parent = new Int32Array(pos.count).map((_, i) => i)
+  const find = (a: number): number => { while (parent[a] !== a) { parent[a] = parent[parent[a]!]!; a = parent[a]! } return a }
+  for (let t = 0; t < index.count; t += 3) { const r = find(index.getX(t)); parent[find(index.getX(t + 1))] = r; parent[find(index.getX(t + 2))] = r }
+  const boxes = new Map<number, THREE.Box3>(), v = new THREE.Vector3()
+  for (let t = 0; t < index.count; t++) { const i = index.getX(t), r = find(i); let b = boxes.get(r); if (!b) boxes.set(r, b = new THREE.Box3()); b.expandByPoint(v.fromBufferAttribute(pos, i)) }
+  const kind = new Map<number, string | null>(), lists = new Map<string, number[]>()
+  for (const [r, b] of boxes) kind.set(r, classify(b.getSize(new THREE.Vector3()), b))
+  for (let t = 0; t < index.count; t += 3) { const k = kind.get(find(index.getX(t))); if (!k) continue; const l = lists.get(k) ?? []; l.push(index.getX(t), index.getX(t + 1), index.getX(t + 2)); lists.set(k, l) }
+  const parts = new Map<string, THREE.BufferGeometry>()
+  const rest: number[] = []
+  for (let t = 0; t < index.count; t += 3) if (!kind.get(find(index.getX(t)))) rest.push(index.getX(t), index.getX(t + 1), index.getX(t + 2))
+  for (const [k, l] of lists) { const c = g.clone(); c.setIndex(l); parts.set(k, c) }
+  const c = g.clone(); c.setIndex(rest); parts.set('', c)
+  return parts
+}
+// enseignes d'origine du bus (pièce geom_028 : face avant et deux flancs, derrière les vitres) : elles reçoivent le texte de l'écran
+// glaces des rétroviseurs (pièce geom_000_peinture, deux petites plaques de 64 triangles aux angles avant du bus)
+const MIRROR = (size: THREE.Vector3, box: THREE.Box3) => size.x > 0.18 && size.x < 0.26 && size.y > 0.22 && size.y < 0.3 && size.z > 0.02 && size.z < 0.08 && box.min.z < -5.3 && Math.abs(box.min.x + box.max.x) > 2.6 ? (box.min.x > 0 ? 'retro_d' : 'retro_g') : null
+// rétroviseur intérieur (pièce geom_023_peinture, 16 triangles de 0,32 m × 0,14 m en haut du pare-brise)
+const MIRROR_INT = (size: THREE.Vector3, box: THREE.Box3) => size.x > 0.28 && size.x < 0.36 && size.y > 0.1 && size.y < 0.2 && box.min.z < -5.4 && box.min.y > 1.9 ? 'retro_int' : null
+// écran du tableau de bord (pièce geom_034, 12 triangles de 0,15 m × 0,1 m à droite du volant) : il affichera la caméra de recul
+const TABLET = (size: THREE.Vector3, box: THREE.Box3) => size.x > 0.12 && size.x < 0.2 && size.y > 0.07 && size.y < 0.14 && box.min.z < -5.3 && box.min.y > 1.4 && box.min.y < 1.7 ? 'tablette' : null
+export const busDashScreen: typeof busMirrorFaces = []
+// face arrière de chaque glace, remise à plat dans son propre repère : le miroir de retroviseurs-bus.ts épouse exactement la glace d'origine
+export const busMirrorFaces: { geometry: THREE.BufferGeometry; position: THREE.Vector3; quaternion: THREE.Quaternion }[] = []
+function mirrorFace(part: THREE.BufferGeometry, target = busMirrorFaces, minZ = 0.7, withUv = false) {
+  const pos = part.attributes.position as THREE.BufferAttribute, index = part.index!, a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3(), n = new THREE.Vector3()
+  const keep: number[] = [], normal = new THREE.Vector3(), centre = new THREE.Vector3(); let area = 0
+  for (let t = 0; t < index.count; t += 3) {
+    a.fromBufferAttribute(pos, index.getX(t)); b.fromBufferAttribute(pos, index.getX(t + 1)); c.fromBufferAttribute(pos, index.getX(t + 2))
+    n.crossVectors(b.clone().sub(a), c.clone().sub(a)); const size = n.length() / 2; n.normalize()
+    if (n.z < minZ) continue // seulement la face qui regarde vers l'arrière
+    keep.push(index.getX(t), index.getX(t + 1), index.getX(t + 2)); normal.addScaledVector(n, size); centre.addScaledVector(a.clone().add(b).add(c).divideScalar(3), size); area += size
+  }
+  if (!area) return
+  normal.normalize(); centre.divideScalar(area)
+  const quaternion = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), normal), inverse = quaternion.clone().invert()
+  const map = new Map<number, number>(), points: number[] = [], faces: number[] = []
+  for (const i of keep) {
+    let k = map.get(i)
+    if (k === undefined) { k = map.size; map.set(i, k); const v = new THREE.Vector3().fromBufferAttribute(pos, i).sub(centre).applyQuaternion(inverse); points.push(v.x, v.y, v.z) }
+    faces.push(k)
+  }
+  const geometry = new THREE.BufferGeometry(); geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3)); geometry.setIndex(faces); geometry.computeVertexNormals()
+  if (withUv) { // coordonnées de texture à plat sur la face (x à droite, y en haut, vus de face)
+    geometry.computeBoundingBox(); const box = geometry.boundingBox!, uv: number[] = []
+    for (let i = 0; i < points.length; i += 3) uv.push((points[i]! - box.min.x) / (box.max.x - box.min.x), (points[i + 1]! - box.min.y) / (box.max.y - box.min.y))
+    geometry.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2))
+  }
+  target.push({ geometry, position: centre.addScaledVector(normal, 0.004), quaternion })
+}
+const SCREEN = (_size: THREE.Vector3, box: THREE.Box3) => box.min.z < -5.3 ? 'ecran' : box.min.z > -2.5 && box.max.z < 0 && box.max.y > 2 ? (box.min.x > 0 ? 'cote_d' : 'cote_g') : null
+// petit écran de l'arrière (pièce geom_020, seul îlot posé à z > 6,3) : numéro de ligne
+const REAR_SCREEN = (_size: THREE.Vector3, box: THREE.Box3) => box.min.z > 6.3 ? 'arriere' : null
+// classes d'intérieur : assises et dossiers (parois basses et petites), cadres de fenêtres (grands dans deux sens)
+const SEAT = (size: THREE.Vector3, box: THREE.Box3) => size.x <= 0.75 && size.z <= 0.75 && size.y <= 0.85 && box.min.y >= 0.25 && box.max.y <= 1.8 && box.min.z > -3.6 ? 'assise' : null
+// coussins : petits plateaux plats à hauteur d'assise (les barres, de la même matière, sont longues et fines)
+// volant (pièce geom_025, cinq morceaux inclinés devant le conducteur) : mis à part pour pouvoir le descendre (F4)
+const VOLANT = (size: THREE.Vector3, box: THREE.Box3) => size.x < 0.6 && box.min.x > -1.05 && box.max.x < -0.5 && box.min.y > 1.4 && box.max.y < 1.75 && box.min.z > -5.35 && box.max.z < -4.85 ? 'volant' : null
+// socle de la colonne contre le tableau de bord (disque gris et ses bagues crème) : il descend avec le volant
+const SOCLE = (size: THREE.Vector3, box: THREE.Box3) => size.x < 0.4 && box.min.x > -1 && box.max.x < -0.55 && box.min.y > 1.25 && box.max.y < 1.45 && box.min.z > -5.56 && box.max.z < -5.44 ? 'volant' : null
+export const busVolant: { geometry: THREE.BufferGeometry; material: THREE.Material }[] = []
+// le haut de la colonne (capot crème autour du moyeu) est collé au volant dans les pièces geom_027_peinture et geom_030 : on le prend triangle par triangle
+const COLONNE = new THREE.Box3(new THREE.Vector3(-0.9, 1.4, -5.32), new THREE.Vector3(-0.65, 1.75, -5.0))
+function carve(g: THREE.BufferGeometry, zone: THREE.Box3): [THREE.BufferGeometry, THREE.BufferGeometry] {
+  const p = g.attributes.position as THREE.BufferAttribute, ix = g.index!, c = new THREE.Vector3(), v = new THREE.Vector3(), dedans: number[] = [], reste: number[] = []
+  for (let t = 0; t < ix.count; t += 3) {
+    c.set(0, 0, 0); for (let k = 0; k < 3; k++) c.add(v.fromBufferAttribute(p, ix.getX(t + k))); c.multiplyScalar(1 / 3)
+    ;(zone.containsPoint(c) ? dedans : reste).push(ix.getX(t), ix.getX(t + 1), ix.getX(t + 2))
+  }
+  const faire = (liste: number[]) => { const h = g.clone(); h.setIndex(liste); return h }
+  return [faire(dedans), faire(reste)]
+}
+const CUSHION = (size: THREE.Vector3, box: THREE.Box3) => size.x >= 0.25 && size.x <= 0.65 && size.z >= 0.25 && size.z <= 0.65 && size.y <= 0.3 && box.min.y >= 0.3 && box.min.y <= 1.2 && box.min.z > -3.6 ? 'assise' : null
+// dossiers des banquettes du fond (plaques verticales minces)
+const BACK = (size: THREE.Vector3, box: THREE.Box3) => box.min.y >= 0.6 && box.min.y <= 1.3 && box.min.z > -3.6 && ((size.x >= 0.3 && size.x <= 0.65 && size.z <= 0.2) || (size.z >= 0.3 && size.z <= 0.65 && size.x <= 0.2)) && size.y >= 0.3 && size.y <= 0.75 ? 'assise' : null
+// bandeaux lumineux du plafond (en hauteur) ; les petites pièces de la même matière sont sur la carrosserie et restent rouges
+const STRIP = (size: THREE.Vector3, box: THREE.Box3) => box.min.y >= 2 && box.max.y <= 3.05 && Math.abs(box.min.x + box.max.x) / 2 < 1.15 && Math.max(size.x, size.y, size.z) >= 0.1 ? 'bandeau' : null
+const REAR = (size: THREE.Vector3, box: THREE.Box3) => (SEAT(size, box) ?? (box.min.z >= 5.7 && size.x >= 1.5 ? 'fond' : null))
+// Livrée extérieure (bus Marinéo, photos de référence) : blanc, toit blanc, bande sombre au niveau des vitres, vagues jaune et grises en bas des vitres, bas de face noir.
+// La carrosserie n'a pas de coordonnées de texture : la peinture est calculée dans le fragment selon la position dans le bus (y = hauteur, z = longueur, l'avant est en z négatif).
+function liveryPaint(material: THREE.MeshStandardMaterial) {
+  material.onBeforeCompile = (shader) => {
+    shader.vertexShader = shader.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vObj;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvObj = position;')
+    shader.fragmentShader = shader.fragmentShader.replace('#include <common>', `#include <common>
+varying vec3 vObj;
+float band(float y, float c, float h) { return 1.0 - smoothstep(h - 0.012, h + 0.012, abs(y - c)); }
+vec3 livery(vec3 p) {
+  vec3 white = vec3(0.9, 0.91, 0.92), dark = vec3(0.02, 0.025, 0.035);
+  vec3 c = white;
+  bool front = p.z < -5.9, rear = p.z > 6.3;
+  float t = (front || rear) ? p.x * 2.6 : p.z * 0.55;
+  float w = 0.09 * sin(t) + ((front || rear) ? 0.0 : 0.22 * smoothstep(-5.0, 5.5, p.z));
+  float base = (front || rear) ? -0.3 : 0.0;
+  c = mix(c, vec3(0.35, 0.37, 0.4), band(p.y, 1.2 + base + w, 0.02));
+  c = mix(c, dark, band(p.y, 1.09 + base + w, 0.075));
+  c = mix(c, vec3(0.93, 0.6, 0.02), band(p.y, 0.93 + base + w * 1.2, 0.07));
+  c = mix(c, dark, smoothstep(2.28, 2.3, p.y) * (1.0 - smoothstep(2.6, 2.62, p.y)) * step(0.9, abs(p.x)));
+  c = mix(c, dark, (front ? 1.0 - smoothstep(0.4, 0.42, p.y) : 0.0));
+  c = mix(c, dark, rear ? (1.0 - smoothstep(0.6, 0.62, p.y)) + smoothstep(1.6, 1.62, p.y) * (1.0 - smoothstep(3.05, 3.08, p.y)) : 0.0);
+  return c;
+}`).replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb = livery(vObj);')
+  }
+  material.customProgramCacheKey = () => 'bus-livery'
+}
+// Autocollants des flancs (nom de la ligne sur le haut noir, texte du bas de caisse) : la carrosserie n'a pas de coordonnées de texture, on pose des plaques dessinées ici.
+function decalTexture(draw: (g: CanvasRenderingContext2D, w: number, h: number) => void, w: number, h: number) {
+  const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h
+  draw(canvas.getContext('2d')!, w, h)
+  const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 4
+  return new THREE.MeshStandardMaterial({ map: texture, transparent: true, depthWrite: false, roughness: 0.5, polygonOffset: true, polygonOffsetFactor: -4, name: 'autocollant' })
+}
+// Écrans du bus (avant et intérieur) : même texte, modifiable en jeu (touche M). Les textures sont partagées avec les matières du bus.
+const SCREEN_KEY = 'boulogne-bus-ecran'
+const REAR_KEY = 'boulogne-bus-ecran-arriere'
+const screens: { canvas: HTMLCanvasElement; texture: THREE.CanvasTexture; rear: boolean; front: boolean; scrolling: boolean }[] = []
+const paint = (screen: (typeof screens)[number]) => { screen.scrolling = drawLed(screen.canvas, screen.rear ? busScreen.rear : busScreen.text, screen.front ? busScreen.rear : '', !screen.rear); screen.texture.needsUpdate = true }
+let scrollTimer = 0
+// texte long : il défile ; on redessine seulement les écrans qui défilent, une vingtaine de fois par seconde
+const startScroll = () => { if (!scrollTimer) scrollTimer = window.setInterval(() => { for (const screen of screens) if (screen.scrolling) paint(screen) }, 50) }
+export const busScreen = {
+  text: (typeof localStorage !== 'undefined' && localStorage.getItem(SCREEN_KEY)) || 'A  STATION LIANE',
+  // écran de l'arrière : le numéro de ligne, 4 lettres ou chiffres au plus
+  rear: (typeof localStorage !== 'undefined' && localStorage.getItem(REAR_KEY)) || '12',
+  set(text: string) {
+    this.text = text.trim().toUpperCase().slice(0, 120) || ' '
+    try { localStorage.setItem(SCREEN_KEY, this.text) } catch { /* stockage refusé : le texte reste pour cette session */ }
+    for (const screen of screens) if (!screen.rear) paint(screen)
+  },
+  setRear(text: string) {
+    this.rear = text.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 4) || ' '
+    try { localStorage.setItem(REAR_KEY, this.rear) } catch { /* stockage refusé : le texte reste pour cette session */ }
+    for (const screen of screens) if (screen.rear || screen.front) paint(screen) // le numéro s'affiche aussi à gauche de l'écran avant
+  },
+}
+// texte orange à points lumineux sur fond noir, réduit pour tenir en largeur
+function drawLed(canvas: HTMLCanvasElement, text: string, tag = '', scroll = false) {
+  const g = canvas.getContext('2d')!, w = canvas.width, h = canvas.height
+  g.fillStyle = '#0b0c0e'; g.fillRect(0, 0, w, h)
+  g.textBaseline = 'middle'; g.textAlign = 'center'; g.shadowColor = '#ff8a00'; g.shadowBlur = h * 0.09; g.fillStyle = '#ffa326'
+  // texte centré dans la zone donnée, réduit pour tenir en largeur
+  let scrolling = false
+  const put = (t: string, centre: number, room: number, mayScroll = false) => {
+    let size = h * 0.66; g.font = `700 ${size}px "Courier New", monospace`
+    let width = g.measureText(t).width
+    if (width > room) { size *= Math.max(room / width, mayScroll ? 0.7 : 0); g.font = `700 ${size}px "Courier New", monospace`; width = g.measureText(t).width }
+    if (mayScroll && width > room) { // encore trop long : le texte entre par la droite et sort par la gauche, puis recommence
+      scrolling = true
+      const gap = room * 0.5, offset = (performance.now() * w * 0.12 / 1000) % (width + gap)
+      g.save(); g.beginPath(); g.rect(centre - room / 2, 0, room, h); g.clip(); g.textAlign = 'left'
+      g.fillText(t, centre - room / 2 + room * 0.05 - offset, h * 0.54); g.fillText(t, centre - room / 2 + room * 0.05 - offset + width + gap, h * 0.54)
+      g.restore()
+      return
+    }
+    g.fillText(t, centre, h * 0.54)
+  }
+  const tagged = tag.trim() !== '' // numéro de ligne à gauche (celui de l'écran arrière), texte dans le reste
+  if (tagged) put(tag, w * 0.1, w * 0.17)
+  put(text, tagged ? w * 0.6 : w / 2, tagged ? w * 0.72 : w * 0.92, scroll)
+  g.shadowBlur = 0
+  g.fillStyle = 'rgba(0,0,0,0.35)' // trame de points : lignes fines claires et sombres
+  for (let x = 0; x < w; x += 6) g.fillRect(x, 0, 1.5, h)
+  for (let y = 0; y < h; y += 6) g.fillRect(0, y, w, 1.5)
+  return scrolling
+}
+function ledScreen(w: number, h: number, rear = false, front = false) {
+  const canvas = document.createElement('canvas'); canvas.width = w; canvas.height = h
+  const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace; texture.anisotropy = 4
+  const screen = { canvas, texture, rear, front, scrolling: false }; screens.push(screen); paint(screen); startScroll()
+  return new THREE.MeshStandardMaterial({ map: texture, emissive: '#ffffff', emissiveMap: texture, emissiveIntensity: 0.9, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -4, name: 'ecran-bus' })
+}
+// Autocollants du bus Marinéo : nom de la ligne, plaques, écran de destination. Le bus est décalé de 4 cm : flanc droit à x = 1,34, flanc gauche à x = -1,26 ;
+// chaque plaque est posée 3 cm devant la tôle mesurée (trop près, elle disparaît selon l'angle).
+function busDecals() {
+  const logo = (colour: string) => decalTexture((g, w, h) => {
+    g.font = '800 130px Arial, Helvetica, sans-serif'; g.textBaseline = 'middle'; g.fillStyle = colour; g.fillText('marinéo', 20, h * 0.4)
+    g.lineCap = 'round'; g.strokeStyle = '#2aa6c9'; g.lineWidth = 14; g.beginPath(); g.moveTo(w * 0.1, h * 0.85); g.bezierCurveTo(w * 0.35, h * 0.98, w * 0.65, h * 0.8, w * 0.95, h * 0.55); g.stroke()
+    g.strokeStyle = '#e9a50c'; g.lineWidth = 9; g.beginPath(); g.moveTo(w * 0.3, h * 0.93); g.bezierCurveTo(w * 0.5, h * 1.0, w * 0.75, h * 0.86, w * 0.95, h * 0.68); g.stroke()
+  }, 1024, 256)
+  const logoBlue = logo('#1c5f95')
+  const plate = decalTexture((g, w, h) => { g.fillStyle = '#f4f4f0'; g.fillRect(0, 0, w, h); g.fillStyle = '#1b3f9b'; g.fillRect(0, 0, w * 0.09, h); g.fillStyle = '#16181c'; g.font = '700 ' + h * 0.72 + 'px Arial, sans-serif'; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText('AB-123-CD', w * 0.55, h * 0.54) }, 520, 110)
+  const inside = ledScreen(512, 128)
+  const agglo = decalTexture((g) => { g.fillStyle = '#1c5f95'; g.font = '700 38px Arial, sans-serif'; g.textBaseline = 'top'; g.fillText("Communauté d'Agglomération", 4, 6); g.fillText('du Boulonnais', 4, 52) }, 600, 100)
+  const out: [THREE.Material, THREE.BufferGeometry[]][] = []
+  const flank = (material: THREE.Material, width: number, height: number, y: number, z: number) => out.push([material, [
+    new THREE.PlaneGeometry(width, height).rotateY(Math.PI / 2).translate(1.37, y, z), new THREE.PlaneGeometry(width, height).rotateY(-Math.PI / 2).translate(-1.29, y, z)]])
+  const face = (material: THREE.Material, width: number, height: number, x: number, y: number, z: number, tilt = 0) =>
+    out.push([material, [new THREE.PlaneGeometry(width, height).rotateY(Math.PI).rotateX(tilt).translate(x, y, z)]])
+  const back = (material: THREE.Material, width: number, height: number, x: number, y: number) => out.push([material, [new THREE.PlaneGeometry(width, height).translate(x, y, 6.5)]])
+  flank(logoBlue, 1.5, 0.375, 0.7, -5.0)
+  flank(logoBlue, 1.5, 0.375, 0.75, 5.0)
+  face(logoBlue, 0.7, 0.175, -0.4, 0.72, -5.84)
+  face(plate, 0.52, 0.11, 0.04, 0.6, -6.08)
+  back(logoBlue, 1.1, 0.275, -0.55, 1.15)
+  back(agglo, 0.9, 0.15, 0.5, 1.15)
+  back(plate, 0.52, 0.11, 0.04, 0.72)
+  // écran suspendu côté passagers, face à l'arrière : boîtier gris et dalle
+  const box = new THREE.MeshStandardMaterial({ color: '#3a3d42', roughness: 0.5, metalness: 0.3, name: 'ecran-boitier' })
+  out.push([box, [new THREE.BoxGeometry(1.0, 0.3, 0.08).translate(0.04, 2.15, -3.7)]])
+  out.push([inside, [new THREE.PlaneGeometry(0.92, 0.23).translate(0.04, 2.15, -3.66)]])
+  return out
+}
+const INTERIOR: Record<string, { color: string; rough?: number; metal?: number; emissive?: string }> = {
+  geom_025: { color: '#8e919d', rough: 0.45, metal: 0.2 }, 'geom_025#assise': { color: '#cdb58a', rough: 0.8 }, 'geom_027_peinture#assise': { color: '#cdb58a', rough: 0.8 }, 'geom_027_peinture#fond': { color: '#6e4d3a', rough: 0.6 }, 'geom_003_peinture#bandeau': { color: '#3d6bff', emissive: '#2a50d8' }, geom_029: { color: '#ffffff', rough: 0.8 }, geom_001_peinture: { color: '#272a30', rough: 0.9 }, // siège et pédales du conducteur : tissu sombre (sinon rouge de carrosserie)
+  geom_023_peinture: { color: '#35415c', rough: 0.85 }, geom_027_peinture: { color: '#e4e1dc', rough: 0.7 },
+  'geom_000_peinture#retro_g': { color: '#8d969d', rough: 0.2, metal: 0.6 }, 'geom_000_peinture#retro_d': { color: '#8d969d', rough: 0.2, metal: 0.6 },
+  'geom_023_peinture#retro_int': { color: '#2a2d32', rough: 0.2, metal: 0.6 }, 'geom_034#tablette': { color: '#0b0c10', rough: 0.3 },
+  geom_020: { color: '#8e949a' }, geom_028: { color: '#8e949a' }, geom_021: { color: '#3b3e43' }, geom_030: { color: '#3b3e43' }, geom_032: { color: '#d3aa1c', rough: 0.4, metal: 0.3 }, geom_033: { color: '#d3aa1c', rough: 0.4, metal: 0.3 },
+}
+async function loadBus(loader: GLTFLoader, base: string, environment: THREE.Texture) {
+  const [body, tyre, rim] = await Promise.all(['bus-carrosserie', 'bus-pneu', 'bus-jante'].map((name) => loader.loadAsync(`${base}${name}.glb`)))
+  if (!body || !tyre || !rim) return
+  const meshesOf = (scene: THREE.Object3D) => { const list: THREE.Mesh[] = []; scene.updateMatrixWorld(true); scene.traverse((o) => { if (o instanceof THREE.Mesh) list.push(o) }); return list }
+  // bus2_sans_roues2.glb : fichier déjà complet (peinture, vitres transparentes, cartes de relief, textures) ; on fusionne seulement les pièces par matière
+  const groups = new Map<THREE.Material, THREE.BufferGeometry[]>(), variants = new Map<string, THREE.Material>(), uvSpan = new Map<string, THREE.Vector2>()
+  const volantParts: { name: string; material: THREE.Material; part: THREE.BufferGeometry }[] = []
+  for (const mesh of meshesOf(body.scene)) {
+    let g = mesh.geometry.clone()
+    g.applyMatrix4(mesh.matrixWorld)
+    if (mesh.matrixWorld.determinant() < 0 && g.index) { const i = g.index.array as Uint16Array | Uint32Array; for (let t = 0; t < i.length; t += 3) { const x = i[t + 1]!; i[t + 1] = i[t + 2]!; i[t + 2] = x } }
+    for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name)
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position!.count * 2), 2))
+    // pas de décalage ici : le fichier a déjà son nœud « bus » (sol à y = 0, centré sur l'empattement)
+    const material = Array.isArray(mesh.material) ? mesh.material[0]! : mesh.material
+    if (material.name === 'geom_034') gaugeUv(g)
+    if (material.name === 'geom_027_peinture' || material.name === 'geom_030') {
+      const [dedans, reste] = carve(g, COLONNE)
+      if (dedans.index!.count) volantParts.push({ name: material.name, material, part: dedans })
+      g = reste
+    }
+    const rule = material.name === 'geom_000_peinture' ? MIRROR : material.name === 'geom_023_peinture' ? MIRROR_INT : material.name === 'geom_034' ? TABLET : material.name === 'geom_028' ? SCREEN : material.name === 'geom_020' ? REAR_SCREEN : material.name === 'geom_003_peinture' ? STRIP : material.name === 'geom_027_peinture' ? (size: THREE.Vector3, box: THREE.Box3) => REAR(size, box) ?? SOCLE(size, box) : material.name === 'geom_025' ? (size: THREE.Vector3, box: THREE.Box3) => CUSHION(size, box) ?? BACK(size, box) ?? VOLANT(size, box) ?? SOCLE(size, box) : null
+    for (const [kind, part] of rule ? splitIslands(g, rule) : [['', g] as const]) {
+      let m = material
+      if (kind === 'volant') { volantParts.push({ name: material.name, material, part }); continue }
+      if (kind === 'retro_g' || kind === 'retro_d' || kind === 'retro_int') mirrorFace(part)
+      if (kind === 'tablette') mirrorFace(part, busDashScreen, 0.5, true)
+      if (kind === 'ecran' || kind === 'arriere' || kind === 'cote_d' || kind === 'cote_g') { // coordonnées de texture à plat sur la dalle ; vu de l'avant le côté droit est vers -x, vu de l'arrière vers +x
+        const pos = part.attributes.position as THREE.BufferAttribute, uv = part.attributes.uv as THREE.BufferAttribute, box = new THREE.Box3(), v = new THREE.Vector3(), lo = new THREE.Vector2(1e9, 1e9), hi = new THREE.Vector2(-1e9, -1e9)
+        for (let t = 0; t < part.index!.count; t++) { const k = part.index!.getX(t); box.expandByPoint(v.fromBufferAttribute(pos, k)); lo.min(new THREE.Vector2(uv.getX(k), uv.getY(k))); hi.max(new THREE.Vector2(uv.getX(k), uv.getY(k))) }
+        uvSpan.set(material.name + '#' + kind, hi.sub(lo))
+        const alongZ = kind === 'cote_d' || kind === 'cote_g' // flancs : le texte court le long de z (côté droit : l'avant du bus est à droite du texte vu de dehors, côté gauche : à gauche)
+        for (let i = 0; i < pos.count; i++) {
+          const u = alongZ ? (pos.getZ(i) - box.min.z) / (box.max.z - box.min.z) : (pos.getX(i) - box.min.x) / (box.max.x - box.min.x)
+          uv.setXY(i, kind === 'ecran' || kind === 'cote_d' ? 1 - u : u, (pos.getY(i) - box.min.y) / (box.max.y - box.min.y))
+        }
+      }
+      if (kind) { m = variants.get(material.name + '#' + kind) ?? material.clone(); m.name = material.name + '#' + kind; variants.set(m.name, m) }
+      groups.set(m, [...(groups.get(m) ?? []), part])
+    }
+  }
+  for (const [material, list] of busDecals()) groups.set(material, [...(groups.get(material) ?? []), ...list])
+  // matières opaques d'abord, vitres (transparentes) à la fin pour que le mélange se fasse bien
+  const ordered = [...groups.entries()].sort(([a], [b]) => Number(a.transparent) - Number(b.transparent))
+  // les compteurs (pièce geom_034) sortent sans texture de l'export ; la planche de cadrans est celle de la pièce geom_031 (color19)
+  const gauges = (ordered.find(([m]) => m.name === 'geom_031')?.[0] as THREE.MeshStandardMaterial | undefined)?.map ?? null
+  const materials = ordered.map(([m]) => {
+    const c = m.clone() as THREE.MeshStandardMaterial
+    c.envMap = environment; c.envMapIntensity = 0.35
+    if (c.transparent) c.depthWrite = false
+    // intérieur : les textures exportées 13, 15, 18 et 20 sont des cartes de données (cyan uni, motifs jaune-vert), pas des couleurs ; le jeu y met sa couleur d'habitacle,
+    // absente de l'export. Couleurs choisies ici : plancher gris sombre, sièges bleu-gris, parois gris clair, panneaux perforés gris, barres jaunes.
+    if (m.name === 'geom_034' && gauges) { c.map = gauges; c.color.set('#ffffff') }
+    const inside = INTERIOR[m.name]
+    if (inside) { c.map = null; c.color.set(inside.color); if (inside.rough !== undefined) { c.roughness = inside.rough; c.metalness = inside.metal ?? 0 } }
+    if (inside?.emissive) { c.emissive.set(inside.emissive); c.emissiveIntensity = 0.9 }
+    if (m.name === 'geom_029') c.map = plankTexture()
+    if (/^geom_028#(ecran|cote_[dg])$/.test(m.name) || m.name === 'geom_020#arriere') { // fond d'origine (gris et relief) ; seul le texte est lumineux
+      const led = m.name.startsWith('geom_028#') ? ledScreen(1024, 140, false, true) : ledScreen(256, 110, true), span = uvSpan.get(m.name)
+      c.map = null; c.color.set(INTERIOR[m.name.split('#')[0]!]!.color); c.emissive.set('#ffffff'); c.emissiveMap = led.map; c.emissiveIntensity = 2.2
+      if (c.normalMap && span) { c.normalMap = c.normalMap.clone(); c.normalMap.wrapS = c.normalMap.wrapT = THREE.RepeatWrapping; c.normalMap.repeat.set(span.x, span.y); c.normalMap.needsUpdate = true } // le relief garde son pas d'origine
+    }
+    if (!inside && /_peinture$/.test(m.name)) liveryPaint(c)
+    if (m.name === 'geom_013') c.opacity = Math.min(c.opacity, 0.72) // vitres teintées sombres (photo) : l'intérieur se devine sans être à nu
+    return c
+  })
+  // volant et haut de colonne : un morceau par matière, avec la matière finale du modèle
+  for (const name of new Set(volantParts.map((v) => v.name))) {
+    const liste = volantParts.filter((v) => v.name === name)
+    busVolant.push({ geometry: mergeGeometries(liste.map((v) => v.part), false)!, material: materials.find((m) => m.name === name) ?? liste[0]!.material })
+  }
+  const geometry = mergeGeometries(ordered.map(([, list]) => mergeGeometries(list, false)!), true)!
+  geometry.computeBoundingSphere()
+  // roue : pneu sombre + jante claire, couleurs cuites dans les sommets (une seule matière)
+  const wheelGeometry = (flip: boolean) => {
+    const parts = ([[tyre, 0.04], [rim, 0.55]] as const).map(([gltf, shade]) => {
+      const mesh = meshesOf(gltf.scene)[0]!, g = mesh.geometry.clone()
+      g.applyMatrix4(mesh.matrixWorld)
+      for (const name of Object.keys(g.attributes)) if (name !== 'position' && name !== 'normal') g.deleteAttribute(name)
+      g.setAttribute('color', new THREE.BufferAttribute(new Float32Array(g.attributes.position!.count * 3).fill(shade), 3))
+      return g
+    })
+    const g = mergeGeometries(parts, false)!, k = BUS.radius / BUS.tyreFile
+    g.scale(k, k, k)
+    if (flip) g.rotateY(Math.PI)
+    g.computeBoundingSphere()
+    return g
+  }
+  const wheelMaterial = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7, metalness: 0.25, envMap: environment, envMapIntensity: 0.35, side: THREE.DoubleSide })
+  const left = wheelGeometry(false), right = wheelGeometry(true)
+  const wheels = ([-1, 1] as const).flatMap((side) => [-BUS.axle, BUS.axle].map((z) => ({ geometry: side < 0 ? left : right, x: side * BUS.track, y: BUS.radius, z })))
+  models.set('bus', { geometry, body: geometry, materials, wheels, material: materials[0] as THREE.MeshStandardMaterial, wheelMaterial })
 }
 
 export const hasCarModel = (style: CarStyle) => models.has(style)
@@ -416,7 +781,7 @@ export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/mode
   const pmrem = new THREE.PMREMGenerator(renderer)
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   pmrem.dispose()
-  await Promise.all([...(Object.keys(SCOOTERS) as CarStyle[]).map((style) => loadScooter(style, loader, base, environment).catch((error: unknown) => console.warn(style, 'indisponible, carrosserie générée conservée :', error))), ...Object.entries(FILES).map(async ([style, file]) => {
+  await Promise.all([...(Object.keys(SCOOTERS) as CarStyle[]).map((style) => loadScooter(style, loader, base, environment).catch((error: unknown) => console.warn(style, 'indisponible, carrosserie générée conservée :', error))), loadBus(loader, base, environment).catch((error: unknown) => console.warn('bus indisponible, carrosserie générée conservée :', error)), ...Object.entries(FILES).map(async ([style, file]) => {
     try {
       const gltf = await loader.loadAsync(`${base}${file}.glb`)
       const meshes: THREE.Mesh[] = []
@@ -450,7 +815,9 @@ export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/mode
 // couleurs d'origine du modèle : aucune teinte (une teinte par-dessus la texture donnait des bruns boueux)
 // exception : une peinture presque noire donne un noir mat (texture assombrie, sans les cartes de brillance du modèle)
 const mattes = new Map<CarStyle, THREE.MeshStandardMaterial>()
-function modelMaterial(style: CarStyle, paint: THREE.Material) {
+function modelMaterial(style: CarStyle, paint: THREE.Material): THREE.Material | THREE.Material[] {
+  const multi = models.get(style)!.materials
+  if (multi) return multi // plusieurs matières du fichier : la peinture du jeu ne s'applique pas
   const base = models.get(style)!.material, color = (paint as THREE.MeshStandardMaterial).color
   if (!color || color.r + color.g + color.b > 0.18) return base
   let matte = mattes.get(style)
