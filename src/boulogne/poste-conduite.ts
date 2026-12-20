@@ -1,4 +1,5 @@
 import { etat } from '../reglages/appliquer'
+export { posteDe } from '../car-model'
 
 // Place des yeux du conducteur dans le bus (repère du bus : avant = -z), réglable en jeu avec F4 et mémorisée.
 const KEY = 'boulogne-bus-conducteur'

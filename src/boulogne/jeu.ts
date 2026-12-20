@@ -6,7 +6,7 @@ import { MovementInput } from '../controls'
 import { Player } from '../player'
 import { createRig, place, type Blocks } from './camera'
 import { createCars } from './voitures'
-import { poste } from './poste-conduite'
+import { poste, posteDe } from './poste-conduite'
 import { miroirs } from '../retroviseurs-bus'
 import { recul } from '../camera-recul'
 import { createPassants } from './passants'
@@ -35,9 +35,15 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
   // bus : vue du poste de conduite (par défaut en montant) ou vue de derrière ; touche V pour passer de l'une à l'autre
   let cockpit = false, reculJusqua = 0
   addEventListener('keydown', (e) => {
-    if (e.code !== 'KeyV' || e.repeat || driven?.style !== 'bus') return
+    if (e.code !== 'KeyV' || e.repeat || !driven) return
     cockpit = !cockpit; pitch = cockpit ? 0.03 : 0.24; yaw = driven.heading
   })
+  // molette : zoom et dézoom de la caméra extérieure (à pied ou en conduite), sans effet en vue volant
+  addEventListener('wheel', (e) => {
+    if (cockpit || !(e.target instanceof HTMLCanvasElement)) return
+    const target = driven ? carRig : rig
+    target.length = THREE.MathUtils.clamp(target.length * Math.exp(e.deltaY * 0.0012), 2.4, driven?.style === 'bus' ? 45 : 30)
+  }, { passive: true })
   let shade: boolean | null = null
   const casters: THREE.Object3D[] = []
   let started = false
@@ -116,7 +122,7 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
     }
     const to = { x: player.position.x, z: player.position.z }
     speedometer.innerHTML = driven
-      ? `<span style="font-size:38px">${Math.round(Math.abs(driven.speedKmh))}</span> km/h${driven.sim ? ` · ${driven.speedKmh < -0.5 ? 'R' : driven.sim.s.gear} · NOUVELLE PHYSIQUE` : ''}<br><small>${driven.speedKmh < -0.5 ? 'MARCHE ARRIÈRE' : (driven.style === 'bus' ? 'E · descendre · V : vue · M : écran · F3 : rétros · F4 : siège · Espace : frein à main' : 'E · descendre · Espace : frein à main')}</small>`
+      ? `<span style="font-size:38px">${Math.round(Math.abs(driven.speedKmh))}</span> km/h${driven.sim ? ` · ${driven.speedKmh < -0.5 ? 'R' : driven.sim.s.gear} · NOUVELLE PHYSIQUE` : ''}<br><small>${driven.speedKmh < -0.5 ? 'MARCHE ARRIÈRE' : (driven.style === 'bus' ? 'E · descendre · V : vue · M : écran · F3 : rétros · F4 : siège · Espace : frein à main' : 'E · descendre · V : vue volant · Espace : frein à main')}</small>`
       : close ? 'E · MONTER EN VOITURE' : ''
     speedometer.style.display = driven || close ? '' : 'none'
 
@@ -140,9 +146,11 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
     miroirs.regler(!!driven && cockpit && driven.style === 'bus')
     // cabine : hauteur lissée (le sol et la suspension ne secouent pas la tête), ni penchement en virage ni champ élargi à la vitesse
     for (const car of cars) if (car.volant) car.volant.position.y = poste.volant
+    for (const car of cars) if (car.volantGen) car.volantGen.visible = car === driven && cockpit
     if (driven && cockpit) {
       // la tête est collée au siège : elle suit la caisse (suspension, roulis, tangage, pente) sans lissage, avec la suspension de la caisse (pas la pente du sol)
-      const seat = driven.seat(new THREE.Vector3(poste.x, poste.y, poste.z))
+      const eyes = driven.style === 'bus' ? poste : posteDe(driven.style)
+      const seat = driven.seat(new THREE.Vector3(eyes.x, eyes.y, eyes.z))
       const ex = seat.world.x, ey = seat.world.y, ez = seat.world.z
       camera.position.set(ex, ey, ez)
       camera.lookAt(ex - Math.sin(yaw) * Math.cos(pitch), ey - Math.sin(pitch), ez - Math.cos(yaw) * Math.cos(pitch)) // même sens de regard que la caméra de derrière
@@ -160,7 +168,7 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
     // seulement s'il n'y a vraiment aucune place, pour ne pas voir l'intérieur du personnage
     for (const child of player.root.children) child.visible = rig.arm > 0.6
     if (driven) player.root.visible = false
-    for (const car of cars) { if (car.rider) car.rider.visible = car === driven; if (car.stand) car.stand.visible = car !== driven }
+    for (const car of cars) { if (car.rider) car.rider.visible = car === driven && !cockpit; if (car.stand) car.stand.visible = car !== driven }
   }
   // ce que le moteur sonore doit savoir de la voiture conduite
   function listen(car: (typeof cars)[number], ground: World) {

@@ -2,7 +2,7 @@ import { creerRetroviseursBus } from './retroviseurs-bus'
 import { creerCameraRecul } from './camera-recul'
 import * as THREE from 'three'
 import type { OsmRoadNetwork } from './osm-network'
-import { busVolant, CAR_SPECS, baseStyle, carBody, carModelStand, carModelWheels, carPaint, carWheelMaterial, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
+import { busVolant, CAR_SPECS, baseStyle, carBody, carModelStand, carModelWheels, carPaint, carSteer, carWheelMaterial, posteDe, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
 import type { CarBox, CollisionWorld } from './collision'
 import { spring, type Drive } from './physique'
 import { createRider } from './pilote'
@@ -29,6 +29,10 @@ export class Vehicle {
   private readonly heave = spring(160, 14)
   private roadNetwork: OsmRoadNetwork | null = null
   private readonly frontWheels: THREE.Group[] = []
+  private readonly steerParts: { group: THREE.Group; axis: THREE.Vector3; ratio: number }[] = [] // guidon, volant : tournent avec les roues avant
+  volantGen: THREE.Group | null = null // volant générique (voitures sans volant dans le modèle), visible seulement en vue volant
+  private spinGen: THREE.Group | null = null
+  private busSpin: { group: THREE.Group; axis: THREE.Vector3 } | null = null
   private readonly spinningWheels: THREE.Group[] = []
   private readonly paint: THREE.MeshPhysicalMaterial
   private speed = 0
@@ -59,6 +63,14 @@ export class Vehicle {
     return { world, tilt: yaw.clone().multiply(this.body.quaternion).multiply(yaw.clone().invert()) }
   }
 
+  // direction : roues avant, guidon du modèle (même angle) et volant générique (tourne trois fois plus)
+  private turn(angle: number) {
+    this.frontWheels.forEach((wheel) => { wheel.rotation.y = -angle })
+    for (const part of this.steerParts) part.group.quaternion.setFromAxisAngle(part.axis, -angle * part.ratio)
+    if (this.spinGen) this.spinGen.rotation.z = -angle * 3
+    if (this.busSpin) this.busSpin.group.quaternion.setFromAxisAngle(this.busSpin.axis, -angle * 3) // un bus a un grand volant : un tour et demi environ
+  }
+
   setRoadNetwork(network: OsmRoadNetwork | null) {
     this.roadNetwork = network
   }
@@ -68,8 +80,34 @@ export class Vehicle {
     this.body.add(...partMeshes(carBody(this.style, true), this.paint))
     const standGeometry = carModelStand(this.style)
     if (standGeometry) { this.stand = partMeshes([[`model:${this.style}`, standGeometry]], this.paint)[0]!; this.body.add(this.stand) }
+    const steer = carSteer(this.style)
+    if (steer) { // guidon du modèle : tourne autour de l'axe de la colonne avec les roues avant
+      const group = new THREE.Group(); group.position.copy(steer.pivot)
+      for (const [material, geometry] of steer.parts) group.add(material ? Object.assign(new THREE.Mesh(geometry, material), { castShadow: true, receiveShadow: true }) : partMeshes([[`model:${this.style}`, geometry]], this.paint)[0]!)
+      this.body.add(group); this.steerParts.push({ group, axis: steer.axis, ratio: steer.ratio })
+    } else if (this.style !== 'bus' && baseStyle(this.style) !== 'scooter') { // volant générique devant les yeux du conducteur, pour toutes les voitures
+      const eyes = posteDe(this.style), dark = new THREE.MeshStandardMaterial({ color: '#1b1c20', roughness: 0.6, metalness: 0.2 })
+      this.volantGen = new THREE.Group(); this.volantGen.position.set(eyes.x, eyes.y - 0.2, eyes.z - 0.62); this.volantGen.rotation.x = -0.4; this.volantGen.visible = false
+      this.spinGen = new THREE.Group()
+      this.spinGen.add(new THREE.Mesh(new THREE.TorusGeometry(0.14, 0.014, 8, 28), dark), new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.022, 0.022), dark), new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.13, 0.022), dark).translateY(-0.065))
+      this.volantGen.add(this.spinGen); this.body.add(this.volantGen)
+    }
     if (this.style === 'bus') this.body.add(...creerRetroviseursBus(), ...creerCameraRecul())
-    if (this.style === 'bus' && busVolant.length) { this.volant = new THREE.Group(); this.volant.add(...busVolant.map((v) => new THREE.Mesh(v.geometry, v.material))); this.body.add(this.volant) }
+    if (this.style === 'bus' && busVolant.length) {
+      this.volant = new THREE.Group()
+      // le volant tourne autour de son axe (perpendiculaire à la couronne, vers le conducteur) avec la direction
+      const points: THREE.Vector3[] = [], box = new THREE.Box3()
+      for (const v of busVolant) { const pos = v.geometry.attributes.position as THREE.BufferAttribute, ix = v.geometry.index!; for (let i = 0; i < ix.count; i += 2) { const q = new THREE.Vector3().fromBufferAttribute(pos, ix.getX(i)); points.push(q); box.expandByPoint(q) } } // seuls les sommets utilisés : la géométrie garde tous ceux du bus
+      const centre = box.getCenter(new THREE.Vector3()), cov = new THREE.Matrix3(), e = cov.elements
+      for (const q of points) { const d = q.clone().sub(centre), a = [d.x, d.y, d.z]; for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) e[c * 3 + r]! += a[r]! * a[c]! }
+      const trace = e[0]! + e[4]! + e[8]!, m = new THREE.Matrix3().set(trace - e[0]!, -e[3]!, -e[6]!, -e[1]!, trace - e[4]!, -e[7]!, -e[2]!, -e[5]!, trace - e[8]!)
+      const axis = new THREE.Vector3(0.3, 0.5, 1) // plus petite variance = axe de la couronne (itération de puissance sur trace·I − covariance)
+      for (let i = 0; i < 60; i++) axis.applyMatrix3(m).normalize()
+      if (axis.z < 0) axis.negate()
+      const spin = new THREE.Group(); spin.position.copy(centre)
+      for (const v of busVolant) spin.add(new THREE.Mesh(v.geometry.clone().translate(-centre.x, -centre.y, -centre.z), v.material))
+      this.volant.add(spin); this.body.add(this.volant); this.busSpin = { group: spin, axis }
+    }
     if (baseStyle(this.style) === 'scooter') this.body.add(this.rider = createRider(this.style))
     const seat = new THREE.MeshStandardMaterial({ color: '#6e4a34', roughness: 0.7 })
     if (this.style === 'sport') for (const side of [-1, 1]) {
@@ -147,7 +185,7 @@ export class Vehicle {
     }
     this.speed = s.u
     this.distance += (s.locked ? 0 : s.u * (s.spin ? 2.5 : 1)) * dt
-    this.frontWheels.forEach((wheel) => { wheel.rotation.y = -s.steer })
+    this.turn(s.steer)
     this.spinningWheels.forEach((wheel) => { wheel.rotation.y = this.distance / CAR_SPECS[this.style].wheel })
     this.settle()
     // suspension : roulis, tangage, et la caisse qui suit les bosses avec retard
@@ -214,7 +252,7 @@ export class Vehicle {
     }
 
     this.distance += this.speed * dt
-    this.frontWheels.forEach((wheel) => { wheel.rotation.y = -this.steering })
+    this.turn(this.steering)
     this.spinningWheels.forEach((wheel) => { wheel.rotation.y = this.distance / CAR_SPECS[this.style].wheel })
     this.settle()
     this.body.position.y = Math.min(speedRatio, 0.6) * 0.015

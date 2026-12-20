@@ -7,7 +7,7 @@ try {
   await b.run(`localStorage.setItem('boulogne-bus-ecran', 'BIENVENUE A BORD DU BUS MARINEO DIRECTION BOULOGNE CENTRE BONNE JOURNEE A TOUS')`)
   await b.open('http://localhost:5173/boulogne.html?boulogne=1&jeu=1&q=moyen&heure=11')
   for (let i = 0; i < 160 && !(await b.run('window.__voitures?.().length > 0')); i++) await sleep(500)
-  const bus = JSON.parse(await b.run('JSON.stringify(__voitures())')).at(-1), h = bus.heading
+  const bus = JSON.parse(await b.run('JSON.stringify(__voitures())')).find((c) => c.box.hl > 5), h = bus.heading
   const a = h + 1.5708, x = bus.x + Math.cos(a) * 6, z = bus.z - Math.sin(a) * 6
   await b.run(`__tp(${x}, ${z}, ${a + 1.5708})`); await sleep(2500); await b.settle(60000)
   await b.run(`__cap(${a + 1.5708})`); await sleep(1000)
