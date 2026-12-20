@@ -528,16 +528,14 @@ const REAR_SCREEN = (_size: THREE.Vector3, box: THREE.Box3) => box.min.z > 6.3 ?
 const SEAT = (size: THREE.Vector3, box: THREE.Box3) => size.x <= 0.75 && size.z <= 0.75 && size.y <= 0.85 && box.min.y >= 0.25 && box.max.y <= 1.8 && box.min.z > -3.6 ? 'assise' : null
 // coussins : petits plateaux plats à hauteur d'assise (les barres, de la même matière, sont longues et fines)
 // volant (pièce geom_025, cinq morceaux inclinés devant le conducteur) : mis à part pour pouvoir le descendre (F4)
-const VOLANT = (size: THREE.Vector3, box: THREE.Box3) => size.x < 0.6 && box.min.x > -1.05 && box.max.x < -0.5 && box.min.y > 1.4 && box.max.y < 1.75 && box.min.z > -5.35 && box.max.z < -4.85 ? 'volant' : null
-// socle de la colonne contre le tableau de bord (disque gris et ses bagues crème) : il descend avec le volant
-const SOCLE = (size: THREE.Vector3, box: THREE.Box3) => size.x < 0.4 && box.min.x > -1 && box.max.x < -0.55 && box.min.y > 1.25 && box.max.y < 1.45 && box.min.z > -5.56 && box.max.z < -5.44 ? 'volant' : null
+const VOLANT = (size: THREE.Vector3, box: THREE.Box3) => size.x < 0.6 && box.min.x > -1.05 && box.max.x < -0.5 && box.min.y > 1.35 && box.max.y < 1.75 && box.min.z > -5.35 && box.max.z < -4.85 ? 'volant' : null
 export const busVolant: { geometry: THREE.BufferGeometry; material: THREE.Material }[] = []
 // le haut de la colonne (capot crème autour du moyeu) est collé au volant dans les pièces geom_027_peinture et geom_030 : on le prend triangle par triangle
 const COLONNE = new THREE.Box3(new THREE.Vector3(-0.9, 1.4, -5.32), new THREE.Vector3(-0.65, 1.75, -5.0))
 function carve(g: THREE.BufferGeometry, zone: THREE.Box3): [THREE.BufferGeometry, THREE.BufferGeometry] {
   const p = g.attributes.position as THREE.BufferAttribute, ix = g.index!, c = new THREE.Vector3(), v = new THREE.Vector3(), dedans: number[] = [], reste: number[] = []
   for (let t = 0; t < ix.count; t += 3) {
-    c.set(0, 0, 0); for (let k = 0; k < 3; k++) c.add(v.fromBufferAttribute(p, ix.getX(t + k))); c.multiplyScalar(1 / 3)
+    c.set(0, 0, 0); let haut = -1e9; for (let k = 0; k < 3; k++) { c.add(v.fromBufferAttribute(p, ix.getX(t + k))); haut = Math.max(haut, v.y) }; c.multiplyScalar(1 / 3); c.y = haut // hauteur du point le plus haut : pas de pointes laissées en haut de la colonne
     ;(zone.containsPoint(c) ? dedans : reste).push(ix.getX(t), ix.getX(t + 1), ix.getX(t + 2))
   }
   const faire = (liste: number[]) => { const h = g.clone(); h.setIndex(liste); return h }
@@ -700,7 +698,7 @@ async function loadBus(loader: GLTFLoader, base: string, environment: THREE.Text
       if (dedans.index!.count) volantParts.push({ name: material.name, material, part: dedans })
       g = reste
     }
-    const rule = material.name === 'geom_000_peinture' ? MIRROR : material.name === 'geom_023_peinture' ? MIRROR_INT : material.name === 'geom_034' ? TABLET : material.name === 'geom_028' ? SCREEN : material.name === 'geom_020' ? REAR_SCREEN : material.name === 'geom_003_peinture' ? STRIP : material.name === 'geom_027_peinture' ? (size: THREE.Vector3, box: THREE.Box3) => REAR(size, box) ?? SOCLE(size, box) : material.name === 'geom_025' ? (size: THREE.Vector3, box: THREE.Box3) => CUSHION(size, box) ?? BACK(size, box) ?? VOLANT(size, box) ?? SOCLE(size, box) : null
+    const rule = material.name === 'geom_000_peinture' ? MIRROR : material.name === 'geom_023_peinture' ? MIRROR_INT : material.name === 'geom_034' ? TABLET : material.name === 'geom_028' ? SCREEN : material.name === 'geom_020' ? REAR_SCREEN : material.name === 'geom_003_peinture' ? STRIP : material.name === 'geom_027_peinture' ? REAR : material.name === 'geom_025' ? (size: THREE.Vector3, box: THREE.Box3) => CUSHION(size, box) ?? BACK(size, box) ?? VOLANT(size, box) : null
     for (const [kind, part] of rule ? splitIslands(g, rule) : [['', g] as const]) {
       let m = material
       if (kind === 'volant') { volantParts.push({ name: material.name, material, part }); continue }
