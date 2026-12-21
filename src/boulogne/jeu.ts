@@ -29,7 +29,7 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
   let yaw = SPAWN.heading, pitch = 0.24, pivotY = 0
   const rig = createRig(), carRig = createRig(7.5)
   const passants = createPassants(scene, ground)
-  let cars: ReturnType<typeof createCars> = []
+  let cars: ReturnType<typeof createCars>[number][] & { garer?: () => void } = []
   let driven: (typeof cars)[number] | null = null
   let idle = 0 // temps sans toucher à la souris
   // bus : vue du poste de conduite (par défaut en montant) ou vue de derrière ; touche V pour passer de l'une à l'autre
@@ -75,16 +75,17 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
       player.ground = ground.height
       player.bounds = limits
       pivotY = ground.height(SPAWN.x, SPAWN.z)
-      cars = createCars(scene, start, ground, SPAWN, limits)
+      cars = createCars(scene, start, ground, limits)
     }
     // le sol sous les pieds n'est pas encore chargé : on attend
     if (!ground.own(player.position.x, player.position.z)) {
       camera.position.set(player.position.x, 80, player.position.z) // le chargement suit la caméra
       return
     }
+    cars.garer?.()
     passants.update(dt, player.position)
     // E : monter ou descendre
-    const close = cars.find((car) => car.canEnter(player.position))
+    const close = cars.filter((car) => car.canEnter(player.position)).sort((a, b) => a.edgeDistance(player.position) - b.edgeDistance(player.position))[0] // le plus proche, pas le premier de la liste
     if (input.consumeInteract()) {
       if (driven) {
         const exit = driven.getExitPosition() ?? (Math.abs(driven.speedKmh) < 5.4 ? behind(driven, ground) : null)
@@ -142,8 +143,8 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
     const around: Blocks = (x, y, z, distance) => blocks(x, y, z, distance) || cars.some((car) => car !== driven && y < car.position.y + 1.7 && Math.hypot(car.position.x - x, car.position.z - z) < 1.3)
     // caméra de recul : marche arrière engagée (tenue 1,5 s après l'arrêt pour ne pas clignoter), vue conducteur seulement
     if (driven && driven.speedKmh < -0.3) reculJusqua = performance.now() + 1500
-    recul.regler(!!driven && cockpit && driven.style === 'bus' && performance.now() < reculJusqua)
-    miroirs.regler(!!driven && cockpit && driven.style === 'bus')
+    recul.regler(driven && cockpit && driven.style === 'bus' && performance.now() < reculJusqua ? driven.root : null)
+    miroirs.regler(driven && cockpit && driven.style === 'bus' ? driven.root : null)
     // cabine : hauteur lissée (le sol et la suspension ne secouent pas la tête), ni penchement en virage ni champ élargi à la vitesse
     for (const car of cars) if (car.volant) car.volant.position.y = poste.volant
     for (const car of cars) if (car.volantGen) car.volantGen.visible = car === driven && cockpit
@@ -189,6 +190,6 @@ export function createGame(scene: THREE.Scene, camera: THREE.PerspectiveCamera, 
     }
     return null
   }
-  return { update, sounds, player, look(value: number) { yaw = value }, zoom(value: number) { carRig.length = value }, get arm() { return driven ? carRig.arm : rig.arm },
+  return { update, sounds, player, look(value: number, tilt?: number) { yaw = value; if (tilt !== undefined) pitch = tilt }, zoom(value: number) { carRig.length = value }, get arm() { return driven ? carRig.arm : rig.arm },
    get driven() { return driven }, get cars() { return cars } }
 }

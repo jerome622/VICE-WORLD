@@ -6,7 +6,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 // Voiture procédurale partagée : l'avant regarde -Z, le sol est à y = 0.
 export type BaseStyle = 'sport' | 'sedan' | 'compact' | 'suv' | 'wagon' | 'van' | 'scooter' | 'truck' | 'bus'
 // variantes : autres modèles (autre couleur d'origine) de la même carrosserie ; mêmes cotes, même physique, même son
-export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', mobilite: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv', scooter2: 'scooter', scooter3: 'scooter', scooter4: 'scooter', scooter5: 'scooter', scooter6: 'scooter' } as const satisfies Record<string, BaseStyle>
+export const VARIANTS = { sedan2: 'sedan', sedan3: 'sedan', compact2: 'compact', compact3: 'compact', mobilite: 'compact', suv2: 'suv', suv3: 'suv', suv4: 'suv', drafter: 'sport', iota: 'van', caddy: 'compact', towtruck: 'van', scooter2: 'scooter', scooter3: 'scooter', scooter4: 'scooter', scooter5: 'scooter', scooter6: 'scooter', scooter7: 'scooter', scooter8: 'scooter', scooter9: 'scooter', van2: 'van' } as const satisfies Record<string, BaseStyle>
 export type CarStyle = BaseStyle | keyof typeof VARIANTS
 export const baseStyle = (style: CarStyle): BaseStyle => (VARIANTS as Record<string, BaseStyle>)[style] ?? (style as BaseStyle)
 export type Part = 'paint' | 'glass' | 'dark' | 'chrome' | 'tire' | 'head' | 'tail' | `model:${CarStyle}`
@@ -36,7 +36,23 @@ const BASE_SPECS: Record<BaseStyle, Spec> = {
 }
 export const CAR_SPECS = { ...BASE_SPECS, ...Object.fromEntries(Object.entries(VARIANTS).map(([name, base]) => [name, BASE_SPECS[base]])), scooter2: { ...BASE_SPECS.scooter, width: 0.7, length: 1.16, wheel: 0.116, axle: 0.46, roof: 1.12, deck: 0.27 }, scooter6: { ...BASE_SPECS.scooter, width: 0.66, length: 1.45, wheel: 0.29, axle: 0.555, roof: 1.18, deck: 0.3 }, scooter5: { ...BASE_SPECS.scooter, width: 0.58, length: 0.6, wheel: 0.21, axle: 0.21, roof: 0.61, deck: 0.15 }, scooter4: { ...BASE_SPECS.scooter, width: 0.56, length: 1.1, wheel: 0.14, axle: 0.395, roof: 1.15, deck: 0.28 }, scooter3: { ...BASE_SPECS.scooter, width: 0.64, length: 1.18, wheel: 0.11, axle: 0.482, roof: 1.12, deck: 0.254 },
   // scooter de mobilité (modèle fourni) : 0,57 m de large, 1,36 m de long, 0,95 m de haut, roues de 0,28 m ; empattement 1,03 m
-  mobilite: { ...BASE_SPECS.compact, width: 0.57, length: 1.36, wheel: 0.14, axle: 0.51, roof: 0.95, deck: 0.5 } } as Record<CarStyle, Spec>
+  mobilite: { ...BASE_SPECS.compact, width: 0.57, length: 1.36, wheel: 0.14, axle: 0.51, roof: 0.95, deck: 0.5 },
+  // vélo « Crusher » (modèle fourni) : 0,78 m de large (guidon), 1,25 m de long, roues de 0,27 m ; empattement 0,99 m
+  scooter7: { ...BASE_SPECS.scooter, width: 0.78, length: 1.3, wheel: 0.27, axle: 0.4933, roof: 1.12, deck: 0.3 },
+  // fauteuil roulant (modèle fourni) : 0,62 m de large, 1,12 m de long, grandes roues de 0,311 m, roulettes de 0,101 m ; empattement 0,41 m
+  scooter8: { ...BASE_SPECS.scooter, width: 0.62, length: 1.12, wheel: 0.311, axle: 0.2063, roof: 0.92, deck: 0.42 },
+  // scooter Nimbe (modèle fourni, avec ses pièces en option) : 0,75 m de large (rétros compris), 1,75 m de long, roues de 0,23 m ; empattement 1,28 m
+  scooter9: { ...BASE_SPECS.scooter, width: 0.75, length: 1.75, wheel: 0.23, axle: 0.638, roof: 1.24, deck: 0.3 },
+  // navette (modèle fourni, avec ses roues et son antenne) : 2,37 m de large rétros compris, 5,27 m de long, 2,02 m de haut, roues de 0,335 m ; empattement 3,3 m
+  van2: { ...BASE_SPECS.van, width: 2.2, length: 5.27, wheel: 0.335, axle: 1.6612, roof: 2.02, deck: 1.0 },
+  // coupé Drafter (modèle fourni, export ExtraireModele) : 2,05 m de large rétros compris, 4,69 m de long, 1,37 m de haut, pneus de 0,338 m ; empattement 2,77 m
+  // camion Iota (châssis-cabine, modèle fourni, export ExtraireModele) : 2,2 m de large rétros compris, 5,33 m de long, 2,19 m de haut, pneus de 0,42 m, roues arrière jumelées ; empattement 3,3 m
+  iota: { ...BASE_SPECS.van, width: 2.2, length: 5.33, wheel: 0.42, axle: 1.6498, roof: 2.19, deck: 1.0 },
+  // voiturette de golf Caddy (modèle fourni, export ExtraireModele) : 1,38 m de large, 2,44 m de long, 1,94 m de haut avec le toit, roues de 0,25 m (estimées) ; empattement 1,86 m
+  caddy: { ...BASE_SPECS.compact, width: 1.38, length: 2.44, wheel: 0.25, axle: 0.93, roof: 1.94, deck: 1.0 },
+  // camion dépanneuse (châssis-cabine à 3 essieux, modèle fourni, export ExtraireModele) : 2,5 m de large, 6,4 m de long, 3,07 m de haut avec le plateau, pneus de 0,45 m (données du jeu), roues arrière jumelées ; empattement 4,33 m
+  towtruck: { ...BASE_SPECS.van, width: 2.5, length: 7.4, wheel: 0.45, axle: 2.163, roof: 3.07, deck: 1.0 },
+  drafter: { ...BASE_SPECS.sport, width: 2.05, length: 4.69, wheel: 0.338, axle: 1.3849, roof: 1.37, deck: 1.0 } } as Record<CarStyle, Spec>
 
 export const carMaterials = {
   glass: new THREE.MeshPhysicalMaterial({ color: '#0b151b', roughness: 0.03, metalness: 0.55, clearcoat: 1, transparent: true, opacity: 0.9, envMapIntensity: 1.6, side: THREE.DoubleSide }),
@@ -270,10 +286,13 @@ tameSpecular(carMaterials.chrome, 0.3)
 // Vrais modèles de véhicules (CC0, voir public/models/cars/LICENCES.md) : carrosserie et roues dans un seul maillage.
 // Les styles sans modèle gardent la carrosserie générée plus haut. yaw : le modèle regarde +Z, la voiture du jeu -Z.
 const FILES: Partial<Record<CarStyle, string>> = { sedan: 'silver-sedan-car', compact: 'blue-hatchback-car', wagon: 'gray-station-wagon', suv: 'gray-crossover-suv', van: 'white-delivery-van', scooter: 'electric-stand-up-scooter-unfolded',  sport: 'white-compact-coupe', sedan2: 'red-sedan-car', sedan3: 'navy-blue-sedan-car', compact2: 'burgundy-hatchback-car', compact3: 'beige-hatchback-car', suv2: 'red-crossover-suv', suv3: 'blue-crossover-suv', suv4: 'silver-crossover-suv' }
-type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number; material?: THREE.MeshStandardMaterial }
-const models = new Map<CarStyle, { materials?: THREE.Material[]; geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; stand?: THREE.BufferGeometry; material: THREE.MeshStandardMaterial; wheelMaterial?: THREE.MeshStandardMaterial; steer?: SteerPart }>()
+type ModelWheel = { geometry: THREE.BufferGeometry; x: number; y: number; z: number; material?: THREE.MeshStandardMaterial; radius?: number }
+const models = new Map<CarStyle, { materials?: THREE.Material[]; geometry: THREE.BufferGeometry; body: THREE.BufferGeometry; wheels: ModelWheel[]; stand?: THREE.BufferGeometry; material: THREE.MeshStandardMaterial; wheelMaterial?: THREE.MeshStandardMaterial; steer?: SteerPart; gauges?: Gauge[] }>()
 // pièces qui tournent avec la direction (guidon, volant) : maillages par matière, point de pivot et axe de rotation dans le repère de la voiture
 export type SteerPart = { parts: [THREE.Material | null, THREE.BufferGeometry][]; pivot: THREE.Vector3; axis: THREE.Vector3; ratio: number }
+// aiguille d'un cadran : centre et repère (x vers la droite, y vers le haut du cadran, z vers le conducteur), longueur, angle à zéro et sur toute l'échelle (degrés depuis le haut, sens horaire)
+export type Gauge = { kind: 'speed' | 'rpm' | 'screen'; position: THREE.Vector3; quaternion: THREE.Quaternion; length: number; from: number; to: number }
+export const carGauges = (style: CarStyle) => models.get(style)?.gauges
 export const carSteer = (style: CarStyle) => models.get(style)?.steer
 export const carModelWheels = (style: CarStyle) => models.get(style)?.wheels ?? []
 // béquille séparée du modèle (trottinette à béquille), cachée quand on conduit
@@ -813,7 +832,7 @@ function splitTris(g: THREE.BufferGeometry, pick: (c: THREE.Vector3) => boolean,
   return [make(yes), make(no)]
 }
 // Place des yeux pour les autres véhicules (vue volant, touche V) : calculée d'après les cotes de la carrosserie, côté conducteur à gauche
-const YEUX: Partial<Record<string, { x: number; y: number; z: number }>> = { mobilite: { x: 0, y: 1.2, z: 0.3 } }
+const YEUX: Partial<Record<string, { x: number; y: number; z: number }>> = { mobilite: { x: 0, y: 1.2, z: 0.3 }, scooter8: { x: 0, y: 1.2, z: 0.1 }, scooter9: { x: 0, y: 1.55, z: 0.35 }, van2: { x: -0.42, y: 1.62, z: -0.6 }, drafter: { x: -0.38, y: 1.12, z: 0.5 }, iota: { x: -0.567, y: 2.0, z: -1.5 }, caddy: { x: -0.26, y: 1.38, z: 0.12 }, towtruck: { x: -0.55, y: 2.1, z: -0.55 } } // fauteuil : yeux d'une personne assise
 export function posteDe(style: CarStyle) {
   const set = YEUX[style]; if (set) return set
   const spec = CAR_SPECS[style]
@@ -861,7 +880,7 @@ async function loadMobilite(loader: GLTFLoader, base: string, environment: THREE
   const materials = ordered.map(([m]) => {
     if (/_paint$/.test(m.name)) { const p = m as THREE.MeshStandardMaterial; return new THREE.MeshPhysicalMaterial({ color: p.color, metalness: 0.55, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, normalMap: p.normalMap, envMap: environment, envMapIntensity: 0.8 }) }
     const c = m.clone() as THREE.MeshStandardMaterial
-    c.envMap = environment; c.envMapIntensity = 0.6
+    c.envMap = environment; c.envMapIntensity = c.metalness >= 0.7 ? 1.0 : 0.6 // acier : il reflète davantage, sinon il paraît gris mat
     // pièces sans texture de couleur dans le fichier (siège, panier, pièces noires) : gris trop clair, dans le jeu elles sont noires
     if (m.name === 'geom_000' || m.name === 'geom_007') { c.color.set('#15161a'); c.metalness = 0.3; c.roughness = 0.55 }
     if (m.name === 'geom_004' && c.map?.image) { // cadran de vitesse (en bas à gauche de la planche de cadrans du fichier) centré sur fond sombre, éclairé comme un compteur allumé
@@ -898,23 +917,260 @@ async function loadMobilite(loader: GLTFLoader, base: string, environment: THREE
     return g
   }
   const tyreSource = meshesOf(tyre.scene)[0]!.material as THREE.MeshStandardMaterial
-  // les textures de couleur des roues sont des masques de teinte (violet / jaune) : seul le dessin (bande de roulement, moyeu, rayons) est gardé, en gris
-  const gray = (t: THREE.Texture | null) => {
-    if (!t?.image) return null
-    const image = t.image as ImageBitmap
-    const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height
-    const ctx = canvas.getContext('2d')!; ctx.drawImage(image, 0, 0)
-    const data = ctx.getImageData(0, 0, canvas.width, canvas.height)
-    for (let k = 0; k < data.data.length; k += 4) { const y = data.data[k]! * 0.3 + data.data[k + 1]! * 0.59 + data.data[k + 2]! * 0.11; data.data[k] = data.data[k + 1] = data.data[k + 2] = y }
-    ctx.putImageData(data, 0, 0)
-    const out = new THREE.CanvasTexture(canvas); out.flipY = t.flipY; out.wrapS = t.wrapS; out.wrapT = t.wrapT; out.colorSpace = THREE.SRGBColorSpace
-    return out
-  }
-  const tyreMaterial = new THREE.MeshStandardMaterial({ color: '#4a4a4d', map: gray(tyreSource.map), roughness: 0.9, metalness: 0, normalMap: tyreSource.normalMap, envMap: environment, envMapIntensity: 0.3 })
-  const rimMaterial = new THREE.MeshStandardMaterial({ color: '#ffffff', map: gray((meshesOf(rim.scene)[0]!.material as THREE.MeshStandardMaterial).map), roughness: 0.35, metalness: 0.8, envMap: environment, envMapIntensity: 0.9, side: THREE.DoubleSide })
+  const tyreMaterial = new THREE.MeshStandardMaterial({ color: '#4a4a4d', map: grayTexture(tyreSource.map), roughness: 0.9, metalness: 0, normalMap: tyreSource.normalMap, envMap: environment, envMapIntensity: 0.3 })
+  const rimMaterial = new THREE.MeshStandardMaterial({ color: '#ffffff', map: grayTexture((meshesOf(rim.scene)[0]!.material as THREE.MeshStandardMaterial).map), roughness: 0.35, metalness: 0.8, envMap: environment, envMapIntensity: 0.9, side: THREE.DoubleSide })
   const at = [[0, -K.front, false], [-K.track, K.rear, false], [K.track, K.rear, true]] as const
   const wheels = at.flatMap(([x, z, flip]) => [{ geometry: wheelPart(tyre, flip), x, y: K.radius, z, material: tyreMaterial }, { geometry: wheelPart(rim, flip, true), x, y: K.radius, z, material: rimMaterial }])
   models.set('mobilite', { geometry, body: bodyOnly, materials, wheels, material: materials[0] as THREE.MeshStandardMaterial, steer })
+}
+
+// les textures de couleur des roues sont des masques de teinte (violet / jaune) : seul le dessin (bande de roulement, moyeu, rayons) est gardé, en gris
+function grayTexture(t: THREE.Texture | null) {
+  if (!t?.image) return null
+  const image = t.image as ImageBitmap
+  const canvas = document.createElement('canvas'); canvas.width = image.width; canvas.height = image.height
+  const ctx = canvas.getContext('2d')!; ctx.drawImage(image, 0, 0)
+  const data = ctx.getImageData(0, 0, canvas.width, canvas.height)
+  for (let k = 0; k < data.data.length; k += 4) { const y = data.data[k]! * 0.3 + data.data[k + 1]! * 0.59 + data.data[k + 2]! * 0.11; data.data[k] = data.data[k + 1] = data.data[k + 2] = y }
+  ctx.putImageData(data, 0, 0)
+  const out = new THREE.CanvasTexture(canvas); out.flipY = t.flipY; out.wrapS = t.wrapS; out.wrapT = t.wrapT; out.colorSpace = THREE.SRGBColorSpace
+  return out
+}
+const meshList = (scene: THREE.Object3D) => { const list: THREE.Mesh[] = []; scene.updateMatrixWorld(true); scene.traverse((o) => { if (o instanceof THREE.Mesh) list.push(o) }); return list }
+// Vélo « Crusher » : cadre peint (dossier couleur\), jante avant, jante arrière et pneu du jeu, réglés comme dans le logiciel d'extraction (pneu fin : largeur 0,12 x diamètre).
+// Mesures du fichier (en m, avant sur -z) : moyeux avant (0 ; -0,163 ; -0,523), arrière (0 ; -0,104 ; 0,464) ; rayon arrière 0,27, avant 0,2355 (distance des freins au moyeu) ; sol à y = -0,386 ; tête de fourche en (0 ; 0,204 ; -0,375), fourche inclinée de 22°
+const CRUSHER = { ground: -0.386, front: { y: -0.1629, z: -0.5231, r: 0.2355 }, rear: { y: -0.1037, z: 0.4636, r: 0.27 }, head: new THREE.Vector3(0, 0.2044, -0.3746), axis: new THREE.Vector3(0, 0.927, 0.374).normalize() }
+async function loadCrusher(loader: GLTFLoader, base: string, environment: THREE.Texture) {
+  const K = CRUSHER, shiftZ = -(K.front.z + K.rear.z) / 2, lift = -K.ground
+  const [body, rimF, rimR, tyre] = await Promise.all(['crusher-carrosserie', 'crusher-jante-avant', 'crusher-jante-arriere', 'crusher-pneu'].map((name) => loader.loadAsync(`${base}${name}.glb`)))
+  if (!body || !rimF || !rimR || !tyre) return
+  const groups = new Map<THREE.Material, THREE.BufferGeometry[]>(), tillers = new Map<THREE.Material, THREE.BufferGeometry[]>(), rests = new Map<THREE.Material, THREE.BufferGeometry[]>()
+  const pivot = new THREE.Vector3(0, K.head.y + lift, K.head.z + shiftZ)
+  for (const mesh of meshList(body.scene)) {
+    const g = mesh.geometry.clone()
+    g.applyMatrix4(mesh.matrixWorld)
+    for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name)
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position!.count * 2), 2))
+    const material = Array.isArray(mesh.material) ? mesh.material[0]! : mesh.material
+    // direction : les pièces à l'avant (guidon, fourche, phare, freins) tournent avec la roue ; le cadre (pièce de plus de 0,5 m) reste fixe
+    const parts = splitIslands(g, (size, box) => (size.z > 0.5 || size.y > 1 ? null : box.getCenter(new THREE.Vector3()).z < -0.28 ? 'steer' : null))
+    const tiller = parts.get('steer') ?? g.clone().setIndex([]), rest = parts.get('') ?? g.clone().setIndex([])
+    for (const h of [g, tiller, rest]) h.translate(0, lift, shiftZ)
+    tiller.translate(-pivot.x, -pivot.y, -pivot.z)
+    groups.set(material, [...(groups.get(material) ?? []), g])
+    if (tiller.index!.count) tillers.set(material, [...(tillers.get(material) ?? []), tiller])
+    if (rest.index!.count) rests.set(material, [...(rests.get(material) ?? []), rest])
+  }
+  const ordered = [...groups.entries()].sort(([a], [b]) => Number(a.transparent) - Number(b.transparent))
+  const materials = ordered.map(([m]) => {
+    if (/_paint$/.test(m.name)) { const p = m as THREE.MeshStandardMaterial; return new THREE.MeshPhysicalMaterial({ color: p.color, metalness: 0.55, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, normalMap: p.normalMap, envMap: environment, envMapIntensity: 0.8 }) }
+    const c = m.clone() as THREE.MeshStandardMaterial
+    c.envMap = environment; c.envMapIntensity = c.metalness >= 0.7 ? 1.0 : 0.6 // acier : il reflète davantage, sinon il paraît gris mat
+    if (c.transparent) c.depthWrite = false
+    return c
+  })
+  const geometry = mergeGeometries(ordered.map(([, list]) => mergeGeometries(list, false)!), true)!
+  geometry.computeBoundingSphere()
+  const bodyOnly = mergeGeometries(ordered.map(([m, list]) => { const r = rests.get(m); if (r?.length) return mergeGeometries(r, false)!; const d = list[0]!.clone(); d.setIndex([0, 0, 0]); return d }), true)!
+  bodyOnly.computeBoundingSphere()
+  const steer: SteerPart = { parts: ordered.flatMap(([m], i) => tillers.get(m)?.length ? [[materials[i]!, mergeGeometries(tillers.get(m)!, false)!] as [THREE.Material, THREE.BufferGeometry]] : []), pivot, axis: K.axis.clone(), ratio: 1 }
+  // pneu et jante : le pneu du jeu est un pneu large, réduit à une largeur de vélo (0,12 x diamètre) ; la jante ne dépasse pas le pneu
+  const raw = (gltf: GLTF) => { const mesh = meshList(gltf.scene)[0]!, g = mesh.geometry.clone(); g.applyMatrix4(mesh.matrixWorld); for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name); g.computeBoundingBox(); const pos = g.attributes.position!; let rt = 0; for (let i = 0; i < pos.count; i++) rt = Math.max(rt, Math.hypot(pos.getY(i), pos.getZ(i))); return { g, rt, w: g.boundingBox!.max.x - g.boundingBox!.min.x } }
+  const t = raw(tyre), tyreSource = meshList(tyre.scene)[0]!.material as THREE.MeshStandardMaterial
+  const tyreMaterial = new THREE.MeshStandardMaterial({ color: '#4a4a4d', map: grayTexture(tyreSource.map), roughness: 0.9, metalness: 0, normalMap: tyreSource.normalMap, envMap: environment, envMapIntensity: 0.3 })
+  const rimMaterial = (gltf: GLTF) => new THREE.MeshStandardMaterial({ color: '#ffffff', map: grayTexture((meshList(gltf.scene)[0]!.material as THREE.MeshStandardMaterial).map), roughness: 0.35, metalness: 0.8, envMap: environment, envMapIntensity: 0.9, side: THREE.DoubleSide })
+  const wheelSet = (w: { y: number; z: number; r: number }, rimFile: GLTF) => {
+    const s = w.r / t.rt, sat = Math.min(s, 0.12 * 2 * w.r / t.w), r = raw(rimFile), sar = Math.min(s, 0.9 * t.w * sat / r.w)
+    const tg = t.g.clone().scale(sat, s, s), rg = r.g.clone().scale(sar, s, s)
+    tg.computeBoundingSphere(); rg.computeBoundingSphere()
+    const x = 0, y = w.y + lift, z = w.z + shiftZ
+    return [{ geometry: tg, x, y, z, material: tyreMaterial }, { geometry: rg, x, y, z, material: rimMaterial(rimFile) }]
+  }
+  const wheels = [...wheelSet(K.front, rimF), ...wheelSet(K.rear, rimR)]
+  models.set('scooter7', { geometry, body: bodyOnly, materials, wheels, material: materials[0] as THREE.MeshStandardMaterial, steer })
+}
+
+// Roues d'après les données du jeu (liste : moyeu, rayon de pneu, rayon de jante, largeur) : même calcul que le logiciel d'extraction
+type RealWheel = { x: number; y: number; z: number; tyre: number; rim: number; width: number; flip: boolean }
+function realWheels(environment: THREE.Texture, tyreFile: GLTF, rimFile: GLTF, list: readonly RealWheel[], lift: number, shiftZ: number) {
+  const raw = (gltf: GLTF) => { const mesh = meshList(gltf.scene)[0]!, g = mesh.geometry.clone(); g.applyMatrix4(mesh.matrixWorld); for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name); g.computeBoundingBox(); const pos = g.attributes.position!; let rmax = 0, rmin = 1e9; for (let i = 0; i < pos.count; i++) { const r = Math.hypot(pos.getY(i), pos.getZ(i)); rmax = Math.max(rmax, r); rmin = Math.min(rmin, r) } return { g, rmax, rmin, w: g.boundingBox!.max.x - g.boundingBox!.min.x } }
+  const t = raw(tyreFile), r = raw(rimFile), tyreSource = meshList(tyreFile.scene)[0]!.material as THREE.MeshStandardMaterial
+  const tyreMaterial = new THREE.MeshStandardMaterial({ color: '#4a4a4d', map: grayTexture(tyreSource.map), roughness: 0.9, metalness: 0, normalMap: tyreSource.normalMap, envMap: environment, envMapIntensity: 0.3 })
+  const rimMaterial = new THREE.MeshStandardMaterial({ color: '#ffffff', map: grayTexture((meshList(rimFile.scene)[0]!.material as THREE.MeshStandardMaterial).map), roughness: 0.35, metalness: 0.8, envMap: environment, envMapIntensity: 0.9, side: THREE.DoubleSide })
+  // même calcul que le logiciel d'extraction : jante à son vrai rayon, pneu étiré entre rayon de jante et rayon de pneu, largeur du jeu
+  const radial = (g: THREE.BufferGeometry, f: (rho: number) => number, sx: number) => { const pos = g.attributes.position as THREE.BufferAttribute; for (let i = 0; i < pos.count; i++) { const y = pos.getY(i), z = pos.getZ(i), rho = Math.hypot(y, z), k = rho > 1e-6 ? f(rho) / rho : 1; pos.setXYZ(i, pos.getX(i) * sx, y * k, z * k) } g.computeBoundingSphere(); return g }
+  return list.flatMap((w) => {
+    const sat = Math.min(w.tyre / t.rmax, Math.min(w.width, 0.32 * 2 * w.tyre) / t.w), sar = Math.min(w.rim / r.rmax, 0.9 * t.w * sat / r.w)
+    const tg = radial(t.g.clone(), (rho) => (rho < t.rmin ? rho * w.rim / t.rmin : w.rim + (rho - t.rmin) / (t.rmax - t.rmin) * (w.tyre - w.rim)), sat), rg = radial(r.g.clone(), (rho) => rho * w.rim / r.rmax, sar)
+    if (w.flip) { tg.rotateY(Math.PI); rg.rotateY(Math.PI) }
+    const at = { x: w.x, y: w.y + lift, z: w.z + shiftZ, radius: w.tyre }
+    return [{ geometry: tg, ...at, material: tyreMaterial }, { geometry: rg, ...at, material: rimMaterial }]
+  })
+}
+// Fauteuil roulant : carrosserie peinte + autocollant (dossiers couleur\), jante et pneu du jeu. Mesures du fichier (fichier .os.json, m, avant sur -z) :
+// moyeux des roulettes (±0,264 ; -0,132 ; -0,135), des grandes roues (±0,292 ; 0,075 ; 0,278). Tailles lues dans les données du jeu : roulette pneu 0,101 / jante 0,085 / largeur 0,04 ; grande roue 0,311 / 0,288 / 0,03.
+// La face de la jante est du côté -X dans le fichier : telle quelle à gauche, retournée à droite. Le pneu est étiré entre le rayon de jante et le rayon de pneu.
+const FAUTEUIL = { ground: -0.2363, shiftZ: -0.0717, wheels: [
+  { x: -0.26435, y: -0.13215, z: -0.13457, tyre: 0.101, rim: 0.085, width: 0.04, flip: false }, { x: 0.26453, y: -0.13215, z: -0.13457, tyre: 0.101, rim: 0.085, width: 0.04, flip: true },
+  { x: -0.29086, y: 0.07466, z: 0.27795, tyre: 0.311, rim: 0.288, width: 0.03, flip: false }, { x: 0.29296, y: 0.07466, z: 0.27795, tyre: 0.311, rim: 0.288, width: 0.03, flip: true },
+] }
+async function loadFauteuil(loader: GLTFLoader, base: string, environment: THREE.Texture) {
+  const K = FAUTEUIL, lift = -K.ground
+  const [body, sticker, rimFile, tyreFile] = await Promise.all(['fauteuil-carrosserie', 'fauteuil-autocollant', 'fauteuil-jante', 'fauteuil-pneu'].map((name) => loader.loadAsync(`${base}${name}.glb`)))
+  if (!body || !sticker || !rimFile || !tyreFile) return
+  const groups = new Map<THREE.Material, THREE.BufferGeometry[]>()
+  for (const mesh of [...meshList(body.scene), ...meshList(sticker.scene)]) {
+    const g = mesh.geometry.clone()
+    g.applyMatrix4(mesh.matrixWorld)
+    for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name)
+    if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position!.count * 2), 2))
+    g.translate(0, lift, K.shiftZ)
+    const material = Array.isArray(mesh.material) ? mesh.material[0]! : mesh.material
+    groups.set(material, [...(groups.get(material) ?? []), g])
+  }
+  const ordered = [...groups.entries()].sort(([a], [b]) => Number(a.transparent) - Number(b.transparent))
+  const materials = ordered.map(([m]) => {
+    if (/_paint$/.test(m.name)) { const p = m as THREE.MeshStandardMaterial; return new THREE.MeshPhysicalMaterial({ color: p.color, metalness: 0.55, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, normalMap: p.normalMap, envMap: environment, envMapIntensity: 0.8 }) }
+    const c = m.clone() as THREE.MeshStandardMaterial
+    c.envMap = environment; c.envMapIntensity = c.metalness >= 0.7 ? 1.0 : 0.6 // acier : il reflète davantage, sinon il paraît gris mat
+    if (c.transparent) c.depthWrite = false
+    return c
+  })
+  const geometry = mergeGeometries(ordered.map(([, list]) => mergeGeometries(list, false)!), true)!
+  geometry.computeBoundingSphere()
+  const wheels = realWheels(environment, tyreFile, rimFile, K.wheels, lift, K.shiftZ)
+  models.set('scooter8', { geometry, body: geometry, materials, wheels, material: materials[0] as THREE.MeshStandardMaterial })
+}
+
+// Scooter Nimbe : carrosserie peinte + pièces en option (rétros, protège-mains, pare-brise, garde-boue, échappement, carénage et coffre arrière), jante et pneu du jeu.
+// Mesures du fichier (fichier .os.json, m, avant sur -z) : moyeu avant (0 ; -0,0695 ; -0,7177), arrière (0 ; -0,069 ; 0,5583) ; pneu 0,23 / jante 0,162 / largeur 0,098 (données du jeu) ;
+// direction autour de l'axe de la fourche, du moyeu avant à l'attache du guidon (0 ; 0,7008 ; -0,3733), incliné de 24° ; les pièces « guidon » (rétros, protège-mains, pare-brise, garde-boue) sont décalées de ce point.
+const NIMBE = { ground: -0.2995, shiftZ: 0.0797, bars: new THREE.Vector3(0, 0.70076, -0.37331), axis: new THREE.Vector3(0, 0.912, 0.408).normalize(), wheels: [
+  { x: 0, y: -0.06951, z: -0.71766, tyre: 0.23, rim: 0.162, width: 0.098, flip: false }, { x: 0, y: -0.069, z: 0.55828, tyre: 0.23, rim: 0.162, width: 0.098, flip: false },
+] }
+async function loadNimbe(loader: GLTFLoader, base: string, environment: THREE.Texture) {
+  const K = NIMBE, lift = -K.ground, pivot = new THREE.Vector3(K.bars.x, K.bars.y + lift, K.bars.z + K.shiftZ)
+  const barParts = ['mirror_l_scootbk_01', 'mirror_r_scootbk_01', 'handguard_l_scootbk_01', 'handguard_r_scootbk_01', 'windshield_scootbk_01', 'mudguard_f_scootbk_01'], frameParts = ['exhaust_allbk_02', 'fairing_r_scootbk_01', 'rear_extras_scootbk_01']
+  const [body, rimFile, tyreFile, ...extras] = await Promise.all(['nimbe-carrosserie', 'nimbe-jante', 'nimbe-pneu', ...[...barParts, ...frameParts].map((n) => `nimbe-${n}`)].map((name) => loader.loadAsync(`${base}${name}.glb`)))
+  if (!body || !rimFile || !tyreFile) return
+  const groups = new Map<THREE.Material, THREE.BufferGeometry[]>(), tillers = new Map<THREE.Material, THREE.BufferGeometry[]>(), rests = new Map<THREE.Material, THREE.BufferGeometry[]>()
+  const add = (gltf: GLTF, mode: 'auto' | 'bars' | 'frame') => {
+    for (const mesh of meshList(gltf.scene)) {
+      const g = mesh.geometry.clone()
+      g.applyMatrix4(mesh.matrixWorld)
+      for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name)
+      if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position!.count * 2), 2))
+      if (mode === 'bars') g.translate(K.bars.x, K.bars.y, K.bars.z) // pièce dessinée autour de son point d'attache
+      const material = Array.isArray(mesh.material) ? mesh.material[0]! : mesh.material
+      // direction : fourche, guidon, phare et compteur (îlots de moins de 0,6 m, devant) tournent avec la roue ; la caisse reste fixe
+      const empty = () => g.clone().setIndex([])
+      const parts = mode === 'bars' ? new Map([['steer', g.clone()]]) : mode === 'frame' ? new Map<string, THREE.BufferGeometry>() : splitIslands(g, (size, box) => (size.z > 0.6 || size.y > 1.2 ? null : box.getCenter(new THREE.Vector3()).z < -0.3 ? 'steer' : null))
+      const tiller = parts.get('steer') ?? empty(), rest = mode === 'frame' ? g.clone() : parts.get('') ?? empty()
+      for (const h of [g, tiller, rest]) h.translate(0, lift, K.shiftZ)
+      tiller.translate(-pivot.x, -pivot.y, -pivot.z)
+      groups.set(material, [...(groups.get(material) ?? []), g])
+      if (tiller.index!.count) tillers.set(material, [...(tillers.get(material) ?? []), tiller])
+      if (rest.index!.count) rests.set(material, [...(rests.get(material) ?? []), rest])
+    }
+  }
+  add(body, 'auto')
+  extras.forEach((gltf, i) => { if (gltf) add(gltf, i < barParts.length ? 'bars' : 'frame') })
+  const ordered = [...groups.entries()].sort(([a], [b]) => Number(a.transparent) - Number(b.transparent))
+  const materials = ordered.map(([m]) => {
+    if (/_paint$/.test(m.name)) { const p = m as THREE.MeshStandardMaterial; return new THREE.MeshPhysicalMaterial({ color: p.color, metalness: 0.55, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, normalMap: p.normalMap, envMap: environment, envMapIntensity: 0.8 }) }
+    const c = m.clone() as THREE.MeshStandardMaterial
+    c.envMap = environment; c.envMapIntensity = c.metalness >= 0.7 ? 1.0 : 0.6 // acier : il reflète davantage, sinon il paraît gris mat
+    if (c.transparent) c.depthWrite = false
+    return c
+  })
+  const geometry = mergeGeometries(ordered.map(([, list]) => mergeGeometries(list, false)!), true)!
+  geometry.computeBoundingSphere()
+  const bodyOnly = mergeGeometries(ordered.map(([m, list]) => { const r = rests.get(m); if (r?.length) return mergeGeometries(r, false)!; const d = list[0]!.clone(); d.setIndex([0, 0, 0]); return d }), true)!
+  bodyOnly.computeBoundingSphere()
+  const steer: SteerPart = { parts: ordered.flatMap(([m], i) => tillers.get(m)?.length ? [[materials[i]!, mergeGeometries(tillers.get(m)!, false)!] as [THREE.Material, THREE.BufferGeometry]] : []), pivot, axis: K.axis.clone(), ratio: 1 }
+  models.set('scooter9', { geometry, body: bodyOnly, materials, wheels: realWheels(environment, tyreFile, rimFile, K.wheels, lift, K.shiftZ), material: materials[0] as THREE.MeshStandardMaterial, steer })
+}
+
+// Navette : carrosserie peinte complète (dossier couleur\, avec intérieur, volant et compteurs), antenne de toit, jante et pneu du jeu.
+// Mesures du fichier (fichier .os.json, m, avant sur -z) : moyeux avant (±0,819 ; 0,0387 ; -1,8107), arrière (±0,847 ; 0,0345 ; 1,4884) ; pneu 0,335 / jante 0,235 / largeur 0,235 (données du jeu, groupe « bus ») ;
+// volant (-0,42 ; 1,0193 ; -1,3324) sur une colonne inclinée vers le conducteur : il tourne avec la direction. Face de jante du côté -X : telle quelle à gauche, retournée à droite.
+type Fiche = { offset?: THREE.Vector3; pieces?: number; file: string; style: CarStyle; antenna: boolean; glass: string | null; ground: number; shiftZ: number; wheel: THREE.Vector3; axis: THREE.Vector3; up: THREE.Vector3; needle: number; wheels: readonly RealWheel[]; gauges: readonly { kind: 'speed' | 'rpm' | 'screen'; x: number; y: number; z: number; from: number; to: number }[] }
+const NAVETTE: Fiche = { file: 'shuttle', style: 'van2', antenna: true, glass: 'geom_033', up: new THREE.Vector3(0, 0.926, -0.378), needle: 0.044, ground: -0.2985, shiftZ: 0.1612, wheel: new THREE.Vector3(-0.42005, 1.01925, -1.33237), axis: new THREE.Vector3(0, 0.148, 0.262).normalize(), wheels: [
+  { x: -0.81905, y: 0.03867, z: -1.81067, tyre: 0.335, rim: 0.235, width: 0.235, flip: false }, { x: 0.81889, y: 0.03886, z: -1.81066, tyre: 0.335, rim: 0.235, width: 0.235, flip: true },
+  { x: -0.84727, y: 0.03447, z: 1.48837, tyre: 0.335, rim: 0.235, width: 0.235, flip: false }, { x: 0.84727, y: 0.03447, z: 1.48837, tyre: 0.335, rim: 0.235, width: 0.235, flip: true },
+],
+  // cadrans de la texture geom_030 (centres calés sur les coordonnées de texture, écart 0,2 mm) : le modèle n'a pas d'aiguilles, on les ajoute. Haut du cadran = (0 ; 0,926 ; -0,378).
+  gauges: [{ kind: 'speed', x: -0.5136, y: 1.0292, z: -1.5938, from: -141, to: 141 }, { kind: 'rpm', x: -0.3262, y: 1.0278, z: -1.5934, from: -139, to: 139 }] }
+// Camion Iota (fichier .os.json : moyeux avant (±0,8443 ; -0,4356 ; -1,8438), arrière (±0,894 ; -0,4356 ; 1,4557) avec la roue intérieure des jumelées à ±0,642, volant (-0,5667 ; 0,6777 ; -2,2840) sur une colonne inclinée).
+// Aucune donnée de roues dans le jeu pour ce camion : rayon du pneu 0,42 m (estimation du logiciel d'extraction), jante 0,25, largeur 0,26 devant et 0,24 en jumelées ; sol = moyeu - pneu. Cadran de vitesse de la texture geom_022 (centre calé sur les coordonnées de texture), compte-tours placé à l'œil.
+const IOTA: Fiche = { file: 'iota', style: 'iota', antenna: false, glass: 'geom_026', up: new THREE.Vector3(0, 0.9139, -0.4033), needle: 0.045, ground: -0.8556, shiftZ: 0.1941, wheel: new THREE.Vector3(-0.5667, 0.67772, -2.28395), axis: new THREE.Vector3(0, 0.3405, 0.1855).normalize(), wheels: [
+  { x: -0.84434, y: -0.43556, z: -1.84383, tyre: 0.42, rim: 0.25, width: 0.26, flip: false }, { x: 0.84434, y: -0.43556, z: -1.84383, tyre: 0.42, rim: 0.25, width: 0.26, flip: true },
+  { x: -0.89399, y: -0.43555, z: 1.45571, tyre: 0.42, rim: 0.25, width: 0.24, flip: false }, { x: 0.89399, y: -0.43555, z: 1.45571, tyre: 0.42, rim: 0.25, width: 0.24, flip: true },
+  { x: -0.64204, y: -0.43555, z: 1.45571, tyre: 0.42, rim: 0.25, width: 0.24, flip: false }, { x: 0.64204, y: -0.43555, z: 1.45571, tyre: 0.42, rim: 0.25, width: 0.24, flip: true },
+], gauges: [{ kind: 'speed', x: -0.5135, y: 0.5353, z: -2.5917, from: -141, to: 141 }, { kind: 'rpm', x: -0.6448, y: 0.5319, z: -2.5899, from: -140, to: 90 }] }
+// Coupé Drafter (fichier .os.json : moyeux avant (±0,81 ; -0,1694 ; -1,4437), arrière (±0,81 ; -0,1748 ; 1,3249), volant (-0,3815 ; 0,4058 ; -0,3246) sur une colonne inclinée). Taille des roues : le tableau du groupe « coupé » ne colle pas à la fiche (écart > 2 cm),
+// on prend le pneu le plus fréquent du groupe (0,338 / jante 0,237 / largeur 0,225), le sol est à moyeu - pneu. Tableau numérique : cadrans de la texture geom_028 (centres calés sur les coordonnées de texture, écart 1,5 mm), sans chiffres : échelles estimées.
+const DRAFTER: Fiche = { file: 'drafter2', style: 'drafter', antenna: false, glass: 'geom_031', up: new THREE.Vector3(0, 0.9958, -0.0913), needle: 0.032, ground: -0.5074, shiftZ: 0.0594, wheel: new THREE.Vector3(-0.38151, 0.4058, -0.32457), axis: new THREE.Vector3(0, 0.2068, 0.3637).normalize(), wheels: [
+  { x: -0.81, y: -0.16936, z: -1.44374, tyre: 0.338, rim: 0.237, width: 0.225, flip: false }, { x: 0.81, y: -0.16936, z: -1.44374, tyre: 0.338, rim: 0.237, width: 0.225, flip: true },
+  { x: -0.81, y: -0.17477, z: 1.32487, tyre: 0.338, rim: 0.237, width: 0.225, flip: false }, { x: 0.81, y: -0.17477, z: 1.32487, tyre: 0.338, rim: 0.237, width: 0.225, flip: true },
+], gauges: [{ kind: 'speed', x: -0.4543, y: 0.3981, z: -0.59, from: -140, to: 140 }, { kind: 'rpm', x: -0.3053, y: 0.3975, z: -0.59, from: -140, to: 140 }] }
+// Voiturette Caddy (fichier .os.json : moyeux avant (±0,5466 ; -0,164 ; -0,9105), arrière (±0,5525 ; -0,164 ; 0,95), volant (-0,2593 ; 0,7297 ; -0,2041) sur une colonne inclinée vers le conducteur).
+// Aucune donnée de roues dans le jeu : pneu 0,25 m (estimation du logiciel), jante 0,15, largeur 0,17 ; sol = moyeu - pneu. Le petit tableau n'a pas de cadran gradué (zone vide dans la texture) : on y dessine un écran numérique (vitesse + batterie), 0,054 x 0,027 m.
+const CADDY: Fiche = { file: 'caddy', style: 'caddy', antenna: false, glass: null, up: new THREE.Vector3(0, 0.794, -0.607), needle: 0.02, ground: -0.414, shiftZ: -0.01975, wheel: new THREE.Vector3(-0.25925, 0.72966, -0.20411), axis: new THREE.Vector3(0, 0.2875, 0.3656).normalize(), wheels: [
+  { x: -0.5466, y: -0.16402, z: -0.9105, tyre: 0.25, rim: 0.15, width: 0.17, flip: false }, { x: 0.5466, y: -0.16402, z: -0.9105, tyre: 0.25, rim: 0.15, width: 0.17, flip: true },
+  { x: -0.55252, y: -0.16407, z: 0.95004, tyre: 0.25, rim: 0.15, width: 0.17, flip: false }, { x: 0.55252, y: -0.16407, z: 0.95004, tyre: 0.25, rim: 0.15, width: 0.17, flip: true },
+], gauges: [{ kind: 'screen', x: -0.2574, y: 0.7426, z: -0.3888, from: 0, to: 0 }] }
+// Plateau de dépannage (truckbeds_tow_01, fichier towtruck-antenne.glb) posé au point d'attache « cmnb_truckbed_attach » (0 ; -0,0388 ; 3,326) : il couvre z de -0,56 à 4,23 et monte à 2,1 m.
+// Camion dépanneuse (fichier .os.json : essieu avant (±1,0808 ; -0,485 ; -2,517), essieux arrière à z 1,2155 et 2,4027 avec la roue intérieure des jumelées à ±0,82, volant (-0,5537 ; 0,8578 ; -1,4605) sur une colonne inclinée).
+// Données du jeu pour les roues : pneu 0,45 / jante 0,315 / largeur 0,23 ; sol = moyeu - pneu. Compteur de vitesse (0-120 mph) de la texture geom_029 : centre calé sur les coordonnées de texture ; le compte-tours n'a pas de sommets propres.
+const TOWTRUCK: Fiche = { pieces: 1, file: 'towtruck', style: 'towtruck', antenna: true, offset: new THREE.Vector3(0, -0.03879, 3.32595), glass: 'geom_031', up: new THREE.Vector3(0, 0.948, -0.319), needle: 0.042, ground: -0.9322, shiftZ: 0.354, wheel: new THREE.Vector3(-0.55371, 0.85776, -1.46048), axis: new THREE.Vector3(0.0034, 0.2468, 0.1631).normalize(), wheels: [
+  { x: -1.08081, y: -0.48523, z: -2.51707, tyre: 0.45, rim: 0.315, width: 0.23, flip: false }, { x: 1.08081, y: -0.48287, z: -2.51696, tyre: 0.45, rim: 0.315, width: 0.23, flip: true },
+  ...[1.21545, 2.40266].flatMap((z) => [-1.08012, -0.82008].map((x) => ({ x, y: -0.48217, z, tyre: 0.45, rim: 0.315, width: 0.23, flip: false })).concat([1.08012, 0.82008].map((x) => ({ x, y: -0.48217, z, tyre: 0.45, rim: 0.315, width: 0.23, flip: true })))),
+], gauges: [{ kind: 'speed', x: -0.3771, y: 0.69, z: -1.7304, from: -138, to: 184 }] }
+async function loadVehiculeFiche(loader: GLTFLoader, base: string, environment: THREE.Texture, K: Fiche) {
+  const lift = -K.ground, pivot = new THREE.Vector3(K.wheel.x, K.wheel.y + lift, K.wheel.z + K.shiftZ)
+  const [body, antenna, rimFile, tyreFile] = await Promise.all([`${K.file}-carrosserie`, K.antenna ? `${K.file}-antenne` : null, `${K.file}-jante`, `${K.file}-pneu`].map((name) => name ? loader.loadAsync(`${base}${name}.glb`) : Promise.resolve(undefined)))
+  if (!body || !rimFile || !tyreFile) return
+  const extra = await Promise.all(Array.from({ length: K.pieces ?? 0 }, (_, i) => loader.loadAsync(`${base}${K.file}-piece-${i + 1}.glb`))) // pièces du plateau (pare-chocs arrière...)
+  const groups = new Map<THREE.Material, THREE.BufferGeometry[]>(), rims = new Map<THREE.Material, THREE.BufferGeometry[]>(), rests = new Map<THREE.Material, THREE.BufferGeometry[]>()
+  for (const gltf of [body, antenna, ...extra]) {
+    if (!gltf) continue
+    for (const mesh of meshList(gltf.scene)) {
+      const g = mesh.geometry.clone()
+      g.applyMatrix4(mesh.matrixWorld)
+      if (gltf !== body && K.offset) g.translate(K.offset.x, K.offset.y, K.offset.z) // pièce à poser sur la carrosserie (antenne, plateau)
+      for (const name of Object.keys(g.attributes)) if (!['position', 'normal', 'uv'].includes(name)) g.deleteAttribute(name)
+      if (!g.attributes.uv) g.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(g.attributes.position!.count * 2), 2))
+      // volant : îlot de moins de 0,5 m à moins de 0,27 m du point du volant et pas plus de 0,125 m devant son plan (le tableau de bord, 0,15 m devant, reste fixe)
+      const parts = gltf === body ? splitIslands(g, (size, box) => (Math.max(size.x, size.y, size.z) < 0.5 && box.getCenter(new THREE.Vector3()).distanceTo(K.wheel) < 0.27 && box.getCenter(new THREE.Vector3()).sub(K.wheel).dot(K.axis) > -0.125 ? 'volant' : null)) : new Map<string, THREE.BufferGeometry>()
+      const wheel = parts.get('volant') ?? g.clone().setIndex([]), rest = gltf === body ? parts.get('') ?? g.clone().setIndex([]) : g.clone()
+      for (const h of [g, wheel, rest]) h.translate(0, lift, K.shiftZ)
+      wheel.translate(-pivot.x, -pivot.y, -pivot.z)
+      const material = Array.isArray(mesh.material) ? mesh.material[0]! : mesh.material
+      // vitre du bloc de compteurs (navette : geom_033), sans texture dans l'export donc opaque : elle cachait les cadrans
+      if (K.glass && material.name === K.glass) { material.transparent = true; material.opacity = 0.12 }
+      groups.set(material, [...(groups.get(material) ?? []), g])
+      if (wheel.index!.count) rims.set(material, [...(rims.get(material) ?? []), wheel])
+      if (rest.index!.count) rests.set(material, [...(rests.get(material) ?? []), rest])
+    }
+  }
+  const ordered = [...groups.entries()].sort(([a], [b]) => Number(a.transparent) - Number(b.transparent))
+  const materials = ordered.map(([m]) => {
+    if (/_paint$/.test(m.name)) { const p = m as THREE.MeshStandardMaterial; return new THREE.MeshPhysicalMaterial({ color: p.color, metalness: 0.55, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, normalMap: p.normalMap, envMap: environment, envMapIntensity: 0.8 }) }
+    const c = m.clone() as THREE.MeshStandardMaterial
+    c.envMap = environment; c.envMapIntensity = c.metalness >= 0.7 ? 1.0 : 0.6 // acier : il reflète davantage, sinon il paraît gris mat
+    if (c.transparent) c.depthWrite = false
+    return c
+  })
+  const geometry = mergeGeometries(ordered.map(([, list]) => mergeGeometries(list, false)!), true)!
+  geometry.computeBoundingSphere()
+  const bodyOnly = mergeGeometries(ordered.map(([m, list]) => { const r = rests.get(m); if (r?.length) return mergeGeometries(r, false)!; const d = list[0]!.clone(); d.setIndex([0, 0, 0]); return d }), true)!
+  bodyOnly.computeBoundingSphere()
+  const parts = ordered.flatMap(([m], i) => rims.get(m)?.length ? [[materials[i]!, mergeGeometries(rims.get(m)!, false)!] as [THREE.Material, THREE.BufferGeometry]] : [])
+  const steer: SteerPart | undefined = parts.length ? { parts, pivot, axis: K.axis.clone(), ratio: 3 } : undefined
+  const up = K.up, face = new THREE.Vector3(1, 0, 0).cross(up), quaternion = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(1, 0, 0), up, face))
+  const gauges: Gauge[] = K.gauges.map((q) => ({ kind: q.kind, position: new THREE.Vector3(q.x, q.y + lift, q.z + K.shiftZ).addScaledVector(face, 0.002), quaternion, length: K.needle, from: q.from, to: q.to }))
+  models.set(K.style, { geometry, body: steer ? bodyOnly : geometry, materials, wheels: realWheels(environment, tyreFile, rimFile, K.wheels, lift, K.shiftZ), material: materials[0] as THREE.MeshStandardMaterial, steer, gauges })
 }
 
 export const hasCarModel = (style: CarStyle) => models.has(style)
@@ -925,7 +1181,7 @@ export async function loadCarModels(renderer: THREE.WebGLRenderer, base = '/mode
   const pmrem = new THREE.PMREMGenerator(renderer)
   const environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture
   pmrem.dispose()
-  await Promise.all([...(Object.keys(SCOOTERS) as CarStyle[]).map((style) => loadScooter(style, loader, base, environment).catch((error: unknown) => console.warn(style, 'indisponible, carrosserie générée conservée :', error))), loadBus(loader, base, environment).catch((error: unknown) => console.warn('bus indisponible, carrosserie générée conservée :', error)), loadMobilite(loader, base, environment).catch((error: unknown) => console.warn('scooter de mobilité indisponible :', error)), ...Object.entries(FILES).map(async ([style, file]) => {
+  await Promise.all([...(Object.keys(SCOOTERS) as CarStyle[]).map((style) => loadScooter(style, loader, base, environment).catch((error: unknown) => console.warn(style, 'indisponible, carrosserie générée conservée :', error))), loadBus(loader, base, environment).catch((error: unknown) => console.warn('bus indisponible, carrosserie générée conservée :', error)), loadMobilite(loader, base, environment).catch((error: unknown) => console.warn('scooter de mobilité indisponible :', error)), loadCrusher(loader, base, environment).catch((error: unknown) => console.warn('vélo indisponible :', error)), loadFauteuil(loader, base, environment).catch((error: unknown) => console.warn('fauteuil indisponible :', error)), loadNimbe(loader, base, environment).catch((error: unknown) => console.warn('Nimbe indisponible :', error)), loadVehiculeFiche(loader, base, environment, NAVETTE).catch((error: unknown) => console.warn('navette indisponible :', error)), loadVehiculeFiche(loader, base, environment, DRAFTER).catch((error: unknown) => console.warn('Drafter indisponible :', error)), loadVehiculeFiche(loader, base, environment, IOTA).catch((error: unknown) => console.warn('camion indisponible :', error)), loadVehiculeFiche(loader, base, environment, CADDY).catch((error: unknown) => console.warn('caddy indisponible :', error)), loadVehiculeFiche(loader, base, environment, TOWTRUCK).catch((error: unknown) => console.warn('dépanneuse indisponible :', error)), ...Object.entries(FILES).map(async ([style, file]) => {
     try {
       const gltf = await loader.loadAsync(`${base}${file}.glb`)
       const meshes: THREE.Mesh[] = []

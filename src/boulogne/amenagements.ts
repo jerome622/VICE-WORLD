@@ -192,7 +192,8 @@ export function slide(blocked: (x: number, z: number, radius: number) => unknown
   }
 }
 
-export function world(sector: Sector, context: Context, net: Network, circles: Array<[number, number, number]>, wet: (x: number, z: number) => boolean = () => false) {
+export function world(sector: Sector, context: Context, net: Network, circles: Array<[number, number, number]>, wet: (x: number, z: number) => boolean = () => false,
+  toit: { height: (x: number, z: number) => number | null; blocked: (x: number, z: number, r: number) => string | null | undefined; on: (x: number, z: number) => boolean } | null = null) {
   const cells = new Map<string, Array<[number, number, number]>>()
   const add = ([x, z, r]: [number, number, number]) => {
     const key = `${Math.floor(x / 8)},${Math.floor(z / 8)}`
@@ -201,7 +202,7 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
   }
   circles.forEach(add)
   const around = (radius: number) => [[0, 0], [radius, 0], [-radius, 0], [0, radius], [0, -radius], [radius * 0.7, radius * 0.7], [-radius * 0.7, radius * 0.7], [radius * 0.7, -radius * 0.7], [-radius * 0.7, -radius * 0.7]]
-  const wall = (x: number, z: number, radius: number) => around(radius).some(([dx, dz]) => context.neighbours(x + dx!, z + dz!, -1).length > 0)
+  const wall = (x: number, z: number, radius: number) => !toit?.on(x, z) && around(radius).some(([dx, dz]) => context.neighbours(x + dx!, z + dz!, -1).length > 0)
   // au milieu d'un sentier tracé, un mur n'arrête pas : passages sous porche
   const trail = (x: number, z: number) => net.roads.some((r) => r.kind === 'Sentier' && r.level <= 0 && r.pts.some((a, i) => {
     const b = r.pts[i + 1]
@@ -210,6 +211,8 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
     return Math.hypot(x - a[0] - dx * t, z - a[2] - dz * t) < 1.2
   }))
   const blocked = (x: number, z: number, radius: number) => {
+    const libre = toit?.blocked(x, z, radius) // parking en hauteur
+    if (libre !== undefined) return libre
     // un mur qui déborde sur le milieu d'une rue ou sur un trottoir ne bloque pas (emprise BD TOPO et largeur de voie se chevauchent)
     if (wall(x, z, radius) && !net.onRoad(x, z, -1, -0.8) && !(net.onWalk(x, z) > 0 && !net.inBuilding(x, z)) && !trail(x, z)) return 'bâtiment'
     // la mer et les bassins, sauf sur une chaussée qui les franchit
@@ -220,6 +223,8 @@ export function world(sector: Sector, context: Context, net: Network, circles: A
   }
   // hauteur du sol sous les pieds : relief, chaussée ou trottoir
   const height = (x: number, z: number) => {
+    const enHaut = toit?.height(x, z)
+    if (enHaut != null) return enHaut
     const low = surfaceAt(sector, x, z)
     // pilote rue de Lille : la surface réellement dessinée (hors ponts et écarts anormaux)
     if (step2(sector.id, x, z) && net.deck(x, z, 0.3) === null) { const y = drawnAt(x, z); if (y !== null && Math.abs(y - low) < 0.4) return y }

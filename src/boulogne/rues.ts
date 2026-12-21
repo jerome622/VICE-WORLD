@@ -3,6 +3,7 @@
 import { SANS_PASSAGES } from './rues-fiches/le-portel.ts'
 import { surfaceAt, type Sector } from './data.ts'
 import { inZone, raisedAt } from './gambetta.ts'
+import { dansStation } from './station-liane.ts'
 import { giratoireRaised, inGiratoire } from './giratoires.ts'
 import { drapeAt, lilleAt, lilleBands, pave22, pilotAt, step2, streetDistance, wallsAt } from './lille.ts'
 import { drape, soilAt, terrainOf } from './sol.ts'
@@ -250,7 +251,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   }
   // les pavés suivent le sens de la rue : coordonnées (travers, longueur) au lieu de celles du monde
   // rond-point tracé à la main : rien d'automatique à l'intérieur
-  const manual = (s: number, offset: number) => { const f = frame(road, s); return inGiratoire(f.x + f.nx * offset, f.z + f.nz * offset) || inZone(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) || inPlace(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
+  const manual = (s: number, offset: number) => { const f = frame(road, s); return inGiratoire(f.x + f.nx * offset, f.z + f.nz * offset) || inZone(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) || inPlace(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) || dansStation(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
   const paved = (s: number, offset: number) => { const f = frame(road, s); return pave22(sector.id, f.x + f.nx * offset, f.z + f.nz * offset) }
   const strip = (name: string, a: number, b: number, o1: number, o2: number, lift: number) => manual((a + b) / 2, (o1 + o2) / 2) || (paved((a + b) / 2, (o1 + o2) / 2) && (name === 'peinture' || name === 'caniveau' || !(name = 'pave_lille'))) || quad(mesh, name, point(a, o1, lift), point(a, o2, lift), point(b, o2, lift), point(b, o1, lift), 1, false, name === 'pave_gres' ? [[o1, a], [o2, a], [o2, b], [o1, b]] : undefined)
   const half = road.w / 2, path = road.kind === 'Sentier', stony = road.kind === 'Route empierrée'
@@ -545,7 +546,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
       if (s < from || s >= to) continue
       const bord = side * (half + 0.3), mur = side * (half + Math.max(0.6, walkWidth(net, road, s, side)) - 0.12)
       if (type === 'P' || type === 'PL') {
-        box(s, bord, top + 4, 0.22, 8, 0.28, '#b4aea0'); box(s, bord, top + 7.7, 0.1, 0.12, 0.9, '#8e897d')
+        if (type === 'P') box(s, bord, top + 4, 0.22, 8, 0.28, '#b4aea0'), box(s, bord, top + 7.7, 0.1, 0.12, 0.9, '#8e897d') // PL : le lampadaire du jeu tient lieu de poteau
         obstacle(s, bord, 0.14)
         // fils jusqu'au poteau suivant du même côté
         const suite = poteaux.filter((o) => o[2] === side && o[1] > s).sort((x, y) => x[1] - y[1])[0]
@@ -586,7 +587,7 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
         for (const k of [-1, 1]) { box(s + k * l / 2, o, 0.45, 0.07, 0.9, 0.07, '#b8222a'); obstacle(s + k * l / 2, o, 0.07) }
         box(s, o, 0.9, l + 0.07, 0.07, 0.07, '#b8222a')
       }
-      else if (type === 'L') { const o = side * (half + 1); box(s, o, 4, 0.14, 8, 0.14, '#9aa0a3'); obstacle(s, o, 0.2) }
+      else if (type === 'L') obstacle(s, side * (half + 1), 0.2) // grand mât : le lampadaire du jeu
       else if (type === 'U') { const o = side * (half + 1); box(s, o, 2.6, 0.12, 5.2, 0.12, '#a8292a'); box(s, o - side * 0.4, 5.25, 0.07, 0.07, 0.9, '#a8292a'); obstacle(s, o, 0.2) } // mât rouge d'éclairage
       else if (type === 'N') { // dos d'un panneau rond rouge sur poteau rouge : disque en tranches
         const o = side * (half + Math.max(1.3, walkWidth(net, road, s, side)) + 1.2)
@@ -683,14 +684,8 @@ function lay(mesh: Mesh, obstacles: Obstacle[], net: Network, road: Road, from: 
   for (let s = Math.ceil(from / 14) * 14; s < to; s += 14) {
     const index = Math.round(s / 14), side = index % 2 ? 1 : -1, width = walkWidth(net, road, s, side)
     if (fiche || width < 1.4 || !clearOf(s, 4) || tight(s)) continue
-    if (index % 4 < 2) { // lampadaire
-      box(s, side * (half + 0.35), top + 2.6, 0.13, 5.2, 0.13, '#33383d')
-      box(s, side * (half + 0.35), top + 0.25, 0.24, 0.5, 0.24, '#2b2f33')
-      box(s, side * (half - 0.05), top + 5.15, 0.09, 0.09, 0.9, '#33383d')
-      box(s, side * (half - 0.45), top + 5.08, 0.3, 0.16, 0.5, '#2b2f33')
-      box(s, side * (half - 0.45), top + 4.98, 0.22, 0.05, 0.4, '#fff2c4')
-      obstacle(s, side * (half + 0.35), 0.12)
-    } else if (index % 12 === 2 && width >= 2.6 && [-0.9, 0.9].every((k) => walkWidth(net, road, s + k, side) >= 2.6)) { // banc contre la façade
+    // les lampadaires viennent de city.lamps (urbain.ts) : ne pas en dessiner ici
+    if (index % 12 === 2 && width >= 2.6 && [-0.9, 0.9].every((k) => walkWidth(net, road, s + k, side) >= 2.6)) { // banc contre la façade
       const o = side * (half + width - 0.45)
       for (const k of [-0.7, 0.7]) box(s + k, o, top + 0.22, 0.08, 0.44, 0.45, '#2b2f33')
       box(s, o, top + 0.47, 1.7, 0.07, 0.48, '#8a5a33')

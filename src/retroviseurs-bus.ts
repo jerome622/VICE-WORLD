@@ -17,7 +17,14 @@ export function appliquerRetros(sauver = true) {
 }
 export const miroirs = {
   actif: false,
-  regler(actif: boolean) { if (actif === this.actif) return; this.actif = actif; for (const m of liste) m.visible = actif },
+  bus: null as THREE.Object3D | null,
+  // seuls les rétroviseurs du bus conduit s'allument (il y en a plusieurs à la Station Liane)
+  regler(bus: THREE.Object3D | null) {
+    if (bus === this.bus) return
+    this.bus = bus; this.actif = !!bus
+    for (const m of liste) m.visible = false
+    bus?.traverse((o) => { if (liste.includes(o)) o.visible = true })
+  },
 }
 export function creerRetroviseursBus(): THREE.Object3D[] {
   const groupesCrees = busMirrorFaces.map((face) => {

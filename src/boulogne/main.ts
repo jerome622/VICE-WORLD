@@ -625,7 +625,7 @@ async function start() {
     installerEcranBus(() => game.driven)
   installerReglageConducteur(() => game.driven)
   installerReglageRetros(() => game.driven)
-    Object.assign(window, { __son: () => game.sounds.probe(), __cap: (v: number) => game.look(v), __zoom: (v: number) => game.zoom(v), __auto: (x: number, z: number, h: number) => game.cars[0]?.place(x, z, h), __tp: (x: number, z: number, heading: number) => game.player.setPose(new THREE.Vector3(x, 0, z), heading), __voitures: () => game.cars.map((car) => ({ x: car.position.x, y: car.position.y, z: car.position.z, heading: car.heading, kmh: car.speedKmh, box: car.box() })), __jeu: () => ({ driving: game.driven ? game.cars.indexOf(game.driven) : -1,  pos: game.player.position.toArray(), visible: game.player.root.visible, camera: camera.position.toArray(), arm: game.arm }) })
+    Object.assign(window, { __son: () => game.sounds.probe(), __cap: (v: number, p?: number) => game.look(v, p), __zoom: (v: number) => game.zoom(v), __auto: (x: number, z: number, h: number) => game.cars[0]?.place(x, z, h), __tp: (x: number, z: number, heading: number) => game.player.setPose(new THREE.Vector3(x, 0, z), heading), __voitures: () => game.cars.map((car) => ({ x: car.position.x, y: car.position.y, z: car.position.z, heading: car.heading, kmh: car.speedKmh, box: car.box() })), __jeu: () => ({ driving: game.driven ? game.cars.indexOf(game.driven) : -1,  pos: game.player.position.toArray(), visible: game.player.root.visible, camera: camera.position.toArray(), arm: game.arm }) })
   }
 
   let last = performance.now(), frames = 0, since = last, fps = 0
@@ -661,7 +661,7 @@ async function start() {
     if (!ready && (playing ? game?.player.root.visible && loaded.get(PILOT[0]!)?.district?.ready() : loaded.size > 0)) {
       step('jeu prêt')
       // &jeu=1&x=…&z=… : le personnage est déposé à cet endroit
-      if (game && query.has('x')) { game.player.setPose(new THREE.Vector3(Number(query.get('x')), 0, Number(query.get('z'))), Number(query.get('cap') ?? 0)); game.look(Number(query.get('cap') ?? 0)) } // la caméra regarde dans le même sens que le personnage
+      if (game) { const [dx, dz, dc] = query.has('x') ? [query.get('x'), query.get('z'), query.get('cap') ?? 0] : [62.8, 542.2, -2.1]; game.player.setPose(new THREE.Vector3(Number(dx), 0, Number(dz)), Number(dc)); game.look(Number(dc)) } // sans adresse précise, on démarre à la Station Liane // la caméra regarde dans le même sens que le personnage
       ready = true
       localStorage.removeItem('boulogne-etape')
     }

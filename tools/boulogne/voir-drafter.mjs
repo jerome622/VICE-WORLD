@@ -1,16 +1,27 @@
-// Captures invisibles de la Drafter en jeu sous plusieurs angles (comme une photo de face trois quarts). node voir-bus3q.mjs préfixe
+// Captures invisibles de la Drafter (style drafter) dans le jeu Boulogne : garée, montée, vue volant, puis en roulant. node voir-drafter.mjs préfixe
 import { openBrowser, sleep } from './navigateur.mjs'
 import { writeFileSync } from 'node:fs'
 const prefix = process.argv[2]
 const b = await openBrowser('F:/VICE-WORLD-tests/profil-controle', 1280, 720)
-const key = (code) => b.run(`dispatchEvent(new KeyboardEvent('keydown', { code: '${code}' })); dispatchEvent(new KeyboardEvent('keyup', { code: '${code}' }))`)
+const key = (type, code) => b.run(`dispatchEvent(new KeyboardEvent('${type}', { code: '${code}' }))`)
+const find = async () => JSON.parse(await b.run('JSON.stringify(__voitures())')).find((c) => Math.abs(c.box.hl - 2.345) < 0.05 && Math.abs(c.box.hw - 1.025) < 0.05)
 try {
   await b.open('http://localhost:5173/boulogne.html?boulogne=1&jeu=1&q=moyen&heure=11')
-  for (let i = 0; i < 160 && !(await b.run('window.__voitures?.().length > 0')); i++) await sleep(500)
-  const all = JSON.parse(await b.run('JSON.stringify(__voitures())')); const bus = all.find((c) => c.box.hl > 2 && c.box.hl < 3), h = bus.heading
-  await b.run(`__tp(${bus.x + Math.cos(h) * 2.4}, ${bus.z - Math.sin(h) * 2.4}, ${h})`)
-  await sleep(2500); await b.settle(60000)
-  await key('KeyE'); await sleep(2500)
-  for (const [name, yaw, zoom] of JSON.parse(process.argv[3])) { await b.run(`__zoom(${zoom}); __cap(${h} + ${yaw})`); await sleep(2500); writeFileSync(`${prefix}-${name}.png`, await b.shot()) }
+  for (let i = 0; i < 200 && !(await b.run('window.__voitures?.().length > 0')); i++) await sleep(500)
+  const m = await find(); if (!m) { console.log('drafter introuvable', JSON.stringify(JSON.parse(await b.run('JSON.stringify(__voitures())')).map((c) => [c.box.hl, c.box.hw]))); process.exit(1) }
+  const h = m.heading
+  console.log('drafter', JSON.stringify(m))
+  await b.run(`__tp(${m.x + Math.cos(h) * 3.4}, ${m.z - Math.sin(h) * 3.4}, ${h})`)
+  await sleep(2500); await b.settle(90000)
+  await key('keydown', 'KeyE'); await key('keyup', 'KeyE'); await sleep(2500)
+  for (const [name, yaw, zoom] of [['cote', h + 1.57, 5], ['avant', h + 3.14, 5], ['arriere', h, 5], ['trois-quarts', h + 0.8, 5]]) { await b.run(`__zoom(${zoom}); __cap(${yaw})`); await sleep(2000); writeFileSync(`${prefix}-${name}.png`, await b.shot()) }
+  await key('keydown', 'KeyV'); await key('keyup', 'KeyV'); await sleep(1500); await b.run(`__cap(${h})`); await sleep(1500)
+  writeFileSync(`${prefix}-volant.png`, await b.shot())
+  await key('keydown', 'KeyA'); await sleep(700); writeFileSync(`${prefix}-volant-gauche.png`, await b.shot()); await key('keyup', 'KeyA')
+  await key('keydown', 'KeyV'); await key('keyup', 'KeyV'); await sleep(800)
+  console.log('avant', JSON.stringify(await find()))
+  await key('keydown', 'KeyW'); await sleep(3000); console.log('apres W', JSON.stringify(await find())); await key('keydown', 'KeyA'); await sleep(900)
+  await b.run(`__zoom(5); __cap(${h + 1.9})`); writeFileSync(`${prefix}-roule.png`, await b.shot())
+  await key('keyup', 'KeyA'); await key('keyup', 'KeyW')
   console.log('erreurs :', b.errors.slice(0, 5))
 } finally { b.close() }

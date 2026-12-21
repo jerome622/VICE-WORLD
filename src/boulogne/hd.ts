@@ -1,6 +1,7 @@
 // Rendu des bâtiments détaillés : matériaux partagés, détail près du joueur, volumes texturés plus loin.
 import { SANS_TOUFFES, caseTouffe } from './herbe.ts'
 import * as THREE from 'three'
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { DEGAGE } from './rues-fiches/le-portel.ts'
 import { RELEVES, ROUTES_OFF as FICHES_OFF } from './releves-routes.ts'
 import { surfaceAt, type Ground, type Sector } from './data.ts'
@@ -12,6 +13,8 @@ import { dayGlow, glow, litWindows, neutralRoad, night, weather } from './graphi
 import { realCrossings, urbanise, type Lamp, type Osm, type Sign } from './urbain.ts'
 import { details, gambetta, inZone, manualOn } from './gambetta.ts'
 import { dessiner, giratoiresDu, inGiratoire } from './giratoires.ts'
+import { liane } from './parking-liane.ts'
+import { station, surChaussee } from './station-liane.ts'
 import { marques, rangees } from './marques.ts'
 import { inPlace, placeDetails, placeMesh, placeNear, placeOn, saintJeanDetails } from './place.ts'
 import { LOT1, lot1Obstacles, lot1On, lot1Signs, shade } from './lille-lot1.ts'
@@ -307,7 +310,22 @@ export async function createMaterials(renderer: THREE.WebGLRenderer) {
   near.set('interieur', interieur); far.set('interieur', interieur)
   litWindows(glass)
   for (const name of ['peinture', 'peinture_jaune']) { const paint = near.get(name) as THREE.MeshStandardMaterial; paint.polygonOffset = true; paint.polygonOffsetFactor = -2 }
-  return { near, far, glass, trim, manhole, nature: createNature(), lights: createLights() }
+  // parking sur le toit du Centre Liane : sol d'après la photo aérienne, béton des blocs et de la rampe
+  const quais = new THREE.TextureLoader().load('/textures/boulogne/liane-station.jpg'); quais.colorSpace = THREE.SRGBColorSpace; quais.anisotropy = 8
+  const plaque = document.createElement('canvas'); plaque.width = 256; plaque.height = 64
+  const trait = plaque.getContext('2d')!; trait.fillStyle = '#123f73'; trait.fillRect(0, 0, 256, 64); trait.fillStyle = '#fff'; trait.font = 'bold 30px sans-serif'; trait.textAlign = 'center'; trait.fillText('Station Liane', 128, 42)
+  const nom = new THREE.CanvasTexture(plaque); nom.colorSpace = THREE.SRGBColorSpace
+  const dalle = new THREE.TextureLoader().load('/textures/boulogne/liane-toit.jpg'); dalle.colorSpace = THREE.SRGBColorSpace; dalle.anisotropy = 8
+  for (const table of [near, far]) {
+    table.set('liane_toit', new THREE.MeshStandardMaterial({ map: dalle, roughness: 0.92, vertexColors: true }))
+    table.set('liane_station', new THREE.MeshStandardMaterial({ map: quais, roughness: 0.93, vertexColors: true, side: THREE.DoubleSide }))
+    table.set('liane_verre', new THREE.MeshStandardMaterial({ color: '#a9c6d4', transparent: true, opacity: 0.32, roughness: 0.15, depthWrite: false, side: THREE.DoubleSide, vertexColors: true }))
+    table.set('liane_nom', new THREE.MeshStandardMaterial({ map: nom, roughness: 0.6, vertexColors: true }))
+    table.set('liane_panneau', new THREE.MeshStandardMaterial({ color: '#d8d6cf', roughness: 0.9, vertexColors: true, flatShading: true }))
+    table.set('liane_vitrine', new THREE.MeshStandardMaterial({ color: '#252c33', roughness: 0.25, metalness: 0.3, vertexColors: true }))
+    table.set('liane_beton', new THREE.MeshStandardMaterial({ color: '#b9b5aa', roughness: 0.95, vertexColors: true, side: THREE.DoubleSide }))
+  }
+  return { near, far, glass, trim, manhole, nature: createNature(), lights: await createLights() }
 }
 export type Materials = Awaited<ReturnType<typeof createMaterials>>
 
@@ -331,11 +349,12 @@ export async function warmUp(renderer: THREE.WebGLRenderer, scene: THREE.Scene, 
 }
 
 // lampadaires : mât, tête qui luit la nuit et flaque de lumière au sol (aucune vraie lampe : coût constant)
-function createLights() {
-  const pole = new THREE.CylinderGeometry(0.06, 0.09, 4.6, 6).translate(0, 2.3, 0)
-  const arm = new THREE.BoxGeometry(0.07, 0.07, 0.8).translate(0, 4.55, 0.4)
-  const head = new THREE.BoxGeometry(0.3, 0.13, 0.42).translate(0, 4.48, 0.85)
-  const metal = new THREE.MeshStandardMaterial({ color: '#3c4247', roughness: 0.6, metalness: 0.4 })
+async function createLights() {
+  // de loin : silhouette simple aux mêmes mesures que le lampadaire du jeu (8,7 m, bras de 2,7 m), tout noir
+  const pole = new THREE.CylinderGeometry(0.1, 0.16, 8.4, 6).translate(0, 4.2, 0)
+  const arm = new THREE.BoxGeometry(0.1, 0.1, 2.7).translate(0, 8.4, 1.35)
+  const head = new THREE.BoxGeometry(0.34, 0.16, 0.7).translate(0, 8.38, 2.7)
+  const metal = new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.6, metalness: 0.2 })
   const lamp = new THREE.MeshStandardMaterial({ color: '#d8d4c4', roughness: 0.3 })
   glow(lamp, 'vice-lamp', 'vec3(3.4, 2.4, 1.2)')
   const e = document.createElement('canvas')
@@ -347,14 +366,28 @@ function createLights() {
   c.fillStyle = g
   c.fillRect(0, 0, 64, 64)
   const pool = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(e), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4 })
-  const disc = new THREE.PlaneGeometry(11, 11).rotateX(-Math.PI / 2).translate(0, 0.22, 0.9)
+  const disc = new THREE.PlaneGeometry(14, 14).rotateX(-Math.PI / 2).translate(0, 0.22, 2.7)
+  // de près : le vrai lampadaire du jeu (public/models/boulogne/lampadaire.glb, tout noir), vitre de la lampe qui luit la nuit ; sinon la silhouette simple
+  const parts: { geometry: THREE.BufferGeometry; material: THREE.Material }[] = []
+  try {
+    const gltf = await new GLTFLoader().loadAsync('/models/boulogne/lampadaire.glb')
+    gltf.scene.updateMatrixWorld(true)
+    gltf.scene.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return
+      const material = o.material as THREE.MeshStandardMaterial
+      material.metalness = Math.min(material.metalness, 0.2); material.roughness = Math.max(material.roughness, 0.6)
+      if (/glass/i.test(material.name)) glow(material, 'vice-lamp-vitre', 'vec3(3.4, 2.4, 1.2)')
+      parts.push({ geometry: o.geometry.clone().applyMatrix4(o.matrixWorld), material })
+    })
+  } catch (e) { console.warn('lampadaire du jeu introuvable, silhouette simple', e) }
   function build(lamps: Lamp[], dark: boolean) {
     const out: THREE.InstancedMesh[] = []
     if (!lamps.length) return out
     const m = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), one = new THREE.Vector3(1, 1, 1), v = new THREE.Vector3()
-    for (const [geometry, material] of [[pole, metal], [arm, metal], [head, lamp], ...(dark ? [[disc, pool] as const] : [])] as const) {
+    const simples: (readonly [THREE.BufferGeometry, THREE.Material])[] = dark && parts.length ? parts.map((x) => [x.geometry, x.material] as const) : [[pole, metal], [arm, metal], [head, lamp]]
+    for (const [geometry, material] of [...simples, ...(dark ? [[disc, pool] as const] : [])]) {
       const mesh = new THREE.InstancedMesh(geometry, material, lamps.length)
-      lamps.forEach((l, i) => mesh.setMatrixAt(i, m.compose(v.set(l.x, l.y + (material === pool ? 0 : l.haut ?? 0), l.z), q.setFromAxisAngle(up, l.angle), one)))
+      lamps.forEach((l, i) => mesh.setMatrixAt(i, m.compose(v.set(l.x, l.y, l.z), q.setFromAxisAngle(up, l.angle), one)))
       mesh.computeBoundingSphere()
       mesh.userData = { shared: true, pool: material === pool, noAO: material === pool }
       if (material === pool) mesh.visible = false
@@ -534,7 +567,12 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     dessiner(g, shape, sector, ROAD)
     fixe(shape)
   }
+  const parkingToit = liane(sector)
+  if (parkingToit) fixe(parkingToit.mesh())
+  const gare = station(sector, (x, z) => net.inBuilding(x, z))
+  if (gare) fixe(gare.mesh)
   items.trees.push(...rangees(net, sector))
+  items.trees = items.trees.filter((t) => !surChaussee(sector.id, t.x, t.z)) // quais de la Station Liane
   const peint = emptyMesh()
   marques(peint, sector)
   if (peint.surfaces.size) fixe(peint)
@@ -607,6 +645,10 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
     const f = frame(road, s)
     for (let o = -road.w / 2 - 0.3; o <= road.w / 2 + 0.3; o += 0.4) SANS_TOUFFES.add(caseTouffe(f.x + f.nx * o, f.z + f.nz * o))
   }
+  // rien de l'habillage automatique ne reste planté sur la chaussée de la Station Liane
+  city.boxes.splice(0, city.boxes.length, ...city.boxes.filter((b) => !surChaussee(sector.id, b[0], b[2])))
+  city.obstacles.splice(0, city.obstacles.length, ...city.obstacles.filter((o) => !surChaussee(sector.id, o[0], o[1])))
+  items.props = items.props.filter((p) => !surChaussee(sector.id, p.x, p.z))
   const registre = capturer(items.trees, items.props, items.cars, city.lamps)
   const origine = { trees: [...items.trees], props: [...items.props], cars: [...items.cars], lamps: [...city.lamps] }
   const yAt = (x: number, z: number) => surfaceAt(sector, x, z) + (net.onRoad(x, z) ? ROAD : net.onWalk(x, z))
@@ -618,7 +660,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   refaire()
   // contours d'eau IGN : les anneaux intérieurs sont des îles
   const lakes = ground.water.map((rings) => rings.map((r) => footprint(r).points))
-  const ground3 = world(sector, context, net, [...solids(items), ...city.obstacles, ...site.obstacles, ...lot1Obstacles(sector.id), ...commerceObstacles(sector.id), ...espacesObstacles(sector.id), ...obstaclesLampadaires(sector)], (x, z) => lakes.some((rings) => rings.reduce((wet, ring) => inside(ring, x, z) ? !wet : wet, false)))
+  const ground3 = world(sector, context, net, [...solids(items), ...(gare?.obstacles ?? []), ...city.obstacles, ...site.obstacles, ...lot1Obstacles(sector.id), ...commerceObstacles(sector.id), ...espacesObstacles(sector.id), ...obstaclesLampadaires(sector)], (x, z) => lakes.some((rings) => rings.reduce((wet, ring) => inside(ring, x, z) ? !wet : wet, false)), parkingToit)
   const chunks = new Map<string, Chunk>()
   const chunkAt = (x: number, z: number) => {
     const i = Math.floor(x / CHUNK), j = Math.floor(z / CHUNK)
@@ -726,7 +768,7 @@ export async function createDistrict(sector: Sector, ground: Ground, attributes:
   const videChunk = (c: Chunk) => { for (const level of ['near', 'far'] as const) { const g = c[level]; if (g) { release(g); c[level] = null } } c.mesh = {} }
   const built: number[] = []
   const district = {
-    root, built, world: ground3, items, net, reserved, drivable: drivable(net, decor.parkings),
+    root, built, world: ground3, items, net, reserved, drivable: ((roule) => (x: number, z: number) => roule(x, z) || Boolean(parkingToit?.on(x, z)) || Boolean(gare?.on(x, z)))(drivable(net, decor.parkings)),
     // ---- éditeur d'objets
     edition: {
       registre,

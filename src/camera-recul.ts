@@ -5,8 +5,14 @@ import { busDashScreen } from './car-model'
 // Elle ne dessine le décor que pendant la marche arrière, dans la vue conducteur (sinon l'écran d'origine, éteint, reste visible).
 const ecrans: THREE.Object3D[] = []
 let actif = false
+let dernier: THREE.Object3D | null = null
 export const recul = {
-  regler(valeur: boolean) { if (valeur === actif) return; actif = valeur; for (const e of ecrans) e.visible = valeur },
+  regler(bus: THREE.Object3D | null) {
+    if (bus === dernier) return
+    dernier = bus; actif = !!bus
+    for (const e of ecrans) e.visible = false
+    bus?.traverse((o) => { if (ecrans.includes(o)) o.visible = true })
+  },
 }
 export function creerCameraRecul(): THREE.Object3D[] {
   return busDashScreen.map((face) => {

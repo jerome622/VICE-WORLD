@@ -1,5 +1,6 @@
 // Données réelles OpenStreetMap d'un secteur, placées sur la géométrie IGN (sans rendu, testable avec node).
 // Positions, noms et types viennent d'OSM ; les formes des objets sont composées.
+import { dansStation, horsChaussee } from './station-liane.ts'
 import { surfaceAt, type Sector } from './data.ts'
 import { frame, type Network, type Road } from './rues.ts'
 import type { Footprint, Mesh } from './batiments.ts'
@@ -107,12 +108,12 @@ export function urbanise(sector: Sector, net: Network, prints: Footprint[], osm:
       add('lampadaires reconstitués')
     }
   }
-  for (const l of lamps) obstacles.push([l.x, l.z, 0.12])
+  for (const l of lamps) { [l.x, l.z] = horsChaussee(net.sector.id, l.x, l.z); obstacles.push([l.x, l.z, 0.12]) }
 
   for (const p of osm.points) {
     const kind = p.highway === 'bus_stop' ? 'abribus' : p.amenity === 'bench' ? 'banc' : p.amenity === 'waste_basket' ? 'poubelle' : p.barrier === 'bollard' ? 'borne'
       : p.amenity === 'post_box' ? 'boîte aux lettres' : p.highway === 'traffic_signals' ? 'feu' : p.highway === 'stop' ? 'stop' : p.amenity === 'recycling' ? 'conteneur' : p.natural === 'tree' ? 'arbre' : null
-    if (!kind) continue
+    if (!kind || (kind === 'abribus' && dansStation(net.sector.id, p.x, p.z))) continue
     const q = aside(p.x, p.z)
     if (!q) continue
     const base = y(q.x, q.z), a = facing(q.x, q.z), sin = Math.sin(a), cos = Math.cos(a)

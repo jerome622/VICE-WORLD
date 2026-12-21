@@ -2,7 +2,7 @@ import { creerRetroviseursBus } from './retroviseurs-bus'
 import { creerCameraRecul } from './camera-recul'
 import * as THREE from 'three'
 import type { OsmRoadNetwork } from './osm-network'
-import { busVolant, CAR_SPECS, baseStyle, carBody, carModelStand, carModelWheels, carPaint, carSteer, carWheelMaterial, posteDe, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
+import { busVolant, CAR_SPECS, baseStyle, carBody, carGauges, carModelStand, carModelWheels, carPaint, carSteer, carWheelMaterial, posteDe, carWheel, hasCarModel, partMeshes, type CarStyle } from './car-model'
 import type { CarBox, CollisionWorld } from './collision'
 import { spring, type Drive } from './physique'
 import { createRider } from './pilote'
@@ -37,6 +37,8 @@ export class Vehicle {
   private readonly paint: THREE.MeshPhysicalMaterial
   private speed = 0
   private steering = 0
+  private readonly screens: { ctx: CanvasRenderingContext2D; texture: THREE.CanvasTexture; shown: number }[] = [] // écrans numériques du tableau
+  private readonly needles: { pivot: THREE.Object3D; kind: 'speed' | 'rpm'; from: number; to: number; shown: number }[] = [] // aiguilles de compteur
   private slip = 0 // écart entre la direction suivie et le nez de la voiture (dérapage)
   private distance = 0
   private readonly halfWidth: number // rétroviseurs compris
@@ -63,6 +65,28 @@ export class Vehicle {
     return { world, tilt: yaw.clone().multiply(this.body.quaternion).multiply(yaw.clone().invert()) }
   }
 
+  // aiguilles : vitesse en mi/h (0-140) et régime simulé par rapports (0-7 x1000), avec un peu d'inertie
+  private gauge(dt: number) {
+    const kmh = Math.abs(this.speed) * 3.6
+    for (const s of this.screens) {
+      const shown = Math.round(kmh)
+      if (shown === s.shown) continue
+      s.shown = shown; const { ctx } = s
+      ctx.fillStyle = '#04100a'; ctx.fillRect(0, 0, 256, 128)
+      ctx.fillStyle = '#5dffa0'; ctx.textAlign = 'right'; ctx.font = 'bold 78px monospace'; ctx.fillText(String(shown), 170, 84)
+      ctx.textAlign = 'left'; ctx.font = 'bold 28px monospace'; ctx.fillText('km/h', 178, 84)
+      ctx.strokeStyle = '#5dffa0'; ctx.lineWidth = 3; ctx.strokeRect(20, 100, 216, 20); ctx.fillRect(24, 104, 208, 12) // batterie pleine
+      s.texture.needsUpdate = true
+    }
+    if (!this.needles.length) return
+    const gear = Math.min(5, Math.floor(kmh / 28))
+    for (const n of this.needles) {
+      const goal = n.kind === 'speed' ? Math.min(1, kmh * 0.621 / 140) : Math.min(1, (1 + (kmh - gear * 28) / 28 * 2.8 + gear * 0.2) / 7)
+      n.shown += (goal - n.shown) * (1 - Math.exp(-12 * dt))
+      n.pivot.rotation.z = -THREE.MathUtils.degToRad(n.from + (n.to - n.from) * n.shown)
+    }
+  }
+
   // direction : roues avant, guidon du modèle (même angle) et volant générique (tourne trois fois plus)
   private turn(angle: number) {
     this.frontWheels.forEach((wheel) => { wheel.rotation.y = -angle })
@@ -80,6 +104,18 @@ export class Vehicle {
     this.body.add(...partMeshes(carBody(this.style, true), this.paint))
     const standGeometry = carModelStand(this.style)
     if (standGeometry) { this.stand = partMeshes([[`model:${this.style}`, standGeometry]], this.paint)[0]!; this.body.add(this.stand) }
+    const needle = new THREE.MeshBasicMaterial({ color: '#ff5a1f' }), blade = new THREE.BoxGeometry(0.0016, 0.044, 0.0008).translate(0, 0.016, 0)
+    for (const g of carGauges(this.style) ?? []) {
+      const base = new THREE.Group(); base.position.copy(g.position); base.quaternion.copy(g.quaternion)
+      if (g.kind === 'screen') { // écran numérique : plan posé sur le petit tableau
+        const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 128
+        const texture = new THREE.CanvasTexture(canvas); texture.colorSpace = THREE.SRGBColorSpace
+        base.add(new THREE.Mesh(new THREE.PlaneGeometry(0.054, 0.027), new THREE.MeshBasicMaterial({ map: texture })))
+        this.body.add(base); this.screens.push({ ctx: canvas.getContext('2d')!, texture, shown: -1 }); continue
+      }
+      const arm = new THREE.Mesh(blade, needle); base.add(arm)
+      this.body.add(base); this.needles.push({ pivot: arm, kind: g.kind, from: g.from, to: g.to, shown: 0 })
+    }
     const steer = carSteer(this.style)
     if (steer) { // guidon du modèle : tourne autour de l'axe de la colonne avec les roues avant
       const group = new THREE.Group(); group.position.copy(steer.pivot)
@@ -130,7 +166,7 @@ export class Vehicle {
       steeringPivot.add(axle)
       const spin = new THREE.Group()
       axle.add(spin)
-      this.spinningWheels.push(spin)
+      this.spinningWheels.push(spin); spin.userData.radius = w.radius // roue de taille propre (fauteuil : roulettes et grandes roues)
       const mesh = partMeshes([[`model:${this.style}`, w.geometry]], this.paint)[0]!
       const tyre = w.material ?? carWheelMaterial(this.style)
       if (tyre) mesh.material = tyre // la roue a sa propre texture
@@ -186,7 +222,8 @@ export class Vehicle {
     this.speed = s.u
     this.distance += (s.locked ? 0 : s.u * (s.spin ? 2.5 : 1)) * dt
     this.turn(s.steer)
-    this.spinningWheels.forEach((wheel) => { wheel.rotation.y = this.distance / CAR_SPECS[this.style].wheel })
+    this.gauge(dt)
+    this.spinningWheels.forEach((wheel) => { wheel.rotation.y = this.distance / ((wheel.userData.radius as number | undefined) ?? CAR_SPECS[this.style].wheel) })
     this.settle()
     // suspension : roulis, tangage, et la caisse qui suit les bosses avec retard
     const k = Math.min(dt, 1 / 30)
@@ -253,7 +290,8 @@ export class Vehicle {
 
     this.distance += this.speed * dt
     this.turn(this.steering)
-    this.spinningWheels.forEach((wheel) => { wheel.rotation.y = this.distance / CAR_SPECS[this.style].wheel })
+    this.gauge(dt)
+    this.spinningWheels.forEach((wheel) => { wheel.rotation.y = this.distance / ((wheel.userData.radius as number | undefined) ?? CAR_SPECS[this.style].wheel) })
     this.settle()
     this.body.position.y = Math.min(speedRatio, 0.6) * 0.015
     this.body.rotation.z = -this.steering * speedRatio * 0.025
@@ -289,8 +327,15 @@ export class Vehicle {
     return { x: this.root.position.x, z: this.root.position.z, heading: this.root.rotation.y, hw: this.halfWidth, hl: this.halfLength }
   }
 
+  // distance de la position au bord du véhicule (0 si dedans) : un grand véhicule se prend par le côté, un petit de près
+  edgeDistance(position: THREE.Vector3) {
+    const dx = position.x - this.root.position.x, dz = position.z - this.root.position.z, h = this.root.rotation.y
+    const lx = dx * Math.cos(h) - dz * Math.sin(h), lz = dx * Math.sin(h) + dz * Math.cos(h)
+    return Math.hypot(Math.max(Math.abs(lx) - this.halfWidth, 0), Math.max(Math.abs(lz) - this.halfLength, 0))
+  }
+
   canEnter(position: THREE.Vector3) {
-    return Math.abs(this.speed) < 0.6 && position.distanceTo(this.root.position) < 4.3
+    return Math.abs(this.speed) < 0.6 && this.edgeDistance(position) < 3
   }
 
   getExitPosition() {
